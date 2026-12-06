@@ -1,0 +1,69 @@
+name: Full Verification
+
+on:
+  schedule:
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "Suite to verify"
+        required: true
+        default: "all"
+        type: choice
+        options: [all, modules, proofs, source]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  modules:
+    name: Modules (${{ matrix.shard }}/8)
+    if: github.event_name == 'schedule' || inputs.suite == 'all' || inputs.suite == 'modules'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/setup-lean
+      - run: python3 tests/check.py --check-modules --shard "${{ matrix.shard }}/8" -j "$(nproc)"
+
+  proofs:
+    name: Proofs (${{ matrix.shard }}/8)
+    if: github.event_name == 'schedule' || inputs.suite == 'all' || inputs.suite == 'proofs'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/setup-lean
+      - run: python3 tests/check.py --all --shard "${{ matrix.shard }}/8" -j "$(nproc)"
+
+  source:
+    name: Source mappings (${{ matrix.shard }}/8)
+    if: github.event_name == 'schedule' || inputs.suite == 'all' || inputs.suite == 'source'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/setup-lean
+      - run: python3 tests/check.py --all-source --shard "${{ matrix.shard }}/8" -j "$(nproc)"

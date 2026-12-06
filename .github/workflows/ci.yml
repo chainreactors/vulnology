@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Inventory & soundness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check CWE inventory & parent proofs
+        run: python3 tests/check.py --check-inventory
+      - name: Check Lean soundness (no sorry/axiom/unsafe/orphans)
+        run: python3 tests/check.py --soundness
+      - name: Verify README links
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for name in ("README.md", "README.zh-CN.md"):
+              links = re.findall(r"!?\[[^\]]+\]\(([^)]+)\)", Path(name).read_text(encoding="utf-8"))
+              missing = [l for l in links if not l.startswith(("http://", "https://")) and not Path(l).exists()]
+              assert not missing, f"{name}: broken links {missing}"
+          print("PASS README links")
+          PY
+
+  verify:
+    name: Lean verification
+    needs: static
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: ./.github/actions/setup-lean
+      - name: Check core transition-system theory
+        run: lean vulnlib/theories/transition-system.lean
+      - name: Run smoke suite
+        run: python3 tests/check.py -j "$(nproc)"
+      - name: Run base corpus
+        run: python3 tests/check.py --base-corpus -j "$(nproc)"
+      - name: Verify changed modules and cases
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            BASE="$PR_BASE"
+          elif [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            BASE="$PUSH_BEFORE"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            BASE="$(git rev-parse HEAD~1)"
+          else
+            exit 0
+          fi
+          python3 tests/check.py --changed "$BASE" -j "$(nproc)"
