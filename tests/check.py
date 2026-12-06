@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CWE = ROOT / "cwe"
+CWE = ROOT / "vulnlib" / "cwe"
 SMOKE_CASES = (
     "missing-without-exploit",
     "public-resource",

@@ -12,9 +12,9 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
   ∃ events final, Runs step initial events final ∧ ¬ safe final
 ```
 
-The corresponding theorem proves that a system whose initial state is safe and whose steps preserve safety has no such execution. Lean checks this conclusion from the model and the stated premises. Applying it to concrete software also requires showing how the relevant implementation or observations fit the model. [Transition system](theories/transition-system.lean)
+The corresponding theorem proves that a system whose initial state is safe and whose steps preserve safety has no such execution. Lean checks this conclusion from the model and the stated premises. Applying it to concrete software also requires showing how the relevant implementation or observations fit the model. [Transition system](vulnlib/theories/transition-system.lean)
 
-The CWE library is one application of the formal system. Its classification theorems state which premises let a specific weakness imply a broader one. [CWE formalization](cwe/)
+The CWE library is one application of the formal system. Its classification theorems state which premises let a specific weakness imply a broader one. [CWE formalization](vulnlib/cwe/)
 
 ## Quick start
 
@@ -23,7 +23,7 @@ Install Lean with Elan and use Python 3.10 or later. Elan selects Lean 4.19.0 fr
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
 cd vulnology
-lean theories/transition-system.lean
+lean vulnlib/theories/transition-system.lean
 python tests/check.py
 ```
 
@@ -31,7 +31,7 @@ python tests/check.py
 
 The test runner assembles each model from its registered Lean sources and checks its proof in a fresh compiler invocation. The default suite covers authorization, integer bounds, null pointers, reference counts, and classification theorems. Pass `--lean path/to/lean` to select a compiler outside `PATH`. [Test runner](tests/check.py)
 
-The `public-resource` case proves the absence of improper authorization. Its paired `public-resource-overclaim` case asks for a proof of missing authorization in the same model and passes when Lean reports a mismatch in the submitted proof. [Proof cases](cwe/proofs.json) · [Rejection cases](tests/rejections.json)
+The `public-resource` case proves the absence of improper authorization. Its paired `public-resource-overclaim` case asks for a proof of missing authorization in the same model and passes when Lean reports a mismatch in the submitted proof. [Proof cases](vulnlib/cwe/proofs.json) · [Rejection cases](tests/rejections.json)
 
 ```sh
 python tests/check.py public-resource public-resource-overclaim
@@ -45,14 +45,14 @@ python tests/check.py --all
 
 ## Repository layout
 
-- Shared Lean models for finite executions, observations, and specifications. [`theories/`](theories/)
-- The CWE 5.0 library. Its index connects catalog clauses to Lean predicates and proof cases and records module dependencies. [`cwe/index.json`](cwe/index.json) · [Catalog snapshot](cwe/catalog.json)
+- Shared Lean models for finite executions, observations, and specifications. [`vulnlib/theories/`](vulnlib/theories/)
+- The CWE 5.0 library. Its index connects catalog clauses to Lean predicates and proof cases and records module dependencies. [`vulnlib/cwe/`](vulnlib/cwe/) · [Index](vulnlib/cwe/index.json) · [Catalog snapshot](vulnlib/cwe/catalog.json)
 - Test runner and cases that exercise the rejection of invalid proofs. [`tests/`](tests/)
 
 ## Contributing
 
-Put reusable models and lemmas in `theories/` and CWE-specific definitions in `cwe/`. For a new CWE model, register its sources and dependencies in the index and add a focused proof case. When a premise matters to the conclusion, a paired boundary case can show what follows when that premise changes.
+Put reusable models and lemmas in `vulnlib/theories/` and CWE-specific definitions in `vulnlib/cwe/`. For a new CWE model, register its sources and dependencies in the index and add a focused proof case. When a premise matters to the conclusion, a paired boundary case can show what follows when that premise changes.
 
 ## License and provenance
 
-Vulnology's code is licensed under MIT. The catalog snapshot records the upstream MITRE CWE release. [License](LICENSE) · [CWE catalog](cwe/catalog.json)
+Vulnology's code is licensed under MIT. The catalog snapshot records the upstream MITRE CWE release. [License](LICENSE) · [CWE catalog](vulnlib/cwe/catalog.json)
