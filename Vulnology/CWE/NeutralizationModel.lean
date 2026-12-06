@@ -1,0 +1,9 @@
+import Vulnology.CWE.SpecialElementModel
+import Vulnology.CWE.CWE116OutputEncoding
+import Vulnology.CWE.CWE77CommandInjection
+import Vulnology.CWE.CWE78OsCommandInjection
+import Vulnology.CWE.CWE943QueryInjection
+import Vulnology.CWE.CWE89SqlInjection
+import Vulnology.CWE.CWE94CodeInjection
+import Vulnology.CWE.CWE95DynamicCodeInjection
+import Vulnology.CWE.CWE96SavedCodeInjection

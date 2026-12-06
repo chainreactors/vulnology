@@ -1,0 +1,6 @@
+import Vulnology.CWE.CWE732CriticalResourcePermissions
+import Vulnology.CWE.CWE276DefaultPermissions
+import Vulnology.CWE.CWE277InheritedPermissions
+import Vulnology.CWE.CWE278PreservedInheritedPermissions
+import Vulnology.CWE.CWE279RuntimeAssignedPermissions
+import Vulnology.CWE.CWE281PermissionPreservation

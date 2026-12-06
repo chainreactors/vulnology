@@ -1,0 +1,3 @@
+import Vulnology.CWE.TemporaryPermissionsInterpretation
+import Vulnology.CWE.TemporaryPermissionsExecutionCore
+import Vulnology.CWE.TemporaryPermissionsExecutionAudit

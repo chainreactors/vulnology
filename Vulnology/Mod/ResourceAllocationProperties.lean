@@ -1,0 +1,3 @@
+import Vulnology.CWE.ResourceAllocationRuntime
+import Vulnology.CWE.ResourceAllocationInterpretation
+import Vulnology.CWE.ResourceAllocationProperties

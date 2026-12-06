@@ -1,0 +1,3 @@
+import Vulnology.CWE.CWE682IncorrectCalculation
+import Vulnology.CWE.CWE135StringLength
+import Vulnology.CWE.UnicodeStringLength

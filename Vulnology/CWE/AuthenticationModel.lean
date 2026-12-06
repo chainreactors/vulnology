@@ -1,0 +1,5 @@
+import Vulnology.CWE.Decision
+import Vulnology.CWE.Authentication
+import Vulnology.CWE.CWE287ImproperAuthentication
+import Vulnology.CWE.CWE1390WeakAuthentication
+import Vulnology.CWE.CWE306MissingCriticalAuthentication

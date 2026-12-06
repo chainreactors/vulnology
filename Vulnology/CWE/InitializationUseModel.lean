@@ -1,0 +1,4 @@
+import Vulnology.CWE.ResourceInitialization
+import Vulnology.CWE.InitializationUse
+import Vulnology.CWE.InitializationUseCWE908
+import Vulnology.CWE.InitializationUseCWE457

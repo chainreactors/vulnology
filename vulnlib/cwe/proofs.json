@@ -71030,7 +71030,7 @@
     "modules": [
       "software-access-parents"
     ],
-    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Event Entity Resource Request : Type} {m : OwnershipManagement Event Entity Resource} {c : AccessControl Request} {event : Event} {request : Request} (child : ImproperOwnershipManagement m event) (bridge : m.inScope event → m.reached event → ((m.assigned event ∧ ¬ m.Proper event) ∨ (m.verificationRequired event ∧ ¬ Decision.Correct (m.Proper event) (m.check event))) → ImproperAccessControl c request), ImproperAccessControl c request",
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Event Entity Resource Request : Type} {m : OwnershipManagement Event Entity Resource} {c : AccessControl Request} {event : Event} {request : Request} (child : ImproperOwnershipManagement m event) (inScope : c.inScope request) (unintended : ¬ c.intended request) (grantsAccess : ((m.assigned event ∧ ¬ m.Proper event) ∨ (m.verificationRequired event ∧ ¬ Decision.Correct (m.Proper event) (m.check event))) → c.effective request), ImproperAccessControl c request",
     "proof": "@CWE.SoftwareAccessParents.ownershipManagement_implies_accessControl"
   },
   {
@@ -71046,7 +71046,7 @@
     "modules": [
       "software-access-parents"
     ],
-    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Environment User Operation Scenario Outcome Request : Type} {m : SpecifiedBehavior.Model (Environment × User) Operation Scenario Outcome} {c : AccessControl Request} {environment : Environment} {user : User} {request : Request} (child : IncorrectUserManagement m environment user) (bridge : SpecifiedBehavior.Violation m (environment, user) → ImproperAccessControl c request), ImproperAccessControl c request",
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Environment User Operation Scenario Outcome Request : Type} {m : SpecifiedBehavior.Model (Environment × User) Operation Scenario Outcome} {c : AccessControl Request} {environment : Environment} {user : User} {request : Request} (child : IncorrectUserManagement m environment user) (inScope : c.inScope request) (unintended : ¬ c.intended request) (grantsAccess : SpecifiedBehavior.Violation m (environment, user) → c.effective request), ImproperAccessControl c request",
     "proof": "@CWE.SoftwareAccessParents.userManagement_implies_accessControl"
   },
   {
@@ -71062,7 +71062,7 @@
     "modules": [
       "software-access-parents"
     ],
-    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Site Identity Evidence Request : Type} {m : Authentication Site Identity Evidence} {c : AccessControl Request} {site : Site} {request : Request} (child : ImproperAuthentication m site) (bridge : m.Applies site → ¬ m.CheckSufficient site → ImproperAccessControl c request), ImproperAccessControl c request",
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Site Identity Evidence Request : Type} {m : Authentication Site Identity Evidence} {c : AccessControl Request} {site : Site} {request : Request} (child : ImproperAuthentication m site) (inScope : c.inScope request) (unintended : ¬ c.intended request) (grantsAccess : ¬ m.CheckSufficient site → c.effective request), ImproperAccessControl c request",
     "proof": "@CWE.SoftwareAccessParents.authentication_implies_accessControl"
   },
   {

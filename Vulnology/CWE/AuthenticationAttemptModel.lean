@@ -1,0 +1,2 @@
+import Vulnology.CWE.AuthenticationAttempts
+import Vulnology.CWE.CWE307ExcessiveAuthenticationAttempts

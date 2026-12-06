@@ -1,0 +1,3 @@
+import Vulnology.CWE.PrivilegeReductionBoundary
+import Vulnology.CWE.CWE271PrivilegeDropBeforeHandoff
+import Vulnology.CWE.CWE272PrivilegeDropAfterOperation

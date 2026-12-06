@@ -1,0 +1,6 @@
+import Vulnology.CWE.WebRedirect
+import Vulnology.CWE.CWE705ControlFlowScoping
+import Vulnology.CWE.ControlFlowImplementation
+import Vulnology.CWE.CWE664ResourceControl
+import Vulnology.CWE.RedirectRelations
+import Vulnology.CWE.RedirectExamples

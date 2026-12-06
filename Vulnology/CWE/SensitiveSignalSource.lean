@@ -1,0 +1,2 @@
+import Vulnology.CWE.SignalCallbackProgram
+import Vulnology.CWE.SensitiveSignalEntry

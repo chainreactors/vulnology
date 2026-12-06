@@ -1,0 +1,7 @@
+import Vulnology.CWE.ResourceLifetime
+import Vulnology.Theories.TransitionSystem
+import Vulnology.CWE.Synchronization
+import Vulnology.CWE.SynchronizationCWE662
+import Vulnology.CWE.SynchronizationCWE667
+import Vulnology.CWE.SynchronizationCWE820
+import Vulnology.CWE.SynchronizationCWE821

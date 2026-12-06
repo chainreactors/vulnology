@@ -1,0 +1,3 @@
+import Vulnology.CWE.SignalExecution
+import Vulnology.CWE.SensitiveSignalHandler
+import Vulnology.CWE.SensitiveSignalCWE432

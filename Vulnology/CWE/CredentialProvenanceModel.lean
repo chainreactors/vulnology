@@ -1,0 +1,8 @@
+import Vulnology.CWE.CredentialUse
+import Vulnology.CWE.CredentialProvenance
+import Vulnology.CWE.CWE798HardCodedCredentials
+import Vulnology.CWE.CWE259HardCodedPassword
+import Vulnology.CWE.CWE321HardCodedKey
+import Vulnology.CWE.CWE1392DefaultCredentials
+import Vulnology.CWE.CWE1393DefaultPassword
+import Vulnology.CWE.CWE1394DefaultKey

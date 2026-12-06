@@ -1,0 +1,12 @@
+name = "vulnology"
+version = "0.1.0"
+defaultTargets = ["Vulnology", "vulnology"]
+moreLeanArgs = ["--tstack=65536"]
+
+[[lean_lib]]
+name = "Vulnology"
+
+[[lean_exe]]
+name = "vulnology"
+root = "Vulnology.Runner.Main"
+supportInterpreter = true

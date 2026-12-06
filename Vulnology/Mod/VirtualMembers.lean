@@ -1,0 +1,6 @@
+import Vulnology.CWE.DirectInheritance
+import Vulnology.Theories.CheckedInput
+import Vulnology.CWE.VirtualMembers
+import Vulnology.CWE.CWE1045ChildWithoutOwnVirtualDestructor
+import Vulnology.CWE.CWE1079BaseWithoutVirtualDestructor
+import Vulnology.CWE.CWE1087VirtualMethodWithoutDestructor

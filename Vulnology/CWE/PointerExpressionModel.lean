@@ -1,0 +1,5 @@
+import Vulnology.CWE.CalculationCore
+import Vulnology.CWE.PointerExpressions
+import Vulnology.CWE.PointerSizeCWE467
+import Vulnology.CWE.PointerScalingCWE468
+import Vulnology.CWE.PointerSubtractionCWE469

@@ -1,0 +1,4 @@
+import Vulnology.CWE.OperatorApplication
+import Vulnology.CWE.OperatorApplicationCWE480
+import Vulnology.CWE.OperatorApplicationCWE481
+import Vulnology.CWE.OperatorApplicationCWE482

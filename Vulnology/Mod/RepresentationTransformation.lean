@@ -1,0 +1,4 @@
+import Vulnology.Mod.DataTransformation
+import Vulnology.CWE.RepresentationTransformation
+import Vulnology.CWE.CWE1474NonEquivalentTransformation
+import Vulnology.CWE.CWE172EncodingDecoding

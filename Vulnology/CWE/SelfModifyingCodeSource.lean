@@ -1,0 +1,1 @@
+import Vulnology.CWE.CWE1123SelfModifyingCode

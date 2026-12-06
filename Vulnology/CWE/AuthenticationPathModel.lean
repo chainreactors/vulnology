@@ -1,0 +1,2 @@
+import Vulnology.CWE.AuthenticationPaths
+import Vulnology.CWE.CWE288AlternateAuthenticationPath

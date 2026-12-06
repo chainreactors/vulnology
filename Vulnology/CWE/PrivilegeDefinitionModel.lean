@@ -1,0 +1,3 @@
+import Vulnology.CWE.PrivilegeDefinition
+import Vulnology.CWE.CWE267UnsafePrivilege
+import Vulnology.CWE.CWE268PrivilegeChaining

@@ -1,0 +1,3 @@
+import Vulnology.CWE.SessionModel
+import Vulnology.CWE.SessionCredentialChange
+import Vulnology.CWE.SessionCredentialChangeCWE1466

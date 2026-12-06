@@ -1,0 +1,3 @@
+import Vulnology.CWE.SessionModel
+import Vulnology.CWE.SessionArtifactAssignment
+import Vulnology.CWE.SessionSharedArtifactCWE1467

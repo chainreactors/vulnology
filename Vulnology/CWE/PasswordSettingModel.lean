@@ -1,0 +1,3 @@
+import Vulnology.CWE.AuthenticationModel
+import Vulnology.CWE.PasswordSetting
+import Vulnology.CWE.CWE620UnverifiedPasswordChange

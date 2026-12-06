@@ -36,7 +36,7 @@
     "goal": "∀ {C A E : Type} (impl : C → E → C → Prop) (policy : A → E → A → Prop) (safe : A → Prop) (project : C → A), (∀ s e t, impl s e t → policy (project s) e (project t)) → (∀ s e t, policy s e t → safe s → safe t) → ∀ initial, safe (project initial) → ¬ TransitionSystem.Vulnerable impl (fun s => safe (project s)) initial",
     "proof": "by intro C A E impl policy safe project sim preserves initial start; exact TransitionSystem.refinement_excludes_violation project sim preserves start",
     "sources": [
-      "vulnlib/theories/transition-system.lean"
+      "Vulnology/Theories/TransitionSystem.lean"
     ]
   },
   {
@@ -44,7 +44,7 @@
     "goal": "∀ limit, ¬ TransitionSystem.Vulnerable (TransactionSafety.Step limit) (TransactionSafety.Safe limit) TransactionSafety.initial",
     "proof": "TransactionSafety.no_violation",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/transaction-safety.lean"
     ]
   },
@@ -53,7 +53,7 @@
     "goal": "TransitionSystem.Vulnerable (TransactionSafety.ReplayBug 100) (TransactionSafety.Safe 100) TransactionSafety.initial",
     "proof": "TransactionSafety.duplicate_effect_witness",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/transaction-safety.lean"
     ]
   },
@@ -62,7 +62,7 @@
     "goal": "TransitionSystem.Vulnerable TransactionSafety.RefundBug (TransactionSafety.Safe 100) (TransactionSafety.capture TransactionSafety.initial 7 60)",
     "proof": "TransactionSafety.aggregate_refund_witness",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/transaction-safety.lean"
     ]
   },
@@ -71,7 +71,7 @@
     "goal": "TransactionSafety.Safe 100 (TransactionSafety.capture (TransactionSafety.capture TransactionSafety.initial 7 30) 8 30)",
     "proof": "TransactionSafety.distinct_keys_are_safe",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/transaction-safety.lean"
     ]
   },
@@ -81,7 +81,7 @@
     "proof": "TransactionSafety.duplicate_effect_witness",
     "accepted": false,
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/transaction-safety.lean"
     ]
   },
@@ -90,7 +90,7 @@
     "goal": "∀ limit amount, amount ≤ limit → limit < amount + amount → TransitionSystem.Vulnerable (CheckUseRace.Buggy limit) (CheckUseRace.Safe limit) CheckUseRace.initial",
     "proof": "CheckUseRace.race_family",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/check-use-race.lean"
     ]
   },
@@ -99,7 +99,7 @@
     "goal": "TransitionSystem.Vulnerable (CheckUseRace.Buggy 100) (CheckUseRace.Safe 100) CheckUseRace.initial",
     "proof": "CheckUseRace.concrete_overcommit",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/check-use-race.lean"
     ]
   },
@@ -108,7 +108,7 @@
     "goal": "∀ limit, ¬ TransitionSystem.Vulnerable (CheckUseRace.Fixed limit) (CheckUseRace.Safe limit) CheckUseRace.initial",
     "proof": "CheckUseRace.fixed_all_histories_safe",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/check-use-race.lean"
     ]
   },
@@ -117,7 +117,7 @@
     "goal": "CheckUseRace.Safe 100 ⟨60, [60]⟩",
     "proof": "CheckUseRace.one_commit_is_safe 100 60 (by decide)",
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/check-use-race.lean"
     ]
   },
@@ -127,7 +127,7 @@
     "proof": "CheckUseRace.race_family 100 40 (by decide) (by decide)",
     "accepted": false,
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/check-use-race.lean"
     ]
   },
@@ -137,7 +137,7 @@
     "proof": "CheckUseRace.concrete_overcommit",
     "accepted": false,
     "sources": [
-      "vulnlib/theories/transition-system.lean",
+      "Vulnology/Theories/TransitionSystem.lean",
       "tests/fixtures/security/check-use-race.lean"
     ]
   },

@@ -1,0 +1,7 @@
+import Vulnology.CWE.BrowserStorageModel
+import Vulnology.Mod.InformationExposureRuntime
+import Vulnology.CWE.DataCarrierOperations
+import Vulnology.CWE.CookieSecurityProtocol
+import Vulnology.CWE.BrowserStorageRuntime
+import Vulnology.CWE.BrowserStorageInterpretation
+import Vulnology.CWE.BrowserStorageProperties

@@ -1,0 +1,3 @@
+import Vulnology.CWE.CertificateValidationModel
+import Vulnology.CWE.CertificateHost
+import Vulnology.CWE.CWE297CertificateHostMismatch

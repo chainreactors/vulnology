@@ -1,0 +1,5 @@
+import Vulnology.CWE.ObservedSpecialElements
+import Vulnology.CWE.OccurrenceRule
+import Vulnology.CWE.SpecialElementCardinality
+import Vulnology.CWE.CWE166MissingSpecialElement
+import Vulnology.CWE.CWE167AdditionalSpecialElement

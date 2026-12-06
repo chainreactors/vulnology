@@ -1,0 +1,4 @@
+import Vulnology.CWE.CredentialUse
+import Vulnology.CWE.PasswordAgingModel
+import Vulnology.CWE.CWE262PasswordAgingAbsent
+import Vulnology.CWE.CWE263PasswordAgingLongExpiration

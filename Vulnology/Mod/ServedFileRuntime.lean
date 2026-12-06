@@ -1,0 +1,6 @@
+import Vulnology.CWE.ServedFileModel
+import Vulnology.Mod.FileInformationRuntime
+import Vulnology.CWE.FileAccessModel
+import Vulnology.CWE.ServedFileRuntime
+import Vulnology.CWE.ServedFileInterpretation
+import Vulnology.CWE.ServedFileProperties

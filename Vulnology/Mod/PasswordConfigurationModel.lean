@@ -1,0 +1,6 @@
+import Vulnology.CWE.StorageMediumModel
+import Vulnology.CWE.PasswordConfigurationModel
+import Vulnology.CWE.CWE260PasswordInConfiguration
+import Vulnology.CWE.CWE13AspnetConfigurationPassword
+import Vulnology.CWE.CWE555J2eeConfigurationPassword
+import Vulnology.CWE.CWE258EmptyConfigurationPassword

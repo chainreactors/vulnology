@@ -1,0 +1,2 @@
+import Vulnology.CWE.AuthenticationAlgorithm
+import Vulnology.CWE.CWE303IncorrectAuthenticationAlgorithm

@@ -1,0 +1,9 @@
+import Vulnology.CWE.PathSpelling
+import Vulnology.CWE.CWE42TrailingDot
+import Vulnology.CWE.CWE43MultipleTrailingDot
+import Vulnology.CWE.CWE44InternalDot
+import Vulnology.CWE.CWE45MultipleInternalDot
+import Vulnology.CWE.CWE46TrailingSpace
+import Vulnology.CWE.CWE47LeadingSpace
+import Vulnology.CWE.CWE48InternalSpace
+import Vulnology.CWE.PathCharacterExamples

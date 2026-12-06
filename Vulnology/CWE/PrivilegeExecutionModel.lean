@@ -1,0 +1,2 @@
+import Vulnology.CWE.PrivilegeExecution
+import Vulnology.CWE.CWE250UnnecessaryExecutionPrivileges

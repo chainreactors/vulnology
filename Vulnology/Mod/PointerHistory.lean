@@ -1,0 +1,4 @@
+import Vulnology.CWE.CWE672OperationAfterRelease
+import Vulnology.CWE.ResourceTrace
+import Vulnology.CWE.CWE825ExpiredPointer
+import Vulnology.CWE.PointerHistory

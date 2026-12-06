@@ -1,0 +1,2 @@
+import Vulnology.CWE.PointerAssignment
+import Vulnology.CWE.PointerAssignmentCWE587

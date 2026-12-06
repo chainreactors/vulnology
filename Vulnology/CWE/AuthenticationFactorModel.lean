@@ -1,0 +1,2 @@
+import Vulnology.CWE.AuthenticationFactors
+import Vulnology.CWE.CWE308SingleFactorAuthentication

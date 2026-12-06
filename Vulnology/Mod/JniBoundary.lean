@@ -1,0 +1,4 @@
+import Vulnology.CWE.CWE695LowLevelFunctionality
+import Vulnology.CWE.InputValidationProperties
+import Vulnology.CWE.JniBoundary
+import Vulnology.CWE.JniObservation

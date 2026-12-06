@@ -1,0 +1,2 @@
+import Vulnology.CWE.OutcomeReporting
+import Vulnology.CWE.CWE393WrongStatusCode

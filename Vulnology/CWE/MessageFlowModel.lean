@@ -1,0 +1,2 @@
+import Vulnology.CWE.Neutralization
+import Vulnology.CWE.CWE707ImproperNeutralization

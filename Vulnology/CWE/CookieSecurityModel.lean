@@ -1,0 +1,4 @@
+import Vulnology.CWE.CookieSecurity
+import Vulnology.CWE.CookieSecurityCWE614
+import Vulnology.CWE.CookieSecurityCWE1004
+import Vulnology.CWE.CookieSecurityCWE1275

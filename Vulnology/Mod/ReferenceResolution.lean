@@ -1,0 +1,2 @@
+import Vulnology.CWE.ReferenceResolution
+import Vulnology.CWE.CWE706IncorrectResolution

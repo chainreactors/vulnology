@@ -1,0 +1,6 @@
+import Vulnology.CWE.ResourceLifetime
+import Vulnology.CWE.CWE404ResourceRelease
+import Vulnology.CWE.CWE772MissingResourceRelease
+import Vulnology.CWE.CWE401MemoryLeak
+import Vulnology.CWE.CWE775HandleLeak
+import Vulnology.CWE.CWE415DoubleFree

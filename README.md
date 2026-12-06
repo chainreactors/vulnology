@@ -24,9 +24,9 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
   ∃ events final, Runs step initial events final ∧ ¬ safe final
 ```
 
-One reachable witness breaks the system; one proved invariant closes every finite future. [Transition system](vulnlib/theories/transition-system.lean)
+One reachable witness breaks the system; one proved invariant closes every finite future. [Transition system](Vulnology/Theories/TransitionSystem.lean)
 
-Building on this core, **thousands of autonomous agents working in continuous relay** burned **nearly 100 billion tokens** to compile MITRE CWE 5.0 into machine-checked logic—**860** formalized weaknesses, **1,042** parent-classification theorems paired with counterexample boundaries where generalizations fail, and **12,186** source-bound cases across **20** languages and formats. Nothing enters the library without passing the Lean 4 kernel: zero `sorry`, zero custom axioms. [CWE formalization](vulnlib/cwe/)
+Building on this core, **thousands of autonomous agents working in continuous relay** burned **nearly 100 billion tokens** to compile MITRE CWE 5.0 into machine-checked logic—**860** formalized weaknesses, **1,042** parent-classification theorems paired with counterexample boundaries where generalizations fail, and **12,186** source-bound cases across **20** languages and formats. Nothing enters the library without passing the Lean 4 kernel: zero `sorry`, zero custom axioms. [CWE formalization](Vulnology/CWE/)
 
 ## Built on a swamp: limits & epistemic boundary
 
@@ -44,14 +44,15 @@ Install Lean via Elan with Python 3.10+. Running `lean` inside the checkout acti
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
 cd vulnology
-lean vulnlib/theories/transition-system.lean
+lake build
+lake exe vulnology selftest
 python tests/check.py --check-inventory
 python tests/check.py -j 8
 ```
 
 ## Verification & overclaim rejection
 
-A formal system is only as honest as what it refuses to accept. The test runner precompiles `CWE.Material` and `CWE.Provenance`, assembles each module from its dependency graph, checks SHA-256 digests and exact byte spans for source-bound cases, and runs every proof in a fresh Lean process (`--lean path/to/lean` to override `PATH`, `-j N` for parallelism). [Test runner](tests/check.py)
+A formal system is only as honest as what it refuses to accept. Vulnology builds as a native Lake package (`lake build`) and ships a native Lean 4 verifier (`lake exe vulnology verify` / `serve`) that validates source SHA-256 digests and byte spans, constructs typed kernel terms directly, invokes the Lean 4 kernel in-process, lifts proven findings to parent CWEs, and audits kernel axioms. The test harness compiles CWE modules via Lake and enforces exact kernel axiom footprints on every proof (`--lean path/to/lean` to override `PATH`, `-j N` for parallelism). [Test runner](tests/check.py)
 
 Every positive check is paired with an overclaim rejection: `public-resource` proves proper authorization, while `public-resource-overclaim` passes only when Lean rejects the forged claim of missing authorization; mutating a single guard byte in `mapped-mutated-source-overclaim` likewise breaks the proof. [Proof cases](vulnlib/cwe/proofs.json) · [Rejection cases](tests/rejections.json)
 
@@ -72,13 +73,15 @@ python tests/check.py --check-modules -j 8     # Compile registered Lean modules
 
 ## Repository layout
 
-- [`vulnlib/theories/`](vulnlib/theories/) — Reusable Lean theories (transition systems, observations, material decoding, provenance, specifications).
-- [`vulnlib/cwe/`](vulnlib/cwe/) — Formal CWE 5.0 library: [Index](vulnlib/cwe/index.json) · [Catalog snapshot](vulnlib/cwe/catalog.json) · [Source mappings](vulnlib/cwe/source-mappings.json).
+- [`Vulnology/Core/`](Vulnology/Core/) — Core verification primitives (`DecidableWeakness`, kernel axiom audit, native SHA-256).
+- [`Vulnology/Adapters/`](Vulnology/Adapters/) & [`Vulnology/Runner/`](Vulnology/Runner/) — Direct typed-evidence CWE adapters and the native Lean 4 in-process kernel verifier (`lake exe vulnology`).
+- [`Vulnology/Theories/`](Vulnology/Theories/) — Reusable Lean theories (transition systems, observations, material decoding, provenance, specifications).
+- [`Vulnology/CWE/`](Vulnology/CWE/) — Native Lake CWE 5.0 formalization modules; metadata & catalogs under [`vulnlib/cwe/`](vulnlib/cwe/) ([Index](vulnlib/cwe/index.json) · [Catalog snapshot](vulnlib/cwe/catalog.json) · [Source mappings](vulnlib/cwe/source-mappings.json)).
 - [`tests/`](tests/) — Test harness, [Rejection cases](tests/rejections.json), [Source rejections](tests/source-rejections.json), and [Fixtures](tests/fixtures/).
 
 ## Contributing
 
-Place domain-independent models in `vulnlib/theories/` and CWE definitions or classification theorems in `vulnlib/cwe/`. Register new modules in the index and pair every premise-sensitive theorem with a boundary counterexample.
+Place domain-independent models in `Vulnology/Theories/`, CWE definitions or classification theorems in `Vulnology/CWE/`, and direct-evidence adapters in `Vulnology/Adapters/`. Register new modules in the index and pair every premise-sensitive theorem with a boundary counterexample.
 
 ## License and provenance
 

@@ -1,0 +1,4 @@
+import Vulnology.CWE.PasswordSettingModel
+import Vulnology.CWE.CredentialAcquisitionModel
+import Vulnology.CWE.PasswordRecovery
+import Vulnology.CWE.CWE640WeakPasswordRecovery

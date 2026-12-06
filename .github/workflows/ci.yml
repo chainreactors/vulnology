@@ -49,8 +49,14 @@ jobs:
         with:
           python-version: "3.12"
       - uses: ./.github/actions/setup-lean
+      - name: Build Vulnology library & native verifier
+        run: lake build
+      - name: Run native verifier self-test
+        run: lake exe vulnology selftest
       - name: Check core transition-system theory
-        run: lean vulnlib/theories/transition-system.lean
+        run: lake build Vulnology.Theories.TransitionSystem
+      - name: Run native direct-evidence suite
+        run: python3 tests/test_verify.py
       - name: Run smoke suite
         run: python3 tests/check.py -j "$(nproc)"
       - name: Run base corpus

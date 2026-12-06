@@ -1,0 +1,3 @@
+import Vulnology.CWE.SessionModel
+import Vulnology.CWE.SessionIdentifierBinding
+import Vulnology.CWE.SessionFixationCWE384

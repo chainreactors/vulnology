@@ -1,0 +1,3 @@
+import Vulnology.CWE.InitializationExecution
+import Vulnology.CWE.InitializationExamples
+import Vulnology.CWE.InitializationBoundaryExamples

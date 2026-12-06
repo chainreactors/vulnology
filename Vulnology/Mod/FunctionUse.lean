@@ -1,0 +1,3 @@
+import Vulnology.CWE.FunctionUse
+import Vulnology.CWE.CWE242InherentlyDangerousFunction
+import Vulnology.CWE.CWE676PotentiallyDangerousFunction

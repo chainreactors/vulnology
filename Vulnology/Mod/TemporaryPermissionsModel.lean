@@ -1,0 +1,4 @@
+import Vulnology.CWE.PermissionAssignment
+import Vulnology.CWE.TemporaryFileExposure
+import Vulnology.CWE.TemporaryPermissionsModel
+import Vulnology.CWE.TemporaryPermissionsProperties

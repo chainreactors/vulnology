@@ -1,0 +1,4 @@
+import Vulnology.CWE.AuthenticationExecutionModel
+import Vulnology.Theories.EventOrder
+import Vulnology.CWE.AuthenticationReplay
+import Vulnology.CWE.CWE294CaptureReplay

@@ -1,0 +1,3 @@
+import Vulnology.Theories.TransitionSystem
+import Vulnology.CWE.ModuleDependencies
+import Vulnology.CWE.CWE1047ModuleDependencies

@@ -1,0 +1,8 @@
+import Vulnology.CWE.CWE119BufferBounds
+import Vulnology.CWE.CWE125OutOfBoundsRead
+import Vulnology.CWE.CWE787OutOfBoundsWrite
+import Vulnology.CWE.CWE124BufferUnderwrite
+import Vulnology.CWE.CWE126BufferOverread
+import Vulnology.CWE.CWE127BufferUnderread
+import Vulnology.CWE.CWE121StackBufferOverflow
+import Vulnology.CWE.CWE122HeapBufferOverflow

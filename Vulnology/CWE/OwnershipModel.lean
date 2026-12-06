@@ -1,0 +1,4 @@
+import Vulnology.CWE.Decision
+import Vulnology.CWE.OwnershipManagement
+import Vulnology.CWE.CWE282OwnershipManagement
+import Vulnology.CWE.CWE283UnverifiedOwnership

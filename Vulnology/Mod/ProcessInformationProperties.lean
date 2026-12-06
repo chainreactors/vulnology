@@ -1,0 +1,3 @@
+import Vulnology.CWE.ProcessInformationRuntime
+import Vulnology.CWE.ProcessInformationInterpretation
+import Vulnology.CWE.ProcessInformationProperties

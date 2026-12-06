@@ -1,0 +1,5 @@
+import Vulnology.CWE.UntrustedSecurityInputModel
+import Vulnology.CWE.AuthenticationExecutionModel
+import Vulnology.CWE.ClientTrust
+import Vulnology.CWE.ClientTrustCWE602
+import Vulnology.CWE.ClientTrustCWE603

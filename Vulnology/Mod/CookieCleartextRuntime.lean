@@ -1,0 +1,5 @@
+import Vulnology.CWE.CookieCleartextModel
+import Vulnology.Mod.BrowserStorageRuntime
+import Vulnology.CWE.CookieCleartextRuntime
+import Vulnology.CWE.CookieCleartextInterpretation
+import Vulnology.CWE.CookieCleartextProperties

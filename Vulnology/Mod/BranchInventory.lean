@@ -1,0 +1,4 @@
+import Vulnology.CWE.CardinalityEvidence
+import Vulnology.CWE.BranchInventory
+import Vulnology.CWE.CWE1075OutsideBranchingStructure
+import Vulnology.CWE.CWE1119ExcessiveUnconditionalBranching

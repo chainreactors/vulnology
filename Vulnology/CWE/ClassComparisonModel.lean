@@ -1,0 +1,3 @@
+import Vulnology.CWE.ObjectComparisonOperation
+import Vulnology.CWE.ClassComparison
+import Vulnology.CWE.ClassComparisonCWE486

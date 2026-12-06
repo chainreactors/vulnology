@@ -1,0 +1,7 @@
+import Vulnology.CWE.AuthenticationExecutionModel
+import Vulnology.Theories.EventOrder
+import Vulnology.Theories.TransitionSystem
+import Vulnology.CWE.SessionLifecycle
+import Vulnology.CWE.SessionManagementCWE1462
+import Vulnology.CWE.SessionTimeoutCWE1463
+import Vulnology.CWE.SessionInvalidationCWE1464

@@ -1,0 +1,5 @@
+import Vulnology.CWE.CredentialUse
+import Vulnology.CWE.CredentialExpirationInput
+import Vulnology.CWE.CWE672OperationAfterRelease
+import Vulnology.CWE.CWE324ExpiredKeyUse
+import Vulnology.CWE.ExpiredKeyObservation

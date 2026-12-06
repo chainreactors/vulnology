@@ -1,0 +1,4 @@
+import Vulnology.CWE.ArchitectureLayers
+import Vulnology.CWE.CWE1044HorizontalLayerCount
+import Vulnology.CWE.CWE1054DeepHorizontalInvocation
+import Vulnology.CWE.CWE1092CrossLayerControlUse

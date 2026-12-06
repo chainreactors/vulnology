@@ -1,0 +1,3 @@
+import Vulnology.CWE.InformationExposure
+import Vulnology.CWE.ObservableDiscrepancy
+import Vulnology.CWE.ObservableDiscrepancyVariants

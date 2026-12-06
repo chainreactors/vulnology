@@ -1,0 +1,3 @@
+import Vulnology.CWE.AuthenticationModel
+import Vulnology.CWE.AuthenticationNames
+import Vulnology.CWE.CWE289AlternateNameAuthentication

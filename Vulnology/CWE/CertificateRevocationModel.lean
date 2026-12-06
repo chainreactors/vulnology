@@ -1,0 +1,3 @@
+import Vulnology.CWE.CertificateValidationModel
+import Vulnology.CWE.CertificateRevocation
+import Vulnology.CWE.CWE299CertificateRevocation

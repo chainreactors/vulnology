@@ -1,0 +1,2 @@
+import Vulnology.CWE.ExceptionDispatch
+import Vulnology.CWE.CWE248UncaughtException

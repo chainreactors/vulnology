@@ -1,0 +1,3 @@
+import Vulnology.CWE.PrivilegeHandling
+import Vulnology.CWE.CWE274InsufficientPrivilegeHandling
+import Vulnology.CWE.CWE280InsufficientPermissionHandling

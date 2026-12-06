@@ -1,0 +1,4 @@
+import Vulnology.CWE.AccessControl
+import Vulnology.CWE.PrivilegeContextSwitch
+import Vulnology.CWE.CWE270PrivilegeContextSwitch
+import Vulnology.CWE.PrivilegeContextExamples

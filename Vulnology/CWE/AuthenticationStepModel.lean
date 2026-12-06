@@ -1,0 +1,3 @@
+import Vulnology.CWE.AuthenticationAlgorithmModel
+import Vulnology.CWE.AuthenticationSteps
+import Vulnology.CWE.CWE304MissingCriticalAuthenticationStep

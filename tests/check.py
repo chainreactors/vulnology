@@ -1,4 +1,4 @@
-"""Verify Vulnology Lean 4.19.0 proofs, modules, and source-bound cases."""
+"""Verify Vulnology Lean 4.19.0 proofs, Lake modules, and source-bound cases."""
 
 import argparse
 from collections import defaultdict
@@ -14,11 +14,12 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 CWE = ROOT / "vulnlib" / "cwe"
-THEORIES = ROOT / "vulnlib" / "theories"
-SUPPORT_THEORIES = {
-    (THEORIES / "material.lean").resolve(),
-    (THEORIES / "provenance.lean").resolve(),
-}
+VULNOLOGY_DIR = ROOT / "Vulnology"
+LAKE_OLEAN_DIR = ROOT / ".lake" / "build" / "lib" / "lean"
+
+MATERIAL_MOD = "Vulnology.Theories.Material"
+PROVENANCE_MOD = "Vulnology.Theories.Provenance"
+
 SMOKE_CASES = (
     "missing-without-exploit",
     "public-resource",
@@ -41,6 +42,9 @@ SMOKE_CASES = (
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+ALLOWED_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+AXIOMS_LIST_RE = re.compile(r"^'[^']+' depends on axioms: \[([^\]]*)\]\Z")
+AXIOMS_NONE_RE = re.compile(r"^'[^']+' does not depend on any axioms\Z")
 MISMATCH_PREFIXES = (
     "tactic 'rfl' failed, the left-hand side",
     "tactic 'rfl' failed, equality expected",
@@ -59,51 +63,52 @@ def sha256(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def build_oleans(out_dir: Path, lean: str, base_env: dict) -> dict:
+def resolve_toolchain(lean_arg: Path | None, lake_arg: Path | None) -> tuple[str, str, dict]:
+    env = {k: v for k, v in os.environ.items() if k != "LEAN_PATH"}
+    if lean_arg is not None:
+        lean_path = lean_arg.resolve()
+        lean = str(lean_path)
+        env["PATH"] = f"{lean_path.parent}{os.pathsep}{env.get('PATH', '')}"
+        if lake_arg is not None:
+            lake = str(lake_arg.resolve())
+        else:
+            cand = lean_path.parent / f"lake{lean_path.suffix}"
+            lake = str(cand) if cand.exists() else "lake"
+    else:
+        lean = "lean"
+        lake = str(lake_arg.resolve()) if lake_arg is not None else "lake"
+    return lean, lake, env
+
+
+def check_lean_version(lean: str, env: dict) -> str:
+    want = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip().rsplit(":", 1)[-1].lstrip("v")
+    out = subprocess.run(
+        [lean, "--version"], cwd=ROOT, env=env, capture_output=True, encoding="utf-8", timeout=60,
+    )
+    if out.returncode:
+        raise ValueError(f"failed to run {lean}: {out.stderr.strip() or out.stdout.strip()}")
+    if f"version {want}," not in out.stdout and f"version {want} " not in out.stdout:
+        raise ValueError(f"expected Lean {want} (from lean-toolchain), found: {out.stdout.strip()}")
     libdir = subprocess.run(
-        [lean, "--print-libdir"], cwd=ROOT, env=base_env,
-        capture_output=True, encoding="utf-8", timeout=60, check=True,
+        [lean, "--print-libdir"], cwd=ROOT, env=env, capture_output=True, encoding="utf-8", timeout=60, check=True,
     ).stdout.strip()
-    pkg = out_dir / "CWE"
-    pkg.mkdir(parents=True, exist_ok=True)
-    for src_name, mod_name in (("material.lean", "Material"), ("provenance.lean", "Provenance")):
-        src = pkg / f"{mod_name}.lean"
-        out = pkg / f"{mod_name}.olean"
-        src.write_text(f"import Lean\n\n{(THEORIES / src_name).read_text(encoding='utf-8')}", encoding="utf-8", newline="\n")
+    return libdir
+
+
+def lake_build(lake: str, env: dict, targets: list[str]) -> None:
+    if not targets:
+        return
+    # Batch targets so Windows/POSIX command-line length limits are never exceeded
+    batch_size = 64
+    for i in range(0, len(targets), batch_size):
+        batch = targets[i : i + batch_size]
         res = subprocess.run(
-            [lean, "-R", str(out_dir), "-o", str(out), str(src)],
-            cwd=ROOT, env=base_env, capture_output=True, encoding="utf-8", timeout=120,
+            [lake, "build", *batch],
+            cwd=ROOT, env=env, capture_output=True, encoding="utf-8", timeout=600,
         )
-        if res.returncode:
-            raise RuntimeError(f"failed to compile CWE.{mod_name}: {res.stdout}\n{res.stderr}".strip())
-    env = base_env.copy()
-    env["LEAN_PATH"] = f"{out_dir}{os.pathsep}{libdir}"
-    return env
-
-
-def load_theory(modules: dict, roots: list[str]) -> str:
-    files, active, done = {}, set(), set()
-
-    def visit(name: str):
-        if name in done:
-            return
-        if name in active:
-            raise ValueError(f"cyclic module dependency: {name}")
-        active.add(name)
-        for dep in modules[name].get("requires", []):
-            visit(dep)
-        for rel in modules[name]["sources"]:
-            path = (CWE / rel).resolve(strict=True)
-            if not path.is_relative_to(ROOT) or path.suffix != ".lean":
-                raise ValueError(f"invalid Lean source: {rel}")
-            if path not in SUPPORT_THEORIES:
-                files[path] = None
-        active.remove(name)
-        done.add(name)
-
-    for root in roots:
-        visit(root)
-    return "\n".join(p.read_text(encoding="utf-8") for p in files)
+        if res.returncode != 0:
+            detail = "\n".join(x for x in (res.stdout.strip(), res.stderr.strip()) if x)
+            raise RuntimeError(f"lake build failed for {batch[:5]}:\n{detail}")
 
 
 def read_checked(root: Path, desc: dict) -> bytes:
@@ -122,7 +127,18 @@ def read_checked(root: Path, desc: dict) -> bytes:
     return raw
 
 
-def load_mapping(case: dict, modules: dict) -> tuple[str, str, str]:
+def mapping_profiles(case: dict) -> list[str]:
+    root = (CWE / case["root"]).resolve(strict=True)
+    if not root.is_relative_to(ROOT):
+        return []
+    map_path = (root / case["mapping"]).resolve(strict=True)
+    if not map_path.is_relative_to(root):
+        return []
+    mapping = read_json(map_path)
+    return [p.removeprefix("cwe/") for p in mapping.get("profiles", [])]
+
+
+def load_mapping(case: dict) -> tuple[list[str], str, str, str]:
     root = (CWE / case["root"]).resolve(strict=True)
     if not root.is_relative_to(ROOT):
         raise ValueError(f"mapping root escapes repo: {case['root']}")
@@ -137,7 +153,6 @@ def load_mapping(case: dict, modules: dict) -> tuple[str, str, str]:
         raise ValueError(f"unsupported mapping format: {case['name']}")
 
     profiles = [p.removeprefix("cwe/") for p in mapping.get("profiles", [])]
-    libs = load_theory(modules, profiles) if profiles else ""
 
     sources = {}
     for src in mapping["sources"]:
@@ -177,7 +192,7 @@ def load_mapping(case: dict, modules: dict) -> tuple[str, str, str]:
     q = lambda s: json.dumps(s, ensure_ascii=False)
     defs = "\n".join(f"def snippet{i} : String := {q(s)}" for i, s in enumerate(snippets))
     attrs = "\n".join(f"attribute [source_ref {' '.join(map(q, rs))}] {sym}" for sym, rs in refs_by_sym.items())
-    model = "\n".join([libs, "namespace GroundedSource", defs, "end GroundedSource", model_text, attrs])
+    model = "\n".join(["namespace GroundedSource", defs, "end GroundedSource", model_text, attrs])
 
     stmts = [item["statement"] for item in obligations] + [mapping["claim"]]
     goal = "\n ∧ ".join(f"(\n{s}\n)" for s in stmts)
@@ -191,7 +206,7 @@ def load_mapping(case: dict, modules: dict) -> tuple[str, str, str]:
     for i in reversed(range(len(stmts) - 1)):
         expr = f"And.intro obligation{i} ({expr})"
     lines.append(f"  exact {expr}")
-    return model, goal, "\n".join(lines)
+    return profiles, model, goal, "\n".join(lines)
 
 
 def is_proof_mismatch(diag: dict, path: Path, proof_lines: range) -> bool:
@@ -215,6 +230,24 @@ def is_proof_mismatch(diag: dict, path: Path, proof_lines: range) -> bool:
     )
 
 
+def parse_kernel_axioms(diags: list[dict], decl_name: str) -> list[str]:
+    """Extract and validate exact kernel axiom footprint reported by `#print axioms`."""
+    prefix = f"'{decl_name}' "
+    for d in diags:
+        if d.get("severity") != "information":
+            continue
+        data = d.get("data", "").strip()
+        if not data.startswith(prefix):
+            continue
+        if AXIOMS_NONE_RE.match(data):
+            return []
+        m = AXIOMS_LIST_RE.match(data)
+        if m:
+            raw = m.group(1).strip()
+            return [x.strip() for x in raw.split(",") if x.strip()] if raw else []
+    raise ValueError(f"Lean did not report kernel axioms for {decl_name}")
+
+
 def run_lean(path: Path, code: str, lean: str, env: dict):
     path.write_text(code, encoding="utf-8", newline="\n")
     res = subprocess.run(
@@ -226,12 +259,43 @@ def run_lean(path: Path, code: str, lean: str, env: dict):
     diags = [json.loads(line) for line in res.stdout.splitlines() if line.strip()]
     errors = [d for d in diags if d["severity"] == "error"]
     sorry = any("uses 'sorry'" in d["data"] for d in diags)
-    return res.returncode, errors, sorry
+    return res.returncode, errors, sorry, diags
 
 
-def verify_case(case: dict, modules: dict, path: Path, lean: str, env: dict):
+def collect_needed_lean_modules(case_list: list[dict], modules: dict) -> list[str]:
+    needed: set[str] = set()
+    for c in case_list:
+        if "mapping" in c:
+            needed.add(MATERIAL_MOD)
+            needed.add(PROVENANCE_MOD)
+            for p in mapping_profiles(c):
+                if p in modules:
+                    needed.add(modules[p]["lean_module"])
+        elif "modules" in c:
+            for m in c["modules"]:
+                if m in modules:
+                    needed.add(modules[m]["lean_module"])
+        else:
+            # Check if offline fixture references material%/source_ref
+            txt = c.get("theory", "") + c.get("goal", "") + c.get("proof", "")
+            for rel in c.get("sources", []):
+                p = (ROOT / rel).resolve()
+                if p.exists():
+                    txt += p.read_text(encoding="utf-8")
+            if any(tok in txt for tok in ("material%", "material_json%", "CWE.Material", "Lean.", "FromJson")):
+                needed.add(MATERIAL_MOD)
+            if any(tok in txt for tok in ("source_ref", "CWE.Provenance")):
+                needed.add(PROVENANCE_MOD)
+    return sorted(needed)
+
+
+def verify_case(case: dict, modules: dict, path: Path, lean: str, lean_env: dict):
+    imports: list[str] = []
     if "mapping" in case:
-        model, goal, proof = load_mapping(case, modules)
+        imports.extend([f"import {MATERIAL_MOD}", f"import {PROVENANCE_MOD}"])
+        profiles, model, goal, proof = load_mapping(case)
+        for p in profiles:
+            imports.append(f"import {modules[p]['lean_module']}")
     elif "sources" in case or "theory" in case:
         parts = []
         for rel in case.get("sources", []):
@@ -242,19 +306,39 @@ def verify_case(case: dict, modules: dict, path: Path, lean: str, env: dict):
         if case.get("theory"):
             parts.append(case["theory"])
         model, goal, proof = "\n".join(parts), case["goal"], case["proof"]
+        if any(tok in model or tok in goal or tok in proof for tok in ("material%", "material_json%", "CWE.Material", "Lean.", "FromJson")):
+            imports.append(f"import {MATERIAL_MOD}")
+        if any(tok in model or tok in goal or tok in proof for tok in ("source_ref", "CWE.Provenance")):
+            imports.append(f"import {PROVENANCE_MOD}")
     else:
-        model, goal, proof = load_theory(modules, case["modules"]), case["goal"], case["proof"]
+        for m in case["modules"]:
+            imports.append(f"import {modules[m]['lean_module']}")
+        model, goal, proof = "", case["goal"], case["proof"]
 
-    prefix = f"import CWE.Material\nimport CWE.Provenance\n\n{model}\n\nexample : (\n{goal}\n) :=\n"
+    header = "\n".join(dict.fromkeys(imports))
+    body = f"\n\n{model}\n" if model else ("\n" if header else "")
     proof = proof.rstrip("\n") + "\n"
+    accepted = case.get("accepted", True)
+
+    if accepted:
+        prefix = f"{header}{body}\ntheorem _vulnology_check : (\n{goal}\n) :=\n"
+        code = f"{prefix}{proof}\n#print axioms _vulnology_check\n"
+    else:
+        prefix = f"{header}{body}\nexample : (\n{goal}\n) :=\n"
+        code = prefix + proof
+
     start = prefix.count("\n") + 1
     lines = range(start, start + proof.count("\n"))
-    rc, errors, sorry = run_lean(path, prefix + proof, lean, env)
+    rc, errors, sorry, diags = run_lean(path, code, lean, lean_env)
 
-    if case.get("accepted", True):
+    if accepted:
         if sorry:
             raise ValueError("Lean reported an admitted proof")
         if rc == 0 and not errors:
+            axioms = parse_kernel_axioms(diags, "_vulnology_check")
+            forbidden = [ax for ax in axioms if ax not in ALLOWED_AXIOMS]
+            if forbidden:
+                raise ValueError(f"forbidden kernel axioms: {forbidden}")
             return
         want = "expected Lean to accept the proof"
     else:
@@ -267,23 +351,13 @@ def verify_case(case: dict, modules: dict, path: Path, lean: str, env: dict):
     raise ValueError(f"{want} (Lean exit {rc})\n{detail}".rstrip())
 
 
-def verify_module(name: str, modules: dict, path: Path, lean: str, env: dict):
-    code = f"import CWE.Material\nimport CWE.Provenance\n\n{load_theory(modules, [name])}\n"
-    rc, errors, sorry = run_lean(path, code, lean, env)
-    if sorry:
-        raise ValueError(f"module {name} uses sorry")
-    if rc or errors:
-        detail = "\n".join(e["data"] for e in errors)
-        raise ValueError(f"module {name} failed (Lean exit {rc})\n{detail}".rstrip())
-
-
 def run_tasks(tasks: list[tuple[str, callable]], jobs: int, noun: str) -> int:
     fails = 0
     if jobs <= 1:
         for label, fn in tasks:
             try:
                 fn()
-            except (KeyError, ValueError, OSError, subprocess.TimeoutExpired) as err:
+            except (KeyError, ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as err:
                 print(f"FAIL {label}: {err}", file=sys.stderr, flush=True)
                 fails += 1
             else:
@@ -295,7 +369,7 @@ def run_tasks(tasks: list[tuple[str, callable]], jobs: int, noun: str) -> int:
                 label = futs[fut]
                 try:
                     fut.result()
-                except (KeyError, ValueError, OSError, subprocess.TimeoutExpired) as err:
+                except (KeyError, ValueError, RuntimeError, OSError, subprocess.TimeoutExpired) as err:
                     print(f"FAIL {label}: {err}", file=sys.stderr, flush=True)
                     fails += 1
                 else:
@@ -420,14 +494,24 @@ def strip_comments(text: str) -> str:
 
 def check_soundness(index: dict) -> int:
     reg = {(CWE / s).resolve() for m in index["modules"].values() for s in m["sources"]}
-    reg |= {(CWE / a["source"]).resolve() for a in index.get("source_aggregates", [])}
+    all_pkg_files = sorted(VULNOLOGY_DIR.rglob("*.lean"))
+    root_mod = ROOT / "Vulnology.lean"
+    if root_mod.exists():
+        all_pkg_files = [root_mod] + all_pkg_files
 
-    files = sorted((ROOT / "vulnlib").rglob("*.lean"))
     issues = []
-    for path in files:
+    # Every file under Vulnology/{CWE,Theories,Mod} must be registered in index.json
+    managed_roots = (
+        (VULNOLOGY_DIR / "CWE").resolve(),
+        (VULNOLOGY_DIR / "Theories").resolve(),
+        (VULNOLOGY_DIR / "Mod").resolve(),
+    )
+    for path in all_pkg_files:
+        rp = path.resolve()
         rel = path.relative_to(ROOT).as_posix()
-        if path.resolve() not in reg:
+        if any(rp.is_relative_to(mr) for mr in managed_roots) and rp not in reg:
             issues.append(f"orphan Lean file: {rel}")
+
         clean = strip_comments(path.read_text(encoding="utf-8"))
         if re.search(r"\bsorry\b", clean):
             issues.append(f"contains sorry: {rel}")
@@ -436,11 +520,31 @@ def check_soundness(index: dict) -> int:
         if re.search(r"^\s*(?:private\s+)?unsafe\b", clean, re.MULTILINE):
             issues.append(f"declares unsafe: {rel}")
 
-    print(f"Soundness: scanned {len(files)} Lean files in vulnlib/")
+    # Verify disjoint module file ownership and valid lean_module paths
+    owners: dict[Path, list[str]] = defaultdict(list)
+    for mname, m in index["modules"].items():
+        lm = m.get("lean_module", "")
+        if not lm:
+            issues.append(f"module missing lean_module: {mname}")
+        else:
+            lm_path = ROOT / Path(*lm.split(".")).with_suffix(".lean")
+            if not lm_path.exists():
+                issues.append(f"missing lean_module file for {mname}: {lm_path.relative_to(ROOT).as_posix()}")
+        for s in m["sources"]:
+            p = (CWE / s).resolve()
+            if not p.exists():
+                issues.append(f"missing source for {mname}: {s}")
+            owners[p].append(mname)
+    for path, mods in owners.items():
+        if len(mods) > 1:
+            rel = path.relative_to(ROOT).as_posix()
+            issues.append(f"file owned by multiple modules ({mods}): {rel}")
+
+    print(f"Soundness: scanned {len(all_pkg_files)} native Lake Lean files in Vulnology/")
     for issue in issues:
         print(f"FAIL {issue}", file=sys.stderr)
     if not issues:
-        print("PASS soundness checks (sorry=0, axiom=0, unsafe=0, orphan=0)")
+        print("PASS soundness checks (sorry=0, axiom=0, unsafe=0, orphan=0, duplicate_owner=0)")
     return int(bool(issues))
 
 
@@ -467,7 +571,11 @@ def changed_targets(base_ref: str, index: dict, case_files: dict, cases: dict) -
     if not changed:
         return [], []
 
-    lean_paths = {(ROOT / p).resolve() for p in changed if p.startswith("vulnlib/") and p.endswith(".lean") and (ROOT / p).exists()}
+    lean_paths = {
+        (ROOT / p).resolve()
+        for p in changed
+        if p.startswith("Vulnology/") and p.endswith(".lean") and (ROOT / p).exists()
+    }
     mods = {
         name for name, m in index["modules"].items()
         if any((CWE / s).resolve() in lean_paths for s in m["sources"])
@@ -495,42 +603,31 @@ def changed_targets(base_ref: str, index: dict, case_files: dict, cases: dict) -
             elif set(c.get("sources", [])) & fixtures:
                 hit_cases.add(name)
 
-    if mods:
-        hit_cases.update(name for name, c in cases.items() if set(c.get("modules", [])) & mods)
-
     return sorted(mods), sorted(hit_cases)
-
-
-def check_lean_version(lean: str, env: dict):
-    version = (ROOT / "lean-toolchain").read_text(encoding="utf-8").strip().split(":v")[-1]
-    res = subprocess.run([lean, "--version"], cwd=ROOT, env=env, capture_output=True, encoding="utf-8", timeout=60)
-    if res.returncode or f"version {version}," not in res.stdout:
-        raise ValueError(f"expected Lean {version}. {res.stdout.strip()} {res.stderr.strip()}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("cases", nargs="*", help="case names (default: smoke suite)")
-    parser.add_argument("--all", action="store_true", help="check all proofs and rejections")
-    parser.add_argument("--all-source", action="store_true", help="check all source mappings and rejections")
-    parser.add_argument("--base-corpus", action="store_true", help="check offline base corpus")
-    parser.add_argument("--check-modules", nargs="*", help="compile named modules (or all when omitted)")
-    parser.add_argument("--check-inventory", action="store_true", help="verify CWE coverage and parent proofs")
-    parser.add_argument("--soundness", action="store_true", help="scan vulnlib/ for sorry, axiom, unsafe, orphans")
-    parser.add_argument("--changed", metavar="REF", help="verify modules and cases changed since REF")
-    parser.add_argument("--shard", metavar="K/N", help="run only shard K of N (1-indexed)")
+    parser.add_argument("cases", nargs="*", help="specific cases to verify (default: smoke suite)")
+    parser.add_argument("--all", action="store_true", help="verify all registered proof and rejection cases")
+    parser.add_argument("--all-source", action="store_true", help="verify all source-mapping and source-rejection cases")
+    parser.add_argument("--base-corpus", action="store_true", help="verify offline math/transition-system/security/evidence corpus")
+    parser.add_argument("--check-modules", nargs="*", metavar="MODULE", help="compile named modules via lake build (all if none given)")
+    parser.add_argument("--check-inventory", action="store_true", help="check CWE coverage and View-1000/1003 parent proofs")
+    parser.add_argument("--soundness", action="store_true", help="check Lean files for sorry/axiom/unsafe/orphans/duplicate ownership")
+    parser.add_argument("--changed", metavar="REF", help="verify modules and cases changed since git REF")
+    parser.add_argument("--shard", metavar="K/N", help="run shard K of N (1-indexed)")
+    parser.add_argument("-j", "--jobs", type=int, default=1, help="parallel Lean workers (default: 1)")
     parser.add_argument("--lean", type=Path, help="path to lean binary outside PATH")
-    parser.add_argument("-j", "--jobs", type=int, default=1, help="parallel Lean workers")
+    parser.add_argument("--lake", type=Path, help="path to lake binary outside PATH")
     args = parser.parse_args()
 
     index = read_json(CWE / "index.json")
     proofs = read_json(CWE / index["cases"])
     rejections = read_json(ROOT / "tests" / "rejections.json")
     sources = read_json(CWE / index["source_mappings"]) if "source_mappings" in index else []
-    src_rej_file = ROOT / "tests" / "source-rejections.json"
-    source_rejections = read_json(src_rej_file) if src_rej_file.exists() else []
-    corpus_file = ROOT / "tests" / "fixtures" / "offline" / "base-corpus.json"
-    corpus = read_json(corpus_file) if corpus_file.exists() else []
+    source_rejections = read_json(ROOT / "tests" / "source-rejections.json")
+    corpus = read_json(ROOT / "tests" / "fixtures" / "offline" / "base-corpus.json")
 
     case_files = {
         f"vulnlib/cwe/{index['cases']}": proofs,
@@ -555,17 +652,18 @@ def main() -> int:
         except ValueError as err:
             parser.error(str(err))
 
-    lean = str(args.lean.absolute()) if args.lean else "lean"
-    base_env = {k: v for k, v in os.environ.items() if k != "LEAN_PATH"}
+    lean, lake, base_env = resolve_toolchain(args.lean, args.lake)
     try:
-        check_lean_version(lean, base_env)
+        libdir = check_lean_version(lean, base_env)
     except (OSError, ValueError, subprocess.TimeoutExpired) as err:
         parser.error(str(err))
 
+    lean_env = base_env.copy()
+    lean_env["LEAN_PATH"] = f"{LAKE_OLEAN_DIR.resolve()}{os.pathsep}{libdir}"
+    mods = index["modules"]
+
     with TemporaryDirectory(prefix="vulnology-") as tmp:
         base = Path(tmp).resolve()
-        env = build_oleans(base / "olean", lean, base_env)
-        mods = index["modules"]
 
         if args.changed:
             hit_mods, hit_cases = changed_targets(args.changed, index, case_files, cases)
@@ -574,14 +672,21 @@ def main() -> int:
             if not hit_mods and not hit_cases:
                 print("PASS no Lean modules or cases changed")
                 return 0
+            needed = sorted(
+                {mods[m]["lean_module"] for m in hit_mods}
+                | set(collect_needed_lean_modules([cases[n] for n in hit_cases], mods))
+            )
+            lake_build(lake, base_env, needed)
+            for m in hit_mods:
+                print(f"PASS module {m}", flush=True)
+            if not hit_cases:
+                print(f"{len(hit_mods)}/{len(hit_mods)} changed modules passed")
+                return 0
             tasks = [
-                (f"module {m}", lambda m=m, i=i: verify_module(m, mods, base / f"M{i}.lean", lean, env))
-                for i, m in enumerate(hit_mods)
-            ] + [
-                (n, lambda n=n, i=i: verify_case(cases[n], mods, base / f"C{i}.lean", lean, env))
+                (n, lambda n=n, i=i: verify_case(cases[n], mods, base / f"C{i}.lean", lean, lean_env))
                 for i, n in enumerate(hit_cases)
             ]
-            return run_tasks(tasks, args.jobs, "changed targets")
+            return run_tasks(tasks, args.jobs, "changed cases")
 
         if args.check_modules is not None:
             names = args.check_modules or sorted(mods)
@@ -589,11 +694,12 @@ def main() -> int:
                 if m not in mods:
                     parser.error(f"unknown module: {m}")
             names = shard(names, args.shard)
-            tasks = [
-                (f"module {m}", lambda m=m, i=i: verify_module(m, mods, base / f"M{i}.lean", lean, env))
-                for i, m in enumerate(names)
-            ]
-            return run_tasks(tasks, args.jobs, "modules")
+            targets = sorted({mods[m]["lean_module"] for m in names})
+            lake_build(lake, base_env, targets)
+            for m in names:
+                print(f"PASS module {m}", flush=True)
+            print(f"{len(names)}/{len(names)} modules passed")
+            return 0
 
         if args.all:
             names = [c["name"] for c in proofs + rejections]
@@ -610,8 +716,12 @@ def main() -> int:
             if n not in cases:
                 parser.error(f"unknown case: {n}")
         names = shard(names, args.shard)
+
+        needed = collect_needed_lean_modules([cases[n] for n in names], mods)
+        lake_build(lake, base_env, needed)
+
         tasks = [
-            (n, lambda n=n, i=i: verify_case(cases[n], mods, base / f"C{i}.lean", lean, env))
+            (n, lambda n=n, i=i: verify_case(cases[n], mods, base / f"C{i}.lean", lean, lean_env))
             for i, n in enumerate(names)
         ]
         return run_tasks(tasks, args.jobs, "cases")

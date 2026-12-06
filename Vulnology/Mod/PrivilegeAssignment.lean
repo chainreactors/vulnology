@@ -1,0 +1,4 @@
+import Vulnology.CWE.AccessControl
+import Vulnology.CWE.PrivilegeAssignment
+import Vulnology.CWE.CWE266PrivilegeAssignment
+import Vulnology.CWE.PrivilegeAssignmentExamples

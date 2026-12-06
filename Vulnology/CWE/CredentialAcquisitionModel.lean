@@ -1,0 +1,3 @@
+import Vulnology.CWE.CredentialUse
+import Vulnology.CWE.CredentialAcquisition
+import Vulnology.CWE.CWE1391WeakCredentials

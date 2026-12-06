@@ -1,0 +1,6 @@
+import Vulnology.CWE.Decision
+import Vulnology.CWE.Core
+import Vulnology.CWE.CWE284ImproperAccessControl
+import Vulnology.CWE.CWE285ImproperAuthorization
+import Vulnology.CWE.CWE862MissingAuthorization
+import Vulnology.CWE.CWE863IncorrectAuthorization

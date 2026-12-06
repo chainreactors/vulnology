@@ -1,0 +1,5 @@
+import Vulnology.CWE.AuthenticationAlgorithmModel
+import Vulnology.CWE.AuthenticationExecutionModel
+import Vulnology.CWE.AuthenticationOutcome
+import Vulnology.CWE.AuthenticationPrimaryBypass
+import Vulnology.CWE.CWE305PrimaryWeaknessAuthenticationBypass

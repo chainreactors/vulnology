@@ -1,0 +1,6 @@
+import Vulnology.CWE.DataProtection
+import Vulnology.CWE.DataProtectionCWE311
+import Vulnology.CWE.DataProtectionCWE312
+import Vulnology.CWE.DataProtectionCWE319
+import Vulnology.CWE.DataProtectionCWE522
+import Vulnology.CWE.DataProtectionCWE523

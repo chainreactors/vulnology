@@ -1,0 +1,6 @@
+import Vulnology.CWE.NumericNarrowing
+import Vulnology.CWE.IntegerCoercion
+import Vulnology.CWE.CWE192IntegerCoercion
+import Vulnology.CWE.CWE195SignedToUnsigned
+import Vulnology.CWE.CWE196UnsignedToSigned
+import Vulnology.CWE.CWE194SignExtension

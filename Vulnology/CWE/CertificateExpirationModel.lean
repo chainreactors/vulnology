@@ -1,0 +1,3 @@
+import Vulnology.CWE.CertificateValidationModel
+import Vulnology.CWE.CertificateExpiration
+import Vulnology.CWE.CWE298CertificateExpiration

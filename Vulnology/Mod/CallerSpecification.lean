@@ -1,0 +1,3 @@
+import Vulnology.Theories.RequiredSpecification
+import Vulnology.CWE.CallerSpecification
+import Vulnology.CWE.CWE573CallerSpecification

@@ -1,0 +1,3 @@
+import Vulnology.CWE.BehavioralEvolution
+import Vulnology.CWE.CWE439BehavioralChange
+import Vulnology.CWE.BehavioralChangeProperties

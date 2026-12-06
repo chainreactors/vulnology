@@ -1,0 +1,3 @@
+import Vulnology.CWE.FileAccessModel
+import Vulnology.CWE.PackagedArtifacts
+import Vulnology.CWE.PackagedArtifactObservation

@@ -1,0 +1,5 @@
+import Vulnology.CWE.Decision
+import Vulnology.CWE.ReturnValueCheck
+import Vulnology.CWE.CWE252UncheckedReturnValue
+import Vulnology.CWE.CWE253IncorrectReturnValueCheck
+import Vulnology.CWE.CWE394UnexpectedReturnValue

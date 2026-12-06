@@ -1,0 +1,5 @@
+import Vulnology.CWE.FileAccessRuntime
+import Vulnology.CWE.TemporaryFileExposure
+import Vulnology.CWE.TemporaryPermissionsMode
+import Vulnology.CWE.TemporaryPermissionsEnvironment
+import Vulnology.CWE.TemporaryPermissionsRuntime

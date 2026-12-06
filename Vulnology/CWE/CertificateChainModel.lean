@@ -1,0 +1,3 @@
+import Vulnology.CWE.CertificateValidationModel
+import Vulnology.CWE.CertificateChain
+import Vulnology.CWE.CWE296CertificateChainOfTrust

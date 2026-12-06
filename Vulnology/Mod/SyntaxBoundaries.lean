@@ -1,0 +1,12 @@
+import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.SyntaxToken
+import Vulnology.CWE.SyntaxBoundaries
+import Vulnology.CWE.CWE140Delimiters
+import Vulnology.CWE.CWE141ParameterDelimiters
+import Vulnology.CWE.CWE142ValueDelimiters
+import Vulnology.CWE.CWE143RecordDelimiters
+import Vulnology.CWE.CWE144LineDelimiters
+import Vulnology.CWE.CWE145SectionDelimiters
+import Vulnology.CWE.CWE146ExpressionDelimiters
+import Vulnology.CWE.CWE147InputTerminators
+import Vulnology.CWE.SyntaxBoundaryExamples

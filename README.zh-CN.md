@@ -24,9 +24,9 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
   ∃ events final, Runs step initial events final ∧ ¬ safe final
 ```
 
-一条可达反例足以击穿系统；一条经证明的不变式则能封死所有有限未来。[迁移系统](vulnlib/theories/transition-system.lean)
+一条可达反例足以击穿系统；一条经证明的不变式则能封死所有有限未来。[迁移系统](Vulnology/Theories/TransitionSystem.lean)
 
-基于这一核心，**数千个 Agent 持续接力**、消耗**近 100B token**，将 MITRE CWE 5.0 编译为可机检逻辑——包含 **860** 项形式化弱点、**1,042** 条父子分类定理及其泛化失效反例边界，以及横跨 **20** 种语言与格式的 **12,186** 个源码绑定案例。任何结论唯有通过 Lean 4 内核检验才能入库：零 `sorry`，零自定义公理。[CWE 形式化库](vulnlib/cwe/)
+基于这一核心，**数千个 Agent 持续接力**、消耗**近 100B token**，将 MITRE CWE 5.0 编译为可机检逻辑——包含 **860** 项形式化弱点、**1,042** 条父子分类定理及其泛化失效反例边界，以及横跨 **20** 种语言与格式的 **12,186** 个源码绑定案例。任何结论唯有通过 Lean 4 内核检验才能入库：零 `sorry`，零自定义公理。[CWE 形式化库](Vulnology/CWE/)
 
 ## 沼泽之上：局限与认识论边界
 
@@ -44,14 +44,15 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
 cd vulnology
-lean vulnlib/theories/transition-system.lean
+lake build
+lake exe vulnology selftest
 python tests/check.py --check-inventory
 python tests/check.py -j 8
 ```
 
 ## 验证与过度断言拒绝
 
-形式化系统的诚实，取决于它拒绝了什么。测试运行器会预编译 `CWE.Material` 与 `CWE.Provenance`，按依赖图组装模块，对源码绑定用例校验 SHA-256 摘要与精确字节区间，并在独立 Lean 进程中裁决（支持 `--lean path/to/lean` 与 `-j N` 并发）。[测试运行器](tests/check.py)
+形式化系统的诚实，取决于它拒绝了什么。Vulnology 以原生 Lake 工程（`lake build`）构建，并提供原生 Lean 4 验证器（`lake exe vulnology verify` / `serve`）：在宿主边界校验源码 SHA-256 摘要与字节区间，直接构造强类型内核表达式并在进程内提交 Lean 4 内核完成证明、父级 CWE 提升与公理审计。测试运行器通过 Lake 编译对应 CWE 模块，并在内核层强制核验每条证明的公理集合（支持 `--lean path/to/lean` 与 `-j N` 并发）。[测试运行器](tests/check.py)
 
 正向证明与过度断言拒绝成对检验：`public-resource` 证明授权正确，而 `public-resource-overclaim` 仅在 Lean 拒绝“缺失授权”的伪造断言时才通过；在 `mapped-mutated-source-overclaim` 中篡改守卫逻辑的一个字节，证明同样即刻失效。[证明用例](vulnlib/cwe/proofs.json) · [拒绝用例](tests/rejections.json)
 
@@ -72,13 +73,15 @@ python tests/check.py --check-modules -j 8     # 编译检查已登记的 Lean �
 
 ## 仓库结构
 
-- [`vulnlib/theories/`](vulnlib/theories/) — 可复用 Lean 理论（迁移系统、观测语义、材料解码、溯源标注、规范约束）。
-- [`vulnlib/cwe/`](vulnlib/cwe/) — CWE 5.0 形式化语义库：[索引](vulnlib/cwe/index.json) · [目录快照](vulnlib/cwe/catalog.json) · [源码映射](vulnlib/cwe/source-mappings.json)。
+- [`Vulnology/Core/`](Vulnology/Core/) — 核心验证原语（`DecidableWeakness`、内核公理审计、原生 SHA-256）。
+- [`Vulnology/Adapters/`](Vulnology/Adapters/) 与 [`Vulnology/Runner/`](Vulnology/Runner/) — 强类型证据 CWE 适配器及原生 Lean 4 进程内内核验证器（`lake exe vulnology`）。
+- [`Vulnology/Theories/`](Vulnology/Theories/) — 可复用 Lean 理论（迁移系统、观测语义、材料解码、溯源标注、规范约束）。
+- [`Vulnology/CWE/`](Vulnology/CWE/) — 原生 Lake CWE 5.0 形式化语义模块；索引与目录元数据位于 [`vulnlib/cwe/`](vulnlib/cwe/)（[索引](vulnlib/cwe/index.json) · [目录快照](vulnlib/cwe/catalog.json) · [源码映射](vulnlib/cwe/source-mappings.json)）。
 - [`tests/`](tests/) — 测试框架、[拒绝用例](tests/rejections.json)、[源码拒绝用例](tests/source-rejections.json) 与 [测试夹具](tests/fixtures/)。
 
 ## 参与贡献
 
-领域无关的模型放在 `vulnlib/theories/`，特定 CWE 定义与分类定理放在 `vulnlib/cwe/`。新增模块须在索引中登记，凡依赖关键前提的推导定理均须配套边界反例。
+领域无关的模型放在 `Vulnology/Theories/`，特定 CWE 定义与分类定理放在 `Vulnology/CWE/`，直接证据适配器放在 `Vulnology/Adapters/`。新增模块须在索引中登记，凡依赖关键前提的推导定理均须配套边界反例。
 
 ## 许可证与来源
 

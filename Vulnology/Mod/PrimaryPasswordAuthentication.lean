@@ -1,0 +1,2 @@
+import Vulnology.CWE.PrimaryPasswordAuthentication
+import Vulnology.Theories.ObservedCall

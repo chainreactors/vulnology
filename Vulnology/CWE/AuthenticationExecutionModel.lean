@@ -1,0 +1,3 @@
+import Vulnology.CWE.AuthenticationModel
+import Vulnology.CWE.AuthenticationExecution
+import Vulnology.CWE.CWE290AuthenticationSpoofing

@@ -1,0 +1,5 @@
+import Vulnology.CWE.Decision
+import Vulnology.CWE.DecisionInput
+import Vulnology.CWE.UntrustedSecurityInput
+import Vulnology.CWE.UntrustedSecurityInputCWE807
+import Vulnology.CWE.UntrustedSecurityInputCWE784

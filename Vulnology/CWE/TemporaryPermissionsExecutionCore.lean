@@ -1,0 +1,5 @@
+import Vulnology.CWE.TemporaryPermissionsScopedExecution
+import Vulnology.CWE.FileStoreOperations
+import Vulnology.CWE.TemporaryPermissionsAcquisition
+import Vulnology.CWE.TemporaryPermissionsExecution
+import Vulnology.CWE.TemporaryPermissionsExecutionProperties

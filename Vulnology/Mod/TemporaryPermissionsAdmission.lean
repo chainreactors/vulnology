@@ -1,0 +1,3 @@
+import Vulnology.CWE.TemporaryPermissionsExecutionCore
+import Vulnology.CWE.TemporaryPermissionsAdmission
+import Vulnology.CWE.TemporaryPermissionsAdmissionProperties

@@ -1,0 +1,3 @@
+import Vulnology.CWE.AuthenticationAttemptProtocol
+import Vulnology.CWE.LockoutModel
+import Vulnology.CWE.LockoutCWE645
