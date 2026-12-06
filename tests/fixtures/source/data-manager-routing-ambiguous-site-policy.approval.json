@@ -1,1 +1,0 @@
-{"dedicated":true,"expected":10,"governed":[[174,true],[211,true],[235,true],[265,true],[286,true],[174,true]],"reportSha256":"edd8c9c2aaeccb1aab37a48d79c7c20a5f8860a42976be95d6ac39ee62a926b5","scope":{"callable":"Client.Collect","language":"go","revision":"b926c3553997586051bff53550ec45839ea983e456515c01da46d8d4b8e7bcc1"}}

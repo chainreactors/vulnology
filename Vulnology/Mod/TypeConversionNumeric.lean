@@ -1,4 +1,4 @@
 import Vulnology.CWE.TypeConversionModel
-import Vulnology.CWE.CalculationExamples
+import VulnologyExamples.CalculationExamples
 import Vulnology.CWE.TypeConversionNumeric
-import Vulnology.CWE.TypeConversionNumericExamples
+import VulnologyExamples.TypeConversionNumericExamples

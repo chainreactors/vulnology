@@ -1,5 +1,6 @@
+import VulnologyExamples.PrivilegeExecutionExamples
 import Vulnology.CWE.ProtectionMechanism
-import Vulnology.CWE.PrivilegeExecutionExamples
+import Vulnology.CWE.PrivilegeExecutionModel
 
 namespace CWE.Protection.GrantFilter
 

@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro request; rfl",
-    "execution": "by intro request history; rfl"
-  },
-  "claim": "open CWE CWE.PartialStringRuntime CWE.PartialStringExamples in by\n  refine ⟨⟨rfl,truncated_actual,?_,truncated_match_is_187⟩,?_⟩\n  · simp [partialEvent,event,entity,scan,Operator.next,Inspection.equal]\n  · intro request history\n    rfl"
-}

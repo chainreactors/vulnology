@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro root target; rfl"
-  },
-  "claim": "by\n  intro root target returned delivered\n  rw [obligation0 root target] at delivered\n  exact CWE.PathExamples.confine_returns_beneath delivered"
-}

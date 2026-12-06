@@ -1,9 +1,0 @@
-{
-  "format": "witness-halstead-source/1",
-  "language": "go",
-  "source_sha256": "774ec745c4edd491dc9455e96f40ece64ace68c4566bd1eae03026f2c9cc7b58",
-  "function": "Empty",
-  "start_byte": 155,
-  "end_byte": 177,
-  "tokens": []
-}

@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro transform root input; rfl"
-  },
-  "claim": "by\n  intro transform root input returned delivered\n  rw [obligation0 transform root input] at delivered\n  exact CWE.DotPathExamples.select_returns_confined delivered"
-}

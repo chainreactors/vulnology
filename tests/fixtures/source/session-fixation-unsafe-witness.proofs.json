@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "associate-refinement": "by intros; rfl",
-    "complete-refinement": "by intros; rfl",
-    "serve-refinement": "by intros; rfl"
-  },
-  "claim": "by\n  have association : SourceSessionFixationUnsafe.associate = CWE.SessionIdentifierProtocol.associate := funext fun environment => funext fun state => funext fun request => obligation0 environment state request\n  have completion : SourceSessionFixationUnsafe.complete = CWE.SessionIdentifierProtocol.reuse := funext fun environment => funext fun state => funext fun request => obligation1 environment state request\n  have serving : SourceSessionFixationUnsafe.serve = CWE.SessionIdentifierProtocol.serve := funext fun environment => funext fun state => funext fun request => obligation2 environment state request\n  rw [association, completion, serving]\n  exact ⟨CWE.SessionFixationExamples.reused_identifier_fixates, rfl⟩"
-}

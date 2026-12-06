@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "catalog": "by rfl",
-    "evaluation": "by intro request; rfl",
-    "execution": "by intro request history; rfl"
-  },
-  "claim": "open CWE CWE.ObservableDiscrepancyRuntime CWE.ObservableDiscrepancyExamples in by\n  refine ⟨obligation1 accountRequest, obligation1 productRequest,\n    actual_response_pair_establishes_203, response_discrepancy_204, behavioral_discrepancy_205,\n    internal_behavior_discrepancy_206, equivalent_product_discrepancy_207, timing_discrepancy_208, ?_⟩\n  intro request history\n  rw [obligation2]\n  rfl"
-}

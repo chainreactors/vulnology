@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.SyntaxHandling
 
 /-! CWE-228, Class. Input violates the associated syntactic specification and

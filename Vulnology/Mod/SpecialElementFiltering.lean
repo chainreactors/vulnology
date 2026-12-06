@@ -1,8 +1,8 @@
-import Vulnology.CWE.NeutralizationExamples
+import VulnologyExamples.NeutralizationExamples
 import Vulnology.CWE.SpecialElementFiltering
 import Vulnology.CWE.CWE790SpecialElementFiltering
 import Vulnology.CWE.CWE791IncompleteSpecialElementFiltering
 import Vulnology.CWE.CWE792UnfilteredInstances
 import Vulnology.CWE.CWE794PartialMultipleInstanceFiltering
 import Vulnology.CWE.CWE793OnlyOneInstanceFiltered
-import Vulnology.CWE.SpecialElementFilteringExamples
+import VulnologyExamples.SpecialElementFilteringExamples

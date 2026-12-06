@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "capture": "by intro request original; rfl",
-    "execute": "by intro request original history; rfl",
-    "inspect": "by intro captured key history; rfl"
-  },
-  "claim": "open CWE CWE.ControlSphereFileRuntime CWE.ControlSphereFileExamples in by\n  simp only [obligation2,obligation0]\n  exact ⟨rfl,rfl,same_legitimate_actor_can_receive_wrong_object⟩"
-}

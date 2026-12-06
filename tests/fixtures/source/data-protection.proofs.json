@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request history; rfl"
-  },
-  "claim": "by\n  have implementation : SourceDataProtection.perform = CWE.DataProtectionProtocol.execute CWE.DataProtectionProtocol.repaired := funext (fun request => funext (fun history => obligation0 request history))\n  rw [implementation]\n  exact CWE.DataProtectionExamples.repaired_executionContract"
-}

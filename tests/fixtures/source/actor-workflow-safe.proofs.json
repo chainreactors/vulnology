@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.ActorWorkflowRuntime CWE.ActorWorkflowExamples in by\n  refine ⟨strict_no_841,rfl,?_⟩\n  intro available item state history fresh\n  exact execute_fresh _ _ _ _ _ fresh"
-}

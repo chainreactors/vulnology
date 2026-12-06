@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "guarded_step": "by\n  intro state generation next delivered\n  by_cases accepted : (state.live && generation == state.generation) = true\n  · have permitted : state.live = true ∧ generation = state.generation := by\n      simpa only [Bool.and_eq_true, beq_iff_eq] using accepted\n    simp only [SourceRelease.release, accepted, if_true, Option.some.injEq] at delivered\n    exact ⟨permitted, delivered.symm⟩\n  · simp [SourceRelease.release, accepted] at delivered"
-  },
-  "claim": "by\n  intro state generation next safe delivered\n  have move := obligation0 state generation next delivered\n  rw [move.2]\n  exact CWE.ResourceExamples.allowed_effect_preserves_control move.1 safe"
-}

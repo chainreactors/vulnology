@@ -1,5 +1,11 @@
 import Vulnology.CWE.TypeConversionModel
-import Vulnology.CWE.CalculationExamples
+import Vulnology.CWE.Calculation
+import Vulnology.CWE.CWE682IncorrectCalculation
+import Vulnology.CWE.IntegerEvaluation
+import Vulnology.CWE.CWE190IntegerOverflow
+import Vulnology.CWE.CWE191IntegerUnderflow
+import Vulnology.CWE.NumericNarrowing
+import Vulnology.CWE.CWE193OffByOne
 
 /-! Optional bridge to the existing numeric conversion family. The generic
 Class and typed-resource models do not import numeric fixtures. -/

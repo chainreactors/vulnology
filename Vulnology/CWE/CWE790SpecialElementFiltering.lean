@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.SpecialElementFiltering
 
 /-! CWE-790, Class. Required filtering is missing or incorrect at an actual

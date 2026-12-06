@@ -1,1 +1,0 @@
-{"claim":"(CWE.WorkChannel.Python.error_iff .primary _ _ _ _ _ _).mp obligation0","obligations":{"assessment":"by set_option maxRecDepth 8192 in rfl"}}

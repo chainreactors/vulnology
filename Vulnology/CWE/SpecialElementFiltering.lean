@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 
 /-! Filtering is bound to the actual source and the same forwarded output.
 Stable occurrence identities distinguish surviving original instances from

@@ -1,5 +1,0 @@
-<cross-domain-policy>
-  <site-control permitted-cross-domain-policies="none"/>
-  <allow-access-from domain="studio.invalid" secure="true"/>
-  <allow-access-from domain="gallery.invalid" secure="false"/>
-</cross-domain-policy>

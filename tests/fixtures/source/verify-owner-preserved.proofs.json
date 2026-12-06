@@ -1,1 +1,0 @@
-{"claim":"by intro allowed expected before; exact ⟨obligation0 expected before, CWE.OwnershipSource.verify_excludes SourceOwnership.manage allowed _ rfl⟩","obligations":{"refinement":"by intros; rfl"}}

@@ -3,4 +3,4 @@ import Vulnology.CWE.TokenSpan
 import Vulnology.CWE.SyntaxToken
 import Vulnology.CWE.SpecialElementConsistency
 import Vulnology.CWE.CWE168InconsistentSpecialElements
-import Vulnology.CWE.SpecialElementConsistencyExamples
+import VulnologyExamples.SpecialElementConsistencyExamples

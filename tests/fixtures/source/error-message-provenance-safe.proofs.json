@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in by\n  refine ⟨all_legal_operations_complete_without_sensitive_errors,?_⟩\n  intro available item state history fresh\n  exact execute_fresh _ _ _ _ _ fresh"
-}

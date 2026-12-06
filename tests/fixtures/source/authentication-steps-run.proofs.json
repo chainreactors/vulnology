@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request; rfl"
-  },
-  "claim": "by\n  have implementation : SourceAuthenticationSteps.run = CWE.AuthenticationStepProtocol.repaired := funext obligation0\n  rw [implementation]\n  exact \u27e8CWE.AuthenticationStepExamples.repaired_excludes_algorithm_failure, CWE.AuthenticationStepExamples.repaired_excludes_missing_step\u27e9"
-}

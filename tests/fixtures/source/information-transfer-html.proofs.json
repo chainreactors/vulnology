@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.InformationTransferRuntime CWE.InformationTransferExamples in format_branch_must_clean_json_as_well_as_html.2.1"
-}

@@ -1,5 +1,0 @@
-# witness evolving literal/1
-language: typescript
-source-sha256: 36525f721b9c6e6125c401ce1deadb9d3bc8e5c3a8eb6561aaef2c6baa328da3
-callable: label
-may-change: yes

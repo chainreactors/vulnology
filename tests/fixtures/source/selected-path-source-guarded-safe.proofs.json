@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "exact-selector": "by intro root target; rfl"
-  },
-  "claim": "by\n  intro base used input\n  have confined : ∀ target returned, SourcePath.select base target = some returned → CWE.PathExamples.beneath base returned := by\n    intro target returned delivered\n    rw [obligation0 base target] at delivered\n    exact CWE.PathExamples.confine_returns_beneath delivered\n  have safe := CWE.SelectedPathSource.confinedSelection SourcePath.select base confined used input\n  exact ⟨fun h => safe.1 (CWE.relativePathTraversal_implies_pathTraversal h), fun h => safe.1 (CWE.absolutePathTraversal_implies_pathTraversal h), safe.2⟩"
-}

@@ -1,9 +1,0 @@
-{
-  "format": "witness-source-conventions-policy/1",
-  "scope": "widget",
-  "rules": [
-    { "id": "indent", "check": "spaces-only-indentation" },
-    { "id": "trailing", "check": "no-trailing-space" },
-    { "id": "header", "check": "standard-prologue", "lines": ["// Widget", "// Project source"] }
-  ]
-}

@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request history; rfl"
-  },
-  "claim": "Witness.InvocationReport.supports_of_agreement obligation0 CWE.CookieSecurityExamples.repaired_executionContract"
-}

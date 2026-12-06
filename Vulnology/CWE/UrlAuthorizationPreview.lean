@@ -34,7 +34,7 @@ def Preview.canonical (e : Preview) : Canonicalization Unit String where
   canonicalOutput _ _ _ h := h.2.2
   equivalentOutput _ _ _ h := by rw [h.2.1,h.2.2]; simp
 
-private def Preview.sequence (e : Preview) : ValidationOrder e.canonical.transformation (Option Nat) where
+def Preview.sequence (e : Preview) : ValidationOrder e.canonical.transformation (Option Nat) where
   validation := ⟨⟨fun _ => True,fun _ => True,fun _ => e.required = true,fun _ => e.decision⟩,fun _ => e.address,fun _ => True⟩
   inputBinding _ := rfl
   scopeBinding _ := Iff.rfl

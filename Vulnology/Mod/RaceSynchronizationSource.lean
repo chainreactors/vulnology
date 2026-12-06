@@ -1,3 +1,3 @@
-import Vulnology.CWE.SynchronizationExamples
-import Vulnology.CWE.RaceSynchronizationExamples
+import VulnologyExamples.SynchronizationExamples
+import VulnologyExamples.RaceSynchronizationExamples
 import Vulnology.CWE.RaceSynchronizationSource

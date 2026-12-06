@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "step": "by intro context index input state; rfl",
-    "evaluate": "by intro available request state; rfl",
-    "execute": "by intro available request state history; rfl",
-    "capture": "by intro store history invocations; rfl"
-  },
-  "claim": "CWE.BackupFileSourceExamples.an_existing_name_or_equal_body_does_not_supply_backup_origin"
-}

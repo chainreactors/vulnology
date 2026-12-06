@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "catalog": "by rfl",
-    "evaluation": "by intro request; rfl",
-    "execution": "by intro request history; rfl"
-  },
-  "claim": "open CWE CWE.ObservableDiscrepancyRuntime CWE.ObservableDiscrepancyExamples in by\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · intro request p c actual\n    have canonical : evaluate repairedCatalog request = .done p c := by\n      rw [obligation1] at actual\n      exact actual\n    exact ⟨canonical, repaired_execution_has_no_pair canonical⟩\n  · refine ⟨repairedAccount, ⟨run repairedAccount.left, run repairedAccount.right⟩, ?_⟩\n    rw [obligation1]\n    exact repaired_is_available_for_both_scenarios.1\n  · refine ⟨repairedProduct, ⟨run repairedProduct.left, run repairedProduct.right⟩, ?_⟩\n    rw [obligation1]\n    exact repaired_is_available_for_both_scenarios.2\n  · intro request history\n    rw [obligation2]\n    rfl"
-}

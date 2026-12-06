@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "approval": "by rfl",
-    "evaluation": "by intro program request; rfl",
-    "operation": "by intro program reporting request; rfl",
-    "execution": "by intro program reporting request history; rfl"
-  },
-  "claim": "open CWE CWE.RegularExpressionRuntime in by\n  refine ⟨?_,?_,?_,?_⟩\n  · intro request execution actual\n    rw [obligation0]\n    exact ⟨exact_no_185 request execution actual,exact_no_625 request execution actual⟩\n  · intro input occurrence short valid\n    rw [obligation1]\n    exact exact_evaluation input occurrence short valid\n  · intro program reporting request\n    rw [obligation2,obligation1]\n  · intro program reporting request history\n    rw [obligation3]\n    rfl"
-}

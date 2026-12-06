@@ -1,1 +1,0 @@
-{"claim":"by obtain ⟨e, evidence, sound⟩ := CWE.DataManagerRouting.Source.assessed _ _ _ _ _ _ _ obligation0; refine ⟨e, evidence, ?_⟩; intro d compatible; simpa [CWE.DataManagerRouting.Rule.meaning] using sound d compatible","obligations":{"assessment":"by set_option maxRecDepth 8192 in rfl"}}

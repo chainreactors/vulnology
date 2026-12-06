@@ -1,1 +1,0 @@
-{"domain":["urn:card:north","urn:card:south","urn:card:unlisted"],"expected":["north"],"permitted":["north"],"reference":"urn:card:north","reportRevision":"85eb414bd7e06ce0f104d34660dd038e3c655f221cf35c527d3f469483fbe750","scope":{"callable":"preview","language":"python","revision":"8a39aaa523131fba30611c0bec8e7fd9ef70028b9880e772c33dfc7bba43eef4"},"server":null,"upstream":true}

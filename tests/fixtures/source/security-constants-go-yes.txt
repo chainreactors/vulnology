@@ -1,5 +1,0 @@
-# witness security-critical literal/1
-language: go
-source-sha256: 15ba3201a1f69a563ddc2234df441e61394206c8fec37ab99e8928005a415d62
-callable: DefaultRole
-security-critical: yes

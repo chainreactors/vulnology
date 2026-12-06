@@ -1,2 +1,2 @@
-import Vulnology.CWE.ReentrantCallExamples
+import VulnologyExamples.ReentrantCallExamples
 import Vulnology.CWE.ReentrantCallSource

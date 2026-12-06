@@ -1,7 +1,0 @@
-{
-  "format": "witness-comment-style-policy/1",
-  "scope": "sample",
-  "language": "typescript",
-  "allowed": ["line"],
-  "opening_prefix": " "
-}

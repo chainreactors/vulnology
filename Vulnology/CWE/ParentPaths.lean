@@ -5,4 +5,4 @@ import Vulnology.CWE.CWE24DotDotSlash
 import Vulnology.CWE.CWE25SlashDotDotSlash
 import Vulnology.CWE.CWE28DotDotBackslash
 import Vulnology.CWE.CWE29BackslashDotDotBackslash
-import Vulnology.CWE.ParentPathExamples
+import VulnologyExamples.ParentPathExamples

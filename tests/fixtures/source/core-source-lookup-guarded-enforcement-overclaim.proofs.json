@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by\n  intro state actor key\n  cases allowed : state actor key <;> simp [SourceLookup.read, CWE.KeyLookup.Implementation.run, CWE.KeyLookup.Implementation.decision, CWE.KeyLookup.Examples.good, CWE.KeyLookup.requireAllow, allowed]"
-  },
-  "claim": "by\n  exact Or.inr ⟨trivial, by decide, by decide, rfl⟩"
-}

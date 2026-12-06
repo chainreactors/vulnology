@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.CWE161MultipleLeadingSpecialElements
 
 /-! CWE-162, Variant. Actual upstream trailing special elements

@@ -1,7 +1,7 @@
 import Vulnology.CWE.PathFragment
 import Vulnology.Mod.PathEquivalence
 import Vulnology.CWE.ParentPaths
-import Vulnology.CWE.ValidationExamples
+import VulnologyExamples.ValidationExamples
 import Vulnology.CWE.PathSpellingInput
 import Vulnology.CWE.CWE49TrailingSlash
 import Vulnology.CWE.CWE50MultipleLeadingSlash
@@ -10,4 +10,4 @@ import Vulnology.CWE.CWE52MultipleTrailingSlash
 import Vulnology.CWE.CWE53MultipleInternalBackslash
 import Vulnology.CWE.CWE54TrailingBackslash
 import Vulnology.CWE.CWE55SingleDotDirectory
-import Vulnology.CWE.PathSpellingExamples
+import VulnologyExamples.PathSpellingExamples

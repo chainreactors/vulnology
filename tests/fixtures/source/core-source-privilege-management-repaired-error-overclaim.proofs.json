@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request stage; rfl"
-  },
-  "claim": "by\n  refine ⟨trivial, 7, ?_⟩\n  change ¬ (7 ∈ [9] ↔ 7 ∈ [9])\n  decide"
-}

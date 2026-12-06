@@ -30,19 +30,11 @@ theorem of_check_false {E : Type} {P : E → Prop} {check : E → Bool}
   rw [h] at ht
   cases ht
 
-/-- A weakness established by an explicit external witness (e.g., reachable trace). -/
-structure WitnessWeakness (Evidence Witness : Type) (P : Evidence → Prop) where
-  verify : Evidence → Witness → Bool
-  sound : ∀ e w, verify e w = true → P e
-
-theorem prove_witness {Evidence Witness : Type} {P : Evidence → Prop}
-    (spec : WitnessWeakness Evidence Witness P) (e : Evidence) (w : Witness)
-    (h : spec.verify e w = true) : P e :=
-  spec.sound e w h
-
-/-- A parent-CWE lifting law: given a child weakness and any explicit semantic premise,
-    derive the parent weakness. -/
-structure ParentLift (Child Premise Parent : Prop) where
-  lift : Child → Premise → Parent
+/-- Direct kernel-checkable witness constructor for existential / trace-witness weaknesses
+    (one-directional soundness: a valid witness trace proves `P e`; a non-triggering trace
+    is rejected rather than overclaiming `¬ P e`). -/
+theorem of_witness_true {E : Type} {P : E → Prop} {check : E → Bool}
+    (sound : ∀ e, check e = true → P e) (e : E) (h : check e = true) : P e :=
+  sound e h
 
 end Vulnology.Core

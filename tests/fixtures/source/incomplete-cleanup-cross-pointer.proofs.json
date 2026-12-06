@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "step": "by intro code available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl",
-    "capture": "by intro history invocations; rfl"
-  },
-  "claim": "open CWE CWE.IncompleteCleanupRuntime CWE.IncompleteCleanupExamples in another_pointer_erasure_never_satisfies_this_resource_obligation"
-}

@@ -1,7 +1,0 @@
-{
-  "format": "witness-naming-policy/1",
-  "scope": "sample",
-  "language": "typescript",
-  "role": "type",
-  "spelling": "upper-initial"
-}

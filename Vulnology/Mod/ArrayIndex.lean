@@ -1,5 +1,5 @@
-import Vulnology.CWE.ValidationExamples
-import Vulnology.CWE.BufferBoundsExamples
+import VulnologyExamples.ValidationExamples
+import VulnologyExamples.BufferBoundsExamples
 import Vulnology.CWE.ArrayIndex
 import Vulnology.CWE.CWE129ArrayIndexValidation
-import Vulnology.CWE.ArrayIndexExamples
+import VulnologyExamples.ArrayIndexExamples

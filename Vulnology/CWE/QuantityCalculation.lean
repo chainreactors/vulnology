@@ -1,4 +1,11 @@
-import Vulnology.CWE.CalculationExamples
+import VulnologyExamples.CalculationExamples
+import Vulnology.CWE.Calculation
+import Vulnology.CWE.CWE682IncorrectCalculation
+import Vulnology.CWE.IntegerEvaluation
+import Vulnology.CWE.CWE190IntegerOverflow
+import Vulnology.CWE.CWE191IntegerUnderflow
+import Vulnology.CWE.NumericNarrowing
+import Vulnology.CWE.CWE193OffByOne
 import Vulnology.CWE.RangeQuantityValidation
 
 namespace CWE.QuantityCalculation

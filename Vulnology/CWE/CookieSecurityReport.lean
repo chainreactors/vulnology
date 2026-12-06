@@ -1,4 +1,4 @@
-import Vulnology.CWE.CookieSecurityExamples
+import Vulnology.CWE.CookieSecurityProtocol
 import Vulnology.Theories.InvocationReport
 
 namespace CWE.CookieSecurityReport

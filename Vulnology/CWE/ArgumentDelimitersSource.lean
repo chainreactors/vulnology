@@ -1,6 +1,7 @@
+import VulnologyExamples.NeutralizationExamples
 import Vulnology.Theories.Material
 import Vulnology.CWE.ArgumentDelimiters
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.Theories.PythonFunctionReceipt
 import Vulnology.Theories.SourceInspectionRule
 

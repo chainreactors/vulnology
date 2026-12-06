@@ -1,4 +1,4 @@
-import Vulnology.CWE.PrivilegeDropExamples
+import Vulnology.Mod.PrivilegeDropCheck
 import Vulnology.Mod.ExceptionalCheck
 
 /-! The exceptional condition is failure of the same privilege drop. A success

@@ -1,5 +1,0 @@
-<struts-config>
-  <form-beans>
-    <form-bean name="settings" type="palette.ActionForm"/>
-  </form-beans>
-</struts-config>

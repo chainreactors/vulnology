@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by\n  intro request\n  cases claimed : request.claim <;> cases presented : request.credential <;>\n    simp [SourceAuthentication.authenticate, CWE.AuthenticationProtocol.repaired, CWE.AuthenticationProtocol.valid, CWE.AuthenticationProtocol.supports, claimed, presented]"
-  },
-  "claim": "by\n  have implementation : SourceAuthentication.authenticate = CWE.AuthenticationProtocol.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact \u27e8CWE.AuthenticationExamples.repaired_excludes_287 request, CWE.AuthenticationExamples.repaired_excludes_1390 request, CWE.AuthenticationExamples.repaired_excludes_306 request\u27e9"
-}

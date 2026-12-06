@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment response machine request; rfl",
-    "execution": "by intro environment response machine request history; rfl"
-  },
-  "claim": "(CWE.ExternalIdentityExamples.valid_evidence_without_inspection_is_still_1470).2"
-}

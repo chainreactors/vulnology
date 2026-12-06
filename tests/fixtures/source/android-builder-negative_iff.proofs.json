@@ -1,1 +1,0 @@
-{"claim":"(CWE.Android.Gallery.builder.negative_iff _ _ _ _ _).mp obligation0","obligations":{"assessment":"by set_option maxRecDepth 32768 in rfl"}}

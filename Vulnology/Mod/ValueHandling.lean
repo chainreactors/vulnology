@@ -6,4 +6,4 @@ import Vulnology.CWE.CWE229ValueHandling
 import Vulnology.CWE.CWE230MissingValues
 import Vulnology.CWE.CWE231ExtraValues
 import Vulnology.CWE.CWE232UndefinedValues
-import Vulnology.CWE.ValueHandlingExamples
+import VulnologyExamples.ValueHandlingExamples

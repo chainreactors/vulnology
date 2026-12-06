@@ -1,5 +1,11 @@
-import Vulnology.CWE.CalculationExamples
-import Vulnology.CWE.BufferBoundsExamples
+import Vulnology.CWE.Calculation
+import Vulnology.CWE.CWE682IncorrectCalculation
+import Vulnology.CWE.IntegerEvaluation
+import Vulnology.CWE.CWE190IntegerOverflow
+import Vulnology.CWE.CWE191IntegerUnderflow
+import Vulnology.CWE.NumericNarrowing
+import Vulnology.CWE.CWE193OffByOne
+import Vulnology.CWE.BufferAccessRules
 import Vulnology.CWE.CWE131BufferSize
 import Vulnology.CWE.BufferAllocation
 

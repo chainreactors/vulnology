@@ -1,4 +1,4 @@
-import Vulnology.CWE.InformationExposureExamples
+import Vulnology.CWE.InformationExposureSamples
 
 namespace CWE
 

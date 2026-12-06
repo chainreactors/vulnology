@@ -1,3 +1,3 @@
 import Vulnology.Mod.StorageMediumProperties
-import Vulnology.CWE.StorageMediumBoundaryExamples
+import VulnologyExamples.StorageMediumBoundaryExamples
 import Vulnology.CWE.StorageMediumScenarios

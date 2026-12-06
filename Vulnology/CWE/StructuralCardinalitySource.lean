@@ -1,1 +1,1 @@
-import Vulnology.CWE.StructuralCardinalityExamples
+import VulnologyExamples.StructuralCardinalityExamples

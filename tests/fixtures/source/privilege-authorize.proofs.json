@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro grants capability; rfl"
-  },
-  "claim": "by\n  have implementation : SourcePrivilegePolicy.authorize = CWE.PrivilegePolicy.repaired := funext (fun grants => funext (obligation0 grants))\n  rw [implementation]\n  intro actor\n  exact \u27e8CWE.PrivilegeDefinitionExamples.repaired_excludes_unsafe actor, CWE.PrivilegeDefinitionExamples.repaired_excludes_chaining actor\u27e9"
-}

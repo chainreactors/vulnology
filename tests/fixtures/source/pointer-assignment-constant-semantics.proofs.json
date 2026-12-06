@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "apply": "by intro environment state request; rfl",
-    "execute": "by intro environment state request; rfl"
-  },
-  "claim": "by\n  intro environment state request\n  constructor\n  · rw [obligation0]\n    exact CWE.PointerAssignmentExamples.returned_constant_no_587 _ _ _ _\n  · rw [obligation1, obligation0]\n    rfl"
-}

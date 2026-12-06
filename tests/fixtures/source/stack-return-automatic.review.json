@@ -1,9 +1,0 @@
-{
-  "scope": {
-    "language": "cpp",
-    "revision": "1ff7d5b49facaebb7394cbb4e6c400587fc169b569b431f153b470bd8e954983",
-    "callable": "Select"
-  },
-  "reportRevision": "6184797d4ed5d26ecf7867eed8c4b5fa1a4ba169d18836fb29167f350e19d4eb",
-  "automaticStorage": "calling convention uses an activation stack"
-}

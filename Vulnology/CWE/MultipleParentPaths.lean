@@ -6,4 +6,4 @@ import Vulnology.CWE.ParentPathErasure
 import Vulnology.CWE.MultipleParentInput
 import Vulnology.CWE.CWE27MultipleInternalSlash
 import Vulnology.CWE.CWE31MultipleInternalBackslash
-import Vulnology.CWE.MultipleParentExamples
+import VulnologyExamples.MultipleParentExamples

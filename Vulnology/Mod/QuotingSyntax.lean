@@ -2,4 +2,4 @@ import Vulnology.CWE.ObservedSpecialElements
 import Vulnology.CWE.OccurrenceRule
 import Vulnology.CWE.QuotingSyntax
 import Vulnology.CWE.CWE149QuotingSyntax
-import Vulnology.CWE.QuotingSyntaxExamples
+import VulnologyExamples.QuotingSyntaxExamples

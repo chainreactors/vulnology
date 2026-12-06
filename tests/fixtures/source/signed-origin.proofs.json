@@ -1,1 +1,0 @@
-{"claim":"by\n  obtain ⟨e, inspected, h⟩ := (CWE.SignedAuthenticity.rule.positive_iff _ _ _).mp obligation0\n  exact ⟨e, inspected, CWE.SignedAuthenticity.origin_of_invalid_signed_receipt e h⟩","obligations":{"assessment":"by set_option maxRecDepth 16384 in rfl"}}

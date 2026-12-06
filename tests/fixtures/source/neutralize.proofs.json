@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro input; rfl"
-  },
-  "claim": "by\n  intro input\n  have implementation : SourceNeutralization.escape = CWE.NeutralizationExamples.quoted := funext obligation0\n  rw [implementation]\n  exact CWE.NeutralizationExamples.quoted_excludes_neutralization input"
-}

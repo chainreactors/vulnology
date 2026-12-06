@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "run": "by intro request; rfl",
-    "execute": "by intro input history; rfl"
-  },
-  "claim": "by\n  have program : SourceTypedComparison.program = CWE.TypedComparisonProtocol.Program.checked := obligation0\n  have run : SourceTypedComparison.run = CWE.TypedComparisonProtocol.run .checked := by\n    funext request; rw [obligation1 request, program]\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · intro request execution actual\n    simpa only [program] using (CWE.TypedComparisonProtocol.checked_no_1024 request execution (program ▸ actual))\n  · intro request compatible\n    rw [run]\n    exact CWE.TypedComparisonExamples.checked_has_result request compatible\n  · intro request execution actual\n    rw [run] at actual\n    exact CWE.TypedComparisonExamples.checked_result actual\n  · intro input history\n    rw [obligation2 input history]\n    exact CWE.TypedComparisonProtocol.execute_audit _ _ _"
-}

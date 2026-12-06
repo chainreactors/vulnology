@@ -1,5 +1,6 @@
+import VulnologyExamples.SynchronizationExamples
 import Vulnology.CWE.ThreadSharedData
-import Vulnology.CWE.SynchronizationExamples
+import Vulnology.CWE.SynchronizationInterpretation
 
 namespace CWE.ThreadDataRuntime
 

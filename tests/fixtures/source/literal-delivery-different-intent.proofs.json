@@ -1,1 +1,0 @@
-{"claim":"open CWE CWE.LiteralDelivery CWE.LiteralDelivery.Source PythonDelivery in\nby exact ⟨_, obligation0, by decide, by decide⟩","obligations":{"delivery":"by set_option maxRecDepth 8192 in rfl"}}

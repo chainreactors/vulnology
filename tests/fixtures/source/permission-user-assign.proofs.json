@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request; rfl"
-  },
-  "claim": "by\n  have implementation : SourceRuntimePermissions.assign = CWE.PermissionExamples.userAssigned := funext obligation0\n  rw [implementation]\n  exact CWE.PermissionExamples.userAssigned_excludes_279"
-}

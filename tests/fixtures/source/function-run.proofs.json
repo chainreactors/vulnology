@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by\n  intro request\n  unfold SourceFunction.run CWE.FunctionExamples.execute CWE.FunctionExamples.repaired\n  split <;> rfl"
-  },
-  "claim": "by\n  intro request\n  have implementation : SourceFunction.run = CWE.FunctionExamples.execute CWE.FunctionExamples.repaired := funext obligation0\n  rw [implementation]\n  exact ⟨CWE.FunctionExamples.repaired_excludes_242 request, CWE.FunctionExamples.repaired_calls_safe request, CWE.FunctionBufferExamples.repaired_all_buffers_safe request⟩"
-}

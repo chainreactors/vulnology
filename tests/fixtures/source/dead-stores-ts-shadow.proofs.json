@@ -1,1 +1,0 @@
-{"claim":"by\n  constructor\n  · decide\n  · exact CWE.DeadStore.Source.Inventory.deadStore (certificate := ⟨420, 420, 416, [1, 437, 452, 469, 489]⟩) (by decide)","obligations":{"complete-flow":"by decide","same-scope":"by decide","same-source":"by decide"}}

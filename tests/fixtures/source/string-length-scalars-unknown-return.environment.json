@@ -1,1 +1,0 @@
-{"binding":35,"expression":{"end_byte":81,"start_byte":63},"nativeUnits":[65],"occurrence":41,"returnedLength":null,"scope":{"callable":"Probe","language":"go","revision":"b4cf02cc78ffae3f4650760f2ce017e36178f6cf8bdb49946d92282281408e89"},"text":"A","usage":"measure-label"}

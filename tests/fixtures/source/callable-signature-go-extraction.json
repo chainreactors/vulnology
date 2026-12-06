@@ -1,7 +1,0 @@
-{
-  "format": "witness-signature-source/1",
-  "language": "go",
-  "source_sha256": "acad064f0d58b354b4de6a2ba1eeb34726bacc038bfdcdd6d944e2070a9b8b7f",
-  "function": "Format",
-  "parameter_count": 4
-}

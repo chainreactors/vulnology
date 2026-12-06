@@ -1,4 +1,4 @@
-import Vulnology.CWE.SignalRaceExamples
+import Vulnology.CWE.SignalSequenceRace
 import Vulnology.Theories.FirstErrorHistory
 
 /-! Source bindings reuse the one signal interpreter and its independent

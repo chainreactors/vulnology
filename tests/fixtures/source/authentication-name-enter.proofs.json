@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request name; rfl"
-  },
-  "claim": "by\n  have implementation : SourceAuthenticationName.enter = CWE.AuthenticationNameExamples.repaired := funext (fun request => funext (obligation0 request))\n  rw [implementation]\n  exact CWE.AuthenticationNameExamples.repaired_excludes_name_failure"
-}

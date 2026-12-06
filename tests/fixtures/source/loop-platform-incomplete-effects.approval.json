@@ -1,1 +1,0 @@
-{"reportRevision":"11b218adfe02df5ece900f36a4d6e0c2172e756e223cb7bf251974577d97acf0","scope":{"callable":"Body","language":"go","revision":"66b4f754c43133abf77fbb1a5527882a60a1015d2bf20e9f1bfd5ea3a8de3869"},"summaries":[{"binding":60,"complete":false,"operation":"(*os.File).WriteString","paths":[{"resources":["local-pipe-message-bytes"],"via":[]}]}]}

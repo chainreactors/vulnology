@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in by exact scrubbing_wrapper_preserves_original_external_message.1"
-}

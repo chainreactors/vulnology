@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.CWE163MultipleTrailingSpecialElements
 
 /-! CWE-164, Variant. Actual upstream internal special elements

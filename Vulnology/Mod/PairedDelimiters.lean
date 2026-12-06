@@ -2,4 +2,4 @@ import Vulnology.CWE.ObservedSpecialElements
 import Vulnology.CWE.TokenSpan
 import Vulnology.CWE.PairedDelimiters
 import Vulnology.CWE.CWE157PairedDelimiters
-import Vulnology.CWE.PairedDelimiterExamples
+import VulnologyExamples.PairedDelimiterExamples

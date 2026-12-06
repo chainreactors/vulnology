@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "approval": "by rfl",
-    "evaluation": "by intro program request; rfl",
-    "operation": "by intro program reporting request; rfl",
-    "execution": "by intro program reporting request history; rfl"
-  },
-  "claim": "open CWE CWE.RegularExpressionRuntime in by\n  refine ⟨(event ({ exactConfiguration with source := some (.literal 65), flags := some plain, mode := some .search, use := .allowMatches } : Configuration) [88,65,89] (some (.literal 65)) (.matched true) (CWE.RegularExpressionRuntime.run plain .search false false maxBudget (.literal 65) [88,65,89]).trace),by decide,?_,?_⟩\n  · exact false_acceptance_is_625 rfl (by decide) rfl rfl (by decide)\n  · rw [obligation1]\n    decide"
-}

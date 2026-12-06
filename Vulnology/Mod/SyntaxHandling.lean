@@ -1,3 +1,3 @@
-import Vulnology.CWE.NeutralizationExamples
+import VulnologyExamples.NeutralizationExamples
 import Vulnology.CWE.SyntaxHandling
 import Vulnology.CWE.CWE228SyntacticStructure

@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "observations": "by intro environment; rfl",
-    "run": "by intro available request; cases available <;> rfl",
-    "execute": "by intro available request history; rfl"
-  },
-  "claim": "open CWE CWE.EntityBehaviorProtocol CWE.EntityBehaviorExamples in by\n  refine ⟨?_, ?_, ?_⟩\n  · intro environment request\n    exact sorted_no_reliance _ _ _\n  · decide\n  · intro available request history\n    rfl"
-}

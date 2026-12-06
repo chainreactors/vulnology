@@ -1,1 +1,0 @@
-{"actor":"bulletin","destinationFor":{"actor":"bulletin","endpoint":"north"},"expectedOrigin":"red","reportRevision":"fe3a7460bb01c11d818b549bf9f7c8c576d13bb7bb7e4e0dc306aebf101d5579","scope":{"callable":"exchange","language":"python","revision":"b2dba06b5d72067f7e23806e1e6d7e1d9511ba20409af41d334e333dfa07dce3"},"sender":"red"}

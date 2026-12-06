@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "approval": "by rfl",
-    "evaluation": "by intro program request; rfl",
-    "operation": "by intro program reporting request; rfl",
-    "execution": "by intro program reporting request history; rfl"
-  },
-  "claim": "open CWE CWE.RegularExpressionRuntime in by\n  constructor\n  · rw [obligation1]; decide\n  · intro history\n    rw [obligation3]\n    rfl"
-}

@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "allocate-refinement": "by intros; rfl",
-    "initializeResource-refinement": "by intros; rfl",
-    "release-refinement": "by intros; rfl",
-    "observeOutcome-refinement": "by intros; rfl"
-  },
-  "claim": "by\n  have allocating : SourceMemoryReleaseUnsafe.allocate = CWE.MemoryReleaseProtocol.allocate :=\n    funext fun environment => funext fun state => funext fun allocator => funext fun request => obligation0 environment state allocator request\n  have initializing : SourceMemoryReleaseUnsafe.initializeResource = CWE.MemoryReleaseProtocol.initializeResource :=\n    funext fun environment => funext fun state => funext fun storage => funext fun allocator => funext fun request => obligation1 environment state storage allocator request\n  have releasing : SourceMemoryReleaseUnsafe.release = CWE.MemoryReleaseProtocol.uncheckedRelease :=\n    funext fun environment => funext fun state => funext fun request => obligation2 environment state request\n  rw [allocating, initializing, releasing]\n  exact ⟨rfl, rfl, rfl, rfl, rfl,\n    CWE.MemoryReleaseExamples.stack_free_is_nonheap_call,\n    CWE.MemoryReleaseExamples.interior_free_is_same_heap_buffer_nonstart,\n    CWE.MemoryReleaseExamples.new_free_is_actual_allocator_mismatch,\n    CWE.MemoryReleaseExamples.returned_error_still_has_actual_invalid_invocation,\n    CWE.MemoryReleaseExamples.wrong_count_is_independent_invalid_release,\n    CWE.MemoryReleaseExamples.wrong_count_is_not_nonheap,\n    CWE.MemoryReleaseExamples.wrong_count_is_not_nonstart,\n    CWE.MemoryReleaseExamples.wrong_count_is_not_allocator_mismatch⟩"
-}

@@ -1,1 +1,0 @@
-{"claim":"CWE.GuardedAllocation.C.verified_write _ _ obligation0","obligations":{"interpretation":"by set_option maxRecDepth 16384 in rfl"}}

@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.CWE792UnfilteredInstances
 
 /-! CWE-794, Variant. At least one original instance is filtered while another

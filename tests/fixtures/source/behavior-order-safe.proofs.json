@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro request; rfl",
-    "execution": "by intro request history; rfl"
-  },
-  "claim": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in by\n  refine ⟨approved_order_excludes_696 .actual, ?_, ?_⟩\n  · intro order occurrence before\n    exact approved_valid_input_available order .actual occurrence before\n  · intro request history\n    rfl"
-}

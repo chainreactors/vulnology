@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.SpecialElementValidity
 
 /-! CWE-159, Class. Invalid special-element use in user-controlled input is

@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import VulnologyExamples.NeutralizationExamples
 import Vulnology.CWE.SpecialElementValidity
 import Vulnology.CWE.CWE159InvalidSpecialElementUse
-import Vulnology.CWE.SpecialElementValidityExamples
+import VulnologyExamples.SpecialElementValidityExamples

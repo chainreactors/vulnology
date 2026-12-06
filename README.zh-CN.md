@@ -4,7 +4,7 @@
 
 > **漏洞不是主观判断，而是可被机器核验的定理。**
 
-**Vulnology（漏洞学）** 是一个基于 Lean 4 的漏洞形式化系统：它把安全分析从“凭经验判断”变成“由编译器核验的数学证明”——给定真实代码或运行时证据，由机器验证漏洞是否成立，并拒绝一切缺少依据的误报与过度断言。
+**Vulnology（漏洞学）** 是一个原生 Lean 4 漏洞形式化系统：它把安全分析从“凭经验判断”变成“由编译器核验的数学证明”——给定真实代码或运行时证据，由 Lean 4 内核验证漏洞是否成立，并拒绝一切缺少依据的误报与过度断言。
 
 > **Preview** — 当前为早期预览版，先行完成了软件漏洞部分的形式化，其余漏洞领域的工作仍在持续推进中。
 
@@ -26,7 +26,7 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
 
 一条可达反例足以击穿系统；一条经证明的不变式则能封死所有有限未来。[迁移系统](Vulnology/Theories/TransitionSystem.lean)
 
-基于这一核心，**数千个 Agent 持续接力**、消耗**近 100B token**，将 MITRE CWE 5.0 编译为可机检逻辑——包含 **860** 项形式化弱点、**1,042** 条父子分类定理及其泛化失效反例边界，以及横跨 **20** 种语言与格式的 **12,186** 个源码绑定案例。任何结论唯有通过 Lean 4 内核检验才能入库：零 `sorry`，零自定义公理。[CWE 形式化库](Vulnology/CWE/)
+基于这一核心，**数千个 Agent 持续接力**、消耗**近 100B token**，将 MITRE CWE 5.0 编译为可机检逻辑——包含 **860** 项形式化弱点（完整覆盖 View-1000 与 View-1003 全部 **844/844** 个软件 CWE）、**1,042** 条父子分类定理及其泛化失效反例边界，以及 **10,115** 条原生 Lean 4 正向证明、过度断言拒绝与基础语料测试。任何结论唯有通过 Lean 4 内核检验才能入库：零 `sorry`，零自定义公理。[CWE 形式化库](Vulnology/CWE/)
 
 ## 沼泽之上：局限与认识论边界
 
@@ -39,49 +39,46 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
 
 ## 快速开始
 
-通过 Elan 安装 Lean，并准备 Python 3.10+。在仓库根目录运行 `lean` 会自动切换至锁定的 Lean 4.19.0。[Lean 安装](https://lean-lang.org/install/) · [锁定工具链](lean-toolchain)
+通过 Elan 安装 Lean。在仓库根目录运行 `lake` 会自动切换至锁定的 Lean 4.19.0——无需 Python 或任何外部构建封装。[Lean 安装](https://lean-lang.org/install/) · [锁定工具链](lean-toolchain)
 
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
 cd vulnology
 lake build
-lake exe vulnology selftest
-python tests/check.py --check-inventory
-python tests/check.py -j 8
+lake test
+lake lint
 ```
 
 ## 验证与过度断言拒绝
 
-形式化系统的诚实，取决于它拒绝了什么。Vulnology 以原生 Lake 工程（`lake build`）构建，并提供原生 Lean 4 验证器（`lake exe vulnology verify` / `serve`）：在宿主边界校验源码 SHA-256 摘要与字节区间，直接构造强类型内核表达式并在进程内提交 Lean 4 内核完成证明、父级 CWE 提升与公理审计。测试运行器通过 Lake 编译对应 CWE 模块，并在内核层强制核验每条证明的公理集合（支持 `--lean path/to/lean` 与 `-j N` 并发）。[测试运行器](tests/check.py)
+形式化系统的诚实，取决于它拒绝了什么。Vulnology 完全由 Lean 4 官方构建系统 **Lake**（[`lakefile.toml`](lakefile.toml)）原生组织：
 
-正向证明与过度断言拒绝成对检验：`public-resource` 证明授权正确，而 `public-resource-overclaim` 仅在 Lean 拒绝“缺失授权”的伪造断言时才通过；在 `mapped-mutated-source-overclaim` 中篡改守卫逻辑的一个字节，证明同样即刻失效。[证明用例](vulnlib/cwe/proofs.json) · [拒绝用例](tests/rejections.json)
+- **`lake build` 与 `lake exe vulnology verify` / `serve` / `list`**：构建并运行原生 Lean 4 进程内内核验证器，在宿主边界校验源码 SHA-256 摘要与字节区间，将结构化证据直接编码为强类型内核表达式（覆盖 12 组 CWE 适配器，含 `TransitionSystem.Runs` 竞态/TOCTOU 与 UAF/Double-Free 轨迹见证），提交 Lean 4 C++ 内核完成证明、父级 CWE 自动提升与内核公理审计。
+- **`lake test`**：Lake 原生测试驱动（[`VulnologyTests/Main.lean`](VulnologyTests/Main.lean)）——自动编译校验 [`VulnologyTests/Corpus.lean`](VulnologyTests/Corpus.lean) 与 [`VulnologyTests/Smoke.lean`](VulnologyTests/Smoke.lean)（正向定理及 `expect_proof_error` 过度断言拒绝），并运行 FIPS SHA-256 向量与全部 50 项端到端直接证据内核验证用例。
+- **`lake lint`**：Lake 原生审计驱动（[`VulnologyTests/Lint.lean`](VulnologyTests/Lint.lean)）——扫描全部 Lean 源文件零 `sorry`/`axiom`/`unsafe`，在内核中审计 `Vulnology.Core` 与 `Vulnology.Adapters` 公理足迹，并核验 MITRE CWE View-1000/1003 覆盖率清单完整性。
 
-```sh
-python tests/check.py public-resource public-resource-overclaim
-python tests/check.py mapped-lookup-source mapped-mutated-source-overclaim
-```
-
-其他验证模式：
+全库编译命令：
 
 ```sh
-python tests/check.py --check-inventory        # 校验 CWE 覆盖率及 View-1000/1003 父子证明完整性
-python tests/check.py --base-corpus -j 8       # 运行离线数学、迁移系统、安全与证据基础测试集
-python tests/check.py --all -j 8               # 验证全部已登记的证明与拒绝用例
-python tests/check.py --all-source -j 8        # 验证全部源码映射及源码拒绝用例
-python tests/check.py --check-modules -j 8     # 编译检查已登记的 Lean 模块
+lake build Vulnology                      # 全量编译 2,550+ 个 CWE 5.0 形式化语义模块
+lake build VulnologyExamples              # 编译独立的具象示例库
+lake build VulnologyTests                 # 全量编译全部 10,115 条原生 Lean 证明与拒绝测试
 ```
 
 ## 仓库结构
 
-- [`Vulnology/Core/`](Vulnology/Core/) — 核心验证原语（`DecidableWeakness`、内核公理审计、原生 SHA-256）。
-- [`Vulnology/Adapters/`](Vulnology/Adapters/) 与 [`Vulnology/Runner/`](Vulnology/Runner/) — 强类型证据 CWE 适配器及原生 Lean 4 进程内内核验证器（`lake exe vulnology`）。
+- [`lakefile.toml`](lakefile.toml) — 原生 Lake 工程配置（`Vulnology`、`VulnologyExamples`、`VulnologyTests`、`vulnology`、`testDriver`、`lintDriver`）。
+- [`Vulnology/Core/`](Vulnology/Core/) — 核心验证原语（`DecidableWeakness`、`of_witness_true`、内核公理审计、原生 SHA-256）。
+- [`Vulnology/Adapters/`](Vulnology/Adapters/) 与 [`Vulnology/Runner/`](Vulnology/Runner/) — 强类型证据 CWE 适配器（12 组、32 个直验 / 39 个含父级提升 CWE）及原生 Lean 4 进程内内核验证器（`lake exe vulnology`）。
 - [`Vulnology/Theories/`](Vulnology/Theories/) — 可复用 Lean 理论（迁移系统、观测语义、材料解码、溯源标注、规范约束）。
-- [`Vulnology/CWE/`](Vulnology/CWE/) — 原生 Lake CWE 5.0 形式化语义模块；索引与目录元数据位于 [`vulnlib/cwe/`](vulnlib/cwe/)（[索引](vulnlib/cwe/index.json) · [目录快照](vulnlib/cwe/catalog.json) · [源码映射](vulnlib/cwe/source-mappings.json)）。
-- [`tests/`](tests/) — 测试框架、[拒绝用例](tests/rejections.json)、[源码拒绝用例](tests/source-rejections.json) 与 [测试夹具](tests/fixtures/)。
+- [`Vulnology/CWE/`](Vulnology/CWE/) 与 [`Vulnology/Mod/`](Vulnology/Mod/) — 纯原生 Lake CWE 5.0 形式化语义模块。
+- [`VulnologyExamples/`](VulnologyExamples/) — 独立 Lake 库，存放具象测试样例，与核心定义解耦。
+- [`VulnologyTests/`](VulnologyTests/) — 纯原生 Lake 测试与审计库（`Main.lean`、`Lint.lean`、`Assert.lean`、`Corpus/`、`Proofs/`、`Rejections/`、`Smoke.lean`）。
+- [`vulnlib/cwe/`](vulnlib/cwe/) — 静态 MITRE CWE 5.0 [目录快照](vulnlib/cwe/catalog.json)与 View-1000/1003 覆盖率审计清单（[Inventory](vulnlib/cwe/inventory.json)）。
 
 ## 参与贡献
 
-领域无关的模型放在 `Vulnology/Theories/`，特定 CWE 定义与分类定理放在 `Vulnology/CWE/`，直接证据适配器放在 `Vulnology/Adapters/`。新增模块须在索引中登记，凡依赖关键前提的推导定理均须配套边界反例。
+领域无关的模型放在 `Vulnology/Theories/`，特定 CWE 定义与分类定理放在 `Vulnology/CWE/`，直接证据适配器放在 `Vulnology/Adapters/`，具象样例放在 `VulnologyExamples/`，正/反例测试放在 `VulnologyTests/`。凡依赖关键前提的推导定理均须配套边界反例，提交前运行 `lake test && lake lint` 校验。
 
 ## 许可证与来源
 

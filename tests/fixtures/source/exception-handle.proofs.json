@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro error; cases error <;> rfl"
-  },
-  "claim": "by\n  have implementation : SourceException.handle = CWE.ExceptionExamples.repaired := funext obligation0\n  rw [implementation]\n  intro call\n  exact \u27e8CWE.ExceptionExamples.repaired_catches call, CWE.ExceptionExamples.repaired_responses call, CWE.ExceptionExamples.repaired_prepared call, CWE.ExceptionExamples.repaired_acts call\u27e9"
-}

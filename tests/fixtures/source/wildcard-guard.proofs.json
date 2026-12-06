@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro enabled name; rfl"
-  },
-  "claim": "by\n  intro enabled name targets delivered\n  rw [obligation0 enabled name] at delivered\n  exact CWE.WildcardExamples.select_returns_all_intended delivered"
-}

@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment check data machine request; rfl",
-    "execution": "by intro environment check data machine request history; rfl"
-  },
-  "claim": "by simp only [obligation1]; exact CWE.BusTransactionsExamples.stalled_request_is_1476_but_not_1264"
-}

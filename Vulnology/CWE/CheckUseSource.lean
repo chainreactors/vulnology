@@ -1,1 +1,1 @@
-import Vulnology.CWE.RaceCheckUseExamples
+import VulnologyExamples.RaceCheckUseExamples

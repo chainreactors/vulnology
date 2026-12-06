@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.CWE791IncompleteSpecialElementFiltering
 
 /-! CWE-792, Variant. One or more original required-to-remove instances

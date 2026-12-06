@@ -1,8 +1,0 @@
-{
-  "format": "witness-variadic-signature-source/1",
-  "language": "go",
-  "source_sha256": "fd0d0dd5ab5abcbde2d2fede7abd9acdfd9557fa23e24fadeb147d4c6fb5afc3",
-  "function": "Fixed",
-  "fixed_parameter_count": 2,
-  "rest_byte": null
-}

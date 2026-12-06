@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "run": "by intro environment state request; rfl",
-    "execute": "by intro environment state request; rfl"
-  },
-  "claim": "by\n  rw [obligation0]\n  exact ⟨CWE.OperatorApplicationExamples.accidental_assignment _ _ _ rfl, CWE.OperatorApplicationExamples.assignment_instead_of_comparison _ _ _ rfl⟩"
-}

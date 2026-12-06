@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.InformationTransferRuntime CWE.InformationTransferExamples in actual_read_of_same_retained_information_is_200"
-}

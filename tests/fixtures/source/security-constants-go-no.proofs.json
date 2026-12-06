@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "security-literal-assessment": "by\n  set_option maxRecDepth 4096 in\n    rfl"
-  },
-  "claim": "by\n  set_option maxRecDepth 4096 in\n    rfl"
-}

@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "approval": "by rfl",
-    "evaluation": "by intro program request; rfl",
-    "operation": "by intro program reporting request; rfl",
-    "execution": "by intro program reporting request history; rfl"
-  },
-  "claim": "open CWE CWE.RegularExpressionRuntime in by\n  refine ⟨(event ({ exactConfiguration with source := some .missingOperand, use := .allowMatches } : Configuration) [65] none (.invalid .missingOperand) []),by decide,?_,?_,?_,?_⟩\n  · intro miss; exact nomatch (restrictive_iff.mp miss).1\n  · exact invalid_pattern_is_185 rfl\n  · exact by\n      rintro ⟨matched,performed,_,_,_,_⟩\n      have impossible : some matched = none := performed.2.2.2\n      cases impossible\n  · rw [obligation1]; decide"
-}

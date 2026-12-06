@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request; rfl"
-  },
-  "claim": "by\n  have implementation : SourceContinuingRevocation.perform = CWE.ContinuingRevocationProtocol.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact ⟨CWE.ContinuingRevocationExamples.repaired_excludes_missing request, CWE.ContinuingRevocationExamples.repaired_excludes_execution request⟩"
-}

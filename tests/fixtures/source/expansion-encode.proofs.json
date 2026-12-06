@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro input; rfl"
-  },
-  "claim": "by\n  intro env input m binding role\n  apply CWE.neutralizedFlow_excludes_observedSpecialElementsFailure (m := (m.forRole role).observed)\n  change \u00ac CWE.ImproperSpecialElementNeutralization m.observed.elements input\n  rw [binding]\n  have implementation : SourceBoundaryNeutralization.escape = CWE.SyntaxToken.quoted := funext obligation0\n  rw [implementation]\n  exact CWE.ExpansionExamples.quoted_excludes_special_elements env input"
-}

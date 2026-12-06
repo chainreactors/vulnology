@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.PositionedSpecialElements
 
 /-! CWE-160, Variant. Actual upstream leading special elements

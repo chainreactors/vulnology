@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.CWE794PartialMultipleInstanceFiltering
 
 /-! CWE-793, Variant. Exactly one instance of a special element is filtered,

@@ -1,1 +1,0 @@
-{"bindings":{"limit":4,"suite":"aes-gcm-counter"},"entry":"NewSwatchSealer","format":"witness-go-encryption-iv/1","go":"go1.27.4","go_sha256":"19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc","observed":{"calls":6,"refused":2,"seals":4,"slots":[0,1],"wireBytes":44},"sourceRevision":"477109a6b7e97db537dbca287a0efc8c88a823b6afc43ee99bec7cd59528efb5"}

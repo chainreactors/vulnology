@@ -1,1 +1,0 @@
-{"claim":"by exact ⟨rfl, by decide⟩","obligations":{"equal":"by intro a b; change (a.catalogue == b.catalogue) = true ↔ _; exact beq_iff_eq","hash":"by intro a; rfl"}}

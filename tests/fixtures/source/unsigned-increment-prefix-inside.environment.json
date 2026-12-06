@@ -1,1 +1,0 @@
-{"amount":null,"before":0,"evaluated":true,"expression":{"end_byte":67,"start_byte":60},"format":"witness-unsigned-increment-environment/1","occurrence":41,"scope":{"callable":"Probe","language":"cpp","revision":"62ad89714ce27a982b07cbb21739acc05037b92240007b093fad7b431a40b700"},"usage":"probe-increment"}

@@ -1,1 +1,1 @@
-import Vulnology.CWE.InputMisinterpretationExamples
+import VulnologyExamples.InputMisinterpretationExamples

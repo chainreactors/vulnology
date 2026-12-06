@@ -1,5 +1,5 @@
+import VulnologyExamples.StorageMediumBoundaryExamples
 import Vulnology.Mod.StorageMediumProperties
-import Vulnology.CWE.StorageMediumBoundaryExamples
 
 /-! Explicit closed-target programs and approved host inputs reused by semantic,
 source-mapping and staged kernel checks. No unknown input gets a default. -/

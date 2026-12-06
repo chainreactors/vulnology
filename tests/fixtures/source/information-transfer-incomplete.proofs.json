@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.InformationTransferRuntime CWE.InformationTransferExamples in cleaning_body_only_leaves_actual_sensitive_metadata.2.2.2"
-}

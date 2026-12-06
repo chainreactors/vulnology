@@ -1,1 +1,1 @@
-import Vulnology.CWE.ArchitectureLayerExamples
+import VulnologyExamples.ArchitectureLayerExamples

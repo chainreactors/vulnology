@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "step": "by intro context index input state; rfl",
-    "evaluate": "by intro available request state; rfl",
-    "execute": "by intro available request state history; rfl",
-    "capture": "by intro store history invocations; rfl"
-  },
-  "claim": "CWE.BackupFileSourceExamples.unknown_or_ambiguous_raw_access_has_retained_inspection_diagnostics"
-}

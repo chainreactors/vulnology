@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in by exact actual_missing_file_check_creates_210"
-}

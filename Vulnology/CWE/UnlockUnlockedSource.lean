@@ -1,1 +1,1 @@
-import Vulnology.CWE.UnlockUnlockedExamples
+import VulnologyExamples.UnlockUnlockedExamples

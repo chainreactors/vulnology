@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "step": "by intro context index input state; rfl",
-    "evaluate": "by intro available request state; rfl",
-    "execute": "by intro available request state history; rfl",
-    "capture": "by intro store history invocations; rfl"
-  },
-  "claim": "CWE.BackupFileSourceExamples.a_later_store_version_cannot_supply_the_selected_boundary"
-}

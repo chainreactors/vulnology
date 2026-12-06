@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "run": "by intro environment request; rfl",
-    "execute": "by intro environment input history; rfl"
-  },
-  "claim": "by rw [obligation0]; exact CWE.PointerExpressionExamples.actual_foreign_subtraction"
-}

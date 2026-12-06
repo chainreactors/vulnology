@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "creation": "by intro state request; rfl",
-    "runtime": "by intro state request; rfl",
-    "observation": "by intro expected observed history; rfl"
-  },
-  "claim": "by\n  have create : SourceSession.create = CWE.SessionProtocol.uncheckedEstablish := funext (fun state => funext (obligation0 state))\n  have handle : SourceSession.handle = CWE.SessionProtocol.handle := funext (fun state => funext (obligation1 state))\n  rw [create, handle]\n  exact ⟨CWE.SessionExamples.known_missing_inactivity, CWE.SessionExamples.bad_creation_is_management_defect⟩"
-}

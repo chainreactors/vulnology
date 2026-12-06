@@ -7,4 +7,4 @@ import Vulnology.CWE.CWE64WindowsShortcut
 import Vulnology.CWE.CWE65WindowsHardLink
 import Vulnology.CWE.CWE1386JunctionMountPoint
 import Vulnology.CWE.LinkSnapshot
-import Vulnology.CWE.LinkAccessExamples
+import VulnologyExamples.LinkAccessExamples

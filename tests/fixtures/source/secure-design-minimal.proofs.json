@@ -1,1 +1,0 @@
-{"claim":"by\n  have compiled : SourcePrivilegeExecution.execute = CWE.PrivilegeExecutionExamples.repaired := funext obligation0\n  rw [compiled]\n  exact CWE.SecureDesign.LeastPrivilege.repaired_observes_least_privilege","obligations":{"refinement":"by intro request; rfl"}}

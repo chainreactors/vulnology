@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "step": "by intro request actor state; rfl",
-    "execution": "by intro available schedule history; rfl",
-    "input": "by intro occurrence observed history; rfl",
-    "observation": "by intro request schedule runtimeHistory observed history; rfl"
-  },
-  "claim": "by\n  have stepImplementation : SourceLockProgress.step = CWE.LockProgressRuntime.step .ordered :=\n    funext (fun request => funext (fun actor => funext (fun state => obligation0 request actor state)))\n  have executionImplementation : SourceLockProgress.perform = CWE.LockProgressRuntime.perform .ordered :=\n    funext (fun available => funext (fun schedule => funext (fun history => obligation1 available schedule history)))\n  rw [stepImplementation, executionImplementation]\n  refine \u27e8?_, CWE.LockProgressRuntime.perform_preserves_history .ordered, ?_\u27e9\n  \u00b7 intro cells occurrence\n    rfl\n  \u00b7 intro cells occurrence history\n    exact \u27e8CWE.LockProgressRuntime.execute .ordered (CWE.LockProgressRuntime.orderedRequest cells occurrence)\n      [.first, .first, .first] (CWE.LockProgressRuntime.initial (CWE.LockProgressRuntime.orderedRequest cells occurrence)),\n      rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl\u27e9"
-}

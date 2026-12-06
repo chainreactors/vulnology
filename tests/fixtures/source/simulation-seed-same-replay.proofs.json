@@ -1,1 +1,0 @@
-{"claim":"by\n  intro seed\n  have assessed : (open CWE SimulationSeed in let m := PrngSeeding.fromSelector (start id (.replay seed)); SameSeedInPrng m ()) := by\n    intro m\n    exact (CWE.PrngSeeding.fixed_selector _).mpr ⟨seed, fun _ => rfl⟩\n  exact assessed","obligations":{"argument":"fun _ => SimulationSeed.start_argument","draw":"SimulationSeed.firstDraw_uses_seed"}}

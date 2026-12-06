@@ -1,1 +1,1 @@
-import Vulnology.CWE.RaceContextSwitchExamples
+import VulnologyExamples.RaceContextSwitchExamples

@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "run": "by intro request; rfl",
-    "execute": "by intro input history; rfl"
-  },
-  "claim": "by\n  refine ⟨?_, ?_⟩\n  · simpa only [obligation0] using CWE.TypedComparisonExamples.actual_text_integer\n  · rw [obligation1, obligation0]; rfl"
-}

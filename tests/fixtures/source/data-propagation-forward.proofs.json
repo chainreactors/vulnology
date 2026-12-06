@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment source machine request; rfl",
-    "execution": "by intro environment source machine request history; rfl"
-  },
-  "claim": "by refine ⟨?_, CWE.DataPropagationExamples.partial_function_call_is_1475⟩; rw [obligation1]; exact CWE.DataPropagationExamples.partial_function_call_full_result"
-}

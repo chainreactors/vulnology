@@ -1,4 +1,9 @@
-import Vulnology.CWE.ValidationExamples
+import Vulnology.CWE.CWE1284QuantityValidation
+import Vulnology.CWE.CWE1285IndexValidation
+import Vulnology.CWE.CWE1286SyntaxValidation
+import Vulnology.CWE.CWE1287TypeValidation
+import Vulnology.CWE.CWE1288ConsistencyValidation
+import Vulnology.CWE.CWE1289EquivalenceValidation
 import Vulnology.CWE.CWE183PermissiveAllowlist
 
 /-! CWE-184, Base. The relied-upon list omits an input/property that requires

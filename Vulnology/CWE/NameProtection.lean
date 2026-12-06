@@ -5,4 +5,4 @@ import Vulnology.CWE.ParentCancellationInput
 import Vulnology.CWE.CWE57ParentCancellationEquivalence
 import Vulnology.CWE.ShortNameInput
 import Vulnology.CWE.CWE58WindowsShortName
-import Vulnology.CWE.NameProtectionExamples
+import VulnologyExamples.NameProtectionExamples

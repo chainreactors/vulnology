@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 
 /-! Bind a grammar assessment to the same received input, produced wire and
 actual interpretation. Observations can describe absent syntax as well as

@@ -1,5 +1,8 @@
+import VulnologyExamples.AuthenticationPathExamples
 import Vulnology.CWE.RestrictedPaths
-import Vulnology.CWE.AuthenticationPathExamples
+import Vulnology.CWE.AuthenticationPathModel
+import Vulnology.CWE.AuthenticationModel
+import Vulnology.CWE.AuthenticationProtocol
 
 namespace CWE.RestrictedPaths.Entry
 

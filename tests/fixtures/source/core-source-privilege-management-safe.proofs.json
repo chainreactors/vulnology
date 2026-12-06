@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request stage; rfl"
-  },
-  "claim": "by\n  intro request stage\n  apply CWE.correctPrivilegeResult_excludes_improperPrivilegeManagement\n  change (fun (_ : Unit) right => right ∈ SourcePrivilegeContext.switch request stage) =\n    (fun (_ : Unit) right => right ∈ request.destinationRights)\n  rw [obligation0 request stage]\n  rfl"
-}

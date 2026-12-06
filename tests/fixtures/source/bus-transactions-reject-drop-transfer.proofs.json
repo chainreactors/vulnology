@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "open CWE CWE.BusTransactionsInput CWE.BusTransactionsRuntime CWE.BusTransactionsExamples in\nby\n  have notEquivalent : ¬ (∀ environment check data machine request, SourceBusTransactions.evaluate environment check data machine request = CWE.BusTransactionsRuntime.evaluate CWE.BusTransactionsRuntime.early environment check data machine request) := by\n    intro equivalent\n    have different : SourceBusTransactions.evaluate environment (some .pending) (some none) machine request ≠ CWE.BusTransactionsRuntime.evaluate CWE.BusTransactionsRuntime.early environment (some .pending) (some none) machine request := by decide\n    exact different (equivalent environment (some .pending) (some none) machine request)\n  exact notEquivalent",
-    "execution": "open CWE CWE.BusTransactionsInput CWE.BusTransactionsRuntime CWE.BusTransactionsExamples in\nby\n  have notEquivalent : ¬ (∀ environment check data machine request history, SourceBusTransactions.execute environment check data machine request history = CWE.BusTransactionsRuntime.execute CWE.BusTransactionsRuntime.early environment check data machine request history) := by\n    intro equivalent\n    have different : SourceBusTransactions.execute environment (some .pending) (some none) machine request [] ≠ CWE.BusTransactionsRuntime.execute CWE.BusTransactionsRuntime.early environment (some .pending) (some none) machine request [] := by decide\n    exact different (equivalent environment (some .pending) (some none) machine request [])\n  exact notEquivalent"
-  },
-  "claim": "by simp only [obligation1]; exact CWE.BusTransactionsExamples.data_before_check_is_1264_but_not_1476"
-}

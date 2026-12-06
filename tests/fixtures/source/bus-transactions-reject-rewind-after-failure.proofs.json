@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "open CWE CWE.BusTransactionsInput CWE.BusTransactionsRuntime CWE.BusTransactionsExamples in\nby\n  have notEquivalent : ¬ (∀ environment check data machine request, SourceBusTransactions.evaluate environment check data machine request = CWE.BusTransactionsRuntime.evaluate CWE.BusTransactionsRuntime.failAfter environment check data machine request) := by\n    intro equivalent\n    have different : SourceBusTransactions.evaluate environment (some .pending) (some none) machine request ≠ CWE.BusTransactionsRuntime.evaluate CWE.BusTransactionsRuntime.failAfter environment (some .pending) (some none) machine request := by decide\n    exact different (equivalent environment (some .pending) (some none) machine request)\n  exact notEquivalent",
-    "execution": "open CWE CWE.BusTransactionsInput CWE.BusTransactionsRuntime CWE.BusTransactionsExamples in\nby\n  have notEquivalent : ¬ (∀ environment check data machine request history, SourceBusTransactions.execute environment check data machine request history = CWE.BusTransactionsRuntime.execute CWE.BusTransactionsRuntime.failAfter environment check data machine request history) := by\n    intro equivalent\n    have different : SourceBusTransactions.execute environment (some .pending) (some none) machine request [] ≠ CWE.BusTransactionsRuntime.execute CWE.BusTransactionsRuntime.failAfter environment (some .pending) (some none) machine request [] := by decide\n    exact different (equivalent environment (some .pending) (some none) machine request [])\n  exact notEquivalent"
-  },
-  "claim": "by intro history; rw [obligation2]; exact CWE.BusTransactionsExamples.failure_after_transfer_keeps_effects_and_audit history"
-}

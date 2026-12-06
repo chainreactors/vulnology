@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro context values; rfl"
-  },
-  "claim": "by\n  have implementation : SourceAuthenticationData.authenticate = CWE.AuthenticationDataProtocol.repaired := funext (fun context => funext (obligation0 context))\n  rw [implementation]\n  intro context\n  exact ⟨CWE.AuthenticationDataExamples.repaired_excludes_ip context, CWE.AuthenticationDataExamples.repaired_excludes_referer context, CWE.AuthenticationDataExamples.repaired_excludes_immutable context⟩"
-}

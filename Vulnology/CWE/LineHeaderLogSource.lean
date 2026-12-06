@@ -1,1 +1,1 @@
-import Vulnology.CWE.LineHeaderLogExamples
+import VulnologyExamples.LineHeaderLogExamples

@@ -16,7 +16,7 @@ namespace CWE.SoftwareAccessParents
 
 open CWE
 
-private abbrev unitAccessViolation : AccessControl Unit where
+abbrev unitAccessViolation : AccessControl Unit where
   inScope _ := True
   intended _ := False
   specified _ := True
@@ -27,7 +27,7 @@ private theorem unitAccessViolation_holds : ImproperAccessControl unitAccessViol
 
 /-! ### CWE-639 -> CWE-284 boundary -/
 
-private abbrev unmodifiableKeyAccess : KeyAccess Unit Unit Unit where
+abbrev unmodifiableKeyAccess : KeyAccess Unit Unit Unit where
   inScope := True
   actor := ()
   original := ()
@@ -53,13 +53,17 @@ theorem privilegeDropCheck_implies_handoffFailure
     {h : PrivilegedResourceHandoff Event Actor Resource Privilege}
     {attempt : Attempt} {event : Event}
     (child : ImproperPrivilegeDropCheck m attempt)
-    (bridge : m.inScope attempt → m.attempted attempt →
-      ¬ Decision.Correct (m.Succeeded attempt) (m.check attempt) →
-      PrivilegeDropBeforeHandoffFailure h event) :
+    (inScope : h.boundary.inScope event)
+    (reached : h.boundary.reached event)
+    (transferred : h.transferred event)
+    (unhandledResidual : ¬ Decision.Correct (m.Succeeded attempt) (m.check attempt) →
+      ∃ privilege, h.boundary.Residual event privilege ∧
+        ¬ h.recipientAuthority event (h.recipient event) privilege ∧
+        h.carried event (h.target event) privilege) :
     PrivilegeDropBeforeHandoffFailure h event :=
-  bridge child.1 child.2.1 child.2.2
+  ⟨inScope, reached, transferred, unhandledResidual child.2.2⟩
 
-private abbrev unitHandoffFailure : PrivilegedResourceHandoff Unit Unit Unit Unit where
+abbrev unitHandoffFailure : PrivilegedResourceHandoff Unit Unit Unit Unit where
   boundary := {
     inScope _ := True
     reached _ := True
@@ -73,7 +77,7 @@ private abbrev unitHandoffFailure : PrivilegedResourceHandoff Unit Unit Unit Uni
   recipientAuthority _ _ _ := False
   carried _ _ _ := True
 
-private abbrev checkedDrop : PrivilegeDropCheck Unit Unit where
+abbrev checkedDrop : PrivilegeDropCheck Unit Unit where
   inScope _ := True
   attempted _ := False
   expected _ _ := True
@@ -102,14 +106,14 @@ theorem insufficientPrivilegeHandling_implies_privilegeManagement
   rcases child with ⟨hScope, hReach, hAtt, hInsuff, response, hResp, hNotInt⟩
   exact bridge hScope hReach hAtt hInsuff response hResp hNotInt
 
-private abbrev unitPrivMgmt : PrivilegeManagement Unit Unit Unit where
+abbrev unitPrivMgmt : PrivilegeManagement Unit Unit Unit where
   operation := .assign
   inScope _ := True
   expected _ _ := False
   actual _ _ := True
   sphere p actor _ := p actor ()
 
-private abbrev sufficientHandling : PrivilegeOperationHandling Unit Unit Unit where
+abbrev sufficientHandling : PrivilegeOperationHandling Unit Unit Unit where
   inScope _ := True
   reached _ := True
   attempted _ := True
@@ -141,7 +145,7 @@ theorem ownershipManagement_implies_accessControl
   unauthorizedAccess_implies_improperAccessControl
     ⟨inScope, unintended, grantsAccess child.2.2⟩
 
-private abbrev properOwnership : OwnershipManagement Unit Unit Unit where
+abbrev properOwnership : OwnershipManagement Unit Unit Unit where
   inScope _ := True
   reached _ := True
   target _ := ()
@@ -177,7 +181,7 @@ theorem userManagement_implies_accessControl
   unauthorizedAccess_implies_improperAccessControl
     ⟨inScope, unintended, grantsAccess child⟩
 
-private abbrev conformingUserMgmt : SpecifiedBehavior.Model (Unit × Unit) Unit Unit Unit where
+abbrev conformingUserMgmt : SpecifiedBehavior.Model (Unit × Unit) Unit Unit Unit where
   inScope _ := True
   specified _ _ _ := True
   performs _ _ _ _ := False
@@ -204,7 +208,7 @@ theorem authentication_implies_accessControl
   unauthorizedAccess_implies_improperAccessControl
     ⟨inScope, unintended, grantsAccess child.2⟩
 
-private abbrev soundAuth : Authentication Unit Unit Unit where
+abbrev soundAuth : Authentication Unit Unit Unit where
   inScope _ := True
   reached _ := True
   required _ := False
@@ -239,11 +243,11 @@ theorem credentialProtection_implies_wrongSphere
   rcases child with ⟨hCred, carrier, location, actor, hPres, hUnauth, hObs, hRec⟩
   exact bridge hCred carrier location actor hPres hUnauth hObs hRec
 
-private abbrev unitWrongSphere : ControlSphereExposure Unit Unit Unit Unit Unit where
+abbrev unitWrongSphere : ControlSphereExposure Unit Unit Unit Unit Unit where
   provided _ _ _ _ _ := True
   intended _ _ _ _ _ := some false
 
-private abbrev noCredentialProtectionFailure : CredentialProtection Unit Unit Unit Unit Unit Unit where
+abbrev noCredentialProtectionFailure : CredentialProtection Unit Unit Unit Unit Unit Unit where
   disclosure := {
     handling := {
       inScope _ := True
@@ -285,12 +289,12 @@ theorem externalIdentity_implies_authorization
   rcases child with ⟨hScope, account, user, identifier, hSupp, hAssoc, hUnver⟩
   exact bridge hScope account user identifier hSupp hAssoc hUnver
 
-private abbrev unitBadAuthz : Authorization Unit where
+abbrev unitBadAuthz : Authorization Unit where
   access := unitAccessViolation
   required _ := True
   check _ := none
 
-private abbrev verifiedExtId : ExternalIdentityVerification Unit Unit Unit Unit where
+abbrev verifiedExtId : ExternalIdentityVerification Unit Unit Unit Unit where
   inScope _ := True
   supportsAccount _ _ := True
   associated _ _ _ _ := True

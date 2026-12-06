@@ -1,1 +1,1 @@
-import Vulnology.CWE.EndpointModelExamples
+import VulnologyExamples.EndpointModelExamples

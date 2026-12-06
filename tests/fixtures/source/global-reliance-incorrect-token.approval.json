@@ -1,1 +1,0 @@
-{"bindings":[{"contexts":["per-ledger state passed to posting and preview"],"name":"balance"},{"contexts":[],"name":"version"}],"maximum":2,"metric":"occurrences","reportRevision":"2d66eb3b8413326266f1bc3aeda99e439b4e11b4f72f6d2360675bee5364ddd3","sourceRevision":"514adca80754b656953dcb599c4d01ef77847bef240534fa72fb476a61c9e6c5"}

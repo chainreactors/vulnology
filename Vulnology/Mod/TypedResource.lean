@@ -1,3 +1,3 @@
 import Vulnology.Mod.TypedResourceConversion
-import Vulnology.CWE.TypedResourceExamples
-import Vulnology.CWE.TypedResourceBoundaryExamples
+import VulnologyExamples.TypedResourceExamples
+import VulnologyExamples.TypedResourceBoundaryExamples

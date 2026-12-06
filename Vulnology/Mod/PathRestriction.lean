@@ -3,4 +3,4 @@ import Vulnology.CWE.PathRestriction
 import Vulnology.CWE.CWE22PathRestriction
 import Vulnology.CWE.CWE23RelativePathTraversal
 import Vulnology.CWE.CWE36AbsolutePathTraversal
-import Vulnology.CWE.PathRestrictionExamples
+import VulnologyExamples.PathRestrictionExamples

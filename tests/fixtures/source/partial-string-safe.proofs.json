@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro request; rfl",
-    "execution": "by intro request history; rfl"
-  },
-  "claim": "open CWE CWE.PartialStringRuntime CWE.PartialStringExamples in by\n  refine ⟨?_, ?_, ?_⟩\n  · intro request event actual\n    have canonical : evaluate full request = .compared event := by\n      simpa [SourcePartialString.evaluate,SourcePartialString.program,full,program] using actual\n    exact ⟨canonical, full_comparison_excludes_187 request .actual event canonical⟩\n  · intro left right scope occurrence leftValid rightValid scopeValid leftFits rightFits\n    let l := entity scope left\n    let r := entity scope right\n    let checks := scan l r .full\n    let e : Event := ⟨scope,l,r,.full,checks,checks.all Inspection.equal,checks⟩\n    refine ⟨e, ?_, ?_⟩\n    · simpa [SourcePartialString.evaluate,SourcePartialString.program,e,l,r,checks,report] using\n        valid_comparison_available left right scope .full .actual occurrence\n          leftValid rightValid scopeValid rfl leftFits rightFits\n    · exact full_scan_result l r\n  · intro request history\n    rfl"
-}

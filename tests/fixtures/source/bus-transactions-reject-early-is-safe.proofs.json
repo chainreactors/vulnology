@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment check data machine request; rfl",
-    "execution": "by intro environment check data machine request history; rfl"
-  },
-  "claim": "(CWE.BusTransactionsExamples.data_before_check_is_1264_but_not_1476).2.1"
-}

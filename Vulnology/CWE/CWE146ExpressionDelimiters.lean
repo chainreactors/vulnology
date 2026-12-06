@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.SyntaxToken
 import Vulnology.CWE.CWE145SectionDelimiters
 

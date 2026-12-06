@@ -1,4 +1,4 @@
-import Vulnology.CWE.StatusReportingExamples
+import VulnologyExamples.StatusReportingExamples
 import Vulnology.Mod.ExceptionalHandling
 
 namespace CWE.StatusExamples

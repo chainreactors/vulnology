@@ -1,2 +1,2 @@
 import Vulnology.CWE.IntermediaryHandoff
-import Vulnology.CWE.DataPropagationExamples
+import VulnologyExamples.DataPropagationExamples

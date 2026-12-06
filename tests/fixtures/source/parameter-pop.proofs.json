@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro input; rfl"
-  },
-  "claim": "by\n  intro input\n  have implementation : SourceParameterPop.cleanup = CWE.MissingParameterPopExamples.repaired := funext obligation0\n  rw [implementation]\n  exact CWE.MissingParameterPopExamples.repaired_all_safe input"
-}

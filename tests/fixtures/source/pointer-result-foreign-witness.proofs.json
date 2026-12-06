@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "run": "by intro environment request; rfl",
-    "execute": "by intro environment request history; rfl"
-  },
-  "claim": "by\n  rw [obligation0]\n  exact CWE.PointerResultExamples.wrong_allocation"
-}

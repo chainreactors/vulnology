@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro transform valid inst input; rfl"
-  },
-  "claim": "by\n  intro transform valid inst input output delivered\n  rw [obligation0 transform valid input] at delivered\n  exact DataTransform.transformThenValidate_returns_valid delivered"
-}

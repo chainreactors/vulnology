@@ -33,13 +33,13 @@ theorem pointerReturnOutsideRange_implies_bufferBounds
   rcases bridge pointer hScope hRet hOut with ⟨bScope, offset, hTouch, hInv⟩
   exact ⟨bScope, m.expectedBuffer call, offset, hTouch, hInv⟩
 
-private abbrev unitOobBuffer : BufferAccess Unit Unit where
+abbrev unitOobBuffer : BufferAccess Unit Unit where
   inScope _ := True
   extent _ := 4
   reads _ _ offset := offset = 4
   writes _ _ _ := False
 
-private abbrev validReturnModel : PointerReturn Unit Unit Unit where
+abbrev validReturnModel : PointerReturn Unit Unit Unit where
   inScope _ := True
   expectedBuffer _ := ()
   returnsPointer _ _ := False
@@ -68,7 +68,7 @@ theorem nullPointerDereference_implies_exceptionalCheck
   rcases child with ⟨hScope, pointer, hDeref, hExp, hNull⟩
   exact bridge pointer hScope hDeref hExp hNull
 
-private abbrev unitExceptionalCheck : ExceptionalConditionCheck Unit Unit where
+abbrev unitExceptionalCheck : ExceptionalConditionCheck Unit Unit where
   inScope _ := True
   reached _ := True
   unusual _ _ := True
@@ -76,7 +76,7 @@ private abbrev unitExceptionalCheck : ExceptionalConditionCheck Unit Unit where
   required _ _ := True
   check _ _ := none
 
-private abbrev nonNullDeref : PointerDereference Unit Unit where
+abbrev nonNullDeref : PointerDereference Unit Unit where
   inScope _ := True
   dereferences _ _ := True
   expectedValid _ _ := True
@@ -107,13 +107,13 @@ theorem fixedPointerAssignment_implies_unguaranteedBehavior
   rcases child with ⟨hScope, pointer, address, hAssign, hNonNull⟩
   exact bridge pointer address hScope hAssign hNonNull
 
-private abbrev unitUnguaranteed : EntityReliance Unit Unit Unit Unit Unit Unit where
+abbrev unitUnguaranteed : EntityReliance Unit Unit Unit Unit Unit Unit where
   inScope _ := True
   uses _ _ _ _ _ := True
   relies _ _ _ _ _ _ := True
   guaranteed _ _ _ _ := False
 
-private abbrev nullOnlyLiteral : PointerLiteralAssignment Unit Unit Unit where
+abbrev nullOnlyLiteral : PointerLiteralAssignment Unit Unit Unit where
   inScope _ := True
   assignsLiteral _ _ _ := True
   isNull _ := True
@@ -147,7 +147,7 @@ theorem nonstructurePointerAccess_implies_incorrectTypeConversion
   exact bridge resource originalType structureType castMoment current pointer field
     hScope hNonStruct hStruct hCast hAcc hField
 
-private abbrev unitBadConversion : TypeConversion Unit Unit Unit Bool where
+abbrev unitBadConversion : TypeConversion Unit Unit Unit Bool where
   inScope _ := True
   source _ := ()
   sourceType _ := false
@@ -156,12 +156,12 @@ private abbrev unitBadConversion : TypeConversion Unit Unit Unit Bool where
   contract _ _ _ _ _ := False
   consumed _ _ _ := True
 
-private abbrev unitEventOrder : EventOrder.Strict Unit where
+abbrev unitEventOrder : EventOrder.Strict Unit where
   before _ _ := False
   irreflexive _ h := h
   transitive h _ := h
 
-private abbrev emptyStructAccess : StructurePointerAccess Unit Unit Bool Unit Unit Unit Unit where
+abbrev emptyStructAccess : StructurePointerAccess Unit Unit Bool Unit Unit Unit Unit where
   resource := {
     history := {
       toStrict := unitEventOrder
@@ -238,7 +238,7 @@ theorem uninitializedPointerAccess_implies_bufferBounds
   rcases child with ⟨resource, moment, hScope, hPtr, hUninit⟩
   exact bridge resource moment hScope hPtr hUninit
 
-private abbrev initializedPointerModel : InitializationUse Unit Unit Unit where
+abbrev initializedPointerModel : InitializationUse Unit Unit Unit where
   initialization := {
     history := emptyStructAccess.resource.history
     due _ _ := True

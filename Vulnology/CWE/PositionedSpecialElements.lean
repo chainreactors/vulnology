@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 
 /-! Location is relative to the received source, not the forwarded output.
 An approved origin trace binds a real source position to the same downstream

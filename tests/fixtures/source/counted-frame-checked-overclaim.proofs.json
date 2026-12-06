@@ -1,1 +1,0 @@
-{"claim":"open CWE CountedFrame in\nby rw [ParsedLength.rejection_iff]; simp [obligation1.2, obligation2, ParsedLength.Mismatch, Int.ofNat_inj]","obligations":{"decode":"by exact ⟨rfl, fun _ _ => rfl⟩","handler":"by intro f; rfl","trace":"by intro input; cases input <;> rfl"}}

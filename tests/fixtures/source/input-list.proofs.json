@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro entries key; rfl"
-  },
-  "claim": "by\n  intro entries key sound accepted\n  rw [obligation0 entries key] at accepted\n  exact CWE.ListProtectionExamples.allowCheck_sound_with_policy sound accepted"
-}

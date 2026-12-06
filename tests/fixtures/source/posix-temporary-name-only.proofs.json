@@ -1,1 +1,0 @@
-{"claim":"open CWE.TemporaryPermissions CWE.TemporaryPermissions.Posix PosixSource in\n⟨_, _, obligation0.1, obligation0.2, listing_does_not_witness_file_access _⟩","obligations":{"binding":"by set_option maxRecDepth 8192 in exact ⟨rfl, rfl⟩"}}

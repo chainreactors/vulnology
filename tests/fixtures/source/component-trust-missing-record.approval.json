@@ -1,1 +1,0 @@
-{"leaseCount":2,"readsPerLease":2,"record":null,"resource":"ledger","revisions":{"query":"55a6772c3f1587843aad28a9931c729c2093f77635cf96191258e4331ddcb3ee","report":"56047b2d0e3c2a944263de1e64195de5dd5c57dc57014fc4b76b36028c930dbc","schema":"f37ea88c077629ca232058012fb9960b14378e24fd4fb411b0f49cbeba3c34d3"},"scope":{"asOf":"fixture-review-1","product":"ledger-example"}}

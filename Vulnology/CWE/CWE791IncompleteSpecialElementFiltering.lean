@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.CWE790SpecialElementFiltering
 
 /-! CWE-791, Base. Actual filtering of source special elements leaves a bad

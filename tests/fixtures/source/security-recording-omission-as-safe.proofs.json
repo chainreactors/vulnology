@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.SecurityRecordingRuntime CWE.SecurityRecordingExamples in (all_legal_inputs_preserve_security_and_complete (.authenticate .alice .account .accountAlias .second) (by decide)).1.1"
-}

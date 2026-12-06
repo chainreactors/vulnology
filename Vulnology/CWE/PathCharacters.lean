@@ -6,4 +6,4 @@ import Vulnology.CWE.CWE45MultipleInternalDot
 import Vulnology.CWE.CWE46TrailingSpace
 import Vulnology.CWE.CWE47LeadingSpace
 import Vulnology.CWE.CWE48InternalSpace
-import Vulnology.CWE.PathCharacterExamples
+import VulnologyExamples.PathCharacterExamples

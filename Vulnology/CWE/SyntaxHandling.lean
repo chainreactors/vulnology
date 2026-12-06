@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 
 /-! Handling invalid structure is distinct from validation and successful
 exploitation. The specification defines well-formed input/wire pairs; actual

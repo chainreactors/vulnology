@@ -1,1 +1,0 @@
-{"claim":"by exact SourceContextSwitch.complete_contract SourceContextSwitchMutants.clearPartialState .bound obligation0 obligation1 obligation2","obligations":{"complete-preservation":"by intro input; rfl","fixed-program":"by rfl","source-step":"by intro state event; rfl"}}

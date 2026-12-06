@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro range value; rfl"
-  },
-  "claim": "by\n  intro range value returned delivered\n  rw [obligation0 range value] at delivered\n  exact CWE.IntegerEvaluation.checkedValue_returns_exact_and_in_range delivered"
-}

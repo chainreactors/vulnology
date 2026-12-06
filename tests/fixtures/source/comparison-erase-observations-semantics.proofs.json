@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "operation": "by intro request; rfl",
-    "execution": "by intro input history; rfl"
-  },
-  "claim": "by\n  intro request\n  refine ⟨?_, ?_, ?_⟩\n  · rw [obligation0]\n    exact CWE.ComparisonExamples.erased_report_no_697 request\n  · rw [obligation0]\n    exact CWE.ComparisonExamples.erased_report_no_1023 request\n  · rw [obligation1 request, obligation0]\n    rfl"
-}

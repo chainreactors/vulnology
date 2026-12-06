@@ -1,1 +1,0 @@
-{"claim":"by intro Resource; exact CWE.IndexValidation.inclusive_bounds obligation0","obligations":{"refinement":"by intro n i; rfl"}}

@@ -1,7 +1,8 @@
+import VulnologyExamples.SphereTransferExamples
 import Vulnology.CWE.CookieOperationStorage
 import Vulnology.CWE.CookieOperationClient
 import Vulnology.CWE.CookieOperationTransfer
-import Vulnology.CWE.SphereTransferExamples
+import Vulnology.CWE.SphereTransferLifecycle
 
 namespace CWE.CookieTransferExamples
 

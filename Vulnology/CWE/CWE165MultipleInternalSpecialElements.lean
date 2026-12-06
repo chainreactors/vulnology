@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 import Vulnology.CWE.CWE164InternalSpecialElements
 
 /-! CWE-165, Variant. Actual upstream internal special elements

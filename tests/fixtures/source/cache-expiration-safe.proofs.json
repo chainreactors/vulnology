@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment cache request; rfl",
-    "execution": "by intro environment cache request history; rfl"
-  },
-  "claim": "by\n  refine ⟨?_, ?_, ?_⟩\n  · intro environment cache request before after observation completed\n    rw [obligation1] at completed\n    exact CWE.CacheExpirationInterpretation.repaired_execution_excludes_1473 environment cache request before after observation completed\n  · rw [obligation1]; exact CWE.CacheExpirationExamples.repair_preserves_read_and_other_entry\n  · intro history; rw [obligation2]; exact CWE.CacheExpirationExamples.unknown_policy_is_not_unrestricted history"
-}

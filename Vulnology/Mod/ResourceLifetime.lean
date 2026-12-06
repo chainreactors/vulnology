@@ -4,4 +4,4 @@ import Vulnology.CWE.CWE672OperationAfterRelease
 import Vulnology.CWE.ResourceTrace
 import Vulnology.Mod.PointerHistory
 import Vulnology.CWE.CWE416UseAfterFree
-import Vulnology.CWE.ResourceLifetimeExamples
+import VulnologyExamples.ResourceLifetimeExamples

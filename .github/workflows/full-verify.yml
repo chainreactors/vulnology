@@ -5,12 +5,12 @@ on:
     - cron: "0 2 * * 0"
   workflow_dispatch:
     inputs:
-      suite:
-        description: "Suite to verify"
+      target:
+        description: "Native Lake library target to build"
         required: true
         default: "all"
         type: choice
-        options: [all, modules, proofs, source]
+        options: [all, Vulnology, VulnologyExamples, VulnologyTests]
 
 permissions:
   contents: read
@@ -20,50 +20,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  modules:
-    name: Modules (${{ matrix.shard }}/8)
-    if: github.event_name == 'schedule' || inputs.suite == 'all' || inputs.suite == 'modules'
+  build:
+    name: Native Lake build (${{ inputs.target || 'all' }})
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - uses: ./.github/actions/setup-lean
-      - run: python3 tests/check.py --check-modules --shard "${{ matrix.shard }}/8" -j "$(nproc)"
-
-  proofs:
-    name: Proofs (${{ matrix.shard }}/8)
-    if: github.event_name == 'schedule' || inputs.suite == 'all' || inputs.suite == 'proofs'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: ./.github/actions/setup-lean
-      - run: python3 tests/check.py --all --shard "${{ matrix.shard }}/8" -j "$(nproc)"
-
-  source:
-    name: Source mappings (${{ matrix.shard }}/8)
-    if: github.event_name == 'schedule' || inputs.suite == 'all' || inputs.suite == 'source'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: ./.github/actions/setup-lean
-      - run: python3 tests/check.py --all-source --shard "${{ matrix.shard }}/8" -j "$(nproc)"
+      - name: Build Vulnology library
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'Vulnology'
+        run: lake build Vulnology
+      - name: Build VulnologyExamples library
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'VulnologyExamples'
+        run: lake build VulnologyExamples
+      - name: Build VulnologyTests library (all 10,115 native Lean tests)
+        if: github.event_name == 'schedule' || inputs.target == 'all' || inputs.target == 'VulnologyTests'
+        run: lake build VulnologyTests
+      - name: Run Lake test & lint
+        run: |
+          lake test
+          lake lint

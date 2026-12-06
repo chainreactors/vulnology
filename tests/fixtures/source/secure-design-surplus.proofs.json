@@ -1,1 +1,0 @@
-{"claim":"by\n  have compiled : SourcePrivilegeExecution.execute = CWE.PrivilegeExecutionExamples.allGrants := funext obligation0\n  rw [compiled, CWE.SecureDesign.reported_iff]\n  decide","obligations":{"refinement":"by intro request; rfl"}}

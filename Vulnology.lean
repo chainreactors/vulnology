@@ -8,3 +8,8 @@ import Vulnology.Adapters.CommandInjection
 import Vulnology.Adapters.Numeric
 import Vulnology.Adapters.PathTraversal
 import Vulnology.Adapters.HttpQuery
+import Vulnology.Adapters.WebSecurity
+import Vulnology.Adapters.Authentication
+import Vulnology.Adapters.DeserializationAndCode
+import Vulnology.Adapters.MemoryAndResource
+import Vulnology.Adapters.Concurrency

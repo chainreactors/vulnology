@@ -1,1 +1,0 @@
-{"claim":"open CWE.TemporaryPermissions CWE.TemporaryPermissions.Posix PosixReadSource in\nobligation0","obligations":{"access":"by set_option maxRecDepth 8192 in rfl"}}

@@ -1,2 +1,0 @@
-CREATE TABLE ledger(id INTEGER PRIMARY KEY, account INTEGER NOT NULL, amount INTEGER);
-CREATE VIEW balances AS SELECT * FROM ledger;

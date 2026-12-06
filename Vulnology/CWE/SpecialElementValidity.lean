@@ -1,4 +1,4 @@
-import Vulnology.CWE.NeutralizationExamples
+import Vulnology.CWE.NeutralizationModel
 
 /-! Grammar validity is separate from intended interpretation. A separator can
 change an intended data value while remaining legal in the downstream grammar.

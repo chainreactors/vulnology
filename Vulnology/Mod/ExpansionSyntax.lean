@@ -4,4 +4,4 @@ import Vulnology.CWE.ExpansionSyntax
 import Vulnology.CWE.CWE152MacroSymbols
 import Vulnology.CWE.CWE153Substitution
 import Vulnology.CWE.CWE154VariableDelimiters
-import Vulnology.CWE.ExpansionSyntaxExamples
+import VulnologyExamples.ExpansionSyntaxExamples

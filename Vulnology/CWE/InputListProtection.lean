@@ -1,4 +1,9 @@
-import Vulnology.CWE.ValidationExamples
+import Vulnology.CWE.CWE1284QuantityValidation
+import Vulnology.CWE.CWE1285IndexValidation
+import Vulnology.CWE.CWE1286SyntaxValidation
+import Vulnology.CWE.CWE1287TypeValidation
+import Vulnology.CWE.CWE1288ConsistencyValidation
+import Vulnology.CWE.CWE1289EquivalenceValidation
 
 /-! Explicit input lists describe policy content. A separate validation site
 records the actual decision. Additional guards can compensate for a bad list,

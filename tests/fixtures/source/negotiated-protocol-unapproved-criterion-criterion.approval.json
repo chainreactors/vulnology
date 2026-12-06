@@ -1,1 +1,0 @@
-{"basis":{"edition":"1","objective":"Protect the association of the client certificate with this archive session during the initial handshake","party":"client","phase":"application"},"reference":"superseded review","remainingRequirementsCleared":true,"requiresProtectedCertificate":true,"version":"tls12"}

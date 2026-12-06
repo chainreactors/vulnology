@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request path; rfl"
-  },
-  "claim": "by\n  have implementation : SourceAuthenticationPath.enter = CWE.AuthenticationPathExamples.repaired := funext (fun request => funext (obligation0 request))\n  rw [implementation]\n  exact CWE.AuthenticationPathExamples.repaired_excludes_alternate_path"
-}

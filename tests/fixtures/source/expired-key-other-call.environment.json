@@ -1,1 +1,0 @@
-{"binding":88,"call":{"end_byte":189,"start_byte":53},"clock":{"occurrence":41,"unixSeconds":8},"consumed":true,"key":[3,[7,1]],"occurrence":41,"publicKeyHex":"d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a","scope":{"callable":"Probe","language":"go","revision":"c4434329c82271e91aeb5db6c24373824c42323924560d88b71f8582ec6d1685"},"usage":"verify-release"}

@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro request; rfl",
-    "execution": "by intro request history; rfl"
-  },
-  "claim": "open CWE CWE.InformationExposureRuntime CWE.InformationExposureExamples in by\n  refine ⟨?_, ?_, ?_⟩\n  · intro request p e actual\n    have canonical : evaluate safe request = .done p e := by\n      rw [obligation1] at actual\n      exact actual\n    exact ⟨canonical, scrubbing_excludes_all_four rfl canonical⟩\n  · intro sink\n    obtain ⟨p, e, actual, content⟩ := safe_is_available_for_every_sink sink\n    refine ⟨p, e, ?_, content⟩\n    rw [obligation1]\n    exact actual\n  · intro request history\n    rw [obligation2]\n    rfl"
-}

@@ -1,1 +1,0 @@
-{"claim":"by\n  rw [show SourceNumericRange.check = CWE.NumericRangeProtocol.repaired from funext obligation0]\n  exact CWE.NumericRangeProtocol.repaired_quantity","obligations":{"checker":"by intro request; rfl","execution":"by intro input history; rfl"}}

@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intros; rfl"
-  },
-  "claim": "by\n  constructor\n  · intro Payload policy verify state request\n    rw [obligation0 Payload policy verify state request]\n    exact CWE.AuthenticationAttemptExamples.recorded_history_is_preserved policy verify state request\n  · intro Payload policy verify requests final run probe\n    have implementation : (fun state request => SourceAuthenticationAttempts.step policy verify state request) = CWE.AuthenticationAttemptProtocol.repaired policy verify :=\n      funext (fun state => funext (fun request => obligation0 Payload policy verify state request))\n    have checked : TransitionSystem.Runs (CWE.AuthenticationAttemptProtocol.Step policy verify) CWE.AuthenticationAttemptProtocol.initial requests final := by\n      simpa only [CWE.AuthenticationAttemptProtocol.Step, implementation] using run\n    exact CWE.AuthenticationAttemptExamples.all_traces_exclude_307 policy verify checked probe"
-}

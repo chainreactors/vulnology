@@ -31,7 +31,7 @@ theorem crlfNeutralization_implies_downstreamInjection
   rcases changes wire use start length hRes hCRLF hUse with ⟨outcome, hChange⟩
   exact ⟨⟨hScope, hRec, wire, outcome, hChange⟩, external, constructed⟩
 
-private abbrev unitSpecialFlow : SpecialElementFlow Unit Unit Unit where
+abbrev unitSpecialFlow : SpecialElementFlow Unit Unit Unit where
   flow := {
     inScope _ := True
     produced _ _ := True
@@ -44,7 +44,7 @@ private abbrev unitSpecialFlow : SpecialElementFlow Unit Unit Unit where
   externallyInfluenced _ := True
   constructed _ := True
 
-private abbrev noCRLFModel : CRLFNeutralization Unit Unit Unit Nat where
+abbrev noCRLFModel : CRLFNeutralization Unit Unit Unit Nat where
   use := {
     boundary := {
       elements := unitSpecialFlow
@@ -84,7 +84,7 @@ theorem codeInjection_implies_dynamicCodeResourceControl
   rcases child with ⟨_, _, _, _, wire, outcome, hChange, hReaches⟩
   exact ⟨isManaged, bridge hDown ⟨wire, outcome, hChange, hReaches⟩⟩
 
-private abbrev unitUnrestrictedCode : CodeResourceAccess Unit where
+abbrev unitUnrestrictedCode : CodeResourceAccess Unit where
   read := {
     inScope _ := True
     intended _ := False
@@ -98,7 +98,7 @@ private abbrev unitUnrestrictedCode : CodeResourceAccess Unit where
     effective _ := False
   }
 
-private abbrev safeCodeFlow : CodeFlow Unit Unit Unit where
+abbrev safeCodeFlow : CodeFlow Unit Unit Unit where
   elements := {
     flow := {
       inScope _ := True
@@ -140,7 +140,7 @@ theorem httpHeaderNeutralization_implies_interpretationConflict
   rcases child with ⟨_, _, agent, direction, wire, use, start, length, hAgent, hInc, hRes, hUse⟩
   exact bridge agent direction wire use start length hAgent hInc hRes hUse
 
-private abbrev unitInterpretationConflict : InterpretingInteraction Unit Bool Unit Unit Bool where
+abbrev unitInterpretationConflict : InterpretingInteraction Unit Bool Unit Unit Bool where
   inScope _ := True
   integrates _ l r := l = false ∧ r = true
   independentlyCorrect _ _ := True
@@ -149,7 +149,7 @@ private abbrev unitInterpretationConflict : InterpretingInteraction Unit Bool Un
   actsOnPerception _ _ _ _ _ _ _ := True
   correct _ _ _ _ := False
 
-private abbrev noHttpHeaderModel : HTTPHeaderNeutralization Unit Unit Unit Nat Unit where
+abbrev noHttpHeaderModel : HTTPHeaderNeutralization Unit Unit Unit Nat Unit where
   use := noCRLFModel.use
   fromAgent _ _ _ _ := False
   includedInHeaders _ _ _ _ := False
@@ -179,14 +179,14 @@ theorem unsafeDataCollapse_implies_improperFiltering
   rcases child with ⟨hScope, hApp, hRed, hNotReq⟩
   exact bridge hScope hApp hRed hNotReq
 
-private abbrev unitBadFiltering : SpecialElementFiltering Unit Unit Unit where
+abbrev unitBadFiltering : SpecialElementFiltering Unit Unit Unit where
   elements := unitSpecialFlow
   source _ := ()
   mustFilter _ := True
   applied _ _ _ := True
   forwarded _ _ := True
 
-private abbrev noReduceFilter : DataFilter Unit Unit where
+abbrev noReduceFilter : DataFilter Unit Unit where
   transformation := {
     inScope _ := True
     input _ := ()
@@ -219,7 +219,7 @@ theorem windowsMessaging_implies_unprotectedAlternateChannel
   rcases child with ⟨hElev, e, s, hWin, hGrant, hLow, hExp⟩
   exact bridge hElev e s hWin hGrant hLow hExp
 
-private abbrev unitAltChannels : FunctionChannels Bool Unit Unit Unit where
+abbrev unitAltChannels : FunctionChannels Bool Unit Unit Unit where
   primary ch _ := ch = false
   alternate ch _ := ch = true
   administration _ := True
@@ -233,7 +233,7 @@ private abbrev unitAltChannels : FunctionChannels Bool Unit Unit Unit where
   level _ _ := True
   requirement _ := ChannelLevel.retainEach Unit
 
-private abbrev nonElevatedWindows : WindowMessages.Model Unit Unit Unit where
+abbrev nonElevatedWindows : WindowMessages.Model Unit Unit Unit where
   trust := {
     origin := {
       site := {

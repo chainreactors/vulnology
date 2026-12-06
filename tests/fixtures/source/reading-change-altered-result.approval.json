@@ -1,1 +1,0 @@
-{"input":{"expected":1,"increment":1,"start":9007199254740992},"reportRevision":"b1db4ec1fcf3c4e2f5616a2eb620a01f3fa618b45a899164115c4fa524ffef60","requirement":"exact change","scope":{"callable":"compare_change","language":"python","revision":"8b9312caf810c4d2d367804e24a613a3e065a59dad36d62a590c8f1da9ab8b2b"}}

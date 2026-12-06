@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "capture": "by intro request original; rfl",
-    "execute": "by intro request original history; rfl",
-    "inspect": "by intro captured key history; rfl"
-  },
-  "claim": "open CWE CWE.ControlSphereFileRuntime CWE.ControlSphereFileExamples in by\n  simp only [obligation2,obligation0]\n  exact metadata_failure_retains_original_first_error_write_prefix_suffix_and_history"
-}

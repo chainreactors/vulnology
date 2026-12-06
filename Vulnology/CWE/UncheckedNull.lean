@@ -1,3 +1,3 @@
 import Vulnology.CWE.UncheckedNullExecution
-import Vulnology.CWE.NullPointerExamples
-import Vulnology.CWE.NullPointerBoundaryExamples
+import VulnologyExamples.NullPointerExamples
+import VulnologyExamples.NullPointerBoundaryExamples

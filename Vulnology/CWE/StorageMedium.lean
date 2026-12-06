@@ -15,5 +15,5 @@ import Vulnology.CWE.StorageMediumSourceExamples.AbsentNativeAcl
 import Vulnology.CWE.StorageMediumSourceExamples.PresentNativeAcl
 import Vulnology.CWE.StorageMediumSourceExamples.SealedUnauthorizedErase
 import Vulnology.CWE.StorageMediumSourceExamples.ExternalDenial
-import Vulnology.CWE.StorageMediumRuntimeExamples
-import Vulnology.CWE.StorageMediumExamples
+import VulnologyExamples.StorageMediumRuntimeExamples
+import VulnologyExamples.StorageMediumExamples

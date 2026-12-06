@@ -1,1 +1,1 @@
-import Vulnology.CWE.ModuleDependencyExamples
+import VulnologyExamples.ModuleDependencyExamples

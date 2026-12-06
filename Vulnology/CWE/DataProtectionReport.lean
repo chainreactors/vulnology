@@ -1,4 +1,4 @@
-import Vulnology.CWE.DataProtectionExamples
+import Vulnology.CWE.DataProtectionProtocol
 import Vulnology.Theories.InvocationReport
 
 namespace CWE.DataProtectionReport

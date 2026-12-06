@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "policy": "by rfl",
-    "plan": "by rfl",
-    "operation": "by intro request; rfl",
-    "execution": "by intro request history; rfl"
-  },
-  "claim": "open CWE CWE.UrlByteCodec CWE.UrlHandlingRuntime CWE.UrlHandlingExamples in by\n  have source : SourceUrlHandlingDouble.evaluate = CWE.UrlHandlingRuntime.evaluate (.repeated .uriComponent) := by\n    funext request\n    rw [obligation2,obligation1]\n  refine ⟨?_, ?_, ?_⟩\n  · rw [obligation0,source]\n    exact double_changes_url_handling\n  · intro request\n    rw [source]\n  · intro request history\n    rw [obligation3]\n    rfl"
-}

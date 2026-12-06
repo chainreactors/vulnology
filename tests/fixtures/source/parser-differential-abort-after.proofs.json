@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment input machine request; rfl",
-    "execution": "by intro environment input machine request history; rfl"
-  },
-  "claim": "by intro history; rw [obligation2]; exact CWE.ParserDifferentialExamples.downstream_failure_retains_interpretations_dispatch_and_history history"
-}

@@ -1,12 +1,36 @@
 name = "vulnology"
 version = "0.1.0"
-defaultTargets = ["Vulnology", "vulnology"]
+description = "Lean 4 formal vulnerability verification system and MITRE CWE 5.0 logic library"
+license = "MIT"
+homepage = "https://github.com/chainreactors/vulnology"
+defaultTargets = ["vulnology"]
+testDriver = "vulnology_test"
+lintDriver = "vulnology_lint"
 moreLeanArgs = ["--tstack=65536"]
 
 [[lean_lib]]
 name = "Vulnology"
+globs = ["Vulnology.*"]
+
+[[lean_lib]]
+name = "VulnologyExamples"
+globs = ["VulnologyExamples.+"]
+
+[[lean_lib]]
+name = "VulnologyTests"
+globs = ["VulnologyTests.+"]
 
 [[lean_exe]]
 name = "vulnology"
 root = "Vulnology.Runner.Main"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "vulnology_test"
+root = "VulnologyTests.Main"
+supportInterpreter = true
+
+[[lean_exe]]
+name = "vulnology_lint"
+root = "VulnologyTests.Lint"
 supportInterpreter = true

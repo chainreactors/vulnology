@@ -19,12 +19,12 @@ namespace CWE.SoftwareResourceParents
 
 open CWE
 
-private abbrev unitOrder : EventOrder.Strict Unit where
+abbrev unitOrder : EventOrder.Strict Unit where
   before _ _ := False
   irreflexive _ h := h
   transitive h _ := h
 
-private abbrev unitHistory : ResourceHistory Unit Unit where
+abbrev unitHistory : ResourceHistory Unit Unit where
   toStrict := unitOrder
   inScope _ _ := True
   acquired _ _ := False
@@ -34,14 +34,14 @@ private abbrev unitHistory : ResourceHistory Unit Unit where
   revoked _ _ := False
   operates _ _ := False
 
-private abbrev unitUnfinishedRelease : ResourceRelease Unit Unit where
+abbrev unitUnfinishedRelease : ResourceRelease Unit Unit where
   history := unitHistory
   releaseDue _ _ := True
   correctRelease _ _ := False
 
 /-! ### CWE-775 -> CWE-404 boundary -/
 
-private abbrev unopenedHandleManagement : HandleManagement Unit Unit where
+abbrev unopenedHandleManagement : HandleManagement Unit Unit where
   release := unitUnfinishedRelease
   opened _ _ := False
 
@@ -60,12 +60,15 @@ theorem certificateRevocation_implies_improperResourceRelease
     {r : ResourceRelease Resource Moment}
     {occurrence : Occurrence} {resource : Resource} {observed : Moment}
     (child : ImproperCertificateRevocation m occurrence)
-    (bridge : m.validation.validation.Applies occurrence → ¬ m.validation.validation.Correct occurrence →
-      ImproperResourceRelease r resource observed) :
+    (inScope : r.history.inScope resource observed)
+    (releaseDue : r.releaseDue resource observed)
+    (notReleased : ¬ m.validation.validation.Correct occurrence →
+      ¬ ∃ released, r.history.AtOrBefore released observed ∧
+        r.history.released resource released ∧ r.correctRelease resource released) :
     ImproperResourceRelease r resource observed :=
-  bridge child.1 child.2
+  ⟨inScope, releaseDue, notReleased child.2⟩
 
-private abbrev goodRevocation : CertificateRevocation Unit Unit where
+abbrev goodRevocation : CertificateRevocation Unit Unit where
   site := {
     inScope _ := True
     received _ := True
@@ -98,12 +101,12 @@ theorem doubleFree_implies_operationAfterRelease
   rcases child with ⟨hScope, _, first, _, address, _, _, hFirst, hBefore, hSecond⟩
   exact ⟨hScope, secondOperates address hSecond, first, hBefore, Or.inl (firstReleases first address hFirst)⟩
 
-private abbrev natOrder : EventOrder.Strict Nat where
+abbrev natOrder : EventOrder.Strict Nat where
   before a b := a < b
   irreflexive := Nat.lt_irrefl
   transitive := Nat.lt_trans
 
-private abbrev expiredOpMemory : MemoryManagement Unit Nat Unit where
+abbrev expiredOpMemory : MemoryManagement Unit Nat Unit where
   release := {
     history := {
       toStrict := natOrder
@@ -163,7 +166,7 @@ theorem covertChannel_implies_emergentResource
   rcases child with ⟨p, sender, receiver, a, b, hTr⟩
   exact bridge p sender receiver a b hTr
 
-private abbrev unitEmergentModel : EmergentResource.Model Bool Unit Unit Unit Unit Unit where
+abbrev unitEmergentModel : EmergentResource.Model Bool Unit Unit Unit Unit Unit where
   lifecycle := {
     step before _ after := before = false ∧ after = true
     inScope _ _ := True
@@ -179,7 +182,7 @@ private abbrev unitEmergentModel : EmergentResource.Model Bool Unit Unit Unit Un
     intended _ _ _ _ _ := some false
   }
 
-private abbrev noCovertChannel : Channel.Use Unit Unit Unit Unit Unit where
+abbrev noCovertChannel : Channel.Use Unit Unit Unit Unit Unit where
   difference _ := {
     content := {
       inScope _ := True
@@ -224,7 +227,7 @@ theorem sensitiveLog_implies_informationExposure
   rw [← sameContent] at hSens
   exact ⟨artifact, information, actor, hSens, hObt, hUnauth⟩
 
-private abbrev unitExposure : InformationExposure Unit Unit Unit Unit where
+abbrev unitExposure : InformationExposure Unit Unit Unit Unit where
   content := {
     inScope _ := True
     produced _ _ := True
@@ -234,7 +237,7 @@ private abbrev unitExposure : InformationExposure Unit Unit Unit Unit where
   obtainable _ _ _ _ := True
   authorization _ _ := some false
 
-private abbrev nonLogInsertion : InformationInsertion Unit Unit Unit where
+abbrev nonLogInsertion : InformationInsertion Unit Unit Unit where
   content := unitExposure.content
   generatedError _ _ := True
   writtenLog _ _ := False
@@ -264,11 +267,11 @@ theorem reachableAssertion_implies_controlFlowScoping
   rcases child with ⟨hScope, input, _, before, event, after, site, hAtt, _, _, hFail, hSev⟩
   exact bridge input before event after site hScope hAtt hFail hSev
 
-private abbrev unitBadResume : ControlResume.Model Unit Unit Unit Unit :=
+abbrev unitBadResume : ControlResume.Model Unit Unit Unit Unit :=
   SpecifiedBehavior.observed () (ControlResume.Trigger.completed : ControlResume.Trigger Unit)
     none (fun dest => dest = some ())
 
-private abbrev noAssertionFail : AssertionExecution Unit Unit Unit Unit Unit where
+abbrev noAssertionFail : AssertionExecution Unit Unit Unit Unit Unit where
   inScope _ := True
   attackerCanSupply _ _ := True
   initial _ _ := ()
@@ -303,7 +306,7 @@ theorem reachableAssertion_implies_alwaysIncorrectControlFlow
   rcases child with ⟨hScope, input, _, before, event, after, site, hAtt, _, _, hFail, hSev⟩
   exact bridge input before event after site hScope hAtt hFail hSev
 
-private abbrev unitBadControlFlow : ControlFlowImplementation Unit Unit Unit where
+abbrev unitBadControlFlow : ControlFlowImplementation Unit Unit Unit where
   calculation := {
     inScope _ := True
     produced _ _ := True
@@ -340,7 +343,7 @@ theorem invalidMemoryRelease_implies_improperResourceRelease
   rw [sameHistory]
   exact hBound.1
 
-private abbrev noMemoryReleaseAttempt : MemoryRelease Unit Unit Unit Unit Unit Unit where
+abbrev noMemoryReleaseAttempt : MemoryRelease Unit Unit Unit Unit Unit Unit where
   history := unitHistory
   origin _ _ _ := False
   invokes _ _ _ _ _ := False
@@ -381,7 +384,7 @@ theorem allocationWithoutLimits_implies_improperInitialization
     hAlloc hFor hLim hReus hScope hReq hNoRestr with ⟨moment, hInit⟩
   exact ⟨resource, moment, hInit⟩
 
-private abbrev unitBadInit : ResourceInitialization Unit Unit where
+abbrev unitBadInit : ResourceInitialization Unit Unit where
   history := unitHistory
   due _ _ := True
   critical _ := True
@@ -389,7 +392,7 @@ private abbrev unitBadInit : ResourceInitialization Unit Unit where
   state _ _ := some .uninitialized
   violatesContract _ _ := True
 
-private abbrev noLimitAllocation : AllocationRestriction Unit Unit Unit Unit Unit Unit Unit where
+abbrev noLimitAllocation : AllocationRestriction Unit Unit Unit Unit Unit Unit Unit where
   control := {
     protocol := {
       step _ _ _ := False

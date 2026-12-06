@@ -1,4 +1,4 @@
-import Vulnology.CWE.StatusReportingExamples
+import Vulnology.Mod.OutcomeReporting
 import Vulnology.CWE.CWE684SpecifiedFunctionality
 
 namespace CWE.StatusExamples

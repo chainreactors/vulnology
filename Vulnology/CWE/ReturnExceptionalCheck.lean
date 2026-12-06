@@ -1,4 +1,4 @@
-import Vulnology.CWE.ReturnValueExamples
+import Vulnology.Mod.ReturnValueCheck
 import Vulnology.Mod.ExceptionalCheck
 
 /-! Return-value checks are one source of exceptional-condition decisions.

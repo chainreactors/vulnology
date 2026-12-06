@@ -1,1 +1,0 @@
-{"claim":"by intro name; rw [CWE.EquivalenceValidation.selected_iff, obligation0]","obligations":{"refinement":"by intro name; unfold SourcePathEquivalence.select; split <;> simp_all"}}

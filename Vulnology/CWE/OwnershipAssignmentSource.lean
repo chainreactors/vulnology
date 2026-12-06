@@ -1,5 +1,6 @@
+import VulnologyExamples.OwnershipExamples
 import Vulnology.CWE.CWE708IncorrectOwnershipAssignment
-import Vulnology.CWE.OwnershipExamples
+import Vulnology.CWE.OwnershipModel
 
 namespace CWE.OwnershipSource
 

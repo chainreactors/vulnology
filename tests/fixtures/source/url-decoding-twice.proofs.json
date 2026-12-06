@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "operation": "by intro sources; rfl",
-    "execution": "by intro occurrence sources history; rfl"
-  },
-  "claim": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in by\n  refine ⟨?_, ?_, ?_⟩\n  · rw [obligation1, obligation0]\n    exact derived_double\n  · intro sources\n    rw [obligation1,obligation0]\n  · intro occurrence sources history\n    rw [obligation2]\n    rfl"
-}

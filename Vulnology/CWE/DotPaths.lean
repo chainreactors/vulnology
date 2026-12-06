@@ -6,4 +6,4 @@ import Vulnology.CWE.CWE32TripleDot
 import Vulnology.CWE.CWE33MultipleDot
 import Vulnology.CWE.CWE34DoubledDotDotSlash
 import Vulnology.CWE.CWE35DoubledTripleDotSlash
-import Vulnology.CWE.DotPathExamples
+import VulnologyExamples.DotPathExamples

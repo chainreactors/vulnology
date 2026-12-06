@@ -3,4 +3,4 @@ import Vulnology.Mod.SpecialElementCardinality
 import Vulnology.Mod.SpecialElementConsistency
 import Vulnology.Mod.SpecialElementValidity
 import Vulnology.CWE.SpecialElementSyntax
-import Vulnology.CWE.SyntaxHandlingExamples
+import VulnologyExamples.SyntaxHandlingExamples

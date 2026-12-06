@@ -1,6 +1,11 @@
 import Vulnology.CWE.ValidationOrderCore
 import Vulnology.Mod.DataTransformation
-import Vulnology.CWE.ValidationExamples
+import Vulnology.CWE.CWE1284QuantityValidation
+import Vulnology.CWE.CWE1285IndexValidation
+import Vulnology.CWE.CWE1286SyntaxValidation
+import Vulnology.CWE.CWE1287TypeValidation
+import Vulnology.CWE.CWE1288ConsistencyValidation
+import Vulnology.CWE.CWE1289EquivalenceValidation
 
 /-! CWE-180, Variant. A required decisive validation is performed before this
 same canonicalization, contrary to the approved ordering requirement. Checking

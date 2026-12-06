@@ -1,7 +1,0 @@
-{
-  "claim": "by\n  intro V protect valid input accepted modifies\n  rw [obligation0, if_pos accepted]\n  exact CWE.ValidationTrace.checked_then_protected protect valid input modifies",
-  "obligations": {
-    "checked-input": "by\n  intro V protect valid input\n  dsimp [CWE.ValidationTrace.run, LabelValidation.checkInput, StateT.run, bind, StateT.bind, pure, StateT.pure]\n  cases valid input <;> rfl",
-    "checked-output": "by\n  intro V protect valid input\n  dsimp [CWE.ValidationTrace.run, LabelValidation.checkOutput, StateT.run, bind, StateT.bind, pure, StateT.pure]\n  cases valid (protect input) <;> rfl"
-  }
-}

@@ -1,5 +1,7 @@
+import VulnologyExamples.PrivilegeDefinitionExamples
 import Vulnology.Mod.PrivilegeAssignment
-import Vulnology.CWE.PrivilegeDefinitionExamples
+import Vulnology.CWE.PrivilegeDefinitionModel
+import Vulnology.CWE.PrivilegePolicy
 
 /-! Assignment and privilege-meaning defects are independent. This optional
 composition loads both domains without coupling either base model to the other. -/

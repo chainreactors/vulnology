@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro backslashes name; rfl"
-  },
-  "claim": "by\n  intro backslashes name returned delivered\n  rw [obligation0 backslashes name] at delivered\n  exact CWE.PathSpellingExamples.select_returns_intended delivered"
-}

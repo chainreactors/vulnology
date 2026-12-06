@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment input machine request; rfl",
-    "execution": "by intro environment input machine request history; rfl"
-  },
-  "claim": "(CWE.ParserDifferentialExamples.checked_contains_dispatch_without_erasing_difference).2"
-}

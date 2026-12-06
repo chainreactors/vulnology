@@ -1,1 +1,0 @@
-{"claim":"by\n  intro env request state o p seen\n  rw [obligation0] at seen\n  exact CWE.ServerAuthorization.checked_classification p seen","obligations":{"environment":"by intro occurrence observed history; rfl","execution":"by intro available request state; rfl","observation":"by intro environment request before observed history; rfl"}}

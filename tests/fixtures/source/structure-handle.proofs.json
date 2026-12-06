@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro input; rfl"
-  },
-  "claim": "by\n  intro input\n  have implementation : SourceStructures.handle = CWE.StructuralElementsExamples.repaired := funext obligation0\n  rw [implementation]\n  exact ⟨CWE.StructuralElementsExamples.repaired_structures_safe input, CWE.StructuralElementsExamples.repaired_elements_safe input, CWE.StructuralElementsExamples.repaired_structural_completeness_safe input⟩"
-}

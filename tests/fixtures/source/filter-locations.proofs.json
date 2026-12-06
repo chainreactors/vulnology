@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro wire; rfl"
-  },
-  "claim": "by\n  intro locations input\n  have implementation : SourceFiltering.strip = CWE.FilteringExamples.stripAll := funext obligation0\n  rw [implementation]\n  exact CWE.FilterLocationExamples.complete_filter_excludes_all_location_rules locations input"
-}

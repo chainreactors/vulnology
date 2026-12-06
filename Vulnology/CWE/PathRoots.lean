@@ -6,4 +6,4 @@ import Vulnology.CWE.CWE37SlashAbsolutePath
 import Vulnology.CWE.CWE38BackslashAbsolutePath
 import Vulnology.CWE.CWE39DriveLetterPath
 import Vulnology.CWE.CWE40UncSharePath
-import Vulnology.CWE.PathRootExamples
+import VulnologyExamples.PathRootExamples

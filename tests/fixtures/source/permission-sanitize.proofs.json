@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request; rfl"
-  },
-  "claim": "by\n  have implementation : SourcePermissions.sanitize = CWE.PermissionExamples.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact \u27e8CWE.PermissionExamples.repaired_excludes_732 request, CWE.PermissionExamples.repaired_excludes_276 request, CWE.PermissionExamples.repaired_excludes_277 request, CWE.PermissionExamples.repaired_excludes_278 request\u27e9"
-}

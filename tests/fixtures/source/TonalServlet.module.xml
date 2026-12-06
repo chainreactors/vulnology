@@ -1,5 +1,0 @@
-<struts-config>
-  <form-beans>
-    <form-bean name="palette" type="palette.TonalServlet"/>
-  </form-beans>
-</struts-config>

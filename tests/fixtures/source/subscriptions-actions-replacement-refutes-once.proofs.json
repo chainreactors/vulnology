@@ -1,1 +1,0 @@
-{"claim":"by\n  set_option maxRecDepth 8192 in\n    refine ⟨(CWE.Subscription.Actions.positive_iff _ _ _ _ _).mp obligation0, ?_⟩\n    apply CWE.Subscription.Histories.observed_violation_refutes_all (steps := SubscriptionSource.receipt.history) (final := [[8], [7]]) (actor := 0) (row := [8]) <;> rfl","obligations":{"assessment":"by set_option maxRecDepth 8192 in rfl"}}

@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro input; rfl"
-  },
-  "claim": "by\n  intro input m binding\n  apply CWE.neutralizedFlow_excludes_observedSpecialElementsFailure (m := m.observed)\n  rw [binding]\n  have implementation : SourceQuotation.encode = CWE.QuotingExamples.encode := funext obligation0\n  rw [implementation]\n  exact CWE.QuotingExamples.encoded_excludes_special_elements input"
-}

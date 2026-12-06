@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "run": "by intro environment request; rfl",
-    "execute": "by intro environment request history; rfl"
-  },
-  "claim": "by\n  refine ⟨?_, ?_, ?_⟩\n  · intro environment request\n    rw [obligation0]\n    exact CWE.PointerResultProtocol.checked_no_466 _ _\n  · intro environment request index extent valid present metadata lower upper expected\n    rw [obligation1, obligation0]\n    exact CWE.PointerResultProtocol.checked_pointer_available _ _ _ _ valid present metadata lower upper expected\n  · intro environment request history\n    rw [obligation2]\n    exact CWE.PointerResultProtocol.execute_audit _ _ _ _"
-}

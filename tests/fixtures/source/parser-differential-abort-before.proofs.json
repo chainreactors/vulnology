@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment input machine request; rfl",
-    "execution": "by intro environment input machine request history; rfl"
-  },
-  "claim": "by rw [obligation1]; exact CWE.ParserDifferentialExamples.pre_parse_abort_has_no_local_witness"
-}

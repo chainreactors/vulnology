@@ -1,7 +1,12 @@
 import Vulnology.CWE.PathFragment
 import Vulnology.Mod.PathEquivalence
 import Vulnology.CWE.ParentPaths
-import Vulnology.CWE.ValidationExamples
+import Vulnology.CWE.CWE1284QuantityValidation
+import Vulnology.CWE.CWE1285IndexValidation
+import Vulnology.CWE.CWE1286SyntaxValidation
+import Vulnology.CWE.CWE1287TypeValidation
+import Vulnology.CWE.CWE1288ConsistencyValidation
+import Vulnology.CWE.CWE1289EquivalenceValidation
 
 /-! A received path spelling, its required validation and its actual special
 interpretation are separate. The source span survives construction provenance;

@@ -18,7 +18,7 @@ namespace CWE.SoftwareAuthParents
 
 open CWE
 
-private abbrev unitBadAuth : Authentication Unit Unit Unit where
+abbrev unitBadAuth : Authentication Unit Unit Unit where
   inScope _ := True
   reached _ := True
   required _ := True
@@ -34,7 +34,7 @@ private theorem unitBadAuth_holds : ImproperAuthentication unitBadAuth () :=
       rcases hProv with ⟨_, _, hSupp⟩
       exact hSupp⟩
 
-private abbrev unitSpoofingExec : AuthenticationExecution Unit Unit Unit Unit where
+abbrev unitSpoofingExec : AuthenticationExecution Unit Unit Unit Unit where
   authentication := unitBadAuth
   actor _ := ()
   legitimate _ _ _ := False
@@ -67,7 +67,7 @@ theorem spoofing_implies_improperAuthentication
   cases hClaim2
   exact hIllegit (legitimateSupport identity hSupp hCanPres)
 
-private abbrev nonSpoofingExec : AuthenticationExecution Unit Unit Unit Unit where
+abbrev nonSpoofingExec : AuthenticationExecution Unit Unit Unit Unit where
   authentication := unitBadAuth
   actor _ := ()
   legitimate _ _ _ := True
@@ -96,7 +96,7 @@ theorem ipAuth_implies_spoofing
   rcases child with ⟨hApp, hAuth, field, hIP, hDep⟩
   exact bridge hApp hAuth field hIP hDep
 
-private abbrev noIPAuth : IPAuthentication Unit Unit Unit where
+abbrev noIPAuth : IPAuthentication Unit Unit Unit where
   input := {
     inScope _ := True
     reached _ := True
@@ -128,7 +128,7 @@ theorem refererAuth_implies_spoofing
   rcases child with ⟨hApp, hUse, field, hRef, hDep, hCtrl⟩
   exact bridge hApp hUse field hRef hDep hCtrl
 
-private abbrev noRefererAuth : RefererAuthentication Unit Unit Unit where
+abbrev noRefererAuth : RefererAuthentication Unit Unit Unit where
   input := noIPAuth.input
   authenticates _ := False
   checksMessageIntegrity _ := False
@@ -165,7 +165,7 @@ theorem captureReplay_implies_improperAuthentication
   cases hClaim2
   exact freshSupport identity hClaimed child.unauthorizedReuse hSupp
 
-private abbrev noReplayModel : AuthenticationReplay Unit Unit Unit Unit Unit Unit Unit where
+abbrev noReplayModel : AuthenticationReplay Unit Unit Unit Unit Unit Unit Unit where
   before _ _ := False
   irreflexive _ h := h
   transitive h _ := h
@@ -193,12 +193,12 @@ theorem certValidation_implies_improperAuthentication
     {a : Authentication Site Identity Evidence}
     {occurrence : Occurrence} {site : Site}
     (child : ImproperCertificateValidation m occurrence)
-    (bridge : m.validation.Applies occurrence → ¬ m.validation.Correct occurrence →
-      ImproperAuthentication a site) :
+    (applies : a.Applies site)
+    (insufficientCheck : ¬ m.validation.Correct occurrence → ¬ a.CheckSufficient site) :
     ImproperAuthentication a site :=
-  bridge child.1 child.2
+  ⟨applies, insufficientCheck child.2⟩
 
-private abbrev goodCertVal : CertificateValidation Unit Unit where
+abbrev goodCertVal : CertificateValidation Unit Unit where
   site := {
     inScope _ := True
     received _ := True
@@ -228,7 +228,7 @@ theorem excessiveAuthAttempts_implies_improperAuthentication
   rcases child with ⟨hScope, hReq, hFeas, hShort, hWidth, hOver⟩
   exact bridge hScope hReq hFeas hShort hWidth hOver
 
-private abbrev noAuthAttempts : AuthenticationAttemptRestriction Unit where
+abbrev noAuthAttempts : AuthenticationAttemptRestriction Unit where
   events := []
   inScope _ := True
   required _ := True
@@ -249,11 +249,17 @@ theorem reverseDNS_implies_spoofing
     {m : ReverseDNSValidation Site Address Hostname}
     {e : AuthenticationExecution Site Identity Evidence Actor} {site : Site}
     (child : ImproperReverseDNSAssociation m site)
-    (bridge : m.Applies site → ¬ m.Ensured site → AuthenticationSpoofing e site) :
+    (applies : e.authentication.SiteApplies site)
+    (feasible : e.feasible site)
+    (spoofed : ¬ m.Ensured site →
+      ∃ identity, e.authentication.claimed site = some identity ∧
+        ¬ e.legitimate site (e.actor site) identity ∧
+        e.canPresent site (e.actor site) (e.authentication.evidence site) ∧
+        e.establishes site identity) :
     AuthenticationSpoofing e site :=
-  bridge child.1 child.2
+  ⟨applies, feasible, spoofed child.2⟩
 
-private abbrev noReverseDNS : ReverseDNSValidation Unit Unit Unit where
+abbrev noReverseDNS : ReverseDNSValidation Unit Unit Unit where
   site := {
     inScope _ := False
     received _ := False
@@ -289,7 +295,7 @@ theorem weakPasswordReq_implies_weakCredentials
   rcases child with ⟨hScope, hReach, hReq, password, hElig, hAllow, hWeak⟩
   exact ⟨password, bridge password hScope hReach hReq hElig hAllow hWeak⟩
 
-private abbrev unitWeakCred : CredentialAcquisition Unit Unit Unit Unit where
+abbrev unitWeakCred : CredentialAcquisition Unit Unit Unit Unit where
   use := {
     inScope _ := True
     reached _ := True
@@ -305,7 +311,7 @@ private abbrev unitWeakCred : CredentialAcquisition Unit Unit Unit Unit where
   produces _ _ := some ()
   attackerAuthorized _ _ := False
 
-private abbrev strongPasswordPolicy : PasswordRequirements Unit Unit where
+abbrev strongPasswordPolicy : PasswordRequirements Unit Unit where
   inScope _ := True
   reached _ := True
   required _ := False
@@ -356,7 +362,7 @@ theorem credentialProtection_implies_improperAuthentication
   rcases child with ⟨hCred, carrier, location, actor, hPres, hUnauth, hObs, hRec⟩
   exact bridge hCred carrier location actor hPres hUnauth hObs hRec
 
-private abbrev noCredProtFail : CredentialProtection Unit Unit Unit Unit Unit Unit where
+abbrev noCredProtFail : CredentialProtection Unit Unit Unit Unit Unit Unit where
   disclosure := {
     handling := {
       inScope _ := True
@@ -390,14 +396,15 @@ theorem weakRecovery_implies_improperAuthentication
     [DecidableEq Identity] [DecidableEq Actor]
     {m : PasswordRecovery Site Identity Evidence Actor Address Credential Plan} {site : Site}
     (child : WeakPasswordRecovery m site)
-    (bridge : m.Applies site →
+    (applies : m.setting.authentication.Applies site)
+    (insufficientCheck :
       ((m.setting.changed site ∧ ¬ m.setting.Verified site) ∨ WeakRecoveryQuestion m site ∨
         RecoveryMisdelivery m site ∨ RecoveryResetDenial m site ∨ RecoveryOriginalPasswordSent m site) →
-      ImproperAuthentication m.setting.authentication site) :
+      ¬ m.setting.authentication.CheckSufficient site) :
     ImproperAuthentication m.setting.authentication site :=
-  bridge child.1 child.2
+  ⟨applies, insufficientCheck child.2⟩
 
-private abbrev noRecoveryFlow : PasswordRecovery Unit Unit Unit Unit Unit Unit Unit where
+abbrev noRecoveryFlow : PasswordRecovery Unit Unit Unit Unit Unit Unit Unit where
   setting := {
     authentication := unitBadAuth
     target _ := ()
@@ -443,7 +450,7 @@ theorem lockout_implies_improperAuthentication
   rcases child with ⟨_, victim, _, _, _, hScope, hReq, _, _, hAuth, _⟩
   exact bridge victim hScope hReq hAuth
 
-private abbrev noLockoutModel : AccountLockout Unit Unit Unit where
+abbrev noLockoutModel : AccountLockout Unit Unit Unit where
   actual := ⟨10, 3⟩
   repair := ⟨10, 3⟩
   initial := ⟨0, []⟩
@@ -476,7 +483,7 @@ theorem hardCodedCred_implies_improperAuthentication
   rcases child with ⟨credential, hAt⟩
   exact bridge credential hAt
 
-private abbrev noHardCodedCred : HardCodedCredential Unit Unit Unit where
+abbrev noHardCodedCred : HardCodedCredential Unit Unit Unit where
   use := unitWeakCred.use
   embedded _ _ := False
   canReplace _ _ := True

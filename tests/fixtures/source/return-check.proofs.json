@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro value; rfl"
-  },
-  "claim": "by\n  have implementation : SourceReturn.check = CWE.ReturnExamples.repaired := funext obligation0\n  rw [implementation]\n  intro call\n  exact \u27e8(CWE.ReturnExamples.repaired_excludes_return_defects call).1, (CWE.ReturnExamples.repaired_excludes_return_defects call).2, CWE.ReturnExamples.repaired_excludes_unexpected call\u27e9"
-}

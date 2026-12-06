@@ -94,7 +94,7 @@ theorem signalTimingRace_implies_concurrentExecutionRace
   exact ⟨events ++ delivery :: between, active, action, after, resource, owner, modifier,
     runToActive, stepAct, hScope, hShared, hExcl, hWin, hConc, hNeq, hActor, hMod⟩
 
-private abbrev unitRace : RaceWindow Unit Unit Unit Bool where
+abbrev unitRace : RaceWindow Unit Unit Unit Bool where
   synchronization := {
     step := fun _ _ _ => True
     inScope := fun _ => True
@@ -111,7 +111,7 @@ private abbrev unitRace : RaceWindow Unit Unit Unit Bool where
   eventActor := fun _ b => b = true
   modifies := fun _ _ _ _ => True
 
-private abbrev noSignalExec : SignalExecution Unit Unit Unit Unit Unit Unit where
+abbrev noSignalExec : SignalExecution Unit Unit Unit Unit Unit Unit where
   step := fun _ _ _ => True
   inScope := fun _ => True
   defined := fun _ => True
@@ -119,17 +119,17 @@ private abbrev noSignalExec : SignalExecution Unit Unit Unit Unit Unit Unit wher
   executing := fun _ _ _ => False
   suspended := fun _ _ _ => False
 
-private abbrev emptyTiming : SignalTimingContract noSignalExec Unit Unit where
+abbrev emptyTiming : SignalTimingContract noSignalExec Unit Unit where
   sensitiveWork := fun _ _ _ _ => False
   access := fun _ _ _ _ _ _ => False
   permitted := fun _ _ _ _ _ => True
 
-private abbrev emptyReturn : SignalReturnContract noSignalExec where
+abbrev emptyReturn : SignalReturnContract noSignalExec where
   required := fun _ => False
   allowed := fun _ _ => True
   transfers := fun _ _ _ _ _ _ => False
 
-private abbrev emptyCard : SignalCardinalityContract noSignalExec Unit Unit where
+abbrev emptyCard : SignalCardinalityContract noSignalExec Unit Unit where
   requiresAtMostOnce := fun _ _ _ => False
   invocationScope := fun _ _ _ _ _ _ => False
   performs := fun _ _ _ _ _ _ _ => False
@@ -180,7 +180,7 @@ theorem toctou_implies_concurrentExecutionRace
   exact ⟨events ++ check :: pref, midBefore, midEvent, midAfter, resource, owner, modifier,
     runToMid, stepMid, rScope, rShared, rExcl, rWin, rConc, rNeq, rActor, rMod⟩
 
-private abbrev noCheckUse : CheckedResourceUse Unit Unit Unit Unit where
+abbrev noCheckUse : CheckedResourceUse Unit Unit Unit Unit where
   step := fun _ _ _ => True
   inScope := fun _ => True
   checks := fun _ _ _ _ _ => False
@@ -226,7 +226,7 @@ theorem contextSwitchRace_implies_concurrentExecutionRace
   exact ⟨events ++ beginEvent :: between, exposed, attack, after, resource, owner, modifier,
     runToExposed, stepAttack, rScope, rShared, rExcl, rWin, rConc, rNeq, rActor, rMod⟩
 
-private abbrev noSwitch : SecurityContextSwitch Unit Unit Unit Unit where
+abbrev noSwitch : SecurityContextSwitch Unit Unit Unit Unit where
   step := fun _ _ _ => True
   inScope := fun _ => True
   crossesBoundary := fun _ _ => False
@@ -283,7 +283,7 @@ theorem dangerousSignalHandler_implies_signalHandlerRace
     runToActive, stepInc, hIncScope, hIncDef, hDelivInc, runBetween2, hExec, hSusp,
     hSens, stepAct, hAcc, hNotPerm⟩
 
-private abbrev unitSignalExec : SignalExecution Unit Unit Unit Unit Unit Unit where
+abbrev unitSignalExec : SignalExecution Unit Unit Unit Unit Unit Unit where
   step := fun _ _ _ => True
   inScope := fun _ => True
   defined := fun _ => True
@@ -291,22 +291,22 @@ private abbrev unitSignalExec : SignalExecution Unit Unit Unit Unit Unit Unit wh
   executing := fun _ _ _ => True
   suspended := fun _ _ _ => True
 
-private abbrev unitTiming : SignalTimingContract unitSignalExec Unit Unit where
+abbrev unitTiming : SignalTimingContract unitSignalExec Unit Unit where
   sensitiveWork := fun _ _ _ _ => True
   access := fun _ _ _ _ _ _ => True
   permitted := fun _ _ _ _ _ => False
 
-private abbrev unitReturn : SignalReturnContract unitSignalExec where
+abbrev unitReturn : SignalReturnContract unitSignalExec where
   required := fun _ => False
   allowed := fun _ _ => True
   transfers := fun _ _ _ _ _ _ => False
 
-private abbrev unitCard : SignalCardinalityContract unitSignalExec Unit Unit where
+abbrev unitCard : SignalCardinalityContract unitSignalExec Unit Unit where
   requiresAtMostOnce := fun _ _ _ => False
   invocationScope := fun _ _ _ _ _ _ => False
   performs := fun _ _ _ _ _ _ _ => False
 
-private abbrev noExclusion : SignalHandlerExclusion unitSignalExec Unit Unit where
+abbrev noExclusion : SignalHandlerExclusion unitSignalExec Unit Unit where
   inScope := fun _ _ => True
   running := fun _ _ _ => False
   sharedState := fun _ _ _ _ => False
@@ -351,7 +351,7 @@ theorem concurrentNonReentrantCall_implies_improperSynchronization
   intro safe
   exact hNeq (safe resource hScope hShared hExcl first second hOver)
 
-private abbrev noNonReentrant : ConcurrentInvocation Unit Unit Unit Unit Unit where
+abbrev noNonReentrant : ConcurrentInvocation Unit Unit Unit Unit Unit where
   step := fun _ _ _ => True
   active := fun _ _ => True
   invokes := fun _ _ _ _ _ _ _ => True
@@ -397,7 +397,7 @@ theorem unintendedNestedInvocation_implies_improperSynchronization
   intro safe
   exact hNeq (safe resource hScope hShared hExcl first second hOver)
 
-private abbrev noNestedBelief : NestedInvocation Unit Unit Unit Unit Unit Unit where
+abbrev noNestedBelief : NestedInvocation Unit Unit Unit Unit Unit Unit where
   step := fun _ _ _ => True
   active := fun _ _ => True
   invokes := fun _ _ _ _ _ _ _ => True

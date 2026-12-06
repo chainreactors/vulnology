@@ -1,4 +1,4 @@
-import Vulnology.CWE.ReturnValueExamples
+import VulnologyExamples.ReturnValueExamples
 import Vulnology.Mod.ExceptionalCheck
 import Vulnology.CWE.ReturnExceptionalCheck
-import Vulnology.CWE.ReturnExceptionalExamples
+import VulnologyExamples.ReturnExceptionalExamples

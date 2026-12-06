@@ -1,1 +1,0 @@
-{"evaluated":true,"expression":{"end_byte":141,"start_byte":127},"format":"witness-pointer-offset-environment/1","index":-1,"occurrence":41,"pointer":{"allocation":17,"extent":4,"offset":0,"stride":1},"scope":{"callable":"Probe","language":"cpp","revision":"other"},"usage":"probe-pointer-offset"}

@@ -2,4 +2,4 @@ import Vulnology.Mod.ParameterHandling
 import Vulnology.CWE.HandlingProjection
 import Vulnology.CWE.MissingParameterPop
 import Vulnology.CWE.CWE234MissingParameterPop
-import Vulnology.CWE.MissingParameterPopExamples
+import VulnologyExamples.MissingParameterPopExamples

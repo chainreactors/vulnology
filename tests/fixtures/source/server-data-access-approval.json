@@ -1,9 +1,0 @@
-{
-  "format": "witness-server-data-access-approval/1",
-  "scope": "render",
-  "maximum": 2,
-  "methods": [
-    {"name": "individualLookup", "efficient": false},
-    {"name": "aggregateProcedure", "efficient": true}
-  ]
-}

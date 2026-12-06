@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "transition": "by intro available item state; rfl",
-    "evaluate": "by intro operation available requests state; rfl",
-    "execute": "by intro operation available item state history; rfl"
-  },
-  "claim": "open CWE CWE.SecurityRecordingRuntime CWE.SecurityRecordingExamples in bound_alternate_replaces_required_canonical_name"
-}

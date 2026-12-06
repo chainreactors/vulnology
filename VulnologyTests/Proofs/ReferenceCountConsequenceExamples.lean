@@ -1,0 +1,15 @@
+import VulnologyExamples.ReferenceCountConsequenceExamples
+
+namespace VulnologyTests.Proofs.ReferenceCountConsequenceExamples
+
+theorem reference_count_zero_count_does_not_establish_operation_after_release : (
+open CWE CWE.ReferenceCounting CWE.ReferenceCountExamples in ImproperReferenceCountUpdate prematureZero.model ∧ ¬ OperationAfterRelease countOnly 1 1
+) :=
+CWE.ReferenceCountExamples.zero_count_does_not_establish_operation_after_release
+
+theorem reference_count_excess_count_does_not_establish_missing_release : (
+open CWE CWE.ReferenceCounting CWE.ReferenceCountExamples in ImproperReferenceCountUpdate excessiveIncrement.model ∧ ¬ MissingResourceRelease noReleaseDue 1 1
+) :=
+CWE.ReferenceCountExamples.excess_count_does_not_establish_missing_release
+
+end VulnologyTests.Proofs.ReferenceCountConsequenceExamples

@@ -1,1 +1,0 @@
-{"claim":"by\n  obtain ⟨e, inspected, h⟩ := (CWE.ChannelPeers.positive_iff _ _ _ _ _).mp obligation0\n  exact ⟨e, inspected, CWE.ChannelPeers.sender_creation_boundary e h⟩","obligations":{"assessment":"by set_option maxRecDepth 8192 in rfl"}}

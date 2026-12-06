@@ -20,7 +20,7 @@ namespace CWE.SoftwareChannelParents
 
 open CWE
 
-private abbrev unitUnrestrictedEndpoint : EndpointRestriction Unit Unit Bool where
+abbrev unitUnrestrictedEndpoint : EndpointRestriction Unit Unit Bool where
   established _ _ := True
   protectedOperation _ _ := True
   admits _ _ _ := True
@@ -30,7 +30,7 @@ private theorem unitUnrestrictedEndpoint_holds :
     ImproperRestrictionOfChannelToIntendedEndpoints unitUnrestrictedEndpoint () :=
   ⟨(), trivial, trivial, false, trivial, by decide⟩
 
-private abbrev unitCallerSpec : CallerSpecification.Model Unit Unit Unit Unit Unit where
+abbrev unitCallerSpec : CallerSpecification.Model Unit Unit Unit Unit Unit where
   behavior _ := SpecifiedBehavior.observed () () () (fun _ => False)
   required _ _ _ _ _ := True
 
@@ -38,7 +38,7 @@ private theorem unitCallerSpec_holds :
     ImproperFollowingOfSpecificationByCaller unitCallerSpec () :=
   ⟨.protocol, (), trivial, (), (), (), ⟨⟨rfl, rfl⟩, trivial⟩, ⟨rfl, rfl, rfl⟩, fun h => h⟩
 
-private abbrev unitUntrustedInput : UntrustedSecurityInput Unit Unit Bool Unit where
+abbrev unitUntrustedInput : UntrustedSecurityInput Unit Unit Bool Unit where
   input := {
     inScope _ := True
     reached _ := True
@@ -77,7 +77,7 @@ theorem ipAuthentication_implies_endpointRestriction
   rcases child with ⟨hApp, hAuth, field, hIP, hDep⟩
   exact bridge hApp hAuth field hIP hDep
 
-private abbrev noIPAuth : IPAuthentication Unit Unit Unit where
+abbrev noIPAuth : IPAuthentication Unit Unit Unit where
   input := {
     inScope _ := True
     reached _ := True
@@ -104,12 +104,13 @@ theorem certChain_implies_callerSpecification
     {c : CallerSpecification.Model Context Subject Scenario Outcome Specification}
     {occurrence : Occurrence} {context : Context}
     (child : ImproperCertificateTrustChain m occurrence)
-    (bridge : m.validation.validation.Applies occurrence → ¬ m.validation.validation.Correct occurrence →
-      ImproperFollowingOfSpecificationByCaller c context) :
+    (origin : CallerSpecification.Origin) (specification : Specification)
+    (violates : ¬ m.validation.validation.Correct occurrence →
+      SpecifiedBehavior.Violation (c.forRequirement origin specification) context) :
     ImproperFollowingOfSpecificationByCaller c context :=
-  bridge child.1 child.2
+  ⟨origin, specification, violates child.2⟩
 
-private abbrev goodCertChain : CertificateChainValidation Unit Unit where
+abbrev goodCertChain : CertificateChainValidation Unit Unit where
   site := {
     inScope _ := True
     received _ := True
@@ -140,13 +141,15 @@ theorem certHost_implies_endpointRestriction
     {e : EndpointRestriction Occurrence Channel Peer}
     {occurrence : Occurrence}
     (child : ImproperCertificateHostValidation m occurrence)
-    (bridge : m.communicating occurrence →
-      m.validation.validation.Applies occurrence → ¬ m.validation.validation.Correct occurrence →
-      ImproperRestrictionOfChannelToIntendedEndpoints e occurrence) :
+    (channel : Channel)
+    (established : e.established occurrence channel)
+    (protectedOp : e.protectedOperation occurrence channel)
+    (admitsUnintended : m.communicating occurrence → ¬ m.validation.validation.Correct occurrence →
+      ∃ peer, e.admits occurrence channel peer ∧ ¬ e.intended occurrence channel peer) :
     ImproperRestrictionOfChannelToIntendedEndpoints e occurrence :=
-  bridge child.1 child.2.1 child.2.2
+  ⟨channel, established, protectedOp, admitsUnintended child.1 child.2.2⟩
 
-private abbrev goodCertHost : CertificateHostValidation Unit Unit Unit where
+abbrev goodCertHost : CertificateHostValidation Unit Unit Unit where
   site := goodCertChain.site
   certificate _ := ()
   host _ := ()
@@ -180,7 +183,7 @@ theorem assumedImmutable_implies_untrustedInputs
   rw [sameInput]
   exact hApp
 
-private abbrev noImmutableAuth : AssumedImmutableAuthentication Unit Unit Bool where
+abbrev noImmutableAuth : AssumedImmutableAuthentication Unit Unit Bool where
   input := unitUntrustedInput.input
   authenticates _ := False
   assumedImmutable _ _ := False
@@ -208,7 +211,7 @@ theorem missingAuthStep_implies_callerSpecification
   rcases child with ⟨hScope, hTech, input, step, hAllow, hReq, hNotPerf, hWeak⟩
   exact bridge hScope hTech input step hAllow hReq hNotPerf hWeak
 
-private abbrev noSkippedAuthStep : AuthenticationSteps Unit Unit Unit Unit Unit where
+abbrev noSkippedAuthStep : AuthenticationSteps Unit Unit Unit Unit Unit where
   algorithm := {
     inScope _ := True
     required _ := True
@@ -237,11 +240,12 @@ theorem reverseDNS_implies_untrustedInputs
     {u : UntrustedSecurityInput Site Field Value Actor}
     {site : Site}
     (child : ImproperReverseDNSAssociation m site)
-    (bridge : m.Applies site → ¬ m.Ensured site → RelianceOnUntrustedInputs u site) :
+    (applies : u.Applies site)
+    (bypass : ¬ m.Ensured site → ∃ field original, u.CausedBypass site field original) :
     RelianceOnUntrustedInputs u site :=
-  bridge child.1 child.2
+  ⟨applies, bypass child.2⟩
 
-private abbrev noReverseDNS : ReverseDNSValidation Unit Unit Unit where
+abbrev noReverseDNS : ReverseDNSValidation Unit Unit Unit where
   site := {
     inScope _ := False
     received _ := False
@@ -279,7 +283,7 @@ theorem cookieWithoutSecure_implies_cleartextTransmission
   rcases child with ⟨event, hSens, hHttps, hNotSec⟩
   exact bridge event hSens hHttps hNotSec
 
-private abbrev unitCleartextDisclosure : DataDisclosure Unit Unit Unit Unit Unit Unit where
+abbrev unitCleartextDisclosure : DataDisclosure Unit Unit Unit Unit Unit Unit where
   handling := {
     inScope _ := True
     reached _ := True
@@ -296,7 +300,7 @@ private abbrev unitCleartextDisclosure : DataDisclosure Unit Unit Unit Unit Unit
   canRecover _ _ _ := True
   authorized _ _ := False
 
-private abbrev noCookieEvent : CookieSecurity Unit Unit Unit Unit Unit Unit where
+abbrev noCookieEvent : CookieSecurity Unit Unit Unit Unit Unit Unit where
   inScope _ := True
   reached _ := True
   event _ := none
@@ -328,7 +332,7 @@ theorem cookieSecurityDecision_implies_cookieOperation
   rcases child with ⟨hApp, field, original, hCookie, hBypass, hInv⟩
   exact bridge hApp field original hCookie hBypass hInv
 
-private abbrev unitCookieOp2 : CookieOperation Unit Bool Bool Bool where
+abbrev unitCookieOp2 : CookieOperation Unit Bool Bool Bool where
   user := ()
   cookie := True
   critical := True
@@ -338,7 +342,7 @@ private abbrev unitCookieOp2 : CookieOperation Unit Bool Bool Bool where
   effect b := some b
   validFor _ _ := some false
 
-private abbrev validCookieDecision : CookieSecurityDecision Unit Unit Bool Unit Unit Unit Unit where
+abbrev validCookieDecision : CookieSecurityDecision Unit Unit Bool Unit Unit Unit Unit where
   security := unitUntrustedInput
   cookieField _ _ := False
   user _ := ()
@@ -395,7 +399,7 @@ theorem externalIdentity_implies_endpointRestriction
   rcases child with ⟨hScope, account, user, identifier, hSupp, hAssoc, hUnver⟩
   exact bridge hScope account user identifier hSupp hAssoc hUnver
 
-private abbrev verifiedExternalIdentity : ExternalIdentityVerification Unit Unit Unit Unit where
+abbrev verifiedExternalIdentity : ExternalIdentityVerification Unit Unit Unit Unit where
   inScope _ := True
   supportsAccount _ _ := True
   associated _ _ _ _ := True

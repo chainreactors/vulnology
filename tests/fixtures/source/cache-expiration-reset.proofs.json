@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment cache request; rfl",
-    "execution": "by intro environment cache request history; rfl"
-  },
-  "claim": "by rw [obligation1]; exact CWE.CacheExpirationExamples.resetting_origin_really_extends_stored_expiration"
-}

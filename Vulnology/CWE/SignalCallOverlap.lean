@@ -1,5 +1,6 @@
 import Vulnology.CWE.CWE479SignalNonReentrantCall
-import Vulnology.CWE.ReentrantCallExamples
+import Vulnology.Mod.ReentrantCallRuntime
+import VulnologyExamples.ReentrantCallExamples
 
 namespace CWE.ReentrantCallExamples
 

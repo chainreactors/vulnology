@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "mode": "by rfl",
-    "evaluation": "by intro key request; rw [← obligation0]; rfl",
-    "execution": "by intro key request history; rfl"
-  },
-  "claim": "open CWE in open CWE.BrowserStorageRuntime hiding cookie evaluate execute in open CWE.CookieCleartextRuntime in open CWE.CookieCleartextExamples in by\n  refine ⟨obligation1 50 sessionRequest,obligation1 50 persistentRequest,\n    obligation1 50 deleteRequest,obligation1 50 partialRequest,\n    actual_clear_session_cookie_is_315_but_not_539,\n    actual_clear_persistent_cookie_has_both_315_and_539,\n    deletion_clears_current_315_without_erasing_the_actual_historical_occurrence,\n    a_later_real_writer_failure_keeps_the_prior_cleartext_cookie_and_315,?_⟩\n  intro key request history\n  rw [obligation2]\n  rfl"
-}

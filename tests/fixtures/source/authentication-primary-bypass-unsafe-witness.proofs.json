@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by\n  intro attempt state\n  simp [SourcePrimaryBypass.enter, CWE.AuthenticationPrimaryBypassProtocol.implemented, CWE.AuthenticationPrimaryBypassProtocol.execute, CWE.AuthenticationPrimaryBypassProtocol.transfer]"
-  },
-  "claim": "by\n  have implementation : SourcePrimaryBypass.enter = CWE.AuthenticationPrimaryBypassProtocol.implemented := funext (fun attempt => funext (obligation0 attempt))\n  rw [implementation]\n  exact CWE.AuthenticationPrimaryBypassExamples.anonymous_primary_bypass"
-}

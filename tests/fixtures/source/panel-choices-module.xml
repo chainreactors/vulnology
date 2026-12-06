@@ -1,5 +1,0 @@
-<struts-config>
-  <form-beans>
-    <form-bean name="panel" type="palette.PanelChoices"/>
-  </form-beans>
-</struts-config>

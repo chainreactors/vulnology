@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro request; rfl"
-  },
-  "claim": "by\n  have implementation : SourcePrivilegeRestore.releaseControl = CWE.PrivilegeBoundaryExamples.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact \u27e8CWE.PrivilegeBoundaryExamples.repaired_excludes_handoff request, CWE.PrivilegeBoundaryExamples.repaired_excludes_exit request\u27e9"
-}

@@ -1,4 +1,4 @@
-import Vulnology.CWE.IntegerShiftExamples
+import Vulnology.CWE.IntegerShiftProtocol
 import Vulnology.Theories.InvocationReport
 
 namespace CWE.IntegerShiftReport

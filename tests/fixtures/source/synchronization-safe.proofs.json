@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "step": "by intro task actor state; rfl",
-    "execution": "by intro available schedule history; rfl",
-    "input": "by intro occurrence observed history; rfl",
-    "observation": "by intro request schedule runtimeHistory observed history; rfl"
-  },
-  "claim": "by\n  have stepImplementation : SourceSynchronization.step = CWE.SynchronizationRuntime.step .reference :=\n    funext (fun task => funext (fun actor => funext (fun state => obligation0 task actor state)))\n  have executionImplementation : SourceSynchronization.perform = CWE.SynchronizationRuntime.perform .reference :=\n    funext (fun available => funext (fun schedule => funext (fun history => obligation1 available schedule history)))\n  rw [stepImplementation, executionImplementation]\n  refine \u27e8?_, CWE.SynchronizationRuntime.reference_available, CWE.SynchronizationRuntime.perform_preserves_history .reference, ?_\u27e9\n  \u00b7 intro task cells\n    exact \u27e8CWE.SynchronizationInterpretation.reference_no_662 task cells,\n      CWE.SynchronizationInterpretation.reference_no_667 task cells,\n      CWE.SynchronizationInterpretation.reference_no_820 task cells,\n      CWE.SynchronizationInterpretation.reference_no_821 task cells\u27e9\n  \u00b7 intro cells history\n    exact \u27e8CWE.SynchronizationRuntime.execute .reference CWE.SynchronizationExamples.sharedTask CWE.SynchronizationExamples.serial (CWE.SynchronizationRuntime.initial cells),\n      rfl, rfl, rfl, rfl, rfl, rfl, rfl\u27e9"
-}

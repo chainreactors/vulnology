@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro input; rfl"
-  },
-  "claim": "by\n  intro input\n  have implementation : SourceParameters.handle = CWE.ParameterHandlingExamples.repaired := funext obligation0\n  rw [implementation]\n  exact CWE.ParameterHandlingExamples.repaired_all_safe input"
-}

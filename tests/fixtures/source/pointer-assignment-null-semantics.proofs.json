@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "apply": "by intro environment state request; rfl",
-    "execute": "by intro environment state request; rfl"
-  },
-  "claim": "by intro environment state request; rw [obligation0]; exact CWE.PointerAssignmentProtocol.literal_null_no_587 _ _ _"
-}

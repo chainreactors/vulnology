@@ -1,6 +1,0 @@
-{
-  "obligations": {
-    "refinement": "by intro error; rfl"
-  },
-  "claim": "by\n  have implementation : SourceException.handle = CWE.ExceptionExamples.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact \u27e8CWE.InsufficientAuthorityExamples.repaired_responses request, CWE.InsufficientAuthorityExamples.repaired_permissions request\u27e9"
-}

@@ -1,1 +1,0 @@
-{"basis":{"edition":"1","objective":"Protect the association of the client certificate with this archive session during the initial handshake","party":"client","phase":"application"},"reference":"RFC 8446, sections 2 and 4.4.2, initial certificate-authenticated handshake","remainingRequirementsCleared":null,"requiresProtectedCertificate":true,"version":"tls13"}

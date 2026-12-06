@@ -1,8 +1,0 @@
-{
-  "obligations": {
-    "program": "by rfl",
-    "evaluation": "by intro environment response machine request; rfl",
-    "execution": "by intro environment response machine request history; rfl"
-  },
-  "claim": "by intro history; rw [obligation2]; exact CWE.ExternalIdentityExamples.skipped_verification_then_failure_preserves_association_and_defect history"
-}

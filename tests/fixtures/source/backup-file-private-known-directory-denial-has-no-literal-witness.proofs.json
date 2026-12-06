@@ -1,9 +1,0 @@
-{
-  "obligations": {
-    "step": "by intro context index input state; rfl",
-    "evaluate": "by intro available request state; rfl",
-    "execute": "by intro available request state history; rfl",
-    "capture": "by intro store history invocations; rfl"
-  },
-  "claim": "CWE.BackupFileExamples.private_known_directory_denial_has_no_literal_witness"
-}
