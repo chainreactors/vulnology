@@ -2,6 +2,9 @@
 
 English | [简体中文](README.zh-CN.md) · [ChainReactors Cyber](https://cyber.chainreactors.cn/) · [ChainReactors](https://www.chainreactors.ai)
 
+> *"Science does not rest upon solid bedrock. The bold structure of its theories rises, as it were, above a swamp. It is like a building erected on piles. The piles are driven down from above into the swamp, but not down to any natural or 'given' base."*
+> — Karl Popper, *The Logic of Scientific Discovery*
+
 > **A vulnerability is not an opinion. It is a theorem.**
 
 **Vulnology** is a native Lean 4 formal system that turns vulnerability analysis from subjective guesswork into machine-checked proof: given concrete code or runtime evidence, the Lean 4 kernel verifies whether a vulnerability actually holds—and rejects every unsupported claim.
@@ -29,9 +32,6 @@ One reachable witness breaks the system; one proved invariant closes every finit
 Building on this core, **thousands of autonomous agents working in continuous relay** burned **nearly 100 billion tokens** to compile MITRE CWE 5.0 into machine-checked logic—**860** formalized weaknesses (covering all **844/844** software CWEs across View-1000 & View-1003), **1,042** parent-classification theorems paired with counterexample boundaries where generalizations fail, and **10,115** native Lean 4 proof, rejection, and corpus tests. Nothing enters the library without passing the Lean 4 kernel: zero `sorry`, zero custom axioms. [CWE formalization](Vulnology/CWE/)
 
 ## Built on a swamp: limits & epistemic boundary
-
-> *"Science does not rest upon solid bedrock. The bold structure of its theories rises, as it were, above a swamp. It is like a building erected on piles. The piles are driven down from above into the swamp, but not down to any natural or 'given' base."*
-> — Karl Popper, *The Logic of Scientific Discovery*
 
 Cybersecurity is an **empirical discipline**, not pure mathematics—it has **no self-evident axioms**. Real hardware, kernels, networks, and human specifications never hand down absolute ground truth.
 
