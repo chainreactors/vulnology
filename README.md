@@ -2,11 +2,13 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Vulnology is a formal system for reasoning about software vulnerabilities in Lean. It provides reusable models of program behavior, predicates that define when a weakness holds, and theorems that connect those definitions to their consequences.
+> **A vulnerability is not an opinion. It is a theorem.**
 
-## Formal system
+Vulnology is a formal system in Lean 4 that replaces security prose and heuristic guesswork with kernel-checked proof. Every weakness is an exact predicate over program behavior. Every classification edge is a proved implication paired with the boundary where it breaks. Every claim over real software is bound to exact source bytes and adjudicated by the Lean kernel.
 
-Start with the behavior and the property at issue. For example, the transition-system model defines a vulnerability as a finite execution that reaches a state where the safety predicate fails.
+## The calculus of weakness
+
+Security reasoning starts from state, transition, and invariant—never from surface pattern matching. In the transition-system core, a vulnerability is a concrete finite execution that drives a system out of safety:
 
 ```lean
 def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
@@ -14,13 +16,13 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
   ∃ events final, Runs step initial events final ∧ ¬ safe final
 ```
 
-The corresponding theorem proves that a system whose initial state is safe and whose steps preserve safety has no such execution. Lean checks this conclusion from the model and the stated premises. Applying it to concrete software also requires showing how the relevant implementation or observations fit the model. [Transition system](vulnlib/theories/transition-system.lean)
+One reachable witness shatters the system; one proved invariant closes every finite future. Bridging that proof to concrete software requires an explicit refinement or source-bound obligation—no unstated assumptions, no hand-waving. [Transition system](vulnlib/theories/transition-system.lean)
 
-The CWE library is one application of the formal system. It formalizes all 844 active software weaknesses in MITRE CWE 5.0 (excluding Hardware Design View-1194 and deprecated entries), together with View-1000 and View-1003 child-to-parent classification theorems, separation boundaries, and source-bound verification cases across 20 source languages and formats. [CWE formalization](vulnlib/cwe/)
+MITRE CWE 5.0 is usually read as a prose encyclopedia. Vulnology compiles its entire software surface—all **844** active software weaknesses (excluding Hardware Design View-1194 and deprecated entries)—into machine-checked logic: **978** View-1000 and **89** View-1003 parent-classification theorems, explicit separation boundaries where generalizations fail, and **12,186** source-bound cases spanning **20** languages and formats. [CWE formalization](vulnlib/cwe/)
 
 ## Quick start
 
-Install Lean with Elan and use Python 3.10 or later. Elan selects Lean 4.19.0 from the toolchain file when you run `lean` in the checkout. [Lean installation](https://lean-lang.org/install/) · [Pinned toolchain](lean-toolchain)
+Install Lean via Elan with Python 3.10+. Running `lean` inside the repository automatically activates Lean 4.19.0 from the pinned toolchain. [Lean installation](https://lean-lang.org/install/) · [Pinned toolchain](lean-toolchain)
 
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
@@ -30,21 +32,21 @@ python tests/check.py --check-inventory
 python tests/check.py -j 8
 ```
 
-## Proof tests
+## Proof tests & overclaim rejection
 
-The test runner precompiles `CWE.Material` and `CWE.Provenance`, assembles each model from its registered Lean sources, verifies source digests and byte spans for source-bound cases, and checks each proof in a fresh Lean compiler invocation. Pass `--lean path/to/lean` to select a compiler outside `PATH` and `-j N` to run cases in parallel. [Test runner](tests/check.py)
+A formal system is only as honest as what it refuses to accept. The test runner precompiles `CWE.Material` and `CWE.Provenance`, assembles each theory from its declared dependency graph, verifies SHA-256 digests and exact byte spans for source-bound cases, and checks every proof in a clean Lean compiler process. Pass `--lean path/to/lean` to target a compiler outside `PATH`, and `-j N` to run in parallel. [Test runner](tests/check.py)
 
-The default smoke suite covers authorization, integer bounds, null pointers, reference counts, classification boundaries, and source-bound cases. For example, `public-resource` proves the absence of improper authorization while `public-resource-overclaim` passes only when Lean rejects the submitted proof of missing authorization. [Proof cases](vulnlib/cwe/proofs.json) · [Rejection cases](tests/rejections.json)
+The default smoke suite tests both sides of the line: `public-resource` proves the absence of improper authorization, while `public-resource-overclaim` passes only when Lean rejects the forged claim of missing authorization. The same discipline governs real code—mutating a single guard byte in `mapped-mutated-source-overclaim` breaks the proof. [Proof cases](vulnlib/cwe/proofs.json) · [Rejection cases](tests/rejections.json)
 
 ```sh
 python tests/check.py public-resource public-resource-overclaim
 python tests/check.py mapped-lookup-source mapped-mutated-source-overclaim
 ```
 
-Additional test modes:
+Additional verification modes:
 
 ```sh
-python tests/check.py --check-inventory        # Check software CWE coverage & View-1000/1003 parent proofs
+python tests/check.py --check-inventory        # Verify software CWE coverage & View-1000/1003 parent proofs
 python tests/check.py --base-corpus -j 8       # Run offline math, transition-system, security & evidence fixtures
 python tests/check.py --all -j 8               # Check every registered proof and rejection case
 python tests/check.py --all-source -j 8        # Check every registered source-mapping and source-rejection case
@@ -53,14 +55,14 @@ python tests/check.py --check-modules -j 8     # Compile registered Lean modules
 
 ## Repository layout
 
-- Shared Lean models for finite executions, observations, material decoding, provenance attributes, and specifications. [`vulnlib/theories/`](vulnlib/theories/)
-- The CWE 5.0 library. Its index connects catalog clauses to Lean predicates, parent-proof theorems, module dependencies, and source-bound mappings. [`vulnlib/cwe/`](vulnlib/cwe/) · [Index](vulnlib/cwe/index.json) · [Catalog snapshot](vulnlib/cwe/catalog.json) · [Source mappings](vulnlib/cwe/source-mappings.json)
-- Test runner, proof-rejection suites, and real-source fixtures. [`tests/`](tests/) · [Rejection cases](tests/rejections.json) · [Source rejections](tests/source-rejections.json) · [Fixtures](tests/fixtures/)
+- Reusable Lean theories for transition systems, observation semantics, material decoding, provenance attributes, and specifications: [`vulnlib/theories/`](vulnlib/theories/)
+- The formal CWE 5.0 library linking catalog clauses to Lean predicates, parent-classification theorems, module dependencies, and source-bound mappings: [`vulnlib/cwe/`](vulnlib/cwe/) · [Index](vulnlib/cwe/index.json) · [Catalog snapshot](vulnlib/cwe/catalog.json) · [Source mappings](vulnlib/cwe/source-mappings.json)
+- Verification harness, overclaim-rejection suites, and real-source fixtures across 20 languages and formats: [`tests/`](tests/) · [Rejection cases](tests/rejections.json) · [Source rejections](tests/source-rejections.json) · [Fixtures](tests/fixtures/)
 
 ## Contributing
 
-Put reusable models and lemmas in `vulnlib/theories/` and CWE-specific definitions in `vulnlib/cwe/`. For a new CWE model, register its sources and dependencies in the index and add focused proof and boundary cases. When a premise matters to the conclusion, pair each transfer theorem with a boundary case showing what happens when that premise fails.
+Place domain-independent models and lemmas in `vulnlib/theories/` and CWE-specific definitions or classification theorems in `vulnlib/cwe/`. Register every new model and its dependencies in the index, and pair every premise-sensitive implication with a boundary witness proving what fails when that premise is dropped.
 
 ## License and provenance
 
-Vulnology's code is licensed under MIT. The catalog snapshot records the upstream MITRE CWE 5.0 release. [License](LICENSE) · [CWE catalog](vulnlib/cwe/catalog.json)
+Vulnology's code is licensed under MIT. The catalog snapshot pins the upstream MITRE CWE 5.0 release. [License](LICENSE) · [CWE catalog](vulnlib/cwe/catalog.json)

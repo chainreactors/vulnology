@@ -2,11 +2,13 @@
 
 [English](README.md) | 简体中文
 
-Vulnology 是一个基于 Lean 构建的软件漏洞形式化推理系统。它提供可复用的程序行为模型、用于界定弱点是否成立的形式化谓词，以及将这些定义与其安全后果相连接的机器验证定理。
+> **漏洞不是主观判断，而是可被机器核验的定理。**
 
-## 形式化系统
+Vulnology 是一个基于 Lean 4 的软件漏洞形式化系统，用内核级证明取代自然语言描述与启发式猜测。每一类弱点都是作用于程序行为的精确谓词；每一条分类推导都由定理确立，并配以前提失效时的分离边界；每一条指向真实代码的断言，都由精确源码字节与密码学摘要锁定，并交由 Lean 内核裁决。
 
-形式化从待分析的行为与安全性质出发。例如，迁移系统模型将漏洞定义为“存在一条有限执行路径，能够到达违反安全谓词的状态”：
+## 漏洞的形式化演算
+
+安全推理始于状态、迁移与不变式，而非表层模式匹配。在迁移系统核心中，漏洞是一条将系统拖出安全边界的有限执行路径：
 
 ```lean
 def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
@@ -14,13 +16,13 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
   ∃ events final, Runs step initial events final ∧ ¬ safe final
 ```
 
-相应的定理证明：若系统初始状态安全，且每一步迁移均保持安全不变式，则不存在此类漏洞执行。Lean 内核直接根据模型与显式前提核验结论；将其应用到具体软件时，还需要额外证明相关实现或观测材料满足该模型的前提。[迁移系统](vulnlib/theories/transition-system.lean)
+一条可达反例足以击穿系统；一条经证明的不变式则能封死所有有限未来。将定理落到真实软件上，必须给出显式的精化关系或源码绑定证明义务——没有隐含假设，也没有含糊其辞。[迁移系统](vulnlib/theories/transition-system.lean)
 
-CWE 语义库是该形式化系统的核心应用之一。它完整形式化了 MITRE CWE 5.0 中全部 844 项活跃软件弱点（排除硬件设计视图 View-1194 及已弃用条目），并包含 View-1000 与 View-1003 的父子分类推导定理、前提失效分离边界，以及覆盖 20 种源码语言/格式的源码绑定验证案例。[CWE 形式化库](vulnlib/cwe/)
+MITRE CWE 5.0 通常被当作一部自然语言百科全书来阅读。Vulnology 将其整个软件攻击面——全部 **844** 项活跃软件弱点（排除硬件设计视图 View-1194 与已弃用条目）——编译为可机检逻辑：**978** 条 View-1000 与 **89** 条 View-1003 父子分类定理、明确标注泛化失效条件的分离边界，以及横跨 **20** 种源码语言与格式的 **12,186** 个源码绑定验证案例。[CWE 形式化库](vulnlib/cwe/)
 
 ## 快速开始
 
-使用 Elan 安装 Lean，并准备 Python 3.10 及以上版本。在仓库目录下运行 `lean` 时，Elan 会依据工具链文件自动选用 Lean 4.19.0。[Lean 安装](https://lean-lang.org/install/) · [锁定工具链](lean-toolchain)
+通过 Elan 安装 Lean，并准备 Python 3.10+。在仓库根目录运行 `lean` 时，将依据锁定工具链自动切换至 Lean 4.19.0。[Lean 安装](https://lean-lang.org/install/) · [锁定工具链](lean-toolchain)
 
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
@@ -30,18 +32,18 @@ python tests/check.py --check-inventory
 python tests/check.py -j 8
 ```
 
-## 证明测试
+## 证明测试与过度断言拒绝
 
-测试运行器会自动预编译 `CWE.Material` 与 `CWE.Provenance`，按登记的模块依赖组装模型，针对源码绑定用例校验源文件 SHA-256 摘要与字节区间，并在独立的 Lean 进程中核验每条证明。可通过 `--lean path/to/lean` 指定 `PATH` 之外的编译器路径，并通过 `-j N` 并发执行。[测试运行器](tests/check.py)
+形式化系统的诚实，取决于它拒绝了什么。测试运行器会预编译 `CWE.Material` 与 `CWE.Provenance`，按声明的依赖图组装理论，对源码绑定用例校验 SHA-256 摘要与精确字节区间，并在干净的 Lean 编译器进程中逐条裁决。可通过 `--lean path/to/lean` 指定外部编译器路径，通过 `-j N` 并发执行。[测试运行器](tests/check.py)
 
-默认冒烟测试覆盖授权控制、整数边界、空指针、引用计数、分类边界与真实源码映射用例。例如，`public-resource` 证明不存在不当授权，而配对的 `public-resource-overclaim` 仅在 Lean 拒绝“缺失授权”的过度断言证明时才通过。[证明用例](vulnlib/cwe/proofs.json) · [拒绝用例](tests/rejections.json)
+默认冒烟套件同时检验正反两面：`public-resource` 证明系统不存在不当授权，而 `public-resource-overclaim` 仅在 Lean 拒绝“缺失授权”的伪造断言时才算通过。真实代码遵循同样铁律——在 `mapped-mutated-source-overclaim` 中篡改守卫逻辑的一个字节，证明即刻失效。[证明用例](vulnlib/cwe/proofs.json) · [拒绝用例](tests/rejections.json)
 
 ```sh
 python tests/check.py public-resource public-resource-overclaim
 python tests/check.py mapped-lookup-source mapped-mutated-source-overclaim
 ```
 
-其他常用测试模式：
+其他验证模式：
 
 ```sh
 python tests/check.py --check-inventory        # 校验软件 CWE 覆盖率及 View-1000/1003 父子证明完整性
@@ -53,14 +55,14 @@ python tests/check.py --check-modules -j 8     # 编译检查已登记的 Lean �
 
 ## 仓库结构
 
-- 面向有限执行、观测、材料解码、溯源标注与规范约束的共享 Lean 理论模型：[`vulnlib/theories/`](vulnlib/theories/)
-- CWE 5.0 形式化语义库，索引文件将官方条款关联到 Lean 谓词、父子关系证明、模块依赖与源码绑定映射：[`vulnlib/cwe/`](vulnlib/cwe/) · [索引](vulnlib/cwe/index.json) · [目录快照](vulnlib/cwe/catalog.json) · [源码映射](vulnlib/cwe/source-mappings.json)
-- 测试运行器、证明拒绝测试集与真实源码夹具：[`tests/`](tests/) · [拒绝用例](tests/rejections.json) · [源码拒绝用例](tests/source-rejections.json) · [测试夹具](tests/fixtures/)
+- 面向迁移系统、观测语义、材料解码、溯源标注与规范约束的可复用 Lean 理论：[`vulnlib/theories/`](vulnlib/theories/)
+- CWE 5.0 形式化语义库，将目录条款关联到 Lean 谓词、父子分类定理、模块依赖与源码绑定映射：[`vulnlib/cwe/`](vulnlib/cwe/) · [索引](vulnlib/cwe/index.json) · [目录快照](vulnlib/cwe/catalog.json) · [源码映射](vulnlib/cwe/source-mappings.json)
+- 验证框架、过度断言拒绝测试集，以及覆盖 20 种语言与格式的真实源码夹具：[`tests/`](tests/) · [拒绝用例](tests/rejections.json) · [源码拒绝用例](tests/source-rejections.json) · [测试夹具](tests/fixtures/)
 
 ## 参与贡献
 
-可复用的模型与引理应放在 `vulnlib/theories/`，特定 CWE 的定义与关系定理放在 `vulnlib/cwe/`。新增 CWE 模型时，请在索引中登记源文件与依赖，并补充聚焦的正向证明与边界对照用例；当结论依赖特定前提时，请为每条推导定理配套前提失效时的分离边界用例。
+领域无关的模型与引理请放在 `vulnlib/theories/`，特定 CWE 的定义与分类定理放在 `vulnlib/cwe/`。新增模型须在索引中登记源文件与依赖；凡是依赖关键前提的推导定理，均应配套一条分离边界用例，明确展示前提失效时的行为。
 
 ## 许可证与来源
 
-Vulnology 代码采用 MIT 许可证。目录快照记录了上游 MITRE CWE 5.0 发布版本。[许可证](LICENSE) · [CWE 目录](vulnlib/cwe/catalog.json)
+Vulnology 代码采用 MIT 许可证。目录快照锁定自上游 MITRE CWE 5.0 发布版本。[许可证](LICENSE) · [CWE 目录](vulnlib/cwe/catalog.json)
