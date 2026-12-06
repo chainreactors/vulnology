@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE = ROOT / "profiles" / "cwe"
+CWE = ROOT / "cwe"
 SMOKE_CASES = (
     "missing-without-exploit",
     "public-resource",
@@ -41,7 +41,7 @@ def theory(modules, roots):
         for dependency in module.get("requires", []):
             visit(dependency)
         for source in module["sources"]:
-            path = (PROFILE / source).resolve(strict=True)
+            path = (CWE / source).resolve(strict=True)
             if not path.is_relative_to(ROOT) or path.suffix != ".lean":
                 raise ValueError(f"invalid Lean source: {source}")
             sources[path] = None
@@ -121,8 +121,8 @@ def main():
     if args.all and args.cases:
         parser.error("choose --all or name individual cases")
 
-    profile = json.loads((PROFILE / "profile.json").read_bytes())
-    proofs = json.loads((PROFILE / profile["cases"]).read_bytes())
+    index = json.loads((CWE / "index.json").read_bytes())
+    proofs = json.loads((CWE / index["cases"]).read_bytes())
     rejection_path = ROOT / "tests" / "rejections.json"
     rejections = json.loads(rejection_path.read_bytes())
     cases = {case["name"]: case for case in proofs + rejections}
@@ -150,7 +150,7 @@ def main():
         source = Path(directory).resolve() / "Case.lean"
         for name in names:
             try:
-                check_case(cases[name], profile["modules"], source, lean, env)
+                check_case(cases[name], index["modules"], source, lean, env)
             except (KeyError, ValueError, OSError, subprocess.TimeoutExpired) as error:
                 print(f"FAIL {name}: {error}", file=sys.stderr, flush=True)
                 failures += 1

@@ -49327,7 +49327,7 @@
     },
     "event-order": {
       "sources": [
-        "../../theories/event-order.lean"
+        "../theories/event-order.lean"
       ]
     },
     "data-transformation": {
@@ -49410,7 +49410,7 @@
     },
     "data-transform": {
       "sources": [
-        "../../theories/data-transform.lean"
+        "../theories/data-transform.lean"
       ]
     },
     "path-roots": {
@@ -51094,7 +51094,7 @@
     },
     "decimal": {
       "sources": [
-        "../../theories/decimal.lean"
+        "../theories/decimal.lean"
       ]
     },
     "typed-comparison-protocol": {
@@ -51497,7 +51497,7 @@
     },
     "transition-system-core": {
       "sources": [
-        "../../theories/transition-system.lean"
+        "../theories/transition-system.lean"
       ]
     },
     "pointer-result-model": {
@@ -51894,7 +51894,7 @@
         "transition-system-core"
       ],
       "sources": [
-        "../../theories/trace-extension.lean"
+        "../theories/trace-extension.lean"
       ]
     },
     "initialization-execution": {
@@ -52279,7 +52279,7 @@
         "transition-system-core"
       ],
       "sources": [
-        "../../theories/counted-transitions.lean"
+        "../theories/counted-transitions.lean"
       ]
     },
     "iteration-limits-model": {
@@ -52320,7 +52320,7 @@
     "checked-input": {
       "requires": [],
       "sources": [
-        "../../theories/checked-input.lean"
+        "../theories/checked-input.lean"
       ]
     },
     "security-recording-model": {
@@ -53610,7 +53610,7 @@
         "checked-input"
       ],
       "sources": [
-        "../../theories/checked-input-properties.lean"
+        "../theories/checked-input-properties.lean"
       ]
     },
     "descriptor-scenarios": {
@@ -53971,7 +53971,7 @@
     "except-state-properties": {
       "requires": [],
       "sources": [
-        "../../theories/except-state-properties.lean"
+        "../theories/except-state-properties.lean"
       ]
     },
     "checked-input-extension-properties": {
@@ -53979,7 +53979,7 @@
         "checked-input"
       ],
       "sources": [
-        "../../theories/checked-input-extension-properties.lean"
+        "../theories/checked-input-extension-properties.lean"
       ]
     },
     "file-store-creation-properties": {
@@ -54020,7 +54020,7 @@
     "except-fold-properties": {
       "requires": [],
       "sources": [
-        "../../theories/except-fold-properties.lean"
+        "../theories/except-fold-properties.lean"
       ]
     },
     "file-store-resolution-stability": {
@@ -54054,7 +54054,7 @@
         "except-state-properties"
       ],
       "sources": [
-        "../../theories/except-state-invariant-properties.lean"
+        "../theories/except-state-invariant-properties.lean"
       ]
     },
     "except-state-prefix-properties": {
@@ -54062,7 +54062,7 @@
         "except-state-properties"
       ],
       "sources": [
-        "../../theories/except-state-prefix-properties.lean"
+        "../theories/except-state-prefix-properties.lean"
       ]
     },
     "temporary-permissions-discovery-properties": {
@@ -54797,7 +54797,7 @@
         "transition-system-core"
       ],
       "sources": [
-        "../../theories/execution-history.lean"
+        "../theories/execution-history.lean"
       ]
     },
     "signal-execution": {
@@ -54945,7 +54945,7 @@
         "execution-history-core"
       ],
       "sources": [
-        "../../theories/first-error-history.lean"
+        "../theories/first-error-history.lean"
       ]
     },
     "signal-source": {
@@ -55057,7 +55057,7 @@
     },
     "module-dependencies": {
       "sources": [
-        "../../theories/transition-system.lean",
+        "../theories/transition-system.lean",
         "module-dependencies.lean",
         "cwe-1047-module-dependencies.lean"
       ]
@@ -55242,7 +55242,7 @@
     },
     "source-body-token": {
       "sources": [
-        "../../theories/source-body-token.lean"
+        "../theories/source-body-token.lean"
       ]
     },
     "source-body-tokens": {
@@ -55252,7 +55252,7 @@
         "source-byte-cursor"
       ],
       "sources": [
-        "../../theories/source-body-tokens.lean"
+        "../theories/source-body-tokens.lean"
       ]
     },
     "halstead-complexity": {
@@ -55306,7 +55306,7 @@
     },
     "source-byte-cursor": {
       "sources": [
-        "../../theories/source-byte-cursor.lean"
+        "../theories/source-byte-cursor.lean"
       ]
     },
     "loop-condition-write": {
@@ -55569,7 +55569,7 @@
     },
     "source-physical-lines": {
       "sources": [
-        "../../theories/source-physical-lines.lean"
+        "../theories/source-physical-lines.lean"
       ]
     },
     "source-conventions-source": {
@@ -55670,7 +55670,7 @@
     },
     "source-text-fields": {
       "sources": [
-        "../../theories/source-text-fields.lean"
+        "../theories/source-text-fields.lean"
       ]
     },
     "callable-documentation-source": {
@@ -55806,7 +55806,7 @@
     },
     "claim-observation": {
       "sources": [
-        "../../theories/claim-observation.lean"
+        "../theories/claim-observation.lean"
       ]
     },
     "constant-return-source": {
@@ -55815,7 +55815,7 @@
         "source-byte-span"
       ],
       "sources": [
-        "../../theories/constant-return-source.lean"
+        "../theories/constant-return-source.lean"
       ]
     },
     "design-consistency": {
@@ -55897,7 +55897,7 @@
         "source-physical-lines"
       ],
       "sources": [
-        "../../theories/source-policy.lean"
+        "../theories/source-policy.lean"
       ]
     },
     "literal-constants": {
@@ -56363,7 +56363,7 @@
     },
     "source-flow-evidence": {
       "sources": [
-        "../../theories/source-flow-evidence.lean"
+        "../theories/source-flow-evidence.lean"
       ]
     },
     "stored-value-flow": {
@@ -56371,7 +56371,7 @@
         "transition-system-core"
       ],
       "sources": [
-        "../../theories/stored-value-flow.lean"
+        "../theories/stored-value-flow.lean"
       ]
     },
     "dead-store": {
@@ -56404,12 +56404,12 @@
         "transition-system-core"
       ],
       "sources": [
-        "../../theories/execution-behavior.lean"
+        "../theories/execution-behavior.lean"
       ]
     },
     "code-removal": {
       "sources": [
-        "../../theories/code-removal.lean"
+        "../theories/code-removal.lean"
       ]
     },
     "irrelevant-code": {
@@ -56441,7 +56441,7 @@
     },
     "source-edit": {
       "sources": [
-        "../../theories/source-edit.lean"
+        "../theories/source-edit.lean"
       ]
     },
     "compiler-optimization-model": {
@@ -56484,7 +56484,7 @@
     },
     "memory-clearing": {
       "sources": [
-        "../../theories/memory-clearing.lean"
+        "../theories/memory-clearing.lean"
       ]
     },
     "automated-optimization-model": {
@@ -56684,12 +56684,12 @@
         "source-policy"
       ],
       "sources": [
-        "../../theories/return-value-specification.lean"
+        "../theories/return-value-specification.lean"
       ]
     },
     "specified-behavior": {
       "sources": [
-        "../../theories/specified-behavior.lean"
+        "../theories/specified-behavior.lean"
       ]
     },
     "claim-observation-specification": {
@@ -56698,7 +56698,7 @@
         "specified-behavior"
       ],
       "sources": [
-        "../../theories/claim-observation-specification.lean"
+        "../theories/claim-observation-specification.lean"
       ]
     },
     "expected-behavior-violation": {
@@ -56746,7 +56746,7 @@
         "specified-behavior"
       ],
       "sources": [
-        "../../theories/specified-behavior-publication.lean"
+        "../theories/specified-behavior-publication.lean"
       ]
     },
     "specified-functionality": {
@@ -56806,7 +56806,7 @@
     },
     "behavior-difference": {
       "sources": [
-        "../../theories/behavior-difference.lean"
+        "../theories/behavior-difference.lean"
       ]
     },
     "behavioral-evolution": {
@@ -56858,7 +56858,7 @@
     },
     "checked-assessment": {
       "sources": [
-        "../../theories/checked-assessment.lean"
+        "../theories/checked-assessment.lean"
       ]
     },
     "required-specification": {
@@ -56866,7 +56866,7 @@
         "specified-behavior"
       ],
       "sources": [
-        "../../theories/required-specification.lean"
+        "../theories/required-specification.lean"
       ]
     },
     "caller-specification": {
@@ -56939,7 +56939,7 @@
         "source-byte-cursor"
       ],
       "sources": [
-        "../../theories/source-byte-span.lean"
+        "../theories/source-byte-span.lean"
       ]
     },
     "direct-call-source": {
@@ -56950,7 +56950,7 @@
         "decimal"
       ],
       "sources": [
-        "../../theories/direct-call-source.lean"
+        "../theories/direct-call-source.lean"
       ]
     },
     "function-arguments-assessment": {
@@ -57074,7 +57074,7 @@
         "source-byte-span"
       ],
       "sources": [
-        "../../theories/source-declaration.lean"
+        "../theories/source-declaration.lean"
       ]
     },
     "memory-access-source": {
@@ -57082,7 +57082,7 @@
         "memory-address-source"
       ],
       "sources": [
-        "../../theories/memory-access-source.lean"
+        "../theories/memory-access-source.lean"
       ]
     },
     "buffer-access-source": {
@@ -57138,7 +57138,7 @@
         "decimal"
       ],
       "sources": [
-        "../../theories/source-operands.lean"
+        "../theories/source-operands.lean"
       ]
     },
     "pointer-offset-source": {
@@ -57146,7 +57146,7 @@
         "source-operands"
       ],
       "sources": [
-        "../../theories/pointer-offset-source.lean"
+        "../theories/pointer-offset-source.lean"
       ]
     },
     "buffer-position-range": {
@@ -57207,7 +57207,7 @@
         "source-operands"
       ],
       "sources": [
-        "../../theories/local-use-source.lean"
+        "../theories/local-use-source.lean"
       ]
     },
     "local-initialization-source": {
@@ -57279,7 +57279,7 @@
         "source-operands"
       ],
       "sources": [
-        "../../theories/integer-increment-source.lean"
+        "../theories/integer-increment-source.lean"
       ]
     },
     "unsigned-increment-source": {
@@ -57339,7 +57339,7 @@
         "source-operands"
       ],
       "sources": [
-        "../../theories/memory-address-source.lean"
+        "../theories/memory-address-source.lean"
       ]
     },
     "buffer-copy-source": {
@@ -57347,7 +57347,7 @@
         "memory-address-source"
       ],
       "sources": [
-        "../../theories/buffer-copy-source.lean"
+        "../theories/buffer-copy-source.lean"
       ]
     },
     "buffer-source-identity": {
@@ -57424,7 +57424,7 @@
         "memory-address-source"
       ],
       "sources": [
-        "../../theories/integer-store-source.lean"
+        "../theories/integer-store-source.lean"
       ]
     },
     "reference-count-source": {
@@ -57583,7 +57583,7 @@
         "source-operands"
       ],
       "sources": [
-        "../../theories/ed25519-verify-source.lean"
+        "../theories/ed25519-verify-source.lean"
       ]
     },
     "expired-key-source": {
@@ -58140,7 +58140,7 @@
     },
     "distinct-values": {
       "sources": [
-        "../../theories/distinct-values.lean"
+        "../theories/distinct-values.lean"
       ]
     },
     "reported-style-rule": {
@@ -58183,7 +58183,7 @@
         "source-braced-body"
       ],
       "sources": [
-        "../../theories/binding-uses-source.lean"
+        "../theories/binding-uses-source.lean"
       ]
     },
     "variable-purposes-source": {
@@ -58491,7 +58491,7 @@
     },
     "binary-float": {
       "sources": [
-        "../../theories/binary-float.lean"
+        "../theories/binary-float.lean"
       ]
     },
     "binary-float-rounding": {
@@ -58499,7 +58499,7 @@
         "binary-float"
       ],
       "sources": [
-        "../../theories/binary-float-rounding.lean"
+        "../theories/binary-float-rounding.lean"
       ]
     },
     "fractional-precision": {
@@ -58605,7 +58605,7 @@
         "source-operands"
       ],
       "sources": [
-        "../../theories/go-interface-assertion.lean"
+        "../theories/go-interface-assertion.lean"
       ]
     },
     "storage-method-source": {
@@ -58877,7 +58877,7 @@
     "source-digest": {
       "requires": [],
       "sources": [
-        "../../theories/source-digest.lean"
+        "../theories/source-digest.lean"
       ]
     },
     "member-serialization": {
@@ -59034,7 +59034,7 @@
         "source-byte-span"
       ],
       "sources": [
-        "../../theories/source-braced-body.lean"
+        "../theories/source-braced-body.lean"
       ]
     },
     "return-inside-finally": {
@@ -59178,7 +59178,7 @@
     "python-source-layout": {
       "requires": [],
       "sources": [
-        "../../theories/python-source-layout.lean"
+        "../theories/python-source-layout.lean"
       ]
     },
     "authorization-assessment": {
@@ -59282,7 +59282,7 @@
         "source-byte-span"
       ],
       "sources": [
-        "../../theories/python-identifier.lean"
+        "../theories/python-identifier.lean"
       ]
     },
     "mutable-handoff-delivery": {
@@ -59338,7 +59338,7 @@
     "observed-call": {
       "requires": [],
       "sources": [
-        "../../theories/observed-call.lean"
+        "../theories/observed-call.lean"
       ]
     },
     "division-operands": {
@@ -60025,7 +60025,7 @@
         "specified-behavior"
       ],
       "sources": [
-        "../../theories/observed-behavior.lean"
+        "../theories/observed-behavior.lean"
       ]
     },
     "handler-dispatch-trace": {
@@ -60174,7 +60174,7 @@
         "source-byte-span"
       ],
       "sources": [
-        "../../theories/python-source-span.lean"
+        "../theories/python-source-span.lean"
       ]
     },
     "startup-preview-trace": {
@@ -60301,7 +60301,7 @@
         "source-digest"
       ],
       "sources": [
-        "../../theories/javac-identity.lean"
+        "../theories/javac-identity.lean"
       ]
     },
     "java-object-method": {
@@ -60512,7 +60512,7 @@
         "checked-input"
       ],
       "sources": [
-        "../../theories/callback-body.lean"
+        "../theories/callback-body.lean"
       ]
     },
     "signal-callback-code": {
@@ -60676,7 +60676,7 @@
     },
     "java-identifier": {
       "sources": [
-        "../../theories/java-identifier.lean"
+        "../theories/java-identifier.lean"
       ]
     },
     "java-call-sites": {
@@ -60717,7 +60717,7 @@
     },
     "source-json-observation": {
       "sources": [
-        "../../theories/source-json-observation.lean"
+        "../theories/source-json-observation.lean"
       ]
     },
     "null-catch": {
@@ -61118,7 +61118,7 @@
         "source-digest"
       ],
       "sources": [
-        "../../theories/python-function-receipt.lean"
+        "../theories/python-function-receipt.lean"
       ]
     },
     "endpoint-restriction-access": {
@@ -61465,7 +61465,7 @@
         "checked-assessment"
       ],
       "sources": [
-        "../../theories/source-inspection-rule.lean"
+        "../theories/source-inspection-rule.lean"
       ]
     },
     "externally-controlled-setting": {
@@ -61976,7 +61976,7 @@
         "python-function-receipt"
       ],
       "sources": [
-        "../../theories/python-hashlib-digest.lean"
+        "../theories/python-hashlib-digest.lean"
       ]
     },
     "cryptographic-method": {
@@ -62101,7 +62101,7 @@
     },
     "natural-threshold": {
       "sources": [
-        "../../theories/natural-threshold.lean"
+        "../theories/natural-threshold.lean"
       ]
     },
     "owned-pages": {
@@ -63703,7 +63703,7 @@
         "source-text-fields"
       ],
       "sources": [
-        "../../theories/source-xml-tags.lean"
+        "../theories/source-xml-tags.lean"
       ]
     },
     "struts-forms": {
@@ -65492,7 +65492,7 @@
     },
     "tomcat-core-release": {
       "sources": [
-        "../../theories/tomcat-core-release.lean"
+        "../theories/tomcat-core-release.lean"
       ],
       "requires": []
     },
@@ -65589,7 +65589,7 @@
     },
     "security-comparison": {
       "sources": [
-        "../../theories/security-comparison.lean"
+        "../theories/security-comparison.lean"
       ]
     },
     "variable-default": {
@@ -66104,7 +66104,7 @@
         "source-byte-span"
       ],
       "sources": [
-        "../../theories/clang-return-call.lean"
+        "../theories/clang-return-call.lean"
       ]
     },
     "buffer-copy-check": {
@@ -66276,7 +66276,7 @@
     },
     "browser-origin-header": {
       "sources": [
-        "../../theories/browser-origin-header.lean"
+        "../theories/browser-origin-header.lean"
       ],
       "requires": []
     },
@@ -67837,7 +67837,7 @@
     },
     "text-occurrence": {
       "sources": [
-        "../../theories/text-occurrence.lean"
+        "../theories/text-occurrence.lean"
       ]
     },
     "prompt-construction": {
@@ -68243,7 +68243,7 @@
     },
     "invocation-report": {
       "sources": [
-        "../../theories/invocation-report.lean"
+        "../theories/invocation-report.lean"
       ]
     },
     "integer-shift-report": {

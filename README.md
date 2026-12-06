@@ -1,9 +1,12 @@
 # Vulnology
 
-A formal theory of software vulnerabilities in Lean. Vulnology expresses CWE weaknesses as predicates, proves when their conditions hold, and states the premises under which one weakness implies another.
+A formal system for reasoning about software vulnerabilities in Lean.
 
-- [`profiles/cwe/`](profiles/cwe/) contains the CWE definitions and [proofs](profiles/cwe/proofs.json). The [profile](profiles/cwe/profile.json) links them to CWE clauses, records the premises for classification theorems, and lists module dependencies. The [catalog](profiles/cwe/catalog.json) records the upstream CWE snapshot.
-- [`theories/`](theories/) contains shared models and theorems for program behavior, state transitions, and software properties.
+## Formal system
+
+Vulnology models program behavior through observations, state transitions, and software properties. A weakness is a predicate over that behavior. Definitions give its conditions, and theorems establish what follows from those conditions, including when a narrower weakness implies a more general one. The shared models and theorems live in [`theories/`](theories/).
+
+The [`cwe/`](cwe/) library applies these theories to the Common Weakness Enumeration. It contains Lean definitions, [proofs](cwe/proofs.json), and a [catalog snapshot](cwe/catalog.json). Its [index](cwe/index.json) connects CWE clauses to definitions and proof cases and records module dependencies.
 
 ## Testing the formalization
 
