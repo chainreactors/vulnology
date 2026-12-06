@@ -1,0 +1,1 @@
+{"claim":"by rw [obligation0]; exact CWE.ThreadDataRuntime.missing","obligations":{"execution":"rfl","input":"rfl","observation":"rfl","step":"rfl"}}

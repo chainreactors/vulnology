@@ -1,0 +1,91 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-typed-incomplete-cleanup/safe",
+    "revision": "fixture-1",
+    "policy": "actual-host-lifecycle-original-declaration-live-erase-current-physical-backing-and-retained-diagnostics"
+  },
+  "profiles": [
+    "cwe/incomplete-cleanup"
+  ],
+  "sources": [
+    {
+      "id": "cleanup-source",
+      "path": "incomplete-cleanup-forge-use.lean",
+      "sha256": "5576415303210a530ae1e8e9cc2e747177c37fb57481df1f766c649decdf6bdf"
+    }
+  ],
+  "model": {
+    "path": "incomplete-cleanup-forge-use.lean",
+    "sha256": "5576415303210a530ae1e8e9cc2e747177c37fb57481df1f766c649decdf6bdf"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceIncompleteCleanup.step",
+      "source": "cleanup-source",
+      "start_byte": 69,
+      "end_byte": 391,
+      "sha256": "0f959933480a46591789ae164ed68e8f25e2ffae65a5b3de890322286ae73033",
+      "mode": "direct-lean",
+      "interpretation": "The complete typed source operation executes actual host allocation/access/end-of-use and finite cleanup instructions. Role and cleanup obligation come from the original independent host declaration. Actual successful typed access establishes use. The host supplies the lifecycle boundary. Current live resolve guards every overwrite. Missing/duplicate/unsupported evidence produces an explicit retained error, never inferred policy or completion.",
+      "obligations": [
+        "step"
+      ]
+    },
+    {
+      "declaration": "SourceIncompleteCleanup.evaluate",
+      "source": "cleanup-source",
+      "start_byte": 393,
+      "end_byte": 589,
+      "sha256": "182e63ec6da3f30d432b851fbf4bca482ae296aa020e7465501a6edebd7a46f2",
+      "mode": "direct-lean",
+      "interpretation": "Every actual finite request is passed to the reused run. It retains every earlier physical effect, complete pending suffix, first error and ordered event, and stops on that error. Newest address lookup retains actual lifetime identity; old storage records cannot become current backing.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceIncompleteCleanup.execute",
+      "source": "cleanup-source",
+      "start_byte": 591,
+      "end_byte": 832,
+      "sha256": "0d3f28b1c5a60b4440659e5bb94e8841710cc57d8d56cb1812d0aa28de37449e",
+      "mode": "direct-lean",
+      "interpretation": "Every original operation/environment/request/state/history argument is passed to the shared audited call. Append-only occurrence summaries preserve all ordered redacted events, complete pending count and first error without leaking cell values.",
+      "obligations": [
+        "execute"
+      ]
+    },
+    {
+      "declaration": "SourceIncompleteCleanup.capture",
+      "source": "cleanup-source",
+      "start_byte": 834,
+      "end_byte": 974,
+      "sha256": "deffc988aa24d9de9efea54ca4e4eac9a877ad0ab20706d0df2edda0f9178653",
+      "mode": "direct-lean",
+      "interpretation": "The complete replay starts from the declared initial audit history, executes every original code/environment/request invocation, and retains immutable before/after frames. Public inspections consume only complete actual seals and a newly observed original boundary. Original birth declarations, physical backing and historical facts are never reinterpreted by later host metadata, repair or address reuse.",
+      "obligations": [
+        "capture"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "step",
+      "statement": "open CWE CWE.IncompleteCleanupRuntime CWE.IncompleteCleanupExamples in ∀ code available item state, SourceIncompleteCleanup.step code available item state = CWE.IncompleteCleanupRuntime.evaluate code available item state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.IncompleteCleanupRuntime CWE.IncompleteCleanupExamples in ∀ operation available requests state, SourceIncompleteCleanup.evaluate operation available requests state = CWE.IncompleteCleanupRuntime.run operation available requests state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.IncompleteCleanupRuntime CWE.IncompleteCleanupExamples in ∀ operation available item state history, SourceIncompleteCleanup.execute operation available item state history = CWE.IncompleteCleanupRuntime.execute operation available item state history"
+    },
+    {
+      "name": "capture",
+      "statement": "open CWE CWE.IncompleteCleanupRuntime CWE.IncompleteCleanupExamples in ∀ history invocations, SourceIncompleteCleanup.capture history invocations = CWE.IncompleteCleanupRuntime.capture history invocations"
+    }
+  ],
+  "claim": "open CWE CWE.IncompleteCleanupRuntime CWE.IncompleteCleanupExamples in ¬ IncompleteCleanup ((observeLiteral (SourceIncompleteCleanup.capture ([]) (workflow (safeCode) (environment) (inputs)).invocations) 2 []).1.toOption.get (by rfl)) pointer 12"
+}

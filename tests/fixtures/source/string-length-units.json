@@ -1,0 +1,39 @@
+{
+  "format": "witness-string-length-source/1",
+  "language": "typescript",
+  "source_sha256": "6f70c462514378e6e480cdd5fa16d2850eaa572a52b2e3973fd6d81a2618f7d7",
+  "function": "Probe",
+  "caller": {
+    "name": "Probe",
+    "site": 28,
+    "declaration": {
+      "start_byte": 19,
+      "end_byte": 98
+    },
+    "parameters": [
+      {
+        "name": "other",
+        "site": 34,
+        "type": "string"
+      },
+      {
+        "name": "value",
+        "site": 49,
+        "type": "string"
+      }
+    ]
+  },
+  "operation": "utf16Units",
+  "expression": {
+    "start_byte": 83,
+    "end_byte": 95
+  },
+  "operand": {
+    "kind": "parameter",
+    "span": {
+      "start_byte": 83,
+      "end_byte": 88
+    },
+    "binding": 49
+  }
+}

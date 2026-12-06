@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "sound-authentication-with-primary-copy-weakness",
+    "revision": "fixture-1",
+    "policy": "same-context-input-and-copy-frame-with-explicit-bounds-errors"
+  },
+  "profiles": [
+    "cwe/authentication-primary-bypass"
+  ],
+  "sources": [
+    {
+      "id": "primary-source",
+      "path": "authentication-primary-bypass-ignore-check.lean",
+      "sha256": "2ba9f6017e260828044289e15abd0ad71246260dfeb78ae1f19a8236f38eb1d5"
+    }
+  ],
+  "model": {
+    "path": "authentication-primary-bypass-ignore-check.lean",
+    "sha256": "2ba9f6017e260828044289e15abd0ad71246260dfeb78ae1f19a8236f38eb1d5"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePrimaryBypass.enter",
+      "source": "primary-source",
+      "start_byte": 0,
+      "end_byte": 602,
+      "sha256": "2ba9f6017e260828044289e15abd0ad71246260dfeb78ae1f19a8236f38eb1d5",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual admission routine, including copied memory and explicit errors, and refine its complete output. An unchanged sound credential algorithm supplies a separately recorded result. The independently specified primary unchecked-copy weakness can overwrite the adjacent admission word. A repair changes only copy checking and preserves capacity/payload under the same input. Feasibility covers actor-presentable authentication material and the chosen copy-state payload/configuration; deployment policy, input provenance, memory interpretation and real verifier evidence remain host-approved. Anonymous access is modeled without inventing an established identity. Typed bounds/outside-allocation errors are preserved, not replaced by a default successful result.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ attempt state, SourcePrimaryBypass.enter attempt state = CWE.AuthenticationPrimaryBypassProtocol.repaired attempt state"
+    }
+  ],
+  "claim": "(∀ attempt state, ¬ CWE.AuthenticationProtocol.valid attempt.request → CWE.AuthenticationPrimaryBypassProtocol.admission (SourcePrimaryBypass.enter attempt state) ≠ .ok true) ∧ (∀ state, ¬ CWE.AuthenticationBypassByPrimaryWeakness (CWE.AuthenticationPrimaryBypassExamples.mechanism SourcePrimaryBypass.enter state) ()) ∧ (∀ attempt state, state.payload.length ≤ state.capacity → CWE.AuthenticationPrimaryBypassProtocol.admission (SourcePrimaryBypass.enter attempt state) = .ok (decide (CWE.AuthenticationProtocol.valid attempt.request)))",
+  "observation_axioms": []
+}

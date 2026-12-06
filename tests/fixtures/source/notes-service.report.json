@@ -1,0 +1,163 @@
+{
+  "format": "witness-python-notes-service/1",
+  "source_sha256": "9b2659756fed64b69789077f187284bdd1ec4d301442a1c61eb3d23d275b9f3c",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "serve_note",
+  "parameters": [
+    "request",
+    "effects"
+  ],
+  "entrySite": 4,
+  "bodySite": 38,
+  "inventory": [
+    "deny",
+    "read_note",
+    "session_token",
+    "write_note"
+  ],
+  "trials": [
+    {
+      "request": {
+        "user": "ana",
+        "token": "tok-ana",
+        "action": "read",
+        "note": "plan"
+      },
+      "calls": [
+        {
+          "name": "session_token",
+          "args": [
+            "ana"
+          ]
+        },
+        {
+          "name": "read_note",
+          "args": [
+            "ana",
+            "plan"
+          ]
+        }
+      ],
+      "result": "Hang the north wall first."
+    },
+    {
+      "request": {
+        "user": "ana",
+        "token": "tok-ana",
+        "action": "write",
+        "note": "plan",
+        "text": "Move the bench."
+      },
+      "calls": [
+        {
+          "name": "session_token",
+          "args": [
+            "ana"
+          ]
+        },
+        {
+          "name": "write_note",
+          "args": [
+            "ana",
+            "plan",
+            "Move the bench."
+          ]
+        }
+      ],
+      "result": "saved"
+    },
+    {
+      "request": {
+        "user": "ana",
+        "token": "tok-ben",
+        "action": "read",
+        "note": "plan"
+      },
+      "calls": [
+        {
+          "name": "session_token",
+          "args": [
+            "ana"
+          ]
+        },
+        {
+          "name": "deny",
+          "args": [
+            "invalid session"
+          ]
+        }
+      ],
+      "result": "denied: invalid session"
+    },
+    {
+      "request": {
+        "user": "ana",
+        "token": "letmein",
+        "action": "read",
+        "note": "plan"
+      },
+      "calls": [
+        {
+          "name": "session_token",
+          "args": [
+            "ana"
+          ]
+        },
+        {
+          "name": "deny",
+          "args": [
+            "invalid session"
+          ]
+        }
+      ],
+      "result": "denied: invalid session"
+    },
+    {
+      "request": {
+        "user": "root",
+        "token": "",
+        "action": "debug",
+        "note": ""
+      },
+      "calls": [
+        {
+          "name": "session_token",
+          "args": [
+            "root"
+          ]
+        },
+        {
+          "name": "deny",
+          "args": [
+            "invalid session"
+          ]
+        }
+      ],
+      "result": "denied: invalid session"
+    },
+    {
+      "request": {
+        "user": "ben",
+        "token": "tok-ben",
+        "action": "export",
+        "note": "plan"
+      },
+      "calls": [
+        {
+          "name": "session_token",
+          "args": [
+            "ben"
+          ]
+        },
+        {
+          "name": "deny",
+          "args": [
+            "unknown action"
+          ]
+        }
+      ],
+      "result": "denied: unknown action"
+    }
+  ]
+}

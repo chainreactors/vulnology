@@ -1,0 +1,14 @@
+{
+  "scope": {
+    "language": "go",
+    "callable": "(*cell).lookup",
+    "revision": "c4d88dc47a2460533004a8a22adff58b159815f6195b7b884f99233834444008"
+  },
+  "reportRevision": "e4e76d0fac3a1f424e2031add601a43969f715c07a5d390bace5a84daab18fd1",
+  "toolRevision": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "memoryModel": "Go memory model (2022-06-06), sync/atomic.Pointer",
+  "soleWriter": true,
+  "commonMutex": true,
+  "immutableAfterStore": true,
+  "freshUncopiedCell": true
+}

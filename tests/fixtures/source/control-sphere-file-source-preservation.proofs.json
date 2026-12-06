@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "capture": "by intro request original; rfl",
+    "execute": "by intro request original history; rfl",
+    "inspect": "by intro captured key history; rfl"
+  },
+  "claim": "open CWE CWE.ControlSphereFileRuntime CWE.ControlSphereFileExamples in by\n  refine ⟨?_,?_,?_⟩\n  · intro request original\n    simp only [obligation0]\n    exact capture_uses_fixed_canonical_evaluation request original\n  · intro request original history\n    simp only [obligation1]\n    exact execute_preserves_whole_original_inputs_result_and_history request original history\n  · intro captured key history\n    simp only [obligation2]\n    exact inspection_preserves_captured_request_context_result captured key history"
+}

@@ -1,0 +1,47 @@
+{
+  "format": "witness-memory-access-source/1",
+  "language": "cpp",
+  "source_sha256": "92397109bde762d837b80c90b4f722b13ccc502621a3f740254b372d1707f006",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "Probe",
+  "declaration": {
+    "name": "Probe",
+    "site": 14,
+    "declaration": {
+      "start_byte": 0,
+      "end_byte": 87
+    },
+    "parameters": [
+      {
+        "name": "buffer",
+        "site": 41,
+        "type": "const unsigned char *"
+      },
+      {
+        "name": "index",
+        "site": 59,
+        "type": "long long"
+      }
+    ]
+  },
+  "operation": "read",
+  "addressing": "direct-pointer",
+  "access": {
+    "start_byte": 77,
+    "end_byte": 84
+  },
+  "base": {
+    "kind": "parameter",
+    "span": {
+      "start_byte": 78,
+      "end_byte": 84
+    },
+    "binding": 41
+  },
+  "offset": {
+    "kind": "zero",
+    "span": null,
+    "binding": null
+  },
+  "value": null
+}

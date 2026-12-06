@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request; cases request.reverse <;> rfl"
+  },
+  "claim": "by\n  have implementation : SourceAuthDNS.resolve = CWE.AuthDNSProtocol.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact ⟨CWE.AuthDNSExamples.repaired_excludes request, CWE.AuthDNSExamples.repaired_admission request⟩"
+}

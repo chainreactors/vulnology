@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "step": "by intro context index input state; rfl",
+    "evaluate": "by intro available request state; rfl",
+    "execute": "by intro available request state history; rfl",
+    "capture": "by intro store history invocations; rfl"
+  },
+  "claim": "CWE.BackupFileSourceExamples.unknown_and_equal_duplicate_source_routes_fail_before_copy"
+}

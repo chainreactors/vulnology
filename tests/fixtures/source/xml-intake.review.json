@@ -1,0 +1,37 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "receive",
+    "revision": "b4517490a26ec2251a7a69026522ea0c412b63daadeae22c7e6dcf4c3862166e"
+  },
+  "origins": {
+    "count": {
+      "path": "xml-intake-count.xml",
+      "sha256": "3d611aa16b1f30a057f220e068eca679da3390d1931a57cb12588d550792ca9c",
+      "untrusted": true
+    },
+    "word": {
+      "path": "xml-intake-word.xml",
+      "sha256": "53a7643c18e0c0900f8a79bf8933b5afaa3cdbfe703f5c8e7b405593c7774bd8",
+      "untrusted": true
+    }
+  },
+  "schemas": {
+    "count": {
+      "path": "xml-intake-count.xsd",
+      "sha256": "a1b7be818b89028aee87585a96a523253bdef5128becb0ea7836e5a9cb5fea5b"
+    },
+    "text": {
+      "path": "xml-intake-text.xsd",
+      "sha256": "dfd4b7a72fa953c6017289dbd54efbe41ef833bf472b8ddbe7fde5699fdc6e84"
+    }
+  },
+  "proper": "count",
+  "reports": {
+    "omitted": "40dd0e881d09079c6802ef86efb09399161bcf23686c838d865738f2edc3a41b",
+    "proper": "917982d28c8a6ec41a7ddeef45c00a3884cbb44edb672e1f5fc84cdc3e9cd589",
+    "other": "31ed9685f79e7fa86bc0b9f7c104c6675eddca27dc60697a1173b68bebb3c211",
+    "rejected": "de87f47f8793e1e53adfe5d6262fddd892eab0a1978a253485d6720535fc64b8",
+    "declined": "c609bf1651293adddc2d5a5c53e81f558d0e8c0e34099388363751435fab930e"
+  }
+}

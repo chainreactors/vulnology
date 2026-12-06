@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "deny-all",
+      "kind": "dispatch",
+      "stage": "leak",
+      "label": "leak",
+      "request": "CWE.DescriptorExamples.leakRequest",
+      "commands": 3,
+      "index": 0,
+      "observation": "error"
+    },
+    {
+      "name": "omit-invocation",
+      "kind": "dispatch",
+      "stage": "leak",
+      "label": "leak",
+      "request": "CWE.DescriptorExamples.leakRequest",
+      "commands": 3,
+      "index": 1,
+      "observation": "invocations"
+    },
+    {
+      "name": "wrong-exec-child",
+      "kind": "dispatch",
+      "stage": "leak",
+      "label": "leak",
+      "request": "CWE.DescriptorExamples.leakRequest",
+      "commands": 3,
+      "index": 2,
+      "observation": "error"
+    },
+    {
+      "name": "fork-uses-exec-flag",
+      "kind": "dispatch",
+      "stage": "fork-closed",
+      "label": "forkClosed",
+      "request": "CWE.DescriptorExamples.forkClosedRequest",
+      "commands": 4,
+      "index": 0,
+      "observation": "flags"
+    },
+    {
+      "name": "ignore-exec-flag",
+      "kind": "dispatch",
+      "stage": "repaired",
+      "label": "repaired",
+      "request": "CWE.DescriptorExamples.repairedRequest",
+      "commands": 4,
+      "index": 0,
+      "observation": "flags"
+    },
+    {
+      "name": "close-parent",
+      "kind": "dispatch",
+      "stage": "repaired",
+      "label": "repaired",
+      "request": "CWE.DescriptorExamples.repairedRequest",
+      "commands": 4,
+      "index": 2,
+      "observation": "slots"
+    },
+    {
+      "name": "fresh-child-open",
+      "kind": "dispatch",
+      "stage": "read-run",
+      "label": "readRun",
+      "request": "CWE.DescriptorExamples.readRequest",
+      "commands": 5,
+      "index": 3,
+      "observation": "error"
+    },
+    {
+      "name": "read-grants-write",
+      "kind": "dispatch",
+      "stage": "read-mode-write",
+      "label": "readModeWrite",
+      "request": "CWE.DescriptorExamples.readModeWriteRequest",
+      "commands": 5,
+      "index": 3,
+      "observation": "error"
+    },
+    {
+      "name": "wrong-descriptor",
+      "kind": "dispatch",
+      "stage": "read-run",
+      "label": "readRun",
+      "request": "CWE.DescriptorExamples.readRequest",
+      "commands": 5,
+      "index": 3,
+      "observation": "error"
+    },
+    {
+      "name": "unknown-store-fallback",
+      "kind": "prepare",
+      "stage": "leak",
+      "label": "leak",
+      "request": "CWE.DescriptorExamples.leakRequest",
+      "commands": 3
+    },
+    {
+      "name": "capability-as-authority",
+      "kind": "canonical",
+      "stage": "leak",
+      "label": "leak",
+      "request": "CWE.DescriptorExamples.leakRequest",
+      "commands": 3,
+      "operation": "checkedAuthority",
+      "index": 3
+    },
+    {
+      "name": "erase-partial-state",
+      "kind": "replay",
+      "stage": "partial",
+      "label": "partial",
+      "request": "CWE.DescriptorExamples.partialRequest",
+      "commands": 5,
+      "index": 3,
+      "final": 4,
+      "observation": "Machine.pending"
+    },
+    {
+      "name": "continue-after-failure",
+      "kind": "replay",
+      "stage": "partial",
+      "label": "partial",
+      "request": "CWE.DescriptorExamples.partialRequest",
+      "commands": 5,
+      "index": 3,
+      "final": 4,
+      "observation": "Machine.failure"
+    },
+    {
+      "name": "erase-history",
+      "kind": "audit",
+      "stage": "leak",
+      "label": "leak",
+      "request": "CWE.DescriptorExamples.leakRequest",
+      "commands": 3,
+      "history_request": "CWE.DescriptorExamples.forkClosedRequest"
+    },
+    {
+      "name": "erase-error",
+      "kind": "canonical",
+      "stage": "partial",
+      "label": "partial",
+      "request": "CWE.DescriptorExamples.partialRequest",
+      "commands": 5,
+      "operation": "summarize",
+      "index": 4
+    },
+    {
+      "name": "skip-program",
+      "kind": "evaluate",
+      "stage": "leak",
+      "label": "leak",
+      "request": "CWE.DescriptorExamples.leakRequest",
+      "commands": 3
+    },
+    {
+      "name": "stale-opening-snapshot",
+      "kind": "dispatch",
+      "stage": "generated-stale",
+      "label": "staleRead",
+      "request": "CWE.DescriptorCounterexampleInput.staleRequest",
+      "commands": 5,
+      "index": 4,
+      "observation": "readings"
+    }
+  ]
+}

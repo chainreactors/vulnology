@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "privilege-authorize",
+    "revision": "fixture-1",
+    "policy": "approved-privilege-assignment-and-meaning"
+  },
+  "profiles": [
+    "cwe/privilege-definition"
+  ],
+  "sources": [
+    {
+      "id": "privilege-source",
+      "path": "privilege-authorize-unsafe-single.lean",
+      "sha256": "8aa98a5c3626c0830c42b5ca6cfdbbb98faca44bda21f508aefe1a12962a8b2b"
+    }
+  ],
+  "model": {
+    "path": "privilege-authorize-unsafe-single.lean",
+    "sha256": "8aa98a5c3626c0830c42b5ca6cfdbbb98faca44bda21f508aefe1a12962a8b2b"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePrivilegePolicy.authorize",
+      "source": "privilege-source",
+      "start_byte": 0,
+      "end_byte": 279,
+      "sha256": "8aa98a5c3626c0830c42b5ca6cfdbbb98faca44bda21f508aefe1a12962a8b2b",
+      "mode": "direct-lean",
+      "interpretation": "Compile the privilege meaning function for arbitrary finite sets of unbounded privilege identifiers. Privilege 0 is read, 1 is modify, and 2 explicitly authorizes export. Actual single/pair/ambient authority is interpreted by the same source function. Proper recipients, feasible combinations, independent intended meanings and unsafe capabilities are approved. This does not attest external identity-provider or OS authorization.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 grants capability, SourcePrivilegePolicy.authorize grants capability = CWE.PrivilegePolicy.repaired grants capability"
+    }
+  ],
+  "claim": "\u2200 actor, \u00ac CWE.UnsafePrivilegeDefinition (CWE.PrivilegeDefinitionExamples.definition SourcePrivilegePolicy.authorize) actor \u2227 \u00ac CWE.PrivilegeChaining (CWE.PrivilegeDefinitionExamples.definition SourcePrivilegePolicy.authorize) actor",
+  "observation_axioms": []
+}

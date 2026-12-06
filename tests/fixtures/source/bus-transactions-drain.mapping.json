@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "bus-request-and-data-propagation",
+    "revision": "fixture-1",
+    "policy": "approved-topology-security-check-and-finite-manager-continuation"
+  },
+  "profiles": [
+    "cwe/bus-transactions-examples"
+  ],
+  "sources": [
+    {
+      "id": "bus-source",
+      "path": "bus-transactions-drain.lean",
+      "sha256": "d3da312a29c15c4446431d5d6e22da6b35f8d6bcafce4abde83c6c7e91e292df"
+    }
+  ],
+  "model": {
+    "path": "bus-transactions-drain.lean",
+    "sha256": "d3da312a29c15c4446431d5d6e22da6b35f8d6bcafce4abde83c6c7e91e292df"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBusTransactions.program",
+      "source": "bus-source",
+      "start_byte": 95,
+      "end_byte": 124,
+      "sha256": "59e9d710afb71a91e71ba911d7defa42e7a536cf2823e8d0e04af058bacb438b",
+      "mode": "direct-lean",
+      "interpretation": "Complete executable Lean source declarations, with universal equality for every input, state, result and audit history. Independent host observations bind snapshot, bus, transaction incarnation, manager topology, destination, check requirement and initial check/data status. The approved finite deterministic continuation and deadline use the same manager state transition as actual execution. Request propagation, actual data transfer, architectural commit, cache effects and bus release remain distinct. Rejection drains the manager protocol without erasing prior effects. Unknown or ambiguous evidence, protocol errors and partial effects retain typed diagnostics and append-only redacted history. This frontend does not extract arbitrary HDL, model nondeterministic hardware or establish host observation accuracy. Temporal guarantees apply to the complete approved finite continuation; report fields cannot replace actual transfers or release timestamps.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceBusTransactions.evaluate",
+      "source": "bus-source",
+      "start_byte": 126,
+      "end_byte": 372,
+      "sha256": "e7b02749838005498dd913b07445f9af8c41ebcfe631ca882d283552ee0b2483",
+      "mode": "direct-lean",
+      "interpretation": "Complete executable Lean source declarations, with universal equality for every input, state, result and audit history. Independent host observations bind snapshot, bus, transaction incarnation, manager topology, destination, check requirement and initial check/data status. The approved finite deterministic continuation and deadline use the same manager state transition as actual execution. Request propagation, actual data transfer, architectural commit, cache effects and bus release remain distinct. Rejection drains the manager protocol without erasing prior effects. Unknown or ambiguous evidence, protocol errors and partial effects retain typed diagnostics and append-only redacted history. This frontend does not extract arbitrary HDL, model nondeterministic hardware or establish host observation accuracy. Temporal guarantees apply to the complete approved finite continuation; report fields cannot replace actual transfers or release timestamps.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceBusTransactions.execute",
+      "source": "bus-source",
+      "start_byte": 374,
+      "end_byte": 751,
+      "sha256": "166a8657d1a83d2f4351eb65fd9c40702032ded607b25a39956848edbae08746",
+      "mode": "direct-lean",
+      "interpretation": "Complete executable Lean source declarations, with universal equality for every input, state, result and audit history. Independent host observations bind snapshot, bus, transaction incarnation, manager topology, destination, check requirement and initial check/data status. The approved finite deterministic continuation and deadline use the same manager state transition as actual execution. Request propagation, actual data transfer, architectural commit, cache effects and bus release remain distinct. Rejection drains the manager protocol without erasing prior effects. Unknown or ambiguous evidence, protocol errors and partial effects retain typed diagnostics and append-only redacted history. This frontend does not extract arbitrary HDL, model nondeterministic hardware or establish host observation accuracy. Temporal guarantees apply to the complete approved finite continuation; report fields cannot replace actual transfers or release timestamps.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceBusTransactions.program = CWE.BusTransactionsRuntime.safe"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ environment check data machine request, SourceBusTransactions.evaluate environment check data machine request = CWE.BusTransactionsRuntime.evaluate CWE.BusTransactionsRuntime.safe environment check data machine request"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ environment check data machine request history, SourceBusTransactions.execute environment check data machine request history = CWE.BusTransactionsRuntime.execute CWE.BusTransactionsRuntime.safe environment check data machine request history"
+    }
+  ],
+  "claim": "open CWE CWE.BusTransactionsInput CWE.BusManagerRuntime CWE.BusTransactionsRuntime CWE.BusTransactionsInterpretation CWE.BusTransactionsExamples in\nSourceBusTransactions.evaluate (envWith { contract with continuation := some deniedSteps })\n      (some .pending) (some none) machine request =\n      (⟨101, none, [receipt deniedKnown 100], [], [], []⟩,\n        .completed deniedKnown { deniedObservation with transfer := none, reportedCheckComplete := none })",
+  "observation_axioms": []
+}

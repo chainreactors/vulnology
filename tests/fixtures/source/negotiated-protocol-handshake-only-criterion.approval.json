@@ -1,0 +1,1 @@
+{"basis":{"edition":"1","objective":"Protect the association of the client certificate with this archive session during the initial handshake","party":"client","phase":"handshake"},"reference":"RFC 5246, sections 7.3, 7.4.2 and 7.4.6, full initial handshake","remainingRequirementsCleared":true,"requiresProtectedCertificate":true,"version":"tls12"}

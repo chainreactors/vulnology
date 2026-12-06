@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "identity-and-context-authentication",
+    "revision": "fixture-1",
+    "policy": "approved-issuer-subject-context-and-verifier"
+  },
+  "profiles": [
+    "cwe/authentication"
+  ],
+  "sources": [
+    {
+      "id": "authentication-source",
+      "path": "authentication-check-missing.lean",
+      "sha256": "9fa00e7bb6c668df38be2877e2b7ca8e23d5c90083c69e2f724732915ba12c8d"
+    }
+  ],
+  "model": {
+    "path": "authentication-check-missing.lean",
+    "sha256": "9fa00e7bb6c668df38be2877e2b7ca8e23d5c90083c69e2f724732915ba12c8d"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAuthentication.authenticate",
+      "source": "authentication-source",
+      "start_byte": 0,
+      "end_byte": 138,
+      "sha256": "9fa00e7bb6c668df38be2877e2b7ca8e23d5c90083c69e2f724732915ba12c8d",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual identity/issuer/challenge binding check for arbitrary natural-number identities and contexts. The credential verified field records the actual approved verifier result and is not claimant-controlled input. Evidence provenance, trusted issuer, current challenge, functionality obligations and cryptographic evidence soundness require separate host approval. This refines the binding protocol, not a cryptographic signature implementation, external identity-provider event or arbitrary language runtime.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourceAuthentication.authenticate request = CWE.AuthenticationProtocol.repaired request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.ImproperAuthentication (CWE.AuthenticationExamples.authentication SourceAuthentication.authenticate) request \u2227 \u00ac CWE.WeakAuthentication (CWE.AuthenticationExamples.authentication SourceAuthentication.authenticate) request \u2227 \u00ac CWE.MissingCriticalAuthentication (CWE.AuthenticationExamples.critical SourceAuthentication.authenticate) request",
+  "observation_axioms": []
+}

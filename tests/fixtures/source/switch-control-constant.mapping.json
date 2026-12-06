@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "switch-control-constant",
+    "revision": "fixture-1",
+    "policy": "static-default-actual-fallthrough-and-nonempty-universal-expression"
+  },
+  "profiles": [
+    "cwe/switch-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "branching-source",
+      "path": "switch-control-constant.lean",
+      "sha256": "f0ce8331ee0b4f799650399fbec880ddc3313cf6f3a3319b53b47d3311d119ed"
+    }
+  ],
+  "model": {
+    "path": "switch-control-constant.lean",
+    "sha256": "f0ce8331ee0b4f799650399fbec880ddc3313cf6f3a3319b53b47d3311d119ed"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSwitchControlConstant.program",
+      "source": "branching-source",
+      "start_byte": 0,
+      "end_byte": 646,
+      "sha256": "f0ce8331ee0b4f799650399fbec880ddc3313cf6f3a3319b53b47d3311d119ed",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed mathematical Lean source interpretation; no external-language parser is claimed. Fixed approved domain and branch intent, actual source Program, validated source AST, full actual interpreter evaluation, public result/report and raw error/audit execution are separately pinned. Missing default is a static multi-condition source property even for dead source or an exhaustive current approved input domain. Omitted break requires actual code from multiple condition-associated nonempty bodies along the real fallthrough path and independently approved stop intent; return, final case, grouped empty labels and intentional fallthrough are excluded. Always true/false requires one fixed actual AST, a nonempty approved domain and successful unique actual evaluation for every domain input; reports and unevaluated returned constants provide no expression execution. Missing source/input/operand and unsupported syntax return explicit audited errors, never default values. Audit preserves the complete prefix and records occurrence/count/error without input, state or source contents.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlConstant.environment = CWE.SwitchControlProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlConstant.program = (CWE.SwitchControlProtocol.repaired : CWE.SwitchControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlConstant.reporting = (.exact : CWE.SwitchControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlConstant.parsed = CWE.SwitchControlProtocol.sourceParse SourceSwitchControlConstant.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlConstant.evaluate request = CWE.SwitchControlProtocol.evaluate SourceSwitchControlConstant.environment SourceSwitchControlConstant.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlConstant.run request = CWE.SwitchControlProtocol.present SourceSwitchControlConstant.reporting (SourceSwitchControlConstant.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request history, SourceSwitchControlConstant.execute request history = CWE.SwitchControlProtocol.execute SourceSwitchControlConstant.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.SwitchControlProtocol in (¬ MissingDefaultCase (CWE.SwitchControlProtocol.staticModel SourceSwitchControlConstant.program) ()) ∧\n (¬ OmittedBreakInSwitch (CWE.SwitchControlProtocol.switchModel SourceSwitchControlConstant.environment SourceSwitchControlConstant.program) ()) ∧\n (∀ selector before, SourceSwitchControlConstant.run ⟨41,some selector,some before⟩ = CWE.SwitchControlProtocol.present .exact (.ran (CWE.SwitchControlProtocol.run CWE.SwitchControlProtocol.safeBranches selector before))) ∧\n (∀ request, SourceSwitchControlConstant.run request = CWE.SwitchControlProtocol.present .exact (CWE.SwitchControlProtocol.evaluate CWE.SwitchControlProtocol.approved CWE.SwitchControlProtocol.repaired request)) ∧\n (∀ request history, (SourceSwitchControlConstant.execute request history).2 = history ++ [⟨request.occurrence,CWE.SwitchControlProtocol.summary (SourceSwitchControlConstant.run request)⟩])",
+  "observation_axioms": []
+}

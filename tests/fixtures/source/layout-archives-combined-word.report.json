@@ -1,0 +1,79 @@
+{
+  "format": "witness-c-archived-layout/1",
+  "layout": {
+    "format": "witness-c-array-layout/1",
+    "provider_sha256": "3ce705d795ea240e76fb8bdd597363e54288944449f3fa5c050daae4bd996896",
+    "client_sha256": "2c787442771d6951e84718d5a0946a782c699d313be6d54da7e5e8fbce797d52",
+    "compiler_sha256": "43135f2b7ee6faeab731d6a8cb8869dd632a4a09f48b272a392c7bae67eb48ac",
+    "linker_sha256": "ad0cef2b0017e83dc511427e68bb0708e063b96ace78da9333eb9d4d114ba1bd",
+    "runtime_sha256": "a3fa4c8460037631b8533faba6f0968941a36bc9ea8911ab452645a88335d628",
+    "probe_sha256": "91dd3dbbeb9dcf441e6a2db75ba671c9b5f3746b418937f157bbbfe53daace68",
+    "runner_sha256": "57154e99a4b2c89540208e341bf0981cfea82b26bc104d615dd3d4540c142efa",
+    "function": "record_size",
+    "entry": "required_space",
+    "providerSite": 13,
+    "sizeofSite": 42,
+    "elementSite": 58,
+    "extentSite": 63,
+    "element": "unsigned long",
+    "extent": 3,
+    "prototypeSite": 13,
+    "entrySite": 46,
+    "callSite": 78,
+    "layouts": [
+      {
+        "target": "wasm32",
+        "pointerBytes": 4,
+        "elementBytes": 4,
+        "resultBytes": 12
+      },
+      {
+        "target": "wasm64",
+        "pointerBytes": 8,
+        "elementBytes": 8,
+        "resultBytes": 24
+      }
+    ]
+  },
+  "archiver_sha256": "bf8d3f6d29f374253d6a2c78f9361672608c42040737239be451385fc6124a14",
+  "builds": [
+    {
+      "target": "wasm32",
+      "libraries": [
+        {
+          "name": "product",
+          "members": [
+            {
+              "role": "client",
+              "sha256": "22254a66f29a27af108aef541787a63682b37edc661e7f479ecb6ec5c2c9d540"
+            },
+            {
+              "role": "provider",
+              "sha256": "72498ff84c422ca9532198426913adeecf9379b2805c1a65c73367d7595a63b7"
+            }
+          ],
+          "sha256": "253ef64b0137409a5bda6e0ecf98f4f0d3b3ee6426a25aee53f792aee3cb476d"
+        }
+      ]
+    },
+    {
+      "target": "wasm64",
+      "libraries": [
+        {
+          "name": "product",
+          "members": [
+            {
+              "role": "client",
+              "sha256": "a469123516276af1b9aa41705127d11d3a5c6827180bf4e02913c6f75548dde1"
+            },
+            {
+              "role": "provider",
+              "sha256": "282582acfb67f605d1e99e369c048aa515fe8c79640e1640bed5b97eb51db6af"
+            }
+          ],
+          "sha256": "161a256d47db8f5fdf94e696e98dbe040a00eb4e5ad9e5ecfa5843f0e4df8c4d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "format": "witness-declaration-names-source/1",
+  "language": "go",
+  "source_sha256": "9de32adccce87505a78030b11f331895166a38d7d254314e7d7128702d726af7",
+  "declarations": [
+    {
+      "site": 56,
+      "name": "ProperType",
+      "role": "type"
+    },
+    {
+      "site": 81,
+      "name": "bad_type",
+      "role": "type"
+    },
+    {
+      "site": 98,
+      "name": "allowed_binding",
+      "role": "binding"
+    },
+    {
+      "site": 123,
+      "name": "doTask",
+      "role": "callable"
+    }
+  ]
+}

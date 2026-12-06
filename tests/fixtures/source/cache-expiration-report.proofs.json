@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro environment cache request; rfl",
+    "execution": "by intro environment cache request history; rfl"
+  },
+  "claim": "by rw [obligation1]; exact CWE.CacheExpirationExamples.report_does_not_change_specification"
+}

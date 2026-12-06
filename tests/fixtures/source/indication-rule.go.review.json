@@ -1,0 +1,15 @@
+{
+  "language": "go",
+  "sourceRevision": "3478d01ced6eb159f6cbd75e375fda8714f172b799cb0951a5a56760dbc9f3e9",
+  "reportRevision": "3e2d780641a66ac8a6414a9d37ba4519a4bece82696c4faba7435145902730a3",
+  "readings": [
+    {
+      "site": 17,
+      "body": "Palette selection may skip the required review.",
+      "ordinary": false,
+      "kind": "weakness",
+      "subject": "Palette selection",
+      "assertion": "may skip the required review."
+    }
+  ]
+}

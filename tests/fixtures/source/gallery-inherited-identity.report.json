@@ -1,0 +1,9 @@
+{
+  "format": "witness-aspnet-identity/1",
+  "source_sha256": "87eb32fde37a7d91915bfbf2c8150015a97d6cd992a0d00a6d1f0c07bd3d8a32",
+  "readerRevision": "f76bf3fcf4691395e3955f5f496600b752cb0691a029028eae08b09cd6db418d",
+  "section": "system.web/identity",
+  "declaration": "absent",
+  "setting": null,
+  "xpathResult": "0|0|"
+}

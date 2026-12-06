@@ -1,0 +1,135 @@
+{
+  "format": "witness-python-startup-preview/1",
+  "source_sha256": "c041d0d095513c57b85b0943c0dd00a2fa95352220f49a353d0f039dc9d21dfc",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "start",
+  "entrySite": 193,
+  "renderer": "preview",
+  "rendererSite": 4,
+  "sites": {
+    "initial": 246,
+    "guard": 264,
+    "notice": 289,
+    "stop": 356,
+    "change": 376,
+    "publish": 396
+  },
+  "normal": "both",
+  "acceptedVersion": 2,
+  "normalSpan": {
+    "start_byte": 253,
+    "end_byte": 259
+  },
+  "versionSpan": {
+    "start_byte": 278,
+    "end_byte": 279
+  },
+  "version": 1,
+  "label": "sample",
+  "value": "sample",
+  "actual": {
+    "setting": "stop",
+    "trace": [
+      246,
+      264,
+      289,
+      356
+    ],
+    "notices": [
+      1
+    ],
+    "outcome": "stopped"
+  },
+  "alternatives": [
+    {
+      "setting": "stop",
+      "trace": [
+        246,
+        264,
+        289,
+        356
+      ],
+      "notices": [
+        1
+      ],
+      "outcome": "stopped"
+    },
+    {
+      "setting": "label",
+      "trace": [
+        246,
+        264,
+        289,
+        376,
+        396,
+        4
+      ],
+      "notices": [
+        1
+      ],
+      "outcome": {
+        "published": {
+          "entries": [
+            {
+              "field": "label",
+              "text": "sample"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "setting": "value",
+      "trace": [
+        246,
+        264,
+        289,
+        376,
+        396,
+        4
+      ],
+      "notices": [
+        1
+      ],
+      "outcome": {
+        "published": {
+          "entries": [
+            {
+              "field": "value",
+              "text": "sample"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "setting": "both",
+      "trace": [
+        246,
+        264,
+        289,
+        376,
+        396,
+        4
+      ],
+      "notices": [
+        1
+      ],
+      "outcome": {
+        "published": {
+          "entries": [
+            {
+              "field": "label",
+              "text": "sample"
+            },
+            {
+              "field": "value",
+              "text": "sample"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

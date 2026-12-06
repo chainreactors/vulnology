@@ -1,0 +1,41 @@
+{
+  "scope": "closed-effect-notes-service",
+  "sourceRevision": "9b2659756fed64b69789077f187284bdd1ec4d301442a1c61eb3d23d275b9f3c",
+  "reportRevision": "6bb6884cd52e32b267faf2fc18f2d6f975513e75ff4f464bc0687ba8090b4e51",
+  "credentials": [
+    {
+      "user": "ana",
+      "token": "tok-ana"
+    },
+    {
+      "user": "ben",
+      "token": "tok-ben"
+    }
+  ],
+  "behaviors": {
+    "documented": [
+      "deny",
+      "read_note",
+      "session_token",
+      "write_note"
+    ],
+    "specified": [
+      "deny",
+      "read_note",
+      "session_token",
+      "write_note"
+    ],
+    "obvious": [
+      "deny",
+      "read_note",
+      "session_token",
+      "write_note"
+    ],
+    "violating": [],
+    "spreading": [],
+    "personal": [],
+    "otherResources": [],
+    "approved": [],
+    "malicious": []
+  }
+}

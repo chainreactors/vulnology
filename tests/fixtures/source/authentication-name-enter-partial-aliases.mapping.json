@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "name-based-authentication-on-resolved-entity",
+    "revision": "fixture-1",
+    "policy": "all-approved-aliases-share-entity-authentication-obligations"
+  },
+  "profiles": [
+    "cwe/authentication-names"
+  ],
+  "sources": [
+    {
+      "id": "authentication-name-source",
+      "path": "authentication-name-enter-partial-aliases.lean",
+      "sha256": "ce6d7214d3cee972d5910a05dc946dd9a793907889750fc4e7911429216a6ea5"
+    }
+  ],
+  "model": {
+    "path": "authentication-name-enter-partial-aliases.lean",
+    "sha256": "ce6d7214d3cee972d5910a05dc946dd9a793907889750fc4e7911429216a6ea5"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAuthenticationName.enter",
+      "source": "authentication-name-source",
+      "start_byte": 0,
+      "end_byte": 250,
+      "sha256": "ce6d7214d3cee972d5910a05dc946dd9a793907889750fc4e7911429216a6ea5",
+      "mode": "direct-lean",
+      "interpretation": "Compile complete name-dispatched authentication and admission. The example resolver maps arbitrary name identifiers modulo two; class zero names refer to the same protected resource, and class one is public. Authentication requirements follow the resolved entity rather than raw spelling, and existing credential verification/entry code is reused. The generic target type also admits actor-name interpretation, but this concrete mapping is a resource-alias protocol, not an external URL/filesystem/user-name normalizer. Resolver fidelity, actual entity identity, naming availability, evidence provenance and reference obligations remain host-approved.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request name, SourceAuthenticationName.enter request name = CWE.AuthenticationNameExamples.repaired request name"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.ImproperAlternateNameAuthentication (CWE.AuthenticationNameExamples.names SourceAuthenticationName.enter) request",
+  "observation_axioms": []
+}

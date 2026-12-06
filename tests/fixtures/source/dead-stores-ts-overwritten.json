@@ -1,0 +1,120 @@
+{
+  "format": "witness-dead-stores-source/1",
+  "language": "typescript",
+  "source_sha256": "46dada1ddbe06d15e410110aa772f416010d19512040348b5235c7955afa63e4",
+  "function": "Overwritten",
+  "start_byte": 86,
+  "end_byte": 167,
+  "statements": [
+    {
+      "site": 89,
+      "reads": [],
+      "writes": [
+        {
+          "site": 93,
+          "binding": 93
+        }
+      ]
+    },
+    {
+      "site": 106,
+      "reads": [
+        {
+          "site": 110,
+          "binding": 62
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 118,
+      "reads": [],
+      "writes": [
+        {
+          "site": 118,
+          "binding": 93
+        }
+      ]
+    },
+    {
+      "site": 138,
+      "reads": [],
+      "writes": [
+        {
+          "site": 138,
+          "binding": 93
+        }
+      ]
+    },
+    {
+      "site": 153,
+      "reads": [
+        {
+          "site": 160,
+          "binding": 93
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 91
+    },
+    {
+      "origin": 91,
+      "destination": 108
+    },
+    {
+      "origin": 108,
+      "destination": 120
+    },
+    {
+      "origin": 108,
+      "destination": 140
+    },
+    {
+      "origin": 120,
+      "destination": 155
+    },
+    {
+      "origin": 140,
+      "destination": 155
+    },
+    {
+      "origin": 155,
+      "destination": 1
+    }
+  ],
+  "certificates": [
+    {
+      "site": 93,
+      "binding": 93,
+      "statement": 89,
+      "reached_blocks": [
+        108,
+        120,
+        140
+      ]
+    },
+    {
+      "site": 118,
+      "binding": 93,
+      "statement": 118,
+      "reached_blocks": [
+        1,
+        155
+      ]
+    },
+    {
+      "site": 138,
+      "binding": 93,
+      "statement": 138,
+      "reached_blocks": [
+        1,
+        155
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "actual-control-and-state-propagation",
+    "revision": "fixture-1",
+    "policy": "approved-receiver-and-needed-security-critical-data"
+  },
+  "profiles": [
+    "cwe/data-propagation-examples"
+  ],
+  "sources": [
+    {
+      "id": "propagation-source",
+      "path": "data-propagation-omit.lean",
+      "sha256": "d96181002bf8c80c3981d2a3c879546192939c70bf67d2c0b5679536806215ec"
+    }
+  ],
+  "model": {
+    "path": "data-propagation-omit.lean",
+    "sha256": "d96181002bf8c80c3981d2a3c879546192939c70bf67d2c0b5679536806215ec"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceDataPropagation.program",
+      "source": "propagation-source",
+      "start_byte": 95,
+      "end_byte": 128,
+      "sha256": "bc19114c949f09ce7e0b90c81e48014217bc155d5faa406694049ce4c771b4d4",
+      "mode": "direct-lean",
+      "interpretation": "Compile the entire program, evaluate and execute declarations and refine every parameter and complete result. The host approves the exact snapshot, receiver, incarnation and complete receiver requirements independently of actual source cells. Needed and security-critical are separate facts; actual provision requires the needed field and value, not merely its name. Function/component entry and state transitions have real call/transition records and payload-dependent computation. Self transitions remain actual transfers. Reports cannot create receipts, and pre-transfer rejection differs from failure after recipient entry. Unknown contracts, rules and source data and equal duplicate bindings remain explicit typed errors. Known empty source is not unknown. Complete source refinement preserves actual payload, all machine effects, original admitted data, reports, failures, original requests and append-only audit history. Audit summaries omit data values. These are complete mathematical source implementations, not arbitrary external-language extraction, authorization checks, or a guarantee that non-security-critical receiver requirements are met.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceDataPropagation.evaluate",
+      "source": "propagation-source",
+      "start_byte": 130,
+      "end_byte": 344,
+      "sha256": "c613ace92fbbbda983b28bdae9ce4de8d9f058dd573cc3297f4498e3a4e1023e",
+      "mode": "direct-lean",
+      "interpretation": "Compile the entire program, evaluate and execute declarations and refine every parameter and complete result. The host approves the exact snapshot, receiver, incarnation and complete receiver requirements independently of actual source cells. Needed and security-critical are separate facts; actual provision requires the needed field and value, not merely its name. Function/component entry and state transitions have real call/transition records and payload-dependent computation. Self transitions remain actual transfers. Reports cannot create receipts, and pre-transfer rejection differs from failure after recipient entry. Unknown contracts, rules and source data and equal duplicate bindings remain explicit typed errors. Known empty source is not unknown. Complete source refinement preserves actual payload, all machine effects, original admitted data, reports, failures, original requests and append-only audit history. Audit summaries omit data values. These are complete mathematical source implementations, not arbitrary external-language extraction, authorization checks, or a guarantee that non-security-critical receiver requirements are met.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceDataPropagation.execute",
+      "source": "propagation-source",
+      "start_byte": 346,
+      "end_byte": 691,
+      "sha256": "8374b16b0e8c784fcc1cb2967d09bc55c0908f70096cade3eb9200de3bf86651",
+      "mode": "direct-lean",
+      "interpretation": "Compile the entire program, evaluate and execute declarations and refine every parameter and complete result. The host approves the exact snapshot, receiver, incarnation and complete receiver requirements independently of actual source cells. Needed and security-critical are separate facts; actual provision requires the needed field and value, not merely its name. Function/component entry and state transitions have real call/transition records and payload-dependent computation. Self transitions remain actual transfers. Reports cannot create receipts, and pre-transfer rejection differs from failure after recipient entry. Unknown contracts, rules and source data and equal duplicate bindings remain explicit typed errors. Known empty source is not unknown. Complete source refinement preserves actual payload, all machine effects, original admitted data, reports, failures, original requests and append-only audit history. Audit summaries omit data values. These are complete mathematical source implementations, not arbitrary external-language extraction, authorization checks, or a guarantee that non-security-critical receiver requirements are met.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceDataPropagation.program = (CWE.DataPropagationRuntime.Program.omit 10)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ environment source machine request, SourceDataPropagation.evaluate environment source machine request = CWE.DataPropagationRuntime.evaluate (.omit 10) environment source machine request"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ environment source machine request history, SourceDataPropagation.execute environment source machine request history = CWE.DataPropagationRuntime.execute (.omit 10) environment source machine request history"
+    }
+  ],
+  "claim": "SourceDataPropagation.evaluate CWE.DataPropagationExamples.environment (some CWE.DataPropagationExamples.full) CWE.DataPropagationExamples.machine CWE.DataPropagationExamples.request = ({ CWE.DataPropagationExamples.machine with calls := CWE.DataPropagationExamples.machine.calls ++ [(CWE.DataPropagationExamples.key, CWE.DataPropagationExamples.incompleteData)], receivedSum := 13 }, .completed (CWE.DataPropagationExamples.known CWE.DataPropagationExamples.full) (CWE.DataPropagationExamples.actual CWE.DataPropagationExamples.incompleteData)) ∧ CWE.IncompleteDataStatePropagation (CWE.DataPropagationInterpretation.model (CWE.DataPropagationExamples.known CWE.DataPropagationExamples.full) (CWE.DataPropagationExamples.actual CWE.DataPropagationExamples.incompleteData)) ()",
+  "observation_axioms": []
+}

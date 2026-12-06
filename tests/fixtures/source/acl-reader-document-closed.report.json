@@ -1,0 +1,24 @@
+{
+  "format": "witness-python-access-granularity/1",
+  "source_sha256": "135bc3b60d04490328ff933fc16ee634099b72d49a8dc374f662893a1cbac3a4",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "may_read",
+  "entrySite": 4,
+  "parameters": [
+    "grants",
+    "reader",
+    "document"
+  ],
+  "returnSite": 44,
+  "tableSite": 73,
+  "fields": [
+    "actor",
+    "asset"
+  ],
+  "sampleRevision": "1f501e350b605cbc852106868d4288c76c7ec9e8287f0e9d135f3cca3fae3141",
+  "decisions": [
+    false,
+    false
+  ]
+}

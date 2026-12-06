@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "step": "by intro task actor state; rfl",
+    "execution": "by intro available schedule history; rfl",
+    "input": "by intro occurrence observed history; rfl",
+    "observation": "by intro request schedule runtimeHistory observed history; rfl"
+  },
+  "claim": "by\n  have stepImplementation : SourceSynchronization.step = CWE.SynchronizationRuntime.step .differentLocks :=\n    funext (fun task => funext (fun actor => funext (fun state => obligation0 task actor state)))\n  have executionImplementation : SourceSynchronization.perform = CWE.SynchronizationRuntime.perform .differentLocks :=\n    funext (fun available => funext (fun schedule => funext (fun history => obligation1 available schedule history)))\n  rw [stepImplementation, executionImplementation]\n  exact \u27e8CWE.SynchronizationExamples.lucky_serial_trace_is_not_correct_synchronization.2.2, rfl, rfl\u27e9"
+}

@@ -1,0 +1,1 @@
+{"claim":"by exact CWE.ModuleDependencyExamples.circular_dep","obligations":{"complete-manifest":"by exact CWE.ModuleDependencyExamples.circular_complete","same-directed-references":"by rfl","same-module-inventory":"by rfl"}}

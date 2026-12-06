@@ -1,0 +1,1 @@
+{"body":{"end_byte":173,"start_byte":40},"finalizers":[{"body":{"end_byte":171,"start_byte":140},"site":123},{"body":{"end_byte":171,"start_byte":140},"site":123}],"format":"witness-finally-returns-source/1","function":"choose","language":"typescript","returns":[53,82,156],"source_sha256":"311885097c8122a678a758fb3fc4560366867b4af7ded7f4850251c46d3ca25b"}

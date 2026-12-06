@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "explicit-allowlist",
+    "revision": "fixture-2",
+    "policy": "independently-sound-input-properties"
+  },
+  "profiles": [
+    "cwe/input-list-protection"
+  ],
+  "sources": [
+    {
+      "id": "list-source",
+      "path": "input-list-bypass.lean",
+      "sha256": "9a298ac0fd7d20f64a38c69bbe03dcf39ba8c4253900db35a9ae58f2db927f65"
+    }
+  ],
+  "model": {
+    "path": "input-list-bypass.lean",
+    "sha256": "9a298ac0fd7d20f64a38c69bbe03dcf39ba8c4253900db35a9ae58f2db927f65"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceInputList.allow",
+      "source": "list-source",
+      "start_byte": 0,
+      "end_byte": 120,
+      "sha256": "9a298ac0fd7d20f64a38c69bbe03dcf39ba8c4253900db35a9ae58f2db927f65",
+      "mode": "direct-lean",
+      "interpretation": "Compile exact membership checking. The claim requires the allowlist soundness premise independently: correct membership alone cannot prove list safety. External input projection, actual policy, equality semantics and downstream enforcement must separately refine to these natural-number keys.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ entries key, SourceInputList.allow entries key = CWE.ListProtectionExamples.allowCheck entries key"
+    }
+  ],
+  "claim": "∀ entries key, (∀ entry, entry ∈ entries → entry ≠ 0) → SourceInputList.allow entries key = some true → key ≠ 0",
+  "observation_axioms": []
+}

@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "exact-selector": "by intro root target; rfl"
+  },
+  "claim": "by\n  rintro base input ⟨_, _, _, _, _, used, _⟩\n  exact used"
+}

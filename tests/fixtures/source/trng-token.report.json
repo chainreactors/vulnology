@@ -1,0 +1,41 @@
+{
+  "format": "witness-go-trng-token/1",
+  "sourceRevision": "811ca529b1b6c6d693420928d49627ebc47f311fff3f8e7f248ebb53ed81c96c",
+  "entry": "drawToken",
+  "bindings": [
+    "source"
+  ],
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "goVersion": "go1.27.4",
+  "trials": [
+    {
+      "source": "complete",
+      "supply": 16,
+      "token": "000102030405060708090a0b0c0d0e0f",
+      "error": ""
+    },
+    {
+      "source": "short",
+      "supply": 8,
+      "token": "",
+      "error": "entropy unavailable"
+    },
+    {
+      "source": "empty",
+      "supply": 0,
+      "token": "",
+      "error": "entropy unavailable"
+    },
+    {
+      "source": "failing",
+      "supply": 0,
+      "token": "",
+      "error": "entropy unavailable"
+    }
+  ],
+  "sites": {
+    "drawToken": 129,
+    "ReadFull": 220,
+    "EncodeToString": 309
+  }
+}

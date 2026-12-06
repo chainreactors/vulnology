@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "block-control-erase-report",
+    "revision": "fixture-1",
+    "policy": "fixed-parser-static-block-and-feasible-universal-path-contracts"
+  },
+  "profiles": [
+    "cwe/block-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "control-source",
+      "path": "block-control-erase-report.lean",
+      "sha256": "762d4f370e3d61f4f82de6ee4d35245e0a1c25077f8e71d46e7af79e939261ac"
+    }
+  ],
+  "model": {
+    "path": "block-control-erase-report.lean",
+    "sha256": "762d4f370e3d61f4f82de6ee4d35245e0a1c25077f8e71d46e7af79e939261ac"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBlockControlEraseReport.program",
+      "source": "control-source",
+      "start_byte": 0,
+      "end_byte": 624,
+      "sha256": "762d4f370e3d61f4f82de6ee4d35245e0a1c25077f8e71d46e7af79e939261ac",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed Lean source interpretation. The complete fixed host algorithm/intent and parser, actual Program, actual parsed source, full interpreter Evaluation, public output and raw error/audit execution are independent obligations. Block delimitation is a static property of actual source with an independently approved intended multi-statement region; it needs no current wrong output or actual traversal. Always-incorrect control flow requires a feasible actual path and every scoped traversal of that same path to violate the complete approved algorithm. Expression precedence requires an actual parser-produced grouping under the fixed host, a different approved intent and real denotational difference on an approved input; current result coincidence does not repair it and algebraically equivalent trees do not suffice. Constants, dead code and text cannot supply execution. Missing source, malformed syntax and missing input return explicit audited errors. Audit retains occurrence/path/count/error only, never state/operand values or source contents. These are mathematical language fixtures, not external language frontends or conversions of unknown observations.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlEraseReport.environment = CWE.BlockControlProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlEraseReport.program = (CWE.BlockControlProtocol.repaired : CWE.BlockControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlEraseReport.reporting = (.exact : CWE.BlockControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlEraseReport.parsed = CWE.BlockControlProtocol.sourceParse SourceBlockControlEraseReport.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlEraseReport.evaluate request = CWE.BlockControlProtocol.evaluate SourceBlockControlEraseReport.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlEraseReport.run request = CWE.BlockControlProtocol.present SourceBlockControlEraseReport.reporting (SourceBlockControlEraseReport.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.BlockControlProtocol in ∀ request history, SourceBlockControlEraseReport.execute request history = CWE.BlockControlProtocol.execute SourceBlockControlEraseReport.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.BlockControlProtocol in (¬ CWE.AlwaysIncorrectControlFlowImplementation (CWE.BlockControlProtocol.flowModel SourceBlockControlEraseReport.program SourceBlockControlEraseReport.environment)) ∧\n (¬ CWE.IncorrectBlockDelimitation (CWE.BlockControlProtocol.blockModel SourceBlockControlEraseReport.program SourceBlockControlEraseReport.environment) ()) ∧\n (∀ guard before, SourceBlockControlEraseReport.run ⟨1,some guard,some before⟩ = CWE.BlockControlProtocol.present .exact (.ran (CWE.BlockControlProtocol.runParsed CWE.BlockControlProtocol.repairedParsed guard before))) ∧\n (∀ request, SourceBlockControlEraseReport.run request = CWE.BlockControlProtocol.present .exact (CWE.BlockControlProtocol.evaluate CWE.BlockControlProtocol.repaired request)) ∧\n (∀ request history, (SourceBlockControlEraseReport.execute request history).2 = history ++ [⟨request.occurrence,CWE.BlockControlProtocol.summary (SourceBlockControlEraseReport.run request)⟩])",
+  "observation_axioms": []
+}

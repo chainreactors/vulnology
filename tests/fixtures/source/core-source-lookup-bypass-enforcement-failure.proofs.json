@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro state actor key; rfl"
+  },
+  "claim": "by\n  exact Or.inr ⟨trivial, by decide, by decide, rfl⟩"
+}

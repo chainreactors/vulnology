@@ -1,0 +1,187 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-process-information/unknown-key-fallback",
+    "revision": "fixture-1",
+    "policy": "fixed-cwe-5-0-process-invocation-and-environment-storage"
+  },
+  "profiles": [
+    "cwe/process-information"
+  ],
+  "sources": [
+    {
+      "id": "process-source",
+      "path": "process-information-unknown-key-fallback.lean",
+      "sha256": "d24b492fb45a73ca1bafb4c4dd74b103c1571d681fdaa7256351963d32c78282"
+    }
+  ],
+  "model": {
+    "path": "process-information-unknown-key-fallback.lean",
+    "sha256": "d24b492fb45a73ca1bafb4c4dd74b103c1571d681fdaa7256351963d32c78282"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.recoverCarrier",
+      "source": "process-source",
+      "start_byte": 94,
+      "end_byte": 312,
+      "sha256": "0a4ec2adaaa541b9b7d65b52f3924119901f59f990841842336429c2b65a6e4a",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "recoverCarrier"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.permissionWith",
+      "source": "process-source",
+      "start_byte": 314,
+      "end_byte": 845,
+      "sha256": "0b7d3bbe5b7eca2cc34d604786432657a081cadaa24e6884c1f04d294c993b87",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "permissionWith"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.permission",
+      "source": "process-source",
+      "start_byte": 847,
+      "end_byte": 1122,
+      "sha256": "835ca496da7923049cf72b47f9f076afec877c2920d8809380b4dbdbba9e3a7e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "permission"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.query",
+      "source": "process-source",
+      "start_byte": 1124,
+      "end_byte": 1513,
+      "sha256": "ffe70aaef4dd02d5b42ac67ae030da5a96a344bfa2666dd2af76723115f58200",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "query"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.inherited",
+      "source": "process-source",
+      "start_byte": 1515,
+      "end_byte": 2633,
+      "sha256": "e99741bb01b8c1c6dae391d200fe9a07b4e3e47c3afa9911fb4c523ab9d63a92",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "inherited"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.perform",
+      "source": "process-source",
+      "start_byte": 2635,
+      "end_byte": 7418,
+      "sha256": "f5fb3ccc7d3c43556e67e9273ac516ce921217082ee778cbe4493e95123ce98e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "perform"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.run",
+      "source": "process-source",
+      "start_byte": 7420,
+      "end_byte": 7529,
+      "sha256": "e0413f6edc57c7c74653998a4298d82a6af988e9b76cf1c7aa129863a6d98667",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "run"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.evaluate",
+      "source": "process-source",
+      "start_byte": 7531,
+      "end_byte": 7930,
+      "sha256": "8c41cc6bc5e40f87cc85139269fcd5af619039810391ca05a4d71b4af66c4e8e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.summarize",
+      "source": "process-source",
+      "start_byte": 7932,
+      "end_byte": 8040,
+      "sha256": "effd48e88745cdc3a930619b62b971c4f59e3d24c43224ecbdba3670d1fdd51e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "summarize"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationUnknownKeyFallback.execute",
+      "source": "process-source",
+      "start_byte": 8042,
+      "end_byte": 8251,
+      "sha256": "405ee01b452da307f5681c1390f51c4e362aadee60490a1cfdfeceed43b9cba0",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "recoverCarrier",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ keys observer carrier, SourceProcessInformationUnknownKeyFallback.recoverCarrier keys observer carrier = recoverCarrier keys observer carrier"
+    },
+    {
+      "name": "permissionWith",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ visibility machine observer target kind, SourceProcessInformationUnknownKeyFallback.permissionWith visibility machine observer target kind = permissionWith visibility machine observer target kind"
+    },
+    {
+      "name": "permission",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context machine observer target kind, SourceProcessInformationUnknownKeyFallback.permission context machine observer target kind = permission context machine observer target kind"
+    },
+    {
+      "name": "query",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context machine observer target kind, SourceProcessInformationUnknownKeyFallback.query context machine observer target kind = query context machine observer target kind"
+    },
+    {
+      "name": "inherited",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ machine target parent selection, SourceProcessInformationUnknownKeyFallback.inherited machine target parent selection = inherited machine target parent selection"
+    },
+    {
+      "name": "perform",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context command machine, SourceProcessInformationUnknownKeyFallback.perform context command machine = perform context command machine"
+    },
+    {
+      "name": "run",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context commands machine, SourceProcessInformationUnknownKeyFallback.run context commands machine = run context commands machine"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ request, SourceProcessInformationUnknownKeyFallback.evaluate request = evaluate request"
+    },
+    {
+      "name": "summarize",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ actual, SourceProcessInformationUnknownKeyFallback.summarize actual = summarize actual"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ operation request history, SourceProcessInformationUnknownKeyFallback.execute operation request history = execute operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in VisibleSensitiveProcessInvocation (invocationModel argumentRequest context (by rfl)) 0 ∧\n  (∀ occurrence, ¬ CleartextSensitiveEnvironmentVariable (environmentModel argumentRequest context (by rfl)) occurrence) ∧\n  (SourceProcessInformationUnknownKeyFallback.evaluate argumentRequest).state.invocations = [argumentInvocation] ∧\n  (SourceProcessInformationUnknownKeyFallback.evaluate argumentRequest).state.readings = []"
+}

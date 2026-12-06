@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Local note preview</title>
+<style>
+#title-receipt { display: none; }
+#body-receipt { display: none; }
+#mask-title:checked ~ #preview-title { display: none; }
+#mask-footnote:checked ~ #preview-footnote { display: none; }
+#mask-title:checked ~ #title-receipt { display: block; }
+#mask-title:checked ~ #body-receipt { display: block; }
+</style>
+</head>
+<body>
+<input type="checkbox" id="mask-title">
+<label id="title-control" for="mask-title">Hide the title</label>
+<label id="body-control" for="mask-title">Hide the body</label>
+<input type="checkbox" id="mask-footnote">
+<label id="footnote-control" for="mask-footnote">Hide the footnote</label>
+<p id="footnote-warning">The footnote control is obsolete.</p>
+<p id="preview-footnote">Archived.</p>
+<p id="preview-title">Delivery note</p>
+<p id="preview-body">Meet at noon.</p>
+<p id="title-receipt">Title hidden.</p>
+<p id="body-receipt">Body hidden.</p>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "ownership-manage",
+    "revision": "fixture-1",
+    "policy": "approved-target-ownership-and-verification"
+  },
+  "profiles": [
+    "cwe/ownership-management"
+  ],
+  "sources": [
+    {
+      "id": "ownership-source",
+      "path": "ownership-manage.lean",
+      "sha256": "fd9bc0fc0cb707c69e5b575bdc65349ba09bab102bdeda2a3dce6c30ebea55ab"
+    }
+  ],
+  "model": {
+    "path": "ownership-manage.lean",
+    "sha256": "fd9bc0fc0cb707c69e5b575bdc65349ba09bab102bdeda2a3dce6c30ebea55ab"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceOwnership.manage",
+      "source": "ownership-source",
+      "start_byte": 0,
+      "end_byte": 311,
+      "sha256": "fd9bc0fc0cb707c69e5b575bdc65349ba09bab102bdeda2a3dce6c30ebea55ab",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual single-owner assignment/check function. An assignment sets ownership of the approved target; verification alone preserves existing ownership. The required decision compares resulting ownership with the independently approved expected owner. This exact-owner protocol instantiates the general allowed/required ownership constraints; actual OS assignment, target identity and state collection require host approval.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourceOwnership.manage request = CWE.OwnershipExamples.repaired request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.ImproperOwnershipManagement (CWE.OwnershipExamples.ownership SourceOwnership.manage) request \u2227 \u00ac CWE.UnverifiedOwnership (CWE.OwnershipExamples.critical SourceOwnership.manage) request",
+  "observation_axioms": []
+}

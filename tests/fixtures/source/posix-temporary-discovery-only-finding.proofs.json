@@ -1,0 +1,1 @@
+{"claim":"open CWE.TemporaryPermissions CWE.TemporaryPermissions.Posix PosixSource in\nby\n  refine ⟨_, _, obligation0.1, obligation0.2, ?_, ?_⟩\n  · exact by rw [file_iff]; decide\n  · intro intent\n    exact (discovery_iff _ intent).mpr (by decide)","obligations":{"binding":"by set_option maxRecDepth 8192 in exact ⟨rfl, rfl⟩"}}

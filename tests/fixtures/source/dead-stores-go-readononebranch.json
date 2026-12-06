@@ -1,0 +1,112 @@
+{
+  "format": "witness-dead-stores-source/1",
+  "language": "go",
+  "source_sha256": "9a53735b2827a0a1c851c9b1e1eb7dfb9b8e03d43f837189ed2725d92a29b7a7",
+  "function": "ReadOnOneBranch",
+  "start_byte": 206,
+  "end_byte": 273,
+  "statements": [
+    {
+      "site": 208,
+      "reads": [],
+      "writes": [
+        {
+          "site": 208,
+          "binding": 208
+        }
+      ]
+    },
+    {
+      "site": 220,
+      "reads": [
+        {
+          "site": 223,
+          "binding": 190
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 232,
+      "reads": [
+        {
+          "site": 239,
+          "binding": 208
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 249,
+      "reads": [],
+      "writes": [
+        {
+          "site": 249,
+          "binding": 208
+        }
+      ]
+    },
+    {
+      "site": 260,
+      "reads": [
+        {
+          "site": 267,
+          "binding": 208
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 210
+    },
+    {
+      "origin": 210,
+      "destination": 222
+    },
+    {
+      "origin": 222,
+      "destination": 234
+    },
+    {
+      "origin": 222,
+      "destination": 251
+    },
+    {
+      "origin": 234,
+      "destination": 1
+    },
+    {
+      "origin": 251,
+      "destination": 262
+    },
+    {
+      "origin": 262,
+      "destination": 1
+    }
+  ],
+  "certificates": [
+    {
+      "site": 208,
+      "binding": 208,
+      "statement": 208,
+      "reached_blocks": [
+        1,
+        222,
+        234,
+        251
+      ]
+    },
+    {
+      "site": 249,
+      "binding": 208,
+      "statement": 249,
+      "reached_blocks": [
+        1,
+        262
+      ]
+    }
+  ]
+}

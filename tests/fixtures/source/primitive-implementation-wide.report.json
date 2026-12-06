@@ -1,0 +1,30 @@
+{
+  "format": "witness-python-primitive-implementation/1",
+  "source_sha256": "06a55da9a89c649872d5063e1e1a50aafe88355eeb4f6a2e9ef9e802fa08adcf",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "album_seal",
+  "parameters": [
+    "content",
+    "library",
+    "apply"
+  ],
+  "entrySite": 4,
+  "bodySite": 45,
+  "provider": "_blake2",
+  "entrypoint": "blake2b",
+  "image": "e0ccd28aeae5d293e09447488431eb3035607749ea0998086641a66f5c634704",
+  "algorithm": "blake2b",
+  "sites": {
+    "guard": 45,
+    "call": 63,
+    "skip": 111
+  },
+  "selected": true,
+  "trace": [
+    45,
+    63
+  ],
+  "inputHex": "616263",
+  "outputHex": "ba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923"
+}

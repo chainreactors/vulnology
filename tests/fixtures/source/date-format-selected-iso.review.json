@@ -1,0 +1,16 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "edition_date",
+    "revision": "6cbe8ca44eefa48a9972114aaa78abcaf647a16070cbc4a40293790dec344028"
+  },
+  "reportRevision": "d2a8504b8a724d174809ac4c0cf9a1ff9c432a6dfb041705e13f05dad3117581",
+  "callee": "time.strftime",
+  "styleParameter": "style",
+  "dateParameter": "day",
+  "styleOrigin": "request",
+  "dateOrigin": "product",
+  "style": "%Y-%m-%d",
+  "publication": true,
+  "reference": "Edition date card, review 1. Bind the first time.strftime argument to its evaluated string source and the second to the supplied public date tuple."
+}

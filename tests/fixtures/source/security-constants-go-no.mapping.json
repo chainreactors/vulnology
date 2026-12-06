@@ -1,0 +1,77 @@
+{
+  "format": "witness-source-mapping/1",
+  "profiles": [
+    "cwe/security-constants-source"
+  ],
+  "scope": {
+    "target": "go:DefaultRole:security-critical-literal",
+    "revision": "15ba3201a1f69a563ddc2234df441e61394206c8fec37ab99e8928005a415d62",
+    "policy": "Independent security requirement scoped to this callable and exact source revision; neither text spelling nor unrelated requirements establish criticality."
+  },
+  "model": {
+    "path": "security-constants-model.lean",
+    "sha256": "b4a4057b3570893d1a3613d9ca9d07bafdd21c902076b1b9108358e1372ac60d"
+  },
+  "sources": [
+    {
+      "id": "complete-source",
+      "path": "security-constants.go",
+      "sha256": "15ba3201a1f69a563ddc2234df441e61394206c8fec37ab99e8928005a415d62"
+    },
+    {
+      "id": "parser-report",
+      "path": "security-constants-go.json",
+      "sha256": "4fd74ba3c384fe765bb0c867e96d451e7fef35a1fea6f4935e210ec7aa544517"
+    },
+    {
+      "id": "criticality-policy",
+      "path": "security-constants-go-no.txt",
+      "sha256": "29e10f5abcf3c4daf1a7bbda67b99bf85818175cc518dc87f9b87bc6f54446eb"
+    }
+  ],
+  "bindings": [
+    {
+      "declaration": "SecurityConstantsFixture.input",
+      "source": "complete-source",
+      "start_byte": 0,
+      "end_byte": 71,
+      "sha256": "15ba3201a1f69a563ddc2234df441e61394206c8fec37ab99e8928005a415d62",
+      "mode": "host-interpretation",
+      "interpretation": "The Lean reader validates the entire selected declaration and reads its actual direct string literal.",
+      "obligations": [
+        "security-literal-assessment"
+      ]
+    },
+    {
+      "declaration": "SecurityConstantsFixture.report",
+      "source": "parser-report",
+      "start_byte": 0,
+      "end_byte": 252,
+      "sha256": "4fd74ba3c384fe765bb0c867e96d451e7fef35a1fea6f4935e210ec7aa544517",
+      "mode": "host-interpretation",
+      "interpretation": "The existing compiler parser selects the callable declaration; byte ranges and supported syntax are independently checked in Lean.",
+      "obligations": [
+        "security-literal-assessment"
+      ]
+    },
+    {
+      "declaration": "SecurityConstantsFixture.input",
+      "source": "criticality-policy",
+      "start_byte": 0,
+      "end_byte": 175,
+      "sha256": "29e10f5abcf3c4daf1a7bbda67b99bf85818175cc518dc87f9b87bc6f54446eb",
+      "mode": "host-interpretation",
+      "interpretation": "The host independently approves this exact use site's security criticality. Scope and revision must match; unknown and invalid assertions are errors.",
+      "obligations": [
+        "security-literal-assessment"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "security-literal-assessment",
+      "statement": "CWE.SecurityConstants.Source.verdict SecurityConstantsFixture.report (SecurityConstantsFixture.input \"go\" \"15ba3201a1f69a563ddc2234df441e61394206c8fec37ab99e8928005a415d62\" \"DefaultRole\") = .ok false"
+    }
+  ],
+  "claim": "CWE.SecurityConstants.Source.verdict SecurityConstantsFixture.report (SecurityConstantsFixture.input \"go\" \"15ba3201a1f69a563ddc2234df441e61394206c8fec37ab99e8928005a415d62\" \"DefaultRole\") = .ok false"
+}

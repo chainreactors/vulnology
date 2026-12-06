@@ -1,0 +1,9 @@
+control-parameter-contract/1
+standard=sample-dispatch
+edition=data
+entry=Sink
+parameter=to
+role=data
+value=9
+at-value=defined
+at-every-other-value=undefined

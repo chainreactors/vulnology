@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro transform valid inst input; rfl"
+  },
+  "claim": "by\n  intro input output\n  constructor <;> intro delivered\n  all_goals\n    rw [obligation0] at delivered\n    exact DataTransform.transformThenValidate_returns_valid delivered"
+}

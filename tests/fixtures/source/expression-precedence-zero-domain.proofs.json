@@ -1,0 +1,12 @@
+{
+  "obligations": {
+    "environment": "by rfl",
+    "program": "by rfl",
+    "reporting": "by rfl",
+    "parser": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.ExpressionPrecedenceProtocol in by\n  refine ⟨?_, ?_, ?_⟩\n  · rw [obligation3,obligation0,obligation1]\n    intro request event actual\n    rcases CWE.ExpressionPrecedenceProtocol.expression_event (parsed := ⟨CWE.ExpressionPrecedenceProtocol.actual,true⟩) rfl actual with ⟨context, _, _, same⟩\n    cases same\n    rintro ⟨_, tree, intended, inputs, result, ⟨rfl,rfl,rfl⟩, rfl, _, _, _, ⟨witness,allowed,different⟩⟩\n    have zero : witness.a = 0 := by simpa [CWE.ExpressionPrecedenceProtocol.zeros] using allowed\n    simp [CWE.ExpressionPrecedenceProtocol.denote,CWE.ExpressionPrecedenceProtocol.actual,CWE.ExpressionPrecedenceProtocol.intended,CWE.ExpressionPrecedenceProtocol.atomValue,CWE.ExpressionPrecedenceProtocol.zeros,zero] at different\n  · intro request\n    rw [obligation5 request,obligation4 request,obligation2,obligation1,obligation0,obligation3]\n  · intro request history\n    rw [obligation6 request history]\n    exact CWE.ExpressionPrecedenceProtocol.execute_audit _ _ _"
+}

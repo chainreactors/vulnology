@@ -1,0 +1,34 @@
+{
+  "format": "witness-exception-blocks-source/1",
+  "language": "typescript",
+  "source_sha256": "078fbaef1b648b8c948d86614997ea9d589a85c8b1b49b4a9d518e14aaa768c8",
+  "function": "handles",
+  "body": {
+    "start_byte": 177,
+    "end_byte": 239
+  },
+  "handlers": [
+    {
+      "site": 204,
+      "start_byte": 219,
+      "end_byte": 237,
+      "tokens": [
+        {
+          "start_byte": 220,
+          "end_byte": 226,
+          "role": "operator"
+        },
+        {
+          "start_byte": 227,
+          "end_byte": 235,
+          "role": "operand"
+        },
+        {
+          "start_byte": 235,
+          "end_byte": 236,
+          "role": "operator"
+        }
+      ]
+    }
+  ]
+}

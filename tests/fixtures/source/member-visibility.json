@@ -1,0 +1,197 @@
+{
+  "format": "witness-member-visibility-source/1",
+  "language": "typescript",
+  "source_sha256": "b6b1488908092ed9f547560f4cd7d455efc5ff26b3706115e7f8c64758f3bf3d",
+  "classes": [
+    {
+      "site": 0,
+      "name": "Ledger",
+      "base": null,
+      "name_byte": 6,
+      "end_byte": 333
+    },
+    {
+      "site": 335,
+      "name": "Mirror",
+      "base": null,
+      "name_byte": 341,
+      "end_byte": 380
+    }
+  ],
+  "members": [
+    {
+      "site": 51,
+      "name": "token",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 69
+    },
+    {
+      "site": 82,
+      "name": "balance",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 102
+    },
+    {
+      "site": 113,
+      "name": "note",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 130
+    },
+    {
+      "site": 133,
+      "name": "#nonce",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 152
+    },
+    {
+      "site": 155,
+      "name": "count",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 173
+    },
+    {
+      "site": 190,
+      "name": "count",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 208
+    },
+    {
+      "site": 232,
+      "name": "region",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 246
+    },
+    {
+      "site": 265,
+      "name": "slot",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 277
+    },
+    {
+      "site": 291,
+      "name": "summary",
+      "owner": 0,
+      "kind": "method",
+      "end_byte": 331
+    },
+    {
+      "site": 360,
+      "name": "token",
+      "owner": 335,
+      "kind": "field",
+      "end_byte": 378
+    }
+  ],
+  "heads": [
+    {
+      "site": 51,
+      "start_byte": 17,
+      "modifiers": [
+        {
+          "start_byte": 17,
+          "end_byte": 23
+        },
+        {
+          "start_byte": 42,
+          "end_byte": 50
+        }
+      ]
+    },
+    {
+      "site": 82,
+      "start_byte": 72,
+      "modifiers": [
+        {
+          "start_byte": 72,
+          "end_byte": 81
+        }
+      ]
+    },
+    {
+      "site": 113,
+      "start_byte": 105,
+      "modifiers": [
+        {
+          "start_byte": 105,
+          "end_byte": 112
+        }
+      ]
+    },
+    {
+      "site": 133,
+      "start_byte": 133,
+      "modifiers": []
+    },
+    {
+      "site": 155,
+      "start_byte": 155,
+      "modifiers": []
+    },
+    {
+      "site": 190,
+      "start_byte": 176,
+      "modifiers": [
+        {
+          "start_byte": 176,
+          "end_byte": 182
+        },
+        {
+          "start_byte": 183,
+          "end_byte": 189
+        }
+      ]
+    },
+    {
+      "site": 232,
+      "start_byte": 223,
+      "modifiers": [
+        {
+          "start_byte": 223,
+          "end_byte": 231
+        }
+      ]
+    },
+    {
+      "site": 265,
+      "start_byte": 248,
+      "modifiers": [
+        {
+          "start_byte": 248,
+          "end_byte": 255
+        },
+        {
+          "start_byte": 256,
+          "end_byte": 264
+        }
+      ]
+    },
+    {
+      "site": 291,
+      "start_byte": 284,
+      "modifiers": [
+        {
+          "start_byte": 284,
+          "end_byte": 290
+        }
+      ]
+    },
+    {
+      "site": 360,
+      "start_byte": 352,
+      "modifiers": [
+        {
+          "start_byte": 352,
+          "end_byte": 359
+        }
+      ]
+    }
+  ]
+}

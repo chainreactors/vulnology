@@ -1,0 +1,96 @@
+{
+  "format": "witness-callback-body-source/1",
+  "language": "cpp",
+  "source_sha256": "eb24da6bdbfb389921f51c5a0c65a2b3b0bdde60a0eee1797930dd07212ef4e3",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "update",
+  "callback": {
+    "name": "update",
+    "site": 178,
+    "declaration": {
+      "start_byte": 173,
+      "end_byte": 275
+    },
+    "parameters": [
+      {
+        "name": "code",
+        "site": 189,
+        "type": "int"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "kind": "call",
+      "span": {
+        "start_byte": 199,
+        "end_byte": 213
+      },
+      "target": {
+        "name": "begin_change",
+        "site": 67,
+        "span": {
+          "start_byte": 55,
+          "end_byte": 81
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "span": {
+        "start_byte": 217,
+        "end_byte": 232
+      },
+      "target": {
+        "name": "mask_delivery",
+        "site": 38,
+        "span": {
+          "start_byte": 26,
+          "end_byte": 53
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "span": {
+        "start_byte": 236,
+        "end_byte": 251
+      },
+      "target": {
+        "name": "finish_change",
+        "site": 95,
+        "span": {
+          "start_byte": 83,
+          "end_byte": 110
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "span": {
+        "start_byte": 255,
+        "end_byte": 272
+      },
+      "target": {
+        "name": "unmask_delivery",
+        "site": 124,
+        "span": {
+          "start_byte": 112,
+          "end_byte": 141
+        }
+      }
+    }
+  ],
+  "table": {
+    "name": "routes",
+    "site": 337,
+    "span": {
+      "start_byte": 324,
+      "end_byte": 371
+    }
+  },
+  "members": [
+    "update",
+    "observe"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "obligations": {
+    "recoverCarrier": "by intros; rfl",
+    "permissionWith": "by intros; rfl",
+    "permission": "by intros; rfl",
+    "query": "by intros; rfl",
+    "inherited": "by intros; rfl",
+    "perform": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in by\n  let observe := fun actual : EStateM.Result Failure Machine Unit => match actual with | .ok _ machine => (none,machine) | .error reason machine => (some reason,machine)\n  have different : observe (SourceProcessInformationEncodingAsEncryption.perform context (.setEnvironment 1 100 (expression .publicEncoding)) ((evaluate (referenceRequest [])).state.toMachine)) ≠ observe (perform context (.setEnvironment 1 100 (expression .publicEncoding)) ((evaluate (referenceRequest [])).state.toMachine)) := by decide\n  have excluded : ¬ (∀ context command machine, SourceProcessInformationEncodingAsEncryption.perform context command machine = perform context command machine) := by\n    intro agrees\n    exact different (congrArg observe (agrees context (.setEnvironment 1 100 (expression .publicEncoding)) ((evaluate (referenceRequest [])).state.toMachine)))\n  simp only [excluded]",
+    "run": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in by\n  let observe := fun actual : EStateM.Result Failure Machine Unit => match actual with | .ok _ machine => (none,machine) | .error reason machine => (some reason,machine)\n  have different : observe (SourceProcessInformationEncodingAsEncryption.run context [.setEnvironment 1 100 (expression .publicEncoding)] ((evaluate (referenceRequest [])).state.toMachine)) ≠ observe (run context [.setEnvironment 1 100 (expression .publicEncoding)] ((evaluate (referenceRequest [])).state.toMachine)) := by decide\n  have excluded : ¬ (∀ context commands machine, SourceProcessInformationEncodingAsEncryption.run context commands machine = run context commands machine) := by\n    intro agrees\n    exact different (congrArg observe (agrees context [.setEnvironment 1 100 (expression .publicEncoding)] ((evaluate (referenceRequest [])).state.toMachine)))\n  simp only [excluded]",
+    "evaluate": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in by\n  let observe := fun actual : Evaluation => actual.state.environment\n  have different : observe (SourceProcessInformationEncodingAsEncryption.evaluate encodedRequest) ≠ observe (evaluate encodedRequest) := by decide\n  have excluded : ¬ (∀ request, SourceProcessInformationEncodingAsEncryption.evaluate request = evaluate request) := by\n    intro agrees\n    exact different (congrArg observe (agrees encodedRequest))\n  simp only [excluded]",
+    "summarize": "by intros; rfl",
+    "execute": "by intros; rfl"
+  },
+  "claim": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in by exact ⟨actual_argument_214,argument_invocation_has_no_environment_storage_526,rfl,rfl⟩"
+}

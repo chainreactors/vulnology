@@ -1,0 +1,36 @@
+{
+  "format": "witness-sqlite-operations/1",
+  "source_sha256": "8e84bc19b00ccd4f10ae1f8adf7ffd9b73e2aca5b9ef3a6938851c10849f3f86",
+  "schema_sha256": "91938a4028451a4c76851a9fab8a2bfc77ad00934222b62e05da5177780ecb24",
+  "sqlite_sha256": "86d40fb27e525bf736a68cd7c66515f650a5783ba1aea3e9219b0a4e2d04fff3",
+  "engine": "2025-06-12 13:14:41 f0ca7bba1c5e232e5d279fad6338121ab55af0c8c68c84cdfb18ba5114dcaapl",
+  "joins": [],
+  "subqueries": [
+    {
+      "site": 47,
+      "spelling": "SELECT"
+    }
+  ],
+  "accesses": [
+    {
+      "relation": "account",
+      "site": 20,
+      "relation_kind": "table",
+      "base_table": "account",
+      "alias": "a",
+      "table_rows": 2,
+      "loops": 1,
+      "visited_rows": 2
+    },
+    {
+      "relation": "ledger",
+      "site": 64,
+      "relation_kind": "table",
+      "base_table": "ledger",
+      "alias": "l",
+      "table_rows": 4,
+      "loops": 2,
+      "visited_rows": 4
+    }
+  ]
+}

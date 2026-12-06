@@ -1,0 +1,41 @@
+{
+  "format": "witness-go-label-regexp/1",
+  "sourceRevision": "2f0abe21833f8df70bbc0e2394725fc04a8fac2df1cc4537dddfce305b9345f9",
+  "entry": "matchLabel",
+  "bindings": {
+    "receiver": "labelPattern",
+    "input": "text"
+  },
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "go": "go1.27.4",
+  "expression": "^[a-z]+$",
+  "packageRevision": "a3e6d904aba2f2e5e4fb8fbbdbe817b317f9ce4bd1e1f1edfe4bcb0b0c552fcc",
+  "contract": "// The regexp implementation provided by this package is\n// guaranteed to run in time linear in the size of the input.",
+  "trials": [
+    {
+      "input": "",
+      "bytes": 0,
+      "matched": false
+    },
+    {
+      "input": "a",
+      "bytes": 1,
+      "matched": true
+    },
+    {
+      "input": "label",
+      "bytes": 5,
+      "matched": true
+    },
+    {
+      "input": "Label",
+      "bytes": 5,
+      "matched": false
+    },
+    {
+      "input": "\u732b",
+      "bytes": 3,
+      "matched": false
+    }
+  ]
+}

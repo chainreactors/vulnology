@@ -1,0 +1,18 @@
+{
+  "reference": "Independent catalogue domain review PD-8: public display labels are drawn from a known catalogue of eight possible byte strings.",
+  "assumptions": "The catalogue review bounds target-input uncertainty for this use. The full SHA-384 digest is unchanged. Only preimage resistance was assessed for this deployment.",
+  "context": {
+    "scenario": "public-catalogue-with-eight-possible-labels",
+    "workUnit": "ceiling-log2-equivalent-evaluations",
+    "chancePermille": 500
+  },
+  "algorithm": "sha384",
+  "hexChars": 96,
+  "estimates": [
+    {
+      "property": "preimage",
+      "lower": 0,
+      "upper": 3
+    }
+  ]
+}

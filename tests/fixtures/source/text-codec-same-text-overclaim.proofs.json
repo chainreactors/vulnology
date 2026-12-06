@@ -1,0 +1,1 @@
+{"claim":"open CWE CWE.TextCodec CodecSource in\n⟨obligation0, fun mismatch => (mismatch_iff receipt String.length).mp mismatch (by decide)⟩","obligations":{"receiver":"by set_option maxRecDepth 8192 in rfl"}}

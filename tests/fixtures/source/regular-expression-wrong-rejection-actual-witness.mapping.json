@@ -1,0 +1,59 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "regular-expression-wrong-rejection-actual-witness",
+    "revision": "fixture-1",
+    "policy": "actual-bounded-regex-match-independent-approved-language-and-real-restriction-use"
+  },
+  "profiles": [
+    "cwe/regular-expression-properties"
+  ],
+  "sources": [
+    {
+      "id": "regex-source",
+      "path": "regular-expression-faithful.lean",
+      "sha256": "a5fd410b3050e80d399b26e415d7b671a299c09380d5fa3932c16bbfc8d6dd91"
+    }
+  ],
+  "model": {
+    "path": "regular-expression-faithful.lean",
+    "sha256": "a5fd410b3050e80d399b26e415d7b671a299c09380d5fa3932c16bbfc8d6dd91"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceRegularExpressionFaithful.evaluate",
+      "source": "regex-source",
+      "start_byte": 0,
+      "end_byte": 648,
+      "sha256": "a5fd410b3050e80d399b26e415d7b671a299c09380d5fa3932c16bbfc8d6dd91",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed byte-regular AST interpreter with host-approved byte language, flags, full/prefix/search and anchor contract, and independently fixed expected/allowed predicates. The source is a parameterized regex-library entry: Program and Reporting are explicit API arguments; every raw operation for every such argument is pinned. Approved predicates are not derived from implementation patterns. Actual matcher events, allow/deny consumption, observation-only use and reports remain distinct. Limits: source depth 8, source nodes 63, derivative-state nodes 127, input bytes 16, shared execution budget at most 2048. Compile failures are actual invalid-pattern attempts; missing/unsupported configuration and execution limits are explicit errors. Exhaustion/state overflow retain partial traces and all audit history. Safe availability is claimed only for exactProgram on all byte-valid inputs of length at most 16; no successful-totality claim is made for arbitrary ASTs/configurations. No external PCRE/JavaScript/Unicode parser or CWE-1333 complexity claim.",
+      "obligations": [
+        "approval",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "approval",
+      "statement": "open CWE.RegularExpressionRuntime in SourceRegularExpressionFaithful.approval = exactApproval"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.RegularExpressionRuntime in ∀ program request, SourceRegularExpressionFaithful.evaluate program request = CWE.RegularExpressionRuntime.evaluate program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.RegularExpressionRuntime in ∀ program reporting request, SourceRegularExpressionFaithful.run program reporting request = present reporting (SourceRegularExpressionFaithful.evaluate program request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.RegularExpressionRuntime in ∀ program reporting request history, SourceRegularExpressionFaithful.execute program reporting request history = CWE.RegularExpressionRuntime.execute (SourceRegularExpressionFaithful.run program reporting) request history"
+    }
+  ],
+  "claim": "open CWE CWE.RegularExpressionRuntime in ∃ (execution : Event) (actual : evaluate (Program.regex ({ exactConfiguration with source := some .zero, use := .allowMatches } : Configuration)) (⟨71,some [65]⟩ : Request) = .ran execution), OverlyRestrictiveRegularExpression (model exactApproval (Program.regex ({ exactConfiguration with source := some .zero, use := .allowMatches } : Configuration)) (⟨71,some [65]⟩ : Request) execution actual).matching () ∧ IncorrectRegularExpression (model exactApproval (Program.regex ({ exactConfiguration with source := some .zero, use := .allowMatches } : Configuration)) (⟨71,some [65]⟩ : Request) execution actual).matching () ∧ ¬ PermissiveRegularExpression (model exactApproval (Program.regex ({ exactConfiguration with source := some .zero, use := .allowMatches } : Configuration)) (⟨71,some [65]⟩ : Request) execution actual) () ∧ SourceRegularExpressionFaithful.evaluate (Program.regex ({ exactConfiguration with source := some .zero, use := .allowMatches } : Configuration)) (⟨71,some [65]⟩ : Request) = .ran execution",
+  "observation_axioms": []
+}

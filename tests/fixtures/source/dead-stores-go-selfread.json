@@ -1,0 +1,82 @@
+{
+  "format": "witness-dead-stores-source/1",
+  "language": "go",
+  "source_sha256": "9a53735b2827a0a1c851c9b1e1eb7dfb9b8e03d43f837189ed2725d92a29b7a7",
+  "function": "SelfRead",
+  "start_byte": 297,
+  "end_byte": 343,
+  "statements": [
+    {
+      "site": 299,
+      "reads": [],
+      "writes": [
+        {
+          "site": 299,
+          "binding": 299
+        }
+      ]
+    },
+    {
+      "site": 311,
+      "reads": [
+        {
+          "site": 319,
+          "binding": 299
+        }
+      ],
+      "writes": [
+        {
+          "site": 311,
+          "binding": 299
+        }
+      ]
+    },
+    {
+      "site": 330,
+      "reads": [
+        {
+          "site": 337,
+          "binding": 299
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 301
+    },
+    {
+      "origin": 301,
+      "destination": 313
+    },
+    {
+      "origin": 313,
+      "destination": 332
+    },
+    {
+      "origin": 332,
+      "destination": 1
+    }
+  ],
+  "certificates": [
+    {
+      "site": 299,
+      "binding": 299,
+      "statement": 299,
+      "reached_blocks": [
+        313
+      ]
+    },
+    {
+      "site": 311,
+      "binding": 299,
+      "statement": 311,
+      "reached_blocks": [
+        1,
+        332
+      ]
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-storage-medium/raw-file",
+    "revision": "fixture-1",
+    "policy": "fixed-cwe-5-0-actual-password-media-native-acl-and-effective-storage-access"
+  },
+  "profiles": [
+    "cwe/storage-medium-source-raw-file"
+  ],
+  "sources": [
+    {
+      "id": "storage-source",
+      "path": "storage-medium-actual.lean",
+      "sha256": "2469bdd82b9082a3a69152f96066e3ddf7088b3bc6a499904c86338445ad11f5"
+    }
+  ],
+  "model": {
+    "path": "storage-medium-actual.lean",
+    "sha256": "2469bdd82b9082a3a69152f96066e3ddf7088b3bc6a499904c86338445ad11f5"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceStorageMedium.recoverCarrier",
+      "source": "storage-source",
+      "start_byte": 66,
+      "end_byte": 581,
+      "sha256": "45cdded99ddb9e9a4e4bd69a14019893eca94c4abc2f4071a84e29f3560c59c1",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "recoverCarrier"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.executeImage",
+      "source": "storage-source",
+      "start_byte": 583,
+      "end_byte": 1123,
+      "sha256": "bc7c2e526552cd9104a4b6a560beddb64b7c77b50d2bc16970234709a6e8e962",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "executeImage"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.allocate",
+      "source": "storage-source",
+      "start_byte": 1125,
+      "end_byte": 1741,
+      "sha256": "bfcd6a9dcbd6d928e262620745c3e580ac1d33d4a38fafb029ff9a7f5606652f",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "allocate"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.remove",
+      "source": "storage-source",
+      "start_byte": 1743,
+      "end_byte": 2379,
+      "sha256": "45a2728be012653faf6589b4d8b8bc86565a1d1c2ffed3897d1bd00a0168f86f",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "remove"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.registrySet",
+      "source": "storage-source",
+      "start_byte": 2381,
+      "end_byte": 3176,
+      "sha256": "26d824ea5c95ff4c298a5df912e35f18a5fea929307a9ad9a76d01c6298bc8d5",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "registrySet"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.perform",
+      "source": "storage-source",
+      "start_byte": 3178,
+      "end_byte": 11217,
+      "sha256": "e1387416e0f5debe4f2c8823adc23cb24d99ff3a943129009429258bf8bdec48",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "perform"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.framed",
+      "source": "storage-source",
+      "start_byte": 11219,
+      "end_byte": 11844,
+      "sha256": "2c7cafe0c232cf0d955bf03e6671b8527b1598b14c45ddf014b629e9a4ea5753",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "framed"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.runIndexed",
+      "source": "storage-source",
+      "start_byte": 11846,
+      "end_byte": 12057,
+      "sha256": "ba32d97e248009b994ff05b3fc59dc072e49484f7abdc3e16d5768c9558e2e26",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "runIndexed"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.run",
+      "source": "storage-source",
+      "start_byte": 12059,
+      "end_byte": 12185,
+      "sha256": "705a6c929aaaeec7e7400b4f9720b2cad7a49b697610b67ee98e7fe4dfcb1bec",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "run"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.prepare",
+      "source": "storage-source",
+      "start_byte": 12187,
+      "end_byte": 12796,
+      "sha256": "494a42116ad912deabe34dba736a297cd48e577731a489f801d641ac29fcd5f6",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "prepare"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.initializeStorage",
+      "source": "storage-source",
+      "start_byte": 12798,
+      "end_byte": 13143,
+      "sha256": "f1d4cc482a30a30c7657e475477c116cded71450665cf8e15c58cd9637354b4e",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "initializeStorage"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.fail",
+      "source": "storage-source",
+      "start_byte": 13145,
+      "end_byte": 13299,
+      "sha256": "c1ca5b732e8ac187147e2a69b46c59882623c36df37c266319fbf025a2a53ba8",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "fail"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.stopped",
+      "source": "storage-source",
+      "start_byte": 13301,
+      "end_byte": 13781,
+      "sha256": "39cce80d17b991c26e774f30509bec0c3007f1bad1e6452e2f3cab0aa79f3a66",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "stopped"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.finishEvaluation",
+      "source": "storage-source",
+      "start_byte": 13783,
+      "end_byte": 14179,
+      "sha256": "690f2edd7f907584df387a48b65bdf01d4b6aa98a8ddfa5446415b25a50e2a52",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "finishEvaluation"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.evaluate",
+      "source": "storage-source",
+      "start_byte": 14181,
+      "end_byte": 14569,
+      "sha256": "6f3c0f14dc545877aafa3edd09f6fdeaf60ff4d0d4f6f223223711d76e80436c",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.summarize",
+      "source": "storage-source",
+      "start_byte": 14571,
+      "end_byte": 14793,
+      "sha256": "5f42eb27708226f2fae88491512317b78e01477287ddb87dd731783bf0134516",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "summarize"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMedium.execute",
+      "source": "storage-source",
+      "start_byte": 14795,
+      "end_byte": 15000,
+      "sha256": "69cfe7d19d9e58871c39defc66660be28fa657775f51b8902aa6c9ca55b9b8b8",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "recoverCarrier",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ keys actor carrier, SourceStorageMedium.recoverCarrier keys actor carrier = recoverCarrier keys actor carrier"
+    },
+    {
+      "name": "executeImage",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context world path budget, SourceStorageMedium.executeImage context world path budget = executeImage context world path budget"
+    },
+    {
+      "name": "allocate",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context request machine, SourceStorageMedium.allocate context request machine = allocate context request machine"
+    },
+    {
+      "name": "remove",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context site event machine, SourceStorageMedium.remove context site event machine = remove context site event machine"
+    },
+    {
+      "name": "registrySet",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context id relative carriers machine, SourceStorageMedium.registrySet context id relative carriers machine = registrySet context id relative carriers machine"
+    },
+    {
+      "name": "perform",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context command machine, SourceStorageMedium.perform context command machine = perform context command machine"
+    },
+    {
+      "name": "framed",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ position operation action machine, SourceStorageMedium.framed position operation action machine = framed position operation action machine"
+    },
+    {
+      "name": "runIndexed",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context commands machine, SourceStorageMedium.runIndexed context commands machine = runIndexed context commands machine"
+    },
+    {
+      "name": "run",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context commands machine, SourceStorageMedium.run context commands machine = run context commands machine"
+    },
+    {
+      "name": "prepare",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request, SourceStorageMedium.prepare request = prepare request"
+    },
+    {
+      "name": "initializeStorage",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context allocations machine, SourceStorageMedium.initializeStorage context allocations machine = initializeStorage context allocations machine"
+    },
+    {
+      "name": "fail",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ machine reason, SourceStorageMedium.fail machine reason = fail machine reason"
+    },
+    {
+      "name": "stopped",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request allocations position reason, SourceStorageMedium.stopped request allocations position reason = stopped request allocations position reason"
+    },
+    {
+      "name": "finishEvaluation",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request allocations result, SourceStorageMedium.finishEvaluation request allocations result = finishEvaluation request allocations result"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request, SourceStorageMedium.evaluate request = evaluate request"
+    },
+    {
+      "name": "summarize",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ actual, SourceStorageMedium.summarize actual = summarize actual"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ operation request history, SourceStorageMedium.execute operation request history = execute operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in (∀ other critical, CleartextSensitiveFileOrDiskStorage (mediaModel rawFileAdmission other critical) ()) ∧ SourceStorageMedium.evaluate rawFile = StorageMediumStages.rawFile_value"
+}

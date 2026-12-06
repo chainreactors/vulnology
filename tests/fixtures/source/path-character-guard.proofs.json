@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro mode raw; rfl"
+  },
+  "claim": "by\n  intro mode raw returned delivered\n  rw [obligation0 mode raw] at delivered\n  exact CWE.PathCharacterExamples.select_returns_intended delivered"
+}

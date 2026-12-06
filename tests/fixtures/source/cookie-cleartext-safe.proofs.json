@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "mode": "by rfl",
+    "evaluation": "by intro key request; rw [← obligation0]; rfl",
+    "execution": "by intro key request history; rfl"
+  },
+  "claim": "open CWE in open CWE.BrowserStorageRuntime hiding cookie evaluate execute in open CWE.CookieCleartextRuntime in open CWE.CookieCleartextExamples in by\n  refine ⟨?_,?_,?_⟩\n  · intro key request policy bound\n    let observed := CWE.CookieCleartextRuntime.execution key true request policy bound\n    exact ⟨observed,rfl,rfl,(obligation1 key request).symm,\n      repaired_actual_execution_excludes_current_and_every_historical_315 key request policy bound⟩\n  · intro scenario\n    rw [obligation1]\n    exact all_finite_legal_programs_really_succeed_after_repair scenario\n  · intro key request history\n    rw [obligation2]\n    rfl"
+}

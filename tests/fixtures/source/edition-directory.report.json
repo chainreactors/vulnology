@@ -1,0 +1,68 @@
+{
+  "format": "witness-c-root-directory/1",
+  "source_sha256": "fa8e7d9ca37398b795ad8ea26ed69fd2bd608b95f1988fef0d82c9738ef90ed3",
+  "compiler": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+  "standIns": "7d6d0249871c8ef00d4d955ed268f3da83e83cc2bd1744b4519b8eaf002a27db",
+  "binary": "3e7e301d6fdc160b4e88442c474d80472a54816e54a89fb5c06573d20e135ffd",
+  "function": "configure_directory",
+  "functionSite": 74,
+  "parameterSite": 106,
+  "calls": [
+    {
+      "name": "chroot",
+      "declarationSite": 4,
+      "callSite": 127,
+      "operandSite": 134,
+      "failureReturn": 1
+    },
+    {
+      "name": "chdir",
+      "declarationSite": 39,
+      "callSite": 177,
+      "operandSite": 183,
+      "failureReturn": 2
+    }
+  ],
+  "paths": [
+    {
+      "rootStatus": -1,
+      "cwdStatus": 0,
+      "before": 1,
+      "rootCalls": 1,
+      "cwdCalls": 0,
+      "rootAfter": 0,
+      "finalDirectory": 1,
+      "returned": 1
+    },
+    {
+      "rootStatus": 0,
+      "cwdStatus": -1,
+      "before": 1,
+      "rootCalls": 1,
+      "cwdCalls": 1,
+      "rootAfter": 2,
+      "finalDirectory": 1,
+      "returned": 2
+    },
+    {
+      "rootStatus": 0,
+      "cwdStatus": 0,
+      "before": 1,
+      "rootCalls": 1,
+      "cwdCalls": 1,
+      "rootAfter": 2,
+      "finalDirectory": 2,
+      "returned": 0
+    },
+    {
+      "rootStatus": 0,
+      "cwdStatus": -1,
+      "before": 2,
+      "rootCalls": 1,
+      "cwdCalls": 1,
+      "rootAfter": 2,
+      "finalDirectory": 2,
+      "returned": 2
+    }
+  ]
+}

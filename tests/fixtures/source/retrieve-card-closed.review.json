@@ -1,0 +1,20 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "8a39aaa523131fba30611c0bec8e7fd9ef70028b9880e772c33dfc7bba43eef4",
+    "callable": "preview"
+  },
+  "reportRevision": "228d4a5664e93acaa7e6e913c574e27cda9046bc3165cf73e2eb4c6424f495e6",
+  "permitted": [],
+  "expected": [
+    "north"
+  ],
+  "server": true,
+  "upstream": true,
+  "reference": "urn:card:north",
+  "domain": [
+    "urn:card:north",
+    "urn:card:south",
+    "urn:card:unlisted"
+  ]
+}

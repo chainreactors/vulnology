@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "guarded-resource-release",
+    "revision": "fixture-1",
+    "policy": "live-current-allocation-only"
+  },
+  "profiles": [
+    "cwe/resource-lifetime"
+  ],
+  "sources": [
+    {
+      "id": "release-source",
+      "path": "release.lean",
+      "sha256": "3efd13e1dbf152e20ffba0feacbef91709b0d6fc9c17584140f80548f0c367a1"
+    }
+  ],
+  "model": {
+    "path": "release.lean",
+    "sha256": "3efd13e1dbf152e20ffba0feacbef91709b0d6fc9c17584140f80548f0c367a1"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceRelease.release",
+      "source": "release-source",
+      "start_byte": 0,
+      "end_byte": 293,
+      "sha256": "3efd13e1dbf152e20ffba0feacbef91709b0d6fc9c17584140f80548f0c367a1",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact source unchanged. Every successful release must be a guarded protocol step on the same live allocation generation; the final claim preserves control from an already controlled state. This single-slot model does not specify arbitrary native allocators or concurrency.",
+      "obligations": [
+        "guarded_step"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "guarded_step",
+      "statement": "∀ state generation next, SourceRelease.release state generation = some next → CWE.ResourceExamples.guarded.step state (.release generation) next"
+    }
+  ],
+  "claim": "∀ (state : CWE.ResourceExamples.Machine) generation next, state.bad = false → SourceRelease.release state generation = some next → next.bad = false",
+  "observation_axioms": []
+}

@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "transition": "by intro available request state; rfl",
+    "evaluate": "by intro available request state; rfl",
+    "execute": "by intro available request state history; rfl"
+  },
+  "claim": "open CWE CWE.AssertionProtocol CWE.AssertionExamples in by\n  refine ⟨repaired_no_617 environment physical 617,?_,?_⟩\n  · exact repaired_valid_input_completes\n  · intro available request state history running\n    exact execute_fresh _ _ _ _ _ running"
+}

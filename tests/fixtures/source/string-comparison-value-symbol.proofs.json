@@ -1,0 +1,11 @@
+{
+  "obligations": {
+    "environment": "by rfl",
+    "program": "by rfl",
+    "reporting": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro input history; rfl"
+  },
+  "claim": "by\n  refine ⟨?_, ?_, ?_⟩\n  · rw [obligation0, obligation1]\n    intro request execution actual\n    exact CWE.StringComparisonProtocol.approved_no_597 .contentSymbol .symbolEq request execution actual rfl\n  · intro request\n    rw [obligation4 request, obligation3 request, obligation2, obligation1, obligation0]\n  · intro input history\n    rw [obligation5 input history]\n    exact CWE.ObjectComparisonRuntime.execute_audit _ _ _"
+}

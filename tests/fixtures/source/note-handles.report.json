@@ -1,0 +1,51 @@
+{
+  "format": "witness-python-note-handles/1",
+  "source_sha256": "abe6f719f324f9d68c15e1ee6e6d9375362852682e70b9c4447f6ee84f1fb128",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "distribute",
+  "parameters": [
+    "connect",
+    "document",
+    "preview",
+    "revise"
+  ],
+  "entrySite": 4,
+  "bodySite": 56,
+  "engine": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "sqlite_sha256": "21f6eecc4fcc90b1db20a9ed5c0e05e560708688fbfbfa80a2e48b84914ce27d",
+  "trials": [
+    {
+      "worker": "preview",
+      "handle": 0,
+      "mode": "ro",
+      "inLauncher": true,
+      "read": 11,
+      "write": {
+        "status": "SQLITE_READONLY",
+        "changed": 0,
+        "observed": 11
+      },
+      "restored": 11
+    },
+    {
+      "worker": "revise",
+      "handle": 1,
+      "mode": "rw",
+      "inLauncher": true,
+      "read": 11,
+      "write": {
+        "status": "applied",
+        "changed": 1,
+        "observed": 12
+      },
+      "restored": 11
+    }
+  ],
+  "returned": [
+    "preview",
+    "revise"
+  ],
+  "closed": 2,
+  "finalMarker": 11
+}

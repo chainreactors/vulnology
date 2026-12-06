@@ -1,0 +1,58 @@
+{
+  "format": "witness-go-published-cell/1",
+  "sourceRevision": "c4d88dc47a2460533004a8a22adff58b159815f6195b7b884f99233834444008",
+  "entry": "(*cell).lookup",
+  "bindings": [
+    "guarded"
+  ],
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "go": "go1.27.4",
+  "trials": [
+    {
+      "first": "amber",
+      "labels": [
+        "amber",
+        "amber",
+        "amber"
+      ],
+      "sameSlot": [
+        true,
+        true,
+        true
+      ],
+      "locks": [
+        2,
+        2,
+        3
+      ],
+      "unlocks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "first": "blue",
+      "labels": [
+        "blue",
+        "blue",
+        "blue"
+      ],
+      "sameSlot": [
+        true,
+        true,
+        true
+      ],
+      "locks": [
+        2,
+        2,
+        3
+      ],
+      "unlocks": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

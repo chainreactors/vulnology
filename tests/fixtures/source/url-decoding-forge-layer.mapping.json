@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "url-decoding-forge-layer",
+    "revision": "fixture-1",
+    "policy": "actual-decoding-origin-layer-scheme-and-complete-errors"
+  },
+  "profiles": [
+    "cwe/url-decoding"
+  ],
+  "sources": [
+    {
+      "id": "decoder-source",
+      "path": "url-decoding-forge-layer.lean",
+      "sha256": "73c905507dac44dae7c156a04b26b95b04aed7f7d67988bb058e6d2698e489b6"
+    }
+  ],
+  "model": {
+    "path": "url-decoding-forge-layer.lean",
+    "sha256": "73c905507dac44dae7c156a04b26b95b04aed7f7d67988bb058e6d2698e489b6"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceUrlDecodingForgeLayer.program",
+      "source": "decoder-source",
+      "start_byte": 0,
+      "end_byte": 558,
+      "sha256": "73c905507dac44dae7c156a04b26b95b04aed7f7d67988bb058e6d2698e489b6",
+      "mode": "direct-lean",
+      "interpretation": "Closed Lean byte-decoding instruction program; origin comes from the actual original/derived source, layer and explicit dialect are independently approved program provenance. All successful events satisfy the independent Decodes grammar. Complete operation and audit equality covers every source list and unknown input, all partial prefixes and all errors. Same bytes do not establish same original data. Legitimate different layers and fields do not establish double decoding. No arbitrary external-language or UTF-8 frontend is claimed.",
+      "obligations": [
+        "program",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in SourceUrlDecodingForgeLayer.program = CWE.UrlDecodingExamples.twice"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in ∀ sources, SourceUrlDecodingForgeLayer.run sources = CWE.UrlDecodingRuntime.run SourceUrlDecodingForgeLayer.program sources"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in ∀ occurrence sources history, SourceUrlDecodingForgeLayer.execute occurrence sources history = CWE.UrlDecodingRuntime.execute SourceUrlDecodingForgeLayer.run occurrence sources history"
+    }
+  ],
+  "claim": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in (DoubleDecodingOfSameData (model (SourceUrlDecodingForgeLayer.run (some sources))) 7) ∧ (∀ sources, SourceUrlDecodingForgeLayer.run sources = CWE.UrlDecodingRuntime.run CWE.UrlDecodingExamples.twice sources) ∧ (∀ occurrence sources history, (SourceUrlDecodingForgeLayer.execute occurrence sources history).2 = history ++ [⟨occurrence,summarize (SourceUrlDecodingForgeLayer.run sources)⟩])",
+  "observation_axioms": []
+}

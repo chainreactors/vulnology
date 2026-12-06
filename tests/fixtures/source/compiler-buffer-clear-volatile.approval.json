@@ -1,0 +1,15 @@
+{
+  "format": "witness-buffer-clear-approval/1",
+  "source_sha256": "02563202efcb6a448a1eb9c4ee09af571abdee5ca5561f79d66b3df4e149f1b6",
+  "function": "probe",
+  "security_critical": true,
+  "sensitive_values": [
+    7
+  ],
+  "boundary_words": [
+    7,
+    7,
+    7,
+    7
+  ]
+}

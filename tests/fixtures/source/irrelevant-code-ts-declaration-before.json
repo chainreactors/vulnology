@@ -1,0 +1,64 @@
+{
+  "format": "witness-statement-removal-source/1",
+  "language": "typescript",
+  "source_sha256": "7644a4791b7ef0e2029948fd954c5aaaea90a592ff25207b7554815d75b75d3a",
+  "function": "Declaration",
+  "start_byte": 571,
+  "end_byte": 621,
+  "statements": [
+    {
+      "site": 574,
+      "reads": [
+        {
+          "site": 581,
+          "binding": 547
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 590,
+      "reads": [],
+      "writes": [
+        {
+          "site": 594,
+          "binding": 594
+        }
+      ]
+    },
+    {
+      "site": 607,
+      "reads": [
+        {
+          "site": 614,
+          "binding": 594
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 576
+    },
+    {
+      "origin": 576,
+      "destination": 1
+    },
+    {
+      "origin": 592,
+      "destination": 609
+    },
+    {
+      "origin": 609,
+      "destination": 1
+    }
+  ],
+  "reached_blocks": [
+    0,
+    1,
+    576
+  ],
+  "removable_spans": []
+}

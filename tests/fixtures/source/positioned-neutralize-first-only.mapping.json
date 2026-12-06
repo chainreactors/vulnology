@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "positioned-token-encoder",
+    "revision": "fixture-1",
+    "policy": "one-data-record"
+  },
+  "profiles": [
+    "cwe/positioned-special-elements"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "positioned-neutralize-first-only.lean",
+      "sha256": "533b47d7dffa3cef04978b9e5f9d7866eb285706685b288ec8e013271cfbb4f8"
+    }
+  ],
+  "model": {
+    "path": "positioned-neutralize-first-only.lean",
+    "sha256": "533b47d7dffa3cef04978b9e5f9d7866eb285706685b288ec8e013271cfbb4f8"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 237,
+      "sha256": "533b47d7dffa3cef04978b9e5f9d7866eb285706685b288ec8e013271cfbb4f8",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact token encoder and bind its actual SpecialElementFlow to the positioned model. Quoting all values preserves every input as one data record, excluding a changed interpretation at every approved original source position. The received source, source-relative leading/trailing/internal classes, stable distinct indices and actual origin-to-output traces need host approval; output positions or repeated indices do not replace source identity. This is a token grammar, not an external language parser.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceNeutralization.escape input = CWE.NeutralizationExamples.quoted input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.PositionedSpecialElements (List Nat) (List CWE.NeutralizationExamples.Symbol) (List (List Nat)) Nat), m.elements = CWE.NeutralizationExamples.elements SourceNeutralization.escape \u2192 \u2200 location minimum, \u00ac m.Failure location minimum input",
+  "observation_axioms": []
+}

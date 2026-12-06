@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro input; rfl"
+  },
+  "claim": "by\n  intro input m sameFlow sameIntent\n  have implementation : SourceNeutralization.escape = CWE.NeutralizationExamples.quoted := funext obligation0\n  apply CWE.correctSyntaxHandling_excludes_improperSyntacticStructureHandling\n  intro wire outcome produced interpreted _\n  rw [sameFlow] at produced interpreted\n  change wire = SourceNeutralization.escape input at produced\n  subst wire\n  change outcome = some (CWE.NeutralizationExamples.parse (SourceNeutralization.escape input)) at interpreted\n  subst outcome\n  rw [sameIntent]\n  change some (CWE.NeutralizationExamples.parse (SourceNeutralization.escape input)) = some [input]\n  rw [implementation]\n  exact congrArg some (CWE.NeutralizationExamples.quoted_preserves_interpretation input)"
+}

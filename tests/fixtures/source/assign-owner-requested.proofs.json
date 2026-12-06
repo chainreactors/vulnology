@@ -1,0 +1,1 @@
+{"claim":"by intro allowed expected before; exact CWE.OwnershipSource.assigned_iff SourceOwnership.manage allowed _ expected rfl (obligation0 expected before)","obligations":{"refinement":"by intros; rfl"}}

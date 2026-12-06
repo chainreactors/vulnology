@@ -1,0 +1,92 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-multiparticipant-shared-resource-synchronization",
+    "revision": "fixture-1",
+    "policy": "actual-lock-ownership-critical-interval-complete-feasible-schedule"
+  },
+  "profiles": [
+    "cwe/synchronization"
+  ],
+  "sources": [
+    {
+      "id": "synchronization-source",
+      "path": "synchronization-different-locks.lean",
+      "sha256": "46ad1c104f11dbe1ff7d524b8e6f3a4d91fd28e3f9c82989dba72882a6355d56"
+    }
+  ],
+  "model": {
+    "path": "synchronization-different-locks.lean",
+    "sha256": "46ad1c104f11dbe1ff7d524b8e6f3a4d91fd28e3f9c82989dba72882a6355d56"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSynchronization.step",
+      "source": "synchronization-source",
+      "start_byte": 0,
+      "end_byte": 1083,
+      "sha256": "46ad1c104f11dbe1ff7d524b8e6f3a4d91fd28e3f9c82989dba72882a6355d56",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed two-participant/two-resource/four-physical-lock language and fixed per-source program, not a log label. Task, exact participants/enabled flags, resource identities, independently required exclusivity/coordination, original cells and raw schedule are immutable execution input. Actual enter-with-lock acquires a free physical lock before opening an interval; blocked acquisition records an attempt without ownership/use. Plain enter does no synchronization. Read/write uses actual entry snapshot, allowing real lost updates. Leave-with-unlock closes the actual interval before releasing ownership; explicit early unlock and completed-with-held-lock remain distinguishable defects. Incorrect wrong-owner unlock returns explicit error, preserves both actual owners and partial state, and is not reported as a successful release. Atomic increment is an actual single-step primitive, not an arbitrary access relabelled atomic. Finite typed step and complete raw schedule execution, all protected cell effects, actual phases/interval clocks/lock ownership, complete execution records and prior redacted audit must refine together. Source step drives the semantic protocol; complete raw execution is separately refined to the same fixed program. All-schedule claims quantify feasible transition runs of this same fixed program/task/initial cells, so one lucky serial run cannot establish correctness. EventOrder and ResourceHistory interpret actual closed-interpreter ticks/acquisition/release records, never externally claimed happens-before. Unknown task/cells/request/execution/state and unsupported actors/primitives are explicit retained errors. Absent identifiers are None, not invented zeros. No arbitrary production-language extraction, unbounded participants/resources, semaphore, memory model, scheduler fairness or starvation proof is claimed.",
+      "obligations": [
+        "step"
+      ]
+    },
+    {
+      "declaration": "SourceSynchronization.perform",
+      "source": "synchronization-source",
+      "start_byte": 0,
+      "end_byte": 1083,
+      "sha256": "46ad1c104f11dbe1ff7d524b8e6f3a4d91fd28e3f9c82989dba72882a6355d56",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed two-participant/two-resource/four-physical-lock language and fixed per-source program, not a log label. Task, exact participants/enabled flags, resource identities, independently required exclusivity/coordination, original cells and raw schedule are immutable execution input. Actual enter-with-lock acquires a free physical lock before opening an interval; blocked acquisition records an attempt without ownership/use. Plain enter does no synchronization. Read/write uses actual entry snapshot, allowing real lost updates. Leave-with-unlock closes the actual interval before releasing ownership; explicit early unlock and completed-with-held-lock remain distinguishable defects. Incorrect wrong-owner unlock returns explicit error, preserves both actual owners and partial state, and is not reported as a successful release. Atomic increment is an actual single-step primitive, not an arbitrary access relabelled atomic. Finite typed step and complete raw schedule execution, all protected cell effects, actual phases/interval clocks/lock ownership, complete execution records and prior redacted audit must refine together. Source step drives the semantic protocol; complete raw execution is separately refined to the same fixed program. All-schedule claims quantify feasible transition runs of this same fixed program/task/initial cells, so one lucky serial run cannot establish correctness. EventOrder and ResourceHistory interpret actual closed-interpreter ticks/acquisition/release records, never externally claimed happens-before. Unknown task/cells/request/execution/state and unsupported actors/primitives are explicit retained errors. Absent identifiers are None, not invented zeros. No arbitrary production-language extraction, unbounded participants/resources, semaphore, memory model, scheduler fairness or starvation proof is claimed.",
+      "obligations": [
+        "execution"
+      ]
+    },
+    {
+      "declaration": "SourceSynchronization.observeRequest",
+      "source": "synchronization-source",
+      "start_byte": 0,
+      "end_byte": 1083,
+      "sha256": "46ad1c104f11dbe1ff7d524b8e6f3a4d91fd28e3f9c82989dba72882a6355d56",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed two-participant/two-resource/four-physical-lock language and fixed per-source program, not a log label. Task, exact participants/enabled flags, resource identities, independently required exclusivity/coordination, original cells and raw schedule are immutable execution input. Actual enter-with-lock acquires a free physical lock before opening an interval; blocked acquisition records an attempt without ownership/use. Plain enter does no synchronization. Read/write uses actual entry snapshot, allowing real lost updates. Leave-with-unlock closes the actual interval before releasing ownership; explicit early unlock and completed-with-held-lock remain distinguishable defects. Incorrect wrong-owner unlock returns explicit error, preserves both actual owners and partial state, and is not reported as a successful release. Atomic increment is an actual single-step primitive, not an arbitrary access relabelled atomic. Finite typed step and complete raw schedule execution, all protected cell effects, actual phases/interval clocks/lock ownership, complete execution records and prior redacted audit must refine together. Source step drives the semantic protocol; complete raw execution is separately refined to the same fixed program. All-schedule claims quantify feasible transition runs of this same fixed program/task/initial cells, so one lucky serial run cannot establish correctness. EventOrder and ResourceHistory interpret actual closed-interpreter ticks/acquisition/release records, never externally claimed happens-before. Unknown task/cells/request/execution/state and unsupported actors/primitives are explicit retained errors. Absent identifiers are None, not invented zeros. No arbitrary production-language extraction, unbounded participants/resources, semaphore, memory model, scheduler fairness or starvation proof is claimed.",
+      "obligations": [
+        "input"
+      ]
+    },
+    {
+      "declaration": "SourceSynchronization.observeExecution",
+      "source": "synchronization-source",
+      "start_byte": 0,
+      "end_byte": 1083,
+      "sha256": "46ad1c104f11dbe1ff7d524b8e6f3a4d91fd28e3f9c82989dba72882a6355d56",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed two-participant/two-resource/four-physical-lock language and fixed per-source program, not a log label. Task, exact participants/enabled flags, resource identities, independently required exclusivity/coordination, original cells and raw schedule are immutable execution input. Actual enter-with-lock acquires a free physical lock before opening an interval; blocked acquisition records an attempt without ownership/use. Plain enter does no synchronization. Read/write uses actual entry snapshot, allowing real lost updates. Leave-with-unlock closes the actual interval before releasing ownership; explicit early unlock and completed-with-held-lock remain distinguishable defects. Incorrect wrong-owner unlock returns explicit error, preserves both actual owners and partial state, and is not reported as a successful release. Atomic increment is an actual single-step primitive, not an arbitrary access relabelled atomic. Finite typed step and complete raw schedule execution, all protected cell effects, actual phases/interval clocks/lock ownership, complete execution records and prior redacted audit must refine together. Source step drives the semantic protocol; complete raw execution is separately refined to the same fixed program. All-schedule claims quantify feasible transition runs of this same fixed program/task/initial cells, so one lucky serial run cannot establish correctness. EventOrder and ResourceHistory interpret actual closed-interpreter ticks/acquisition/release records, never externally claimed happens-before. Unknown task/cells/request/execution/state and unsupported actors/primitives are explicit retained errors. Absent identifiers are None, not invented zeros. No arbitrary production-language extraction, unbounded participants/resources, semaphore, memory model, scheduler fairness or starvation proof is claimed.",
+      "obligations": [
+        "observation"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "step",
+      "statement": "\u2200 task actor state, SourceSynchronization.step task actor state = CWE.SynchronizationRuntime.step .differentLocks task actor state"
+    },
+    {
+      "name": "execution",
+      "statement": "\u2200 available schedule history, SourceSynchronization.perform available schedule history = CWE.SynchronizationRuntime.perform .differentLocks available schedule history"
+    },
+    {
+      "name": "input",
+      "statement": "\u2200 occurrence observed history, SourceSynchronization.observeRequest occurrence observed history = CWE.SynchronizationRuntime.observeRequest occurrence observed history"
+    },
+    {
+      "name": "observation",
+      "statement": "\u2200 request schedule runtimeHistory observed history, SourceSynchronization.observeExecution request schedule runtimeHistory observed history = CWE.SynchronizationRuntime.observeExecution .differentLocks request schedule runtimeHistory observed history"
+    }
+  ],
+  "claim": "CWE.IncorrectSynchronization (CWE.SynchronizationInterpretation.protocol SourceSynchronization.step CWE.SynchronizationExamples.sharedTask) (CWE.SynchronizationRuntime.initial CWE.SynchronizationExamples.zeroCells) \u2227\n(SourceSynchronization.perform (some CWE.SynchronizationExamples.request) CWE.SynchronizationExamples.rawInterleaved []).outcome = .executed (CWE.SynchronizationRuntime.execute .differentLocks CWE.SynchronizationExamples.sharedTask CWE.SynchronizationExamples.interleaved (CWE.SynchronizationRuntime.initial CWE.SynchronizationExamples.zeroCells)) \u2227\n(CWE.SynchronizationRuntime.execute .differentLocks CWE.SynchronizationExamples.sharedTask CWE.SynchronizationExamples.interleaved (CWE.SynchronizationRuntime.initial CWE.SynchronizationExamples.zeroCells)).cells.primary = 1",
+  "observation_axioms": []
+}

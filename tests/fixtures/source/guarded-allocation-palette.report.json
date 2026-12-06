@@ -1,0 +1,42 @@
+{
+  "format": "witness-clang-guarded-allocation/1",
+  "sourceRevision": "ab2936da1d9cff23c752b0a50108a08f4dcd1c57a8d67420b97a547ea729d01b",
+  "irRevision": "3483a1b08c0f26638ef595f241669e331ae0803f87b04e9e0a7f16f2dc9b73b2",
+  "compiler": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+  "target": "x86_64-unknown-linux-gnu",
+  "optimization": "O0",
+  "lowering": {
+    "stackAddress": "%arrayidx",
+    "amount": "%5",
+    "extended": "%conv",
+    "allocated": "%call",
+    "loaded": "%10",
+    "heapAddress": "%arrayidx12",
+    "released": "%12"
+  },
+  "entry": "Paint",
+  "names": [
+    "rows",
+    "column",
+    "colour",
+    "swatches",
+    "bytes",
+    "tiles"
+  ],
+  "stackExtent": 12,
+  "stackLimit": 12,
+  "rowLimit": 63,
+  "formula": {
+    "stride": 4,
+    "extra": 1
+  },
+  "sites": {
+    "stack": 102,
+    "stackWrite": 138,
+    "heap": 253,
+    "heapWrite": 355,
+    "size": 210,
+    "allocatorOperand": 295,
+    "release": 398
+  }
+}

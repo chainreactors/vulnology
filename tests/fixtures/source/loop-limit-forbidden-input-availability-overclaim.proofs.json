@@ -1,0 +1,7 @@
+{
+  "obligations": {
+    "evaluate": "by intro request; rfl",
+    "execute": "by intro operation request history; rfl"
+  },
+  "claim": "open CWE CWE.IterationLimitsRuntime CWE.IterationLimitsExamples in open CWE.IterationRuntime (Request Event Run loopModel) in by rfl"
+}

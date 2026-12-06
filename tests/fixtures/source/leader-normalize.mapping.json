@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "input-leader-token-normalizer",
+    "revision": "fixture-1",
+    "policy": "one-complete-header"
+  },
+  "profiles": [
+    "cwe/input-leaders"
+  ],
+  "sources": [
+    {
+      "id": "normalizer-source",
+      "path": "leader-normalize.lean",
+      "sha256": "fe63d060d9d0bc466a51b4464712793721c7229a1374b63beff7141721d86f33"
+    }
+  ],
+  "model": {
+    "path": "leader-normalize.lean",
+    "sha256": "fe63d060d9d0bc466a51b4464712793721c7229a1374b63beff7141721d86f33"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceInputLeaders.normalize",
+      "source": "normalizer-source",
+      "start_byte": 0,
+      "end_byte": 223,
+      "sha256": "fe63d060d9d0bc466a51b4464712793721c7229a1374b63beff7141721d86f33",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact header normalizer for the approved token protocol. The leading region consists of codes 1 and 2; its complete marker is the two-code-unit sequence [1,2], and body data starts at the first other unit. Normalize the whole header region while preserving that body, then refine to the approved repair and exclude all leader faults for any bound grammar assessment. Missing leaders may have no source token at all. Expected marker, required/single policies, source attribution and assessment of the same received input, output and outcome require host approval. This does not certify an external protocol or language.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceInputLeaders.normalize input = CWE.InputLeaderExamples.repair input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.InputLeaders (List Nat) (List Nat) CWE.InputLeaderExamples.Meaning Nat), m.observed.elements = CWE.InputLeaderExamples.elements SourceInputLeaders.normalize \u2192 \u00ac CWE.ImproperInputLeaderNeutralization m input",
+  "observation_axioms": []
+}

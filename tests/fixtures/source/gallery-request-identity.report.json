@@ -1,0 +1,9 @@
+{
+  "format": "witness-aspnet-identity/1",
+  "source_sha256": "abc7122bc0c5623973a67030b5735bd1c48f0cec93fd5c8e0af2696b771689ca",
+  "readerRevision": "f76bf3fcf4691395e3955f5f496600b752cb0691a029028eae08b09cd6db418d",
+  "section": "system.web/identity",
+  "declaration": "explicit",
+  "setting": true,
+  "xpathResult": "1|1|true"
+}

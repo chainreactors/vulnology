@@ -1,0 +1,92 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-resource-lock-progress",
+    "revision": "fixture-1",
+    "policy": "physical-lock-wait-progress-and-independent-call-budgets"
+  },
+  "profiles": [
+    "cwe/lock-progress"
+  ],
+  "sources": [
+    {
+      "id": "lock-progress-source",
+      "path": "lock-progress-double-lock.lean",
+      "sha256": "1b9f2e0d421cad61c37b81558a9adf0edf9f45d503da26f0a890db89821c20e2"
+    }
+  ],
+  "model": {
+    "path": "lock-progress-double-lock.lean",
+    "sha256": "1b9f2e0d421cad61c37b81558a9adf0edf9f45d503da26f0a890db89821c20e2"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceLockProgress.step",
+      "source": "lock-progress-source",
+      "start_byte": 0,
+      "end_byte": 1041,
+      "sha256": "1b9f2e0d421cad61c37b81558a9adf0edf9f45d503da26f0a890db89821c20e2",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed multi-lock program. Reuse the actual SynchronizationRuntime mutex operation interpreter in two resource banks; physical identity, ownership, critical intervals and writes remain real state. Outer participant program counters support nested lock acquisition. Non-recursive duplicate self-acquire blocks explicitly; an acquire call is invoked once while pending, so scheduling polls are not duplicate lock calls. Counting pools have a distinct explicit interpreter: acquire consumes a real available permit and post increases it; posts exceeding the conserved available-plus-held permit budget retain their actual effect and an explicit trace/audit anomaly, even while another participant holds a permit. Unexpected release additionally binds the same actor/resource to a real successful unowned post with a real available-count increment; another actor's post cannot be attributed to a legitimate releaser. A successful over-post is not fabricated as a mutex unlock or fake API failure. Approved task, mechanism, capacities, exact occurrence, participants, initial cells and per-resource/per-participant acquire/release allowances are immutable host-approved input. Normal two-round control flow carries budget two rather than a hard-coded one. Over-call counters alone do not establish either CWE: same-execution unexpected effects are required. Deadlock means a genuine closed wait set of distinct participants waiting for each other's necessary owned locks, with no enabled progress. Single contention, self lock, an empty schedule and lack of scheduling fairness are distinct. Typed step, full raw execution and both observation boundaries refine together, retaining all physical banks/pool values, pending calls, program counters, actual writes, calls, complete records and prior audit. Unknown or unsupported input is an explicit retained error; the first execution error halts, all resumed halted schedules, including empty and unsupported-actor schedules, preserve the original reason, state, trace and exact prior audit without decoding, executing, appending audit or reattributing old anomalies, and no input is defaulted to safe. Source-derived protocols use the actual source step. Bounds are two actors/two resources, explicitly non-recursive binary mutexes and capacity-counted pools, finite closed commands. Deadlock source witnesses concern binary mutexes regardless of the independent critical-resource flags used only for CWE-764/765; no arbitrary OS primitive, weak-memory, arbitrary language frontend, fairness, starvation or timeout recovery claim is made.",
+      "obligations": [
+        "step"
+      ]
+    },
+    {
+      "declaration": "SourceLockProgress.perform",
+      "source": "lock-progress-source",
+      "start_byte": 0,
+      "end_byte": 1041,
+      "sha256": "1b9f2e0d421cad61c37b81558a9adf0edf9f45d503da26f0a890db89821c20e2",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed multi-lock program. Reuse the actual SynchronizationRuntime mutex operation interpreter in two resource banks; physical identity, ownership, critical intervals and writes remain real state. Outer participant program counters support nested lock acquisition. Non-recursive duplicate self-acquire blocks explicitly; an acquire call is invoked once while pending, so scheduling polls are not duplicate lock calls. Counting pools have a distinct explicit interpreter: acquire consumes a real available permit and post increases it; posts exceeding the conserved available-plus-held permit budget retain their actual effect and an explicit trace/audit anomaly, even while another participant holds a permit. Unexpected release additionally binds the same actor/resource to a real successful unowned post with a real available-count increment; another actor's post cannot be attributed to a legitimate releaser. A successful over-post is not fabricated as a mutex unlock or fake API failure. Approved task, mechanism, capacities, exact occurrence, participants, initial cells and per-resource/per-participant acquire/release allowances are immutable host-approved input. Normal two-round control flow carries budget two rather than a hard-coded one. Over-call counters alone do not establish either CWE: same-execution unexpected effects are required. Deadlock means a genuine closed wait set of distinct participants waiting for each other's necessary owned locks, with no enabled progress. Single contention, self lock, an empty schedule and lack of scheduling fairness are distinct. Typed step, full raw execution and both observation boundaries refine together, retaining all physical banks/pool values, pending calls, program counters, actual writes, calls, complete records and prior audit. Unknown or unsupported input is an explicit retained error; the first execution error halts, all resumed halted schedules, including empty and unsupported-actor schedules, preserve the original reason, state, trace and exact prior audit without decoding, executing, appending audit or reattributing old anomalies, and no input is defaulted to safe. Source-derived protocols use the actual source step. Bounds are two actors/two resources, explicitly non-recursive binary mutexes and capacity-counted pools, finite closed commands. Deadlock source witnesses concern binary mutexes regardless of the independent critical-resource flags used only for CWE-764/765; no arbitrary OS primitive, weak-memory, arbitrary language frontend, fairness, starvation or timeout recovery claim is made.",
+      "obligations": [
+        "execution"
+      ]
+    },
+    {
+      "declaration": "SourceLockProgress.observeRequest",
+      "source": "lock-progress-source",
+      "start_byte": 0,
+      "end_byte": 1041,
+      "sha256": "1b9f2e0d421cad61c37b81558a9adf0edf9f45d503da26f0a890db89821c20e2",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed multi-lock program. Reuse the actual SynchronizationRuntime mutex operation interpreter in two resource banks; physical identity, ownership, critical intervals and writes remain real state. Outer participant program counters support nested lock acquisition. Non-recursive duplicate self-acquire blocks explicitly; an acquire call is invoked once while pending, so scheduling polls are not duplicate lock calls. Counting pools have a distinct explicit interpreter: acquire consumes a real available permit and post increases it; posts exceeding the conserved available-plus-held permit budget retain their actual effect and an explicit trace/audit anomaly, even while another participant holds a permit. Unexpected release additionally binds the same actor/resource to a real successful unowned post with a real available-count increment; another actor's post cannot be attributed to a legitimate releaser. A successful over-post is not fabricated as a mutex unlock or fake API failure. Approved task, mechanism, capacities, exact occurrence, participants, initial cells and per-resource/per-participant acquire/release allowances are immutable host-approved input. Normal two-round control flow carries budget two rather than a hard-coded one. Over-call counters alone do not establish either CWE: same-execution unexpected effects are required. Deadlock means a genuine closed wait set of distinct participants waiting for each other's necessary owned locks, with no enabled progress. Single contention, self lock, an empty schedule and lack of scheduling fairness are distinct. Typed step, full raw execution and both observation boundaries refine together, retaining all physical banks/pool values, pending calls, program counters, actual writes, calls, complete records and prior audit. Unknown or unsupported input is an explicit retained error; the first execution error halts, all resumed halted schedules, including empty and unsupported-actor schedules, preserve the original reason, state, trace and exact prior audit without decoding, executing, appending audit or reattributing old anomalies, and no input is defaulted to safe. Source-derived protocols use the actual source step. Bounds are two actors/two resources, explicitly non-recursive binary mutexes and capacity-counted pools, finite closed commands. Deadlock source witnesses concern binary mutexes regardless of the independent critical-resource flags used only for CWE-764/765; no arbitrary OS primitive, weak-memory, arbitrary language frontend, fairness, starvation or timeout recovery claim is made.",
+      "obligations": [
+        "input"
+      ]
+    },
+    {
+      "declaration": "SourceLockProgress.observeExecution",
+      "source": "lock-progress-source",
+      "start_byte": 0,
+      "end_byte": 1041,
+      "sha256": "1b9f2e0d421cad61c37b81558a9adf0edf9f45d503da26f0a890db89821c20e2",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete closed multi-lock program. Reuse the actual SynchronizationRuntime mutex operation interpreter in two resource banks; physical identity, ownership, critical intervals and writes remain real state. Outer participant program counters support nested lock acquisition. Non-recursive duplicate self-acquire blocks explicitly; an acquire call is invoked once while pending, so scheduling polls are not duplicate lock calls. Counting pools have a distinct explicit interpreter: acquire consumes a real available permit and post increases it; posts exceeding the conserved available-plus-held permit budget retain their actual effect and an explicit trace/audit anomaly, even while another participant holds a permit. Unexpected release additionally binds the same actor/resource to a real successful unowned post with a real available-count increment; another actor's post cannot be attributed to a legitimate releaser. A successful over-post is not fabricated as a mutex unlock or fake API failure. Approved task, mechanism, capacities, exact occurrence, participants, initial cells and per-resource/per-participant acquire/release allowances are immutable host-approved input. Normal two-round control flow carries budget two rather than a hard-coded one. Over-call counters alone do not establish either CWE: same-execution unexpected effects are required. Deadlock means a genuine closed wait set of distinct participants waiting for each other's necessary owned locks, with no enabled progress. Single contention, self lock, an empty schedule and lack of scheduling fairness are distinct. Typed step, full raw execution and both observation boundaries refine together, retaining all physical banks/pool values, pending calls, program counters, actual writes, calls, complete records and prior audit. Unknown or unsupported input is an explicit retained error; the first execution error halts, all resumed halted schedules, including empty and unsupported-actor schedules, preserve the original reason, state, trace and exact prior audit without decoding, executing, appending audit or reattributing old anomalies, and no input is defaulted to safe. Source-derived protocols use the actual source step. Bounds are two actors/two resources, explicitly non-recursive binary mutexes and capacity-counted pools, finite closed commands. Deadlock source witnesses concern binary mutexes regardless of the independent critical-resource flags used only for CWE-764/765; no arbitrary OS primitive, weak-memory, arbitrary language frontend, fairness, starvation or timeout recovery claim is made.",
+      "obligations": [
+        "observation"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "step",
+      "statement": "\u2200 request actor state, SourceLockProgress.step request actor state = CWE.LockProgressRuntime.step .doubleAcquire request actor state"
+    },
+    {
+      "name": "execution",
+      "statement": "\u2200 available schedule history, SourceLockProgress.perform available schedule history = CWE.LockProgressRuntime.perform .doubleAcquire available schedule history"
+    },
+    {
+      "name": "input",
+      "statement": "\u2200 occurrence observed history, SourceLockProgress.observeRequest occurrence observed history = CWE.LockProgressRuntime.observeRequest occurrence observed history"
+    },
+    {
+      "name": "observation",
+      "statement": "\u2200 request schedule runtimeHistory observed history, SourceLockProgress.observeExecution request schedule runtimeHistory observed history = CWE.LockProgressRuntime.observeExecution .doubleAcquire request schedule runtimeHistory observed history"
+    }
+  ],
+  "claim": "CWE.MultipleLocks (CWE.LockProgressInterpretation.accounting SourceLockProgress.step CWE.LockProgressExamples.request) (CWE.LockProgressRuntime.initial CWE.LockProgressExamples.request) \u2227\n(SourceLockProgress.perform (some CWE.LockProgressExamples.request) [0, 0] []).outcome = .executed CWE.LockProgressExamples.doubleLockState",
+  "observation_axioms": []
+}

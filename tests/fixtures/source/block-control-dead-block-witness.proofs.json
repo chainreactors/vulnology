@@ -1,0 +1,12 @@
+{
+  "obligations": {
+    "environment": "by rfl",
+    "program": "by rfl",
+    "reporting": "by rfl",
+    "parsing": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.BlockControlProtocol in by\n  rw [obligation0,obligation1]\n  constructor\n  · exact CWE.BlockControlProtocol.missing_is_483\n  · apply CWE.BlockControlProtocol.no_execution_no_670\n    intro request event impossible\n    change CWE.BlockControlProtocol.Evaluation.skipped = .ran event at impossible\n    cases impossible"
+}

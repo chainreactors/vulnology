@@ -1,0 +1,22 @@
+{
+  "obligations": {
+    "prepare": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "openDescriptor": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "closeDescriptor": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "setFlags": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "forkChild": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "execChild": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "readDescriptor": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "writeDescriptor": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "dispatch": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "fail": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "runIndexed": "open CWE CWE.DescriptorRuntime in by\n  intro processContext context commands\n  induction commands with\n  | nil => intro machine; rfl\n  | cons entry rest inductionHypothesis =>\n    intro machine\n    rcases entry with ⟨input,index⟩\n    simp only [SourceDescriptor.runIndexed,runIndexed]\n    cases failed : machine.failure with\n    | some reason => simp only [failed]\n    | none =>\n      simp only [failed]\n      have actualDispatch : SourceDescriptor.dispatch processContext context index input =\n          dispatch processContext context index input := by rfl\n      rw [actualDispatch]\n      split\n      · rfl\n      · exact inductionHypothesis _",
+    "evaluate": "open CWE CWE.DescriptorRuntime in by\n  intro request\n  simp only [SourceDescriptor.evaluate,SourceDescriptor.prepare,evaluate,obligation10]",
+    "summarize": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "execute": "open CWE CWE.DescriptorRuntime in by\n  intro request history\n  unfold SourceDescriptor.execute execute AuditedEvaluation.record\n  rw [obligation11]\n  rfl",
+    "checkedAuthority": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "admit": "open CWE CWE.DescriptorRuntime in by intros; rfl",
+    "canonicalExecution": "open CWE CWE.DescriptorRuntime in by intro request history; exact obligation13 request history"
+  },
+  "claim": "open CWE CWE.DescriptorRuntime CWE.DescriptorExamples CWE.DescriptorReplayEvidence in by\n  constructor\n  · have agrees : ∀ request, SourceDescriptor.evaluate request = evaluate request := (\nobligation11\n)\n    exact (agrees forkClosedRequest).trans DescriptorStages.forkClosed_evaluate\n  constructor\n  · intro history\n    have agrees : ∀ request history, SourceDescriptor.execute request history = execute request history := (\nobligation13\n)\n    rw [agrees,execute_appends_complete_redacted_history,DescriptorStages.forkClosed_evaluate]\n  · let run : AdmittedRun := ((certifiedRun forkClosedRequest DescriptorStages.forkClosed_value DescriptorStages.forkClosed_evaluate).admit.toOption).get (by decide +kernel)\n    refine ⟨run,rfl,?_,?_,?_⟩\n    · change DescriptorStages.forkClosed_value = SourceDescriptor.evaluate forkClosedRequest\n      have agrees : ∀ request, SourceDescriptor.evaluate request = evaluate request := (\nobligation11\n)\n      exact ((agrees forkClosedRequest).trans DescriptorStages.forkClosed_evaluate).symm\n    · decide +kernel\n    · decide +kernel"
+}

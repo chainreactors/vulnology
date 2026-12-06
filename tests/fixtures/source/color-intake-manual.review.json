@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "d97d472b930d74d41499d7a95366d7b0dcf3028c6bf891ea55b2111d181ed090",
+    "callable": "receive"
+  },
+  "reportRevision": "aff05b8c0a2079ab0bbeef2b96888f615d26f641663f3ce71ab218ef42cbc2eb",
+  "pythonRevision": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "sqliteVersion": "3.54.1",
+  "environment": "local-color-display",
+  "selector": "name",
+  "retain": true,
+  "automatic": false,
+  "externalFile": true,
+  "externalName": true,
+  "selected": {
+    "name": "caption.card",
+    "body": "{\"color\":\"blue\"}"
+  },
+  "peer": {
+    "name": "swatch.card",
+    "body": "{\"color\":\"blue\"}"
+  },
+  "classification": "public-color-data",
+  "classifiedBody": "{\"color\":\"blue\"}"
+}

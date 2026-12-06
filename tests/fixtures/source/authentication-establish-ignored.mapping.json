@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "actual-identity-establishment",
+    "revision": "fixture-1",
+    "policy": "same-actor-claim-evidence-capability-and-enforced-verifier"
+  },
+  "profiles": [
+    "cwe/authentication-execution"
+  ],
+  "sources": [
+    {
+      "id": "identity-source",
+      "path": "authentication-establish-ignored.lean",
+      "sha256": "beb72e7a6584f931a44c19d5f1dc25786e4aff411efd3dd2ee29df0f23eb8ef0"
+    }
+  ],
+  "model": {
+    "path": "authentication-establish-ignored.lean",
+    "sha256": "beb72e7a6584f931a44c19d5f1dc25786e4aff411efd3dd2ee29df0f23eb8ef0"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceIdentity.enter",
+      "source": "identity-source",
+      "start_byte": 0,
+      "end_byte": 226,
+      "sha256": "beb72e7a6584f931a44c19d5f1dc25786e4aff411efd3dd2ee29df0f23eb8ef0",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual routine and refine both its check and established identity. Actor, feasible occurrence, legitimately held material and delegation come from an approved context; claimant-controlled verified flags are not trusted. Safety for unsupported evidence follows from the gate; absence of impersonation for all evidence additionally requires an explicit evidence-to-legitimate-actor soundness premise. This does not prove credential unforgeability or prevent use of stolen current credentials.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ attempt, SourceIdentity.enter attempt = CWE.AuthenticationEntryProtocol.repaired attempt"
+    }
+  ],
+  "claim": "∀ attempt, (¬ CWE.AuthenticationProtocol.valid attempt.request → ¬ CWE.AuthenticationSpoofing (CWE.AuthenticationExecutionExamples.execution SourceIdentity.enter) attempt) ∧ ((∀ identity, CWE.AuthenticationProtocol.supports attempt.request attempt.request.credential identity → attempt.actor = identity) → ¬ CWE.AuthenticationSpoofing (CWE.AuthenticationExecutionExamples.execution SourceIdentity.enter) attempt)",
+  "observation_axioms": []
+}

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "context-required-distinct-verified-authentication-factors",
+    "revision": "fixture-1",
+    "policy": "two-distinct-approved-factor-classes-with-current-identity-evidence"
+  },
+  "profiles": [
+    "cwe/authentication-factors"
+  ],
+  "sources": [
+    {
+      "id": "authentication-factor-source",
+      "path": "authentication-factors-check-count.lean",
+      "sha256": "bc4cca4dcbe80d221ccf345b322fb8b28b871da72d65da041f43258f0d0eb29a"
+    }
+  ],
+  "model": {
+    "path": "authentication-factors-check-count.lean",
+    "sha256": "bc4cca4dcbe80d221ccf345b322fb8b28b871da72d65da041f43258f0d0eb29a"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAuthenticationFactors.check",
+      "source": "authentication-factor-source",
+      "start_byte": 0,
+      "end_byte": 272,
+      "sha256": "bc4cca4dcbe80d221ccf345b322fb8b28b871da72d65da041f43258f0d0eb29a",
+      "mode": "direct-lean",
+      "interpretation": "Compile factor acceptance over arbitrary proof lists, preserving distinct approved factor classes and the existing issuer/identity/challenge/verifier checks. The sufficient basis retains only context-valid proofs from successful supplied inputs, so an invalid extra factor cannot turn a single genuine factor into two. Kind is assigned by trusted verification/model interpretation, not a self-declared network label. Physical factor independence, reference context and verifier fidelity remain host-approved; this is not certification of cryptography or real MFA enrollment.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request proofs, SourceAuthenticationFactors.check request proofs = CWE.AuthenticationFactorProtocol.repaired request proofs"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.SingleFactorAuthentication (CWE.AuthenticationFactorExamples.factors SourceAuthenticationFactors.check) request",
+  "observation_axioms": []
+}

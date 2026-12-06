@@ -1,0 +1,27 @@
+{
+  "both": {
+    "query": "sqlite-operations-both.sql",
+    "schema": "sqlite-accounts.sql",
+    "report": "sqlite-operations-both.report.json"
+  },
+  "joins": {
+    "query": "sqlite-operations-joins.sql",
+    "schema": "sqlite-accounts.sql",
+    "report": "sqlite-operations-joins.report.json"
+  },
+  "subs": {
+    "query": "sqlite-operations-subs.sql",
+    "schema": "sqlite-accounts.sql",
+    "report": "sqlite-operations-subs.report.json"
+  },
+  "many": {
+    "query": "sqlite-operations-many.sql",
+    "schema": "sqlite-accounts.sql",
+    "report": "sqlite-operations-many.report.json"
+  },
+  "subs-flattened": {
+    "query": "sqlite-operations-subs.sql",
+    "schema": "sqlite-accounts.sql",
+    "report": "sqlite-operations-subs-flattened.report.json"
+  }
+}

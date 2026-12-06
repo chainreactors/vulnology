@@ -1,0 +1,47 @@
+{
+  "format": "witness-java-package-read/1",
+  "source_sha256": "4e6c62e7a6a6912ed1ee8e2baec5d2abdb59353de2d74611bdded03e36fd0d60",
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "a67dd1f2b7c62973d66a4c87d7143a7a3ea52430be599811e4b36f0f7913aa2a",
+      "b6556a59d156defd8e69d8b1e13f55fafb162383a42d75044f8d1b381b02bc6d",
+      "6e6da387d88abf96db281cfc58e694af3689b745a84a04b2da4dadc2f1883fa8",
+      "acedc311e79d6a4d216b5b7840c5712b9d357ae90e3ce490b3a725211fe95834"
+    ]
+  },
+  "method": {
+    "owner": "exhibits.CardReader",
+    "name": "timeline",
+    "arity": 1,
+    "role": "ordinary"
+  },
+  "methodSite": 92,
+  "body": {
+    "start_byte": 120,
+    "end_byte": 153
+  },
+  "packageName": "exhibits",
+  "packageSpan": {
+    "start_byte": 8,
+    "end_byte": 16
+  },
+  "ownerHeader": {
+    "start_byte": 19,
+    "end_byte": 44
+  },
+  "ownerBody": {
+    "start_byte": 45,
+    "end_byte": 62
+  },
+  "fieldOwner": "GalleryCard",
+  "field": "period",
+  "fieldStart": 50,
+  "fieldSite": 54,
+  "packageAccess": true,
+  "staticField": false,
+  "receiver": "item",
+  "readSite": 141
+}

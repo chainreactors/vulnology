@@ -1,0 +1,69 @@
+{
+  "format": "witness-ed25519-verify-source/1",
+  "language": "go",
+  "source_sha256": "8ab2dda5cbe04c3344efe05d4e950e2403a89a8b0cd2f8998b653716f56f73c0",
+  "function": "CheckSample",
+  "caller": {
+    "name": "CheckSample",
+    "site": 55,
+    "declaration": {
+      "start_byte": 50,
+      "end_byte": 216
+    },
+    "parameters": [
+      {
+        "name": "primary",
+        "site": 67,
+        "type": "crypto/ed25519.PublicKey"
+      },
+      {
+        "name": "packet",
+        "site": 93,
+        "type": "[]byte"
+      },
+      {
+        "name": "secondary",
+        "site": 108,
+        "type": "crypto/ed25519.PublicKey"
+      },
+      {
+        "name": "attestation",
+        "site": 136,
+        "type": "[]byte"
+      }
+    ]
+  },
+  "packagePath": "crypto/ed25519",
+  "qualifier": "signer",
+  "call": {
+    "start_byte": 171,
+    "end_byte": 214
+  },
+  "reference": 178,
+  "arguments": [
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 185,
+        "end_byte": 192
+      },
+      "binding": 67
+    },
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 194,
+        "end_byte": 200
+      },
+      "binding": 93
+    },
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 202,
+        "end_byte": 213
+      },
+      "binding": 136
+    }
+  ]
+}

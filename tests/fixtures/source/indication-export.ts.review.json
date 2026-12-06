@@ -1,0 +1,15 @@
+{
+  "language": "typescript",
+  "sourceRevision": "f22b30418bec853d1b73472a740d21c99ef721cf04598985a9c80df4e0c2272e",
+  "reportRevision": "e958c3639f2b45a9ed4cb4bd378ab44661eb47c36a88c80bae2815fd936a1006",
+  "readings": [
+    {
+      "site": 0,
+      "body": "Palette export is incomplete for café labels.",
+      "ordinary": false,
+      "kind": "incompleteFunctionality",
+      "subject": "Palette export",
+      "assertion": "is incomplete for café labels."
+    }
+  ]
+}

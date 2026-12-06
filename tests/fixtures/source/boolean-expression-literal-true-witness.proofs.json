@@ -1,0 +1,12 @@
+{
+  "obligations": {
+    "environment": "by rfl",
+    "program": "by rfl",
+    "reporting": "by rfl",
+    "parsing": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.BooleanExpressionProtocol in by rw [obligation0,obligation1]; apply (CWE.BooleanExpressionProtocol.always_iff (expression := .literal true) rfl true).2; exact ⟨⟨0,rfl⟩,fun _ _ => rfl⟩"
+}

@@ -1,0 +1,22 @@
+{
+  "obligations": {
+    "recoverCarrier": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "executeImage": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "allocate": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "remove": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "registrySet": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "perform": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "framed": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "runIndexed": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "run": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "prepare": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "initializeStorage": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "fail": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by\n  let observe := fun actual : StorageMediumRuntime.State => actual.errors.length\n  have different : observe (SourceStorageMediumDropErrors.fail StorageMediumSourceWitnesses.rawSealed_machine_2 .unknownKeys) ≠ observe (fail StorageMediumSourceWitnesses.rawSealed_machine_2 .unknownKeys) := by decide\n  have excluded : ¬ (∀ machine reason, SourceStorageMediumDropErrors.fail machine reason = fail machine reason) := by\n    intro agrees\n    exact different (congrArg observe (agrees StorageMediumSourceWitnesses.rawSealed_machine_2 .unknownKeys))\n  simp only [excluded]",
+    "stopped": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "finishEvaluation": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "evaluate": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "summarize": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "execute": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl"
+  },
+  "claim": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by\n  refine ⟨rawPassword_is_256,?_⟩\n  exact (show SourceStorageMediumDropErrors.evaluate rawPassword = evaluate rawPassword from rfl).trans StorageMediumStages.rawPassword_evaluate"
+}

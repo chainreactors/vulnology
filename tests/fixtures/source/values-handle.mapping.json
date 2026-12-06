@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "named-value-handler",
+    "revision": "fixture-1",
+    "policy": "one-supported-value-or-rejection"
+  },
+  "profiles": [
+    "cwe/value-handling"
+  ],
+  "sources": [
+    {
+      "id": "value-handler-source",
+      "path": "values-handle.lean",
+      "sha256": "c0129c8f9f916f3912e2f88720b153d61e4bf0c3a7977a7b5e5b84168f458f0e"
+    }
+  ],
+  "model": {
+    "path": "values-handle.lean",
+    "sha256": "c0129c8f9f916f3912e2f88720b153d61e4bf0c3a7977a7b5e5b84168f458f0e"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceValues.handle",
+      "source": "value-handler-source",
+      "start_byte": 0,
+      "end_byte": 286,
+      "sha256": "c0129c8f9f916f3912e2f88720b153d61e4bf0c3a7977a7b5e5b84168f458f0e",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact named-value handler unchanged and prove it refines the approved structural, value-role and support checks. The AST interpretation, grammar slots, value forms and rejection policy require host approval; this certifies no external parser or compiler.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceValues.handle input = CWE.ValueHandlingExamples.repaired input"
+    }
+  ],
+  "claim": "∀ input, ¬ CWE.ImproperValueHandling (CWE.ValueHandlingExamples.model SourceValues.handle) input",
+  "observation_axioms": []
+}

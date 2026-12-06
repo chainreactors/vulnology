@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "response-refinement": "by intros; rfl",
+    "acceptance-refinement": "by intros; rfl",
+    "trace-refinement": "by intros; rfl"
+  },
+  "claim": "by\n  constructor\n  · intro setup original query reply accepted\n    rw [obligation2 setup]\n    exact CWE.ReflectionExamples.repaired_excludes_all_selected_events setup original query reply accepted\n  · intro identity key challenge\n    rw [obligation1 identity key challenge]\n    exact CWE.ReflectionExamples.legitimate_peer_accepted identity key challenge"
+}

@@ -1,0 +1,35 @@
+{
+  "format": "witness-data-access-source/1",
+  "language": "go",
+  "source_sha256": "b926c3553997586051bff53550ec45839ea983e456515c01da46d8d4b8e7bcc1",
+  "function": "Archive.Collect",
+  "caller": {
+    "name": "Collect",
+    "site": 316,
+    "declaration": {
+      "start_byte": 301,
+      "end_byte": 360
+    },
+    "parameters": [
+      {
+        "name": "f",
+        "site": 324,
+        "type": "*os.File"
+      }
+    ]
+  },
+  "accesses": [
+    {
+      "receiver": {
+        "kind": "parameter",
+        "span": {
+          "start_byte": 339,
+          "end_byte": 340
+        },
+        "binding": 324
+      },
+      "method": "WriteString",
+      "site": 341
+    }
+  ]
+}

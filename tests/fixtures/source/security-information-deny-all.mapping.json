@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-security-information-transform-and-use/safe",
+    "revision": "fixture-1",
+    "policy": "independent-original-reference-and-same-record-counterfactual-consumption"
+  },
+  "profiles": [
+    "cwe/security-information"
+  ],
+  "sources": [
+    {
+      "id": "information-source",
+      "path": "security-information-deny-all.lean",
+      "sha256": "ff461e1455373e2e5179e116bce68df798c85cf1ea0415fec20c72ed84f2a470"
+    }
+  ],
+  "model": {
+    "path": "security-information-deny-all.lean",
+    "sha256": "ff461e1455373e2e5179e116bce68df798c85cf1ea0415fec20c72ed84f2a470"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSecurityInformation.safe",
+      "source": "information-source",
+      "start_byte": 73,
+      "end_byte": 196,
+      "sha256": "95f9a215c5cb6d997bdd78c8156d2acc75edeb4c2bcf3593c79825246c3fea72",
+      "mode": "direct-lean",
+      "interpretation": "The complete source operation applies a real token transformation or omission. Original approved content/relevance remains in the host; actual consumers parse their exact observed record snapshot, never a claimed decision label.",
+      "obligations": [
+        "transition"
+      ]
+    },
+    {
+      "declaration": "SourceSecurityInformation.evaluate",
+      "source": "information-source",
+      "start_byte": 591,
+      "end_byte": 789,
+      "sha256": "4bf9ba3c6804064d9167d083ce06af906044fdf834342289953c4483a6383861",
+      "mode": "direct-lean",
+      "interpretation": "The complete arbitrary finite request sequence preserves actual channel outputs, original occurrence identity, exact consumer snapshots and prior captures, pending cells, first failure and all trace. The closed raw input universe has 46 inputs plus explicit unknown; 12 legal source/channel workflows complete capture, decision and later analysis.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceSecurityInformation.execute",
+      "source": "information-source",
+      "start_byte": 791,
+      "end_byte": 1034,
+      "sha256": "13d6808e0fa7755e3df8acc32cb89daa3b1ed2c9fcfd6e051e5934f963d1ab65",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited command uses actual environment, request, state and full history; fresh results append the exact occurrence-bound summary, and failed calls preserve state/history before inspecting later input.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "transition",
+      "statement": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in ∀ available item state, SourceSecurityInformation.safe available item state = CWE.SecurityInformationRuntime.evaluate .preserve available item state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in ∀ operation available requests state, SourceSecurityInformation.evaluate operation available requests state = run operation available requests state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in ∀ operation available item state history, SourceSecurityInformation.execute operation available item state history = execute operation available item state history"
+    }
+  ],
+  "claim": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in (∀ pair : Key × Channel, pair ∈ legal →\n    let result := (SourceSecurityInformation.evaluate SourceSecurityInformation.safe (some environment) [request (.capture pair.1 pair.2),request (.decide pair.1 pair.2),request (.analyze pair.1 pair.2)] (initial (some 8)))\n    Safe environment result ∧ result.failure = none ∧ result.captures.length = 1 ∧ result.uses.length = 2) ∧\n  (∀ available item state history, state.failure = none →\n    SourceSecurityInformation.execute SourceSecurityInformation.safe available item state history =\n      (SourceSecurityInformation.safe available item state,\n       history ++ [⟨item.occurrence,summary (SourceSecurityInformation.safe available item state)⟩]))"
+}

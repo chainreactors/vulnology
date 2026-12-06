@@ -1,0 +1,49 @@
+{
+  "format": "witness-local-storage-source/1",
+  "language": "cpp",
+  "source_sha256": "94291b774a7866d2367d8a6cf7b2ba3473ea3e0318a4e7d0b790bb257f1ee172",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "Probe",
+  "duration": "automatic",
+  "declaration": {
+    "name": "Probe",
+    "site": 68,
+    "declaration": {
+      "start_byte": 58,
+      "end_byte": 133
+    },
+    "parameters": [
+      {
+        "name": "input",
+        "site": 84,
+        "type": "long long"
+      }
+    ]
+  },
+  "local": {
+    "name": "value",
+    "site": 105,
+    "type": "long long"
+  },
+  "storage": {
+    "start_byte": 95,
+    "end_byte": 114
+  },
+  "initializer": {
+    "kind": "integer",
+    "span": {
+      "start_byte": 113,
+      "end_byte": 114
+    },
+    "binding": null
+  },
+  "assignment": null,
+  "use": {
+    "kind": "local",
+    "span": {
+      "start_byte": 125,
+      "end_byte": 130
+    },
+    "binding": 105
+  }
+}

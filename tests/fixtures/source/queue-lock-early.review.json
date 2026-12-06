@@ -1,0 +1,12 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "a514bc186449763c9d7b953bd89a1a8e21b25a32e9cd41a58d721a7057a3263a",
+    "callable": "publish_ticket"
+  },
+  "reportRevision": "c3904cfb079d1b77dd052db95e2c28ae0060996233c4c47d757020168fe8f490",
+  "resource": "work-queue",
+  "protecting": "queue-lock",
+  "exclusive": true,
+  "sensitive": true
+}

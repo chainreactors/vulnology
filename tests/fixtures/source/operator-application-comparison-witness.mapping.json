@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "operator-application-comparison-witness",
+    "revision": "fixture-1",
+    "policy": "actual-operator-state-effects-and-independent-intent"
+  },
+  "profiles": [
+    "cwe/operator-applications"
+  ],
+  "sources": [
+    {
+      "id": "operator-source",
+      "path": "operator-application-comparison.lean",
+      "sha256": "2aa5294fa461af472e3c67c70f0bb2b94b2eb395f8ba36de90f44776832c71a1"
+    }
+  ],
+  "model": {
+    "path": "operator-application-comparison.lean",
+    "sha256": "2aa5294fa461af472e3c67c70f0bb2b94b2eb395f8ba36de90f44776832c71a1"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceOperators.run",
+      "source": "operator-source",
+      "start_byte": 0,
+      "end_byte": 605,
+      "sha256": "2aa5294fa461af472e3c67c70f0bb2b94b2eb395f8ba36de90f44776832c71a1",
+      "mode": "direct-lean",
+      "interpretation": "This fixed interpreted language distinguishes actual assignment from equality/inequality and constant returns. The closed evaluator determines primitive, operands, expression value, actual cell write and protected branch counter. The host approves source operation linkage, complete input scope, operator semantics, independent intent, accidental provenance and security relevance. Extensional branch logic differs independently of a coincident current outcome. Integer arithmetic is mathematical; no native compiler frontend or undefined C execution is claimed. Missing operands and unknown environment are explicit audited errors. Source refinements fix program selection, complete raw state/results and full audit behavior, including legitimate availability.",
+      "obligations": [
+        "program",
+        "run",
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceOperators.program = (CWE.OperatorApplicationProtocol.Program.perform .equal)"
+    },
+    {
+      "name": "run",
+      "statement": "∀ environment state request, SourceOperators.run environment state request = CWE.OperatorApplicationProtocol.run SourceOperators.program environment state request"
+    },
+    {
+      "name": "execute",
+      "statement": "∀ environment state request, SourceOperators.execute environment state request = CWE.OperatorApplicationProtocol.execute SourceOperators.run environment state request"
+    }
+  ],
+  "claim": "CWE.IncorrectOperator (CWE.OperatorApplicationProtocol.model SourceOperators.program CWE.OperatorApplicationExamples.assignment CWE.OperatorApplicationExamples.state CWE.OperatorApplicationExamples.request) () ∧ CWE.ComparisonInsteadOfAssignment (CWE.OperatorApplicationProtocol.model SourceOperators.program CWE.OperatorApplicationExamples.assignment CWE.OperatorApplicationExamples.state CWE.OperatorApplicationExamples.request).toOperatorApplication ()",
+  "observation_axioms": []
+}

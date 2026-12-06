@@ -1,0 +1,8 @@
+{
+  "format": "witness-variadic-signature-source/1",
+  "language": "typescript",
+  "source_sha256": "e72b3dc8d39210b5b07de34978cc83ebd18684d088f1ebadb8b834b731fe9c2b",
+  "function": "variadic",
+  "fixed_parameter_count": 1,
+  "rest_byte": 120
+}

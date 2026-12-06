@@ -1,0 +1,1 @@
+{"claim":"by\n  set_option maxRecDepth 8192 in\n    refine ⟨obligation0, ?_⟩\n    apply (CWE.FunctionArgumentsSource.negative_assessment_iff .arguments _ _ _ _).mp\n    exact congrArg Prod.fst obligation0","obligations":{"audited-assessment":"by set_option maxRecDepth 8192 in rfl"}}

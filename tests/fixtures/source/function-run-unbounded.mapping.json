@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "copy-call-execution",
+    "revision": "fixture-1",
+    "policy": "bounded-actual-write-count-with-terminator"
+  },
+  "profiles": [
+    "cwe/function-buffer"
+  ],
+  "sources": [
+    {
+      "id": "call-source",
+      "path": "function-run-unbounded.lean",
+      "sha256": "9280d6ba811fd57db7c525030de221ab189a4f2b5760cb28b9465bc13aeaf686"
+    }
+  ],
+  "model": {
+    "path": "function-run-unbounded.lean",
+    "sha256": "9280d6ba811fd57db7c525030de221ab189a4f2b5760cb28b9465bc13aeaf686"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceFunction.run",
+      "source": "call-source",
+      "start_byte": 0,
+      "end_byte": 325,
+      "sha256": "9280d6ba811fd57db7c525030de221ab189a4f2b5760cb28b9465bc13aeaf686",
+      "mode": "direct-lean",
+      "interpretation": "Compile exact execution code, not only a selector, and refine the actual target/use/environment/result trace to the bounded copy protocol. Write-count and buffer-access interpretation, full API modes and environment scope remain host-approved. This is no C ABI or external function-name safety classification.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ request, SourceFunction.run request = CWE.FunctionExamples.execute CWE.FunctionExamples.repaired request"
+    }
+  ],
+  "claim": "∀ request, ¬ CWE.UseOfInherentlyDangerousFunction (CWE.FunctionExamples.invocations SourceFunction.run) request ∧ ¬ (CWE.FunctionExamples.invocations SourceFunction.run).UnsafeCall request ∧ ¬ CWE.ImproperBufferBounds (CWE.FunctionBufferExamples.accesses SourceFunction.run) request",
+  "observation_axioms": []
+}

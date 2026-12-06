@@ -1,0 +1,39 @@
+{
+  "format": "witness-go-process-launch/1",
+  "sourceRevision": "6ac4bfe4a58ad0c41ea54a58fb84e8d8a40b522bf99064f2875dfc101ed57d72",
+  "entry": "systemName",
+  "bindings": [],
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "goVersion": "go1.27.4",
+  "trials": [
+    {
+      "environment": "inherited",
+      "search": "/usr/bin:/bin",
+      "lookup": "/usr/bin/uname",
+      "path": "/usr/bin/uname",
+      "output": "Darwin",
+      "error": ""
+    },
+    {
+      "environment": "decoy-first",
+      "search": "decoy:/usr/bin:/bin",
+      "lookup": "decoy/uname",
+      "path": "/usr/bin/uname",
+      "output": "Darwin",
+      "error": ""
+    },
+    {
+      "environment": "decoy-only",
+      "search": "decoy",
+      "lookup": "decoy/uname",
+      "path": "/usr/bin/uname",
+      "output": "Darwin",
+      "error": ""
+    }
+  ],
+  "sites": {
+    "systemName": 56,
+    "Command": 108,
+    "Output": 211
+  }
+}

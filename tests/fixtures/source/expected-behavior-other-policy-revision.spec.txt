@@ -1,0 +1,5 @@
+# witness behavior specification/1
+language: typescript
+source-sha256: other
+callable: label
+return: "green"

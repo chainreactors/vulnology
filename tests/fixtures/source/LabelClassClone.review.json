@@ -1,0 +1,38 @@
+{
+  "scope": {
+    "language": "java",
+    "revision": "f0ca51adbf25040cbf210a4fcea8d194197654f1c7ef087a66331df54835f767",
+    "callable": "LabelClassClone.edition"
+  },
+  "sourceRevision": "f0ca51adbf25040cbf210a4fcea8d194197654f1c7ef087a66331df54835f767",
+  "reportRevision": "4fb690abe126a90927db8e3dd216026a8890556185ec83b6d586f1cd98f88a04",
+  "method": {
+    "owner": "LabelClassClone",
+    "name": "edition",
+    "arity": 0
+  },
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "a67dd1f2b7c62973d66a4c87d7143a7a3ea52430be599811e4b36f0f7913aa2a",
+      "b6556a59d156defd8e69d8b1e13f55fafb162383a42d75044f8d1b381b02bc6d",
+      "6e6da387d88abf96db281cfc58e694af3689b745a84a04b2da4dadc2f1883fa8",
+      "9abd531740edbc3580a744b6ebb923d138cdc2ad65ce3fd666d3c4835d672469"
+    ]
+  },
+  "owner": "LabelClassClone",
+  "classification": [
+    {
+      "name": "caption",
+      "site": 80,
+      "sensitive": false
+    },
+    {
+      "name": "tint",
+      "site": 116,
+      "sensitive": true
+    }
+  ]
+}

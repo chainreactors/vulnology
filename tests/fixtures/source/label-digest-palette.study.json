@@ -1,0 +1,28 @@
+{
+  "reference": "NIST SP 800-107 Rev. 1, sections 4 and 5.1, https://doi.org/10.6028/NIST.SP.800-107r1",
+  "assumptions": "Reviewed ideal independent-output model for the returned prefix. The input domain is large, the target digest is unbiased, and the fixed message is short relative to the input-length bound. Half-success generic work estimates are enclosed by one bit below and two bits above the standard strength exponents. These bounds are assumptions of this deployment model.",
+  "context": {
+    "scenario": "generic-independent-digests-for-long-unconstrained-public-labels",
+    "workUnit": "ceiling-log2-equivalent-evaluations",
+    "chancePermille": 500
+  },
+  "algorithm": "sha256",
+  "hexChars": 8,
+  "estimates": [
+    {
+      "property": "preimage",
+      "lower": 31,
+      "upper": 34
+    },
+    {
+      "property": "secondPreimage",
+      "lower": 31,
+      "upper": 34
+    },
+    {
+      "property": "collision",
+      "lower": 15,
+      "upper": 18
+    }
+  ]
+}

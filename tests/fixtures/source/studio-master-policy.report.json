@@ -1,0 +1,70 @@
+{
+  "format": "witness-adobe-master-policy/1",
+  "source_sha256": "7e3545833c5024c215e687f8d797f3808a61acc949debd1733002b0930c9cf9b",
+  "readerRevision": "f76bf3fcf4691395e3955f5f496600b752cb0691a029028eae08b09cd6db418d",
+  "rootSite": 0,
+  "controlSite": 24,
+  "mode": "master-only",
+  "entries": [
+    {
+      "domain": "studio.invalid",
+      "secure": true,
+      "site": 88
+    },
+    {
+      "domain": "gallery.invalid",
+      "secure": false,
+      "site": 149
+    }
+  ],
+  "trials": [
+    {
+      "domain": "studio.invalid",
+      "scheme": "https",
+      "listed": true,
+      "permits": true
+    },
+    {
+      "domain": "studio.invalid",
+      "scheme": "http",
+      "listed": true,
+      "permits": false
+    },
+    {
+      "domain": "gallery.invalid",
+      "scheme": "https",
+      "listed": true,
+      "permits": true
+    },
+    {
+      "domain": "gallery.invalid",
+      "scheme": "http",
+      "listed": true,
+      "permits": true
+    },
+    {
+      "domain": "archive.invalid",
+      "scheme": "https",
+      "listed": false,
+      "permits": false
+    },
+    {
+      "domain": "archive.invalid",
+      "scheme": "http",
+      "listed": false,
+      "permits": false
+    },
+    {
+      "domain": "catalog.invalid",
+      "scheme": "https",
+      "listed": false,
+      "permits": false
+    },
+    {
+      "domain": "catalog.invalid",
+      "scheme": "http",
+      "listed": false,
+      "permits": false
+    }
+  ]
+}

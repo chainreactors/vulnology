@@ -1,0 +1,1 @@
+{"claim":"⟨_, obligation0, CWE.SensitiveSignalExamples.unprevented_handler_entry_window⟩","obligations":{"extraction":"by set_option maxRecDepth 8192 in rfl"}}

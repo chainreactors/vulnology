@@ -1,0 +1,91 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-typed-backup-file/private-destination-retains-real-backup",
+    "revision": "fixture-1",
+    "policy": "actual-full-body-copy-original-frame-store-version-container-actor-independent-intent-retained-errors"
+  },
+  "profiles": [
+    "cwe/backup-file"
+  ],
+  "sources": [
+    {
+      "id": "backup-source",
+      "path": "backup-file-skip-original-frame.lean",
+      "sha256": "eab63880c80d9e7287bd6703633890db708bcf87ef2161cd28599d2d40af33f8"
+    }
+  ],
+  "model": {
+    "path": "backup-file-skip-original-frame.lean",
+    "sha256": "eab63880c80d9e7287bd6703633890db708bcf87ef2161cd28599d2d40af33f8"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBackupFile.step",
+      "source": "backup-source",
+      "start_byte": 55,
+      "end_byte": 205,
+      "sha256": "ede81869cb6dffedd6d85b510a9768264ce3caf1b74b32065fb12e1d1620f4ba",
+      "mode": "direct-lean",
+      "interpretation": "The whole typed source dispatch executes the reused genuine copy/list/read action. The host independently supplies backup jobs, routing, raw capabilities, handlers, writable destinations and container intent. Real lower raw source read and createFile establish provenance and complete Body equality; no suffix, label or equal-valued ordinary node supplies a backup receipt. Archive serialization is explicitly unsupported.",
+      "obligations": [
+        "step"
+      ]
+    },
+    {
+      "declaration": "SourceBackupFile.evaluate",
+      "source": "backup-source",
+      "start_byte": 207,
+      "end_byte": 378,
+      "sha256": "039b8374c21e376a64954ecb014bcdc5b1fbea674d9a7ac62527dfd79d374512",
+      "mode": "direct-lean",
+      "interpretation": "Every original available context, finite request and Machine is passed to canonical evaluation. One authoritative Store/version retains actual source reads, committed copies and receipt checks. Exact first error, stopped suffix and ordered full trace survive. Current references require their original entire Store/version and real re-resolution; stale references never silently refresh.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceBackupFile.execute",
+      "source": "backup-source",
+      "start_byte": 380,
+      "end_byte": 598,
+      "sha256": "d976270365950f5fa4869c8cf54be32d195b26f9909d1d795a48edd07b24c3c8",
+      "mode": "direct-lean",
+      "interpretation": "Every original context/request/state/history argument reaches the shared canonical audited execution. Active calls append one occurrence summary, preserve every prior audit and retain ordered redacted events and exact typed failures. Failed Machines are sticky and preserve history unchanged; raw content values are not leaked into summaries.",
+      "obligations": [
+        "execute"
+      ]
+    },
+    {
+      "declaration": "SourceBackupFile.capture",
+      "source": "backup-source",
+      "start_byte": 600,
+      "end_byte": 764,
+      "sha256": "d8a6bbb4d968df38c170f88307b74b916e3538135c58ef5f3a0110fdab50de10",
+      "mode": "direct-lean",
+      "interpretation": "The complete original Store, initial audit history and every original invocation are replayed through the sealed canonical runtime. Before/after frames preserve original Context and newly produced events. Public literal/content views consume only this actual replay, exact same-frame Store/version, container/actor and independently supplied intent. Later authority, content reads, repairs or copies cannot rewrite historical evidence.",
+      "obligations": [
+        "capture"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "step",
+      "statement": "open CWE CWE.BackupFileRuntime CWE.BackupFileExamples CWE.BackupFileSourceExamples in ∀ context index input state, SourceBackupFile.step context index input state = CWE.BackupFileRuntime.dispatch context index input state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.BackupFileRuntime CWE.BackupFileExamples CWE.BackupFileSourceExamples in ∀ available request state, SourceBackupFile.evaluate available request state = CWE.BackupFileRuntime.evaluate available request state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.BackupFileRuntime CWE.BackupFileExamples CWE.BackupFileSourceExamples in ∀ available request state history, SourceBackupFile.execute available request state history = CWE.BackupFileRuntime.execute available request state history"
+    },
+    {
+      "name": "capture",
+      "statement": "open CWE CWE.BackupFileRuntime CWE.BackupFileExamples CWE.BackupFileSourceExamples in ∀ store history invocations, SourceBackupFile.capture store history invocations = CWE.BackupFileRuntime.capture store history invocations"
+    }
+  ],
+  "claim": "And\n  (@Eq CWE.BackupFileRuntime.Store (SourceBackupFile.capture CWE.BackupFileExamples.privateBackup.initialStore CWE.BackupFileExamples.privateBackup.initialHistory CWE.BackupFileExamples.privateBackup.invocations).result.state.store\n    CWE.BackupFileExamples.privateAfter)\n  (And (@Eq Nat (SourceBackupFile.capture CWE.BackupFileExamples.privateBackup.initialStore CWE.BackupFileExamples.privateBackup.initialHistory CWE.BackupFileExamples.privateBackup.invocations).result.state.version (@OfNat.ofNat Nat 1 (instOfNatNat 1)))\n    (And\n      (@Eq Nat (@List.length CWE.BackupFileRuntime.CopyReceipt (SourceBackupFile.capture CWE.BackupFileExamples.privateBackup.initialStore CWE.BackupFileExamples.privateBackup.initialHistory CWE.BackupFileExamples.privateBackup.invocations).result.state.copies)\n        (@OfNat.ofNat Nat 1 (instOfNatNat 1)))\n      (And\n        (@Eq (Option CWE.BackupFileRuntime.Failure) (SourceBackupFile.capture CWE.BackupFileExamples.privateBackup.initialStore CWE.BackupFileExamples.privateBackup.initialHistory CWE.BackupFileExamples.privateBackup.invocations).result.state.failure\n          (@some CWE.BackupFileRuntime.Failure\n            (CWE.BackupFileRuntime.Failure.file CWE.FileInformationRuntime.Failure.denied)))\n        (@Eq (List CWE.BackupFileRuntime.Input) (SourceBackupFile.capture CWE.BackupFileExamples.privateBackup.initialStore CWE.BackupFileExamples.privateBackup.initialHistory CWE.BackupFileExamples.privateBackup.invocations).result.state.pending\n          (@List.cons CWE.BackupFileRuntime.Input CWE.BackupFileExamples.reading\n            (@List.nil CWE.BackupFileRuntime.Input))))))"
+}

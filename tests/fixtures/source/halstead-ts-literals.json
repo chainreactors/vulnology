@@ -1,0 +1,55 @@
+{
+  "format": "witness-halstead-source/1",
+  "language": "typescript",
+  "source_sha256": "21937f82875cda112c01a3fe197d857d1e03bd33d439cfc9618606ca6194421c",
+  "function": "literals",
+  "start_byte": 163,
+  "end_byte": 198,
+  "tokens": [
+    {
+      "start_byte": 166,
+      "end_byte": 172,
+      "role": "operator"
+    },
+    {
+      "start_byte": 173,
+      "end_byte": 178,
+      "role": "operand"
+    },
+    {
+      "start_byte": 178,
+      "end_byte": 179,
+      "role": "operand"
+    },
+    {
+      "start_byte": 179,
+      "end_byte": 181,
+      "role": "operand"
+    },
+    {
+      "start_byte": 182,
+      "end_byte": 183,
+      "role": "operator"
+    },
+    {
+      "start_byte": 184,
+      "end_byte": 189,
+      "role": "operand"
+    },
+    {
+      "start_byte": 189,
+      "end_byte": 190,
+      "role": "operator"
+    },
+    {
+      "start_byte": 190,
+      "end_byte": 196,
+      "role": "operand"
+    },
+    {
+      "start_byte": 196,
+      "end_byte": 197,
+      "role": "operator"
+    }
+  ]
+}

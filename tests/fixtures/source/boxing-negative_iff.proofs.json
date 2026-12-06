@@ -1,0 +1,1 @@
+{"claim":"(CWE.Boxing.Source.negative_iff _ _ _ _ _ _ _).mp obligation0","obligations":{"assessment":"by set_option maxRecDepth 16384 in rfl"}}

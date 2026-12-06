@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-structural-file-access",
+    "revision": "fixture-1",
+    "policy": "independent-container-and-index-approval-actual-versioned-resource-index"
+  },
+  "profiles": [
+    "cwe/file-access"
+  ],
+  "sources": [
+    {
+      "id": "file-access-source",
+      "path": "file-access-rewrite-approval.lean",
+      "sha256": "c6ad52808fac9c1ad237263893cdd0faad93a3fc98a2c2ce7085da84512aa543"
+    }
+  ],
+  "model": {
+    "path": "file-access-rewrite-approval.lean",
+    "sha256": "c6ad52808fac9c1ad237263893cdd0faad93a3fc98a2c2ce7085da84512aa543"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceFileAccess.mode",
+      "source": "file-access-source",
+      "start_byte": 0,
+      "end_byte": 478,
+      "sha256": "c6ad52808fac9c1ad237263893cdd0faad93a3fc98a2c2ce7085da84512aa543",
+      "mode": "direct-lean",
+      "interpretation": "The complete unchanged direct-Lean program is bound through its mode, all-request evaluation and append-only execution over arbitrary prior history. FileAccessRuntime reuses the committed FileInformationRuntime interpreter for every structural parent/name path walk, direct/single-hop alias resolution, actual store write/create, handle open, raw read and complete listing; it does not copy the interpreter. An admission/observation layer binds every actual access and full child-resource index to the same command version, actual store snapshot, canonical target and actor. Successful open creates a real handle to that exact stored node and counts as actual access without requiring a completed read; Boolean container permission alone never supplies accessibility. Read/list and post-placement available events separately witness real accessibility. Independent container authorization, index-publication intent, low-level operation capabilities and information authorization remain distinct. CWE-552 requires actual same-resource/same-actor file or directory accessibility and an explicit false container-authorization decision; public nonsensitive content is sufficient. CWE-548 requires an actual directory index containing exactly all actual direct child resources in the same snapshot/version and explicit false independent listing intent, without requiring sensitive names/content or inventing unauthorized container access. Authorized containers with disallowed listing can still serve individually approved direct file reads. Actual empty indexing is distinguished from no index; failed or partial listing commits no index. CompleteIndex is kernel-proven equivalent to actual structural parent membership and exact same-version/store/path resource identities, not a list of arbitrary names. The protected layer checks every access/index approval and commits an entire interpreter command only after all observations pass. Unknown or ambiguous actor/store/policy/path/alias/capability/container/information approval and listing intent produce exact typed errors, never denied/public/default assumptions. On failure all preceding actual stores, handles, raw events and observations remain; the first error stops subsequent commands and is retained. Theorems exclude both predicates for every protected actual execution, including partial errors, while seven finite legal scenarios perform real file/source reads, allowed full/empty listing, alias access, writes and creation with updated actual index resources. AuditedEvaluation retains arbitrary prior history and appends exact occurrence, outcome and the complete ordered redacted raw-event/access/index/failure sequence; no paths, node/handle/actor IDs, file data, source tokens or store/index snapshots enter the audit summary. Bridges to 552 from 548 or 219 require explicit real-access and same-actor container-authorization alignment. Official ChildOf relationships are taxonomy only: 552 is Base/Draft ChildOf668/285 and 548 is Variant/Draft ChildOf497, both mapping Allowed. The generic definitions are not restricted to web-root storage, archives, clouds or sensitive data. The concrete source fragment is a finite natural-number in-memory filesystem with atomic operations and explicit one-hop aliases, not an archive decoder, cloud IAM client, byte/path frontend or host filesystem implementation; extensional archive/cloud root packaging mechanisms require their own independently grounded frontends.",
+      "obligations": [
+        "mode"
+      ]
+    },
+    {
+      "declaration": "SourceFileAccess.evaluate",
+      "source": "file-access-source",
+      "start_byte": 0,
+      "end_byte": 478,
+      "sha256": "c6ad52808fac9c1ad237263893cdd0faad93a3fc98a2c2ce7085da84512aa543",
+      "mode": "direct-lean",
+      "interpretation": "The complete unchanged direct-Lean program is bound through its mode, all-request evaluation and append-only execution over arbitrary prior history. FileAccessRuntime reuses the committed FileInformationRuntime interpreter for every structural parent/name path walk, direct/single-hop alias resolution, actual store write/create, handle open, raw read and complete listing; it does not copy the interpreter. An admission/observation layer binds every actual access and full child-resource index to the same command version, actual store snapshot, canonical target and actor. Successful open creates a real handle to that exact stored node and counts as actual access without requiring a completed read; Boolean container permission alone never supplies accessibility. Read/list and post-placement available events separately witness real accessibility. Independent container authorization, index-publication intent, low-level operation capabilities and information authorization remain distinct. CWE-552 requires actual same-resource/same-actor file or directory accessibility and an explicit false container-authorization decision; public nonsensitive content is sufficient. CWE-548 requires an actual directory index containing exactly all actual direct child resources in the same snapshot/version and explicit false independent listing intent, without requiring sensitive names/content or inventing unauthorized container access. Authorized containers with disallowed listing can still serve individually approved direct file reads. Actual empty indexing is distinguished from no index; failed or partial listing commits no index. CompleteIndex is kernel-proven equivalent to actual structural parent membership and exact same-version/store/path resource identities, not a list of arbitrary names. The protected layer checks every access/index approval and commits an entire interpreter command only after all observations pass. Unknown or ambiguous actor/store/policy/path/alias/capability/container/information approval and listing intent produce exact typed errors, never denied/public/default assumptions. On failure all preceding actual stores, handles, raw events and observations remain; the first error stops subsequent commands and is retained. Theorems exclude both predicates for every protected actual execution, including partial errors, while seven finite legal scenarios perform real file/source reads, allowed full/empty listing, alias access, writes and creation with updated actual index resources. AuditedEvaluation retains arbitrary prior history and appends exact occurrence, outcome and the complete ordered redacted raw-event/access/index/failure sequence; no paths, node/handle/actor IDs, file data, source tokens or store/index snapshots enter the audit summary. Bridges to 552 from 548 or 219 require explicit real-access and same-actor container-authorization alignment. Official ChildOf relationships are taxonomy only: 552 is Base/Draft ChildOf668/285 and 548 is Variant/Draft ChildOf497, both mapping Allowed. The generic definitions are not restricted to web-root storage, archives, clouds or sensitive data. The concrete source fragment is a finite natural-number in-memory filesystem with atomic operations and explicit one-hop aliases, not an archive decoder, cloud IAM client, byte/path frontend or host filesystem implementation; extensional archive/cloud root packaging mechanisms require their own independently grounded frontends.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceFileAccess.execute",
+      "source": "file-access-source",
+      "start_byte": 0,
+      "end_byte": 478,
+      "sha256": "c6ad52808fac9c1ad237263893cdd0faad93a3fc98a2c2ce7085da84512aa543",
+      "mode": "direct-lean",
+      "interpretation": "The complete unchanged direct-Lean program is bound through its mode, all-request evaluation and append-only execution over arbitrary prior history. FileAccessRuntime reuses the committed FileInformationRuntime interpreter for every structural parent/name path walk, direct/single-hop alias resolution, actual store write/create, handle open, raw read and complete listing; it does not copy the interpreter. An admission/observation layer binds every actual access and full child-resource index to the same command version, actual store snapshot, canonical target and actor. Successful open creates a real handle to that exact stored node and counts as actual access without requiring a completed read; Boolean container permission alone never supplies accessibility. Read/list and post-placement available events separately witness real accessibility. Independent container authorization, index-publication intent, low-level operation capabilities and information authorization remain distinct. CWE-552 requires actual same-resource/same-actor file or directory accessibility and an explicit false container-authorization decision; public nonsensitive content is sufficient. CWE-548 requires an actual directory index containing exactly all actual direct child resources in the same snapshot/version and explicit false independent listing intent, without requiring sensitive names/content or inventing unauthorized container access. Authorized containers with disallowed listing can still serve individually approved direct file reads. Actual empty indexing is distinguished from no index; failed or partial listing commits no index. CompleteIndex is kernel-proven equivalent to actual structural parent membership and exact same-version/store/path resource identities, not a list of arbitrary names. The protected layer checks every access/index approval and commits an entire interpreter command only after all observations pass. Unknown or ambiguous actor/store/policy/path/alias/capability/container/information approval and listing intent produce exact typed errors, never denied/public/default assumptions. On failure all preceding actual stores, handles, raw events and observations remain; the first error stops subsequent commands and is retained. Theorems exclude both predicates for every protected actual execution, including partial errors, while seven finite legal scenarios perform real file/source reads, allowed full/empty listing, alias access, writes and creation with updated actual index resources. AuditedEvaluation retains arbitrary prior history and appends exact occurrence, outcome and the complete ordered redacted raw-event/access/index/failure sequence; no paths, node/handle/actor IDs, file data, source tokens or store/index snapshots enter the audit summary. Bridges to 552 from 548 or 219 require explicit real-access and same-actor container-authorization alignment. Official ChildOf relationships are taxonomy only: 552 is Base/Draft ChildOf668/285 and 548 is Variant/Draft ChildOf497, both mapping Allowed. The generic definitions are not restricted to web-root storage, archives, clouds or sensitive data. The concrete source fragment is a finite natural-number in-memory filesystem with atomic operations and explicit one-hop aliases, not an archive decoder, cloud IAM client, byte/path frontend or host filesystem implementation; extensional archive/cloud root packaging mechanisms require their own independently grounded frontends.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "mode",
+      "statement": "open CWE CWE.FileAccessRuntime CWE.FileAccessExamples in SourceFileAccess.mode = true"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE CWE.FileAccessRuntime CWE.FileAccessExamples in ∀ request, SourceFileAccess.evaluate request = evaluate true request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.FileAccessRuntime CWE.FileAccessExamples in ∀ request history, SourceFileAccess.execute request history = execute SourceFileAccess.evaluate request history"
+    }
+  ],
+  "claim": "open CWE CWE.FileAccessRuntime CWE.FileAccessExamples in (∀ request policy actor (policyBound : request.policy = some policy) (actorBound : request.actor = some actor),\n  ∃ execution : Execution, execution.request = request ∧ execution.policy = policy ∧\n    execution.actor = actor ∧ execution.result = SourceFileAccess.evaluate request ∧ execution.protect = true ∧\n    (¬ FilesOrDirectoriesAccessibleToUnauthorizedActors (fileModel execution) () ∧\n     ¬ InformationExposureThroughDirectoryListing (listingModel execution) ())) ∧\n(∀ scenario : Legal, (SourceFileAccess.evaluate (legalRequest scenario)).outcome = .done) ∧\n(∀ request history, (SourceFileAccess.execute request history).2 =\n  history ++ [⟨request.occurrence,summarize (SourceFileAccess.evaluate request)⟩])"
+}

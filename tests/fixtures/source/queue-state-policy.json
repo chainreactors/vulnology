@@ -1,0 +1,72 @@
+{
+  "sourceRevision": "df20d5dd56cf1e14644b535421cc734fd4641f165610680afb7c22de1021a77e",
+  "entry": "assign",
+  "interpreter": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "slots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    9
+  ],
+  "configurations": {
+    "short": {
+      "reportRevision": "0077f417aa58a2bcd098e19b63594b9045a2380ba4b627a88a2ecb34b614919a",
+      "bound": 4,
+      "active": true,
+      "weights": [
+        6,
+        6,
+        2,
+        2
+      ]
+    },
+    "active": {
+      "reportRevision": "3c9edbffa2355e7b0e026e2c9f106fdc2a5f40bcd038525aeb904c2de59c1495",
+      "bound": 12,
+      "active": true,
+      "weights": [
+        2,
+        2,
+        6,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "inactive": {
+      "reportRevision": "2ef711a27d5ebf7852d1c2e87313e031e41df8ce7b095809ca57c90d9a0df76c",
+      "bound": 12,
+      "active": false,
+      "weights": [
+        6,
+        6,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "population": "joint ticket weights for both disjoint configurations in one observer context",
+  "channel": "draw argument available before selection",
+  "observedBound": 4,
+  "cutoff": [
+    2,
+    3
+  ]
+}

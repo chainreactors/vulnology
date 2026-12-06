@@ -1,0 +1,37 @@
+{
+  "format": "witness-stack-return-source/1",
+  "language": "cpp",
+  "source_sha256": "fc898be9043e56456b348dfb881632b320823dbcc92f58360d1e4890b25ef7fd",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "Select",
+  "declaration": {
+    "name": "Select",
+    "site": 11,
+    "declaration": {
+      "start_byte": 0,
+      "end_byte": 87
+    },
+    "parameters": [
+      {
+        "name": "caller",
+        "site": 29,
+        "type": "long long *"
+      }
+    ]
+  },
+  "local": {
+    "name": "shade",
+    "site": 60,
+    "type": "long long"
+  },
+  "duration": "static",
+  "operand": {
+    "kind": "local",
+    "span": {
+      "start_byte": 79,
+      "end_byte": 84
+    },
+    "binding": 60
+  },
+  "returnSite": 71
+}

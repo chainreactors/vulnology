@@ -1,0 +1,63 @@
+{
+  "format": "witness-python-namespace-access/1",
+  "source_sha256": "ea0d6217c0312824c24aba287d39d824a48d971a8bc9d3792052fcf5170f1a65",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "edit_swatches",
+  "parameters": [
+    "namespace",
+    "updates",
+    "allowed"
+  ],
+  "entrySite": 4,
+  "bodySite": 52,
+  "operation": "write",
+  "key": "key",
+  "local": "value",
+  "literal": null,
+  "sites": {
+    "start": null,
+    "finish": null,
+    "loop": 52,
+    "gate": 87,
+    "access": 118
+  },
+  "owner": "object",
+  "live": true,
+  "members": [
+    "ink",
+    "edge",
+    "tone"
+  ],
+  "keys": [
+    "ink",
+    "edge"
+  ],
+  "allowed": [
+    "ink"
+  ],
+  "before": [
+    1,
+    2,
+    3
+  ],
+  "after": [
+    101,
+    2,
+    3
+  ],
+  "namespaceAfter": [
+    101,
+    2,
+    3
+  ],
+  "trace": [
+    52,
+    87,
+    118,
+    52,
+    87,
+    52
+  ],
+  "returned": null
+}

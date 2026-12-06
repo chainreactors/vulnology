@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request; rfl"
+  },
+  "claim": "by\n  have implementation : SourcePrivilegeExecution.execute = CWE.PrivilegeExecutionExamples.repaired := funext obligation0\n  rw [implementation]\n  exact CWE.PrivilegeExecutionExamples.repaired_excludes_unnecessary"
+}

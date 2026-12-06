@@ -1,0 +1,41 @@
+{
+  "format": "witness-data-initializer-source/1",
+  "language": "typescript",
+  "source_sha256": "2aa86a69a35c893f99029c2aa27cee7de283ee2c82bf1d6536c9825c14e54815",
+  "function": "Named",
+  "caller": {
+    "name": "Named",
+    "site": 171,
+    "declaration": {
+      "start_byte": 162,
+      "end_byte": 235
+    },
+    "parameters": []
+  },
+  "local": {
+    "name": "endpoint",
+    "site": 197,
+    "statement": {
+      "start_byte": 191,
+      "end_byte": 214
+    },
+    "value": {
+      "start_byte": 208,
+      "end_byte": 213
+    }
+  },
+  "returned": 224,
+  "binding": 52,
+  "constant": {
+    "name": "relay",
+    "site": 52,
+    "statement": {
+      "start_byte": 46,
+      "end_byte": 76
+    },
+    "value": {
+      "start_byte": 60,
+      "end_byte": 75
+    }
+  }
+}

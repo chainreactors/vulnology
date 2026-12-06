@@ -1,0 +1,25 @@
+{
+  "format": "witness-loop-condition-writes-source/1",
+  "language": "typescript",
+  "source_sha256": "eb5ee1506f86a5c1cbf081a688fa35fd9738914e2f2fb9b980f4336aa8f58e25",
+  "function": "shadow",
+  "start_byte": 116,
+  "end_byte": 164,
+  "loops": [
+    {
+      "site": 117,
+      "reads": [
+        {
+          "site": 124,
+          "binding": 104
+        }
+      ],
+      "writes": [
+        {
+          "site": 144,
+          "binding": 137
+        }
+      ]
+    }
+  ]
+}

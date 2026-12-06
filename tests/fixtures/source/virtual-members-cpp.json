@@ -1,0 +1,89 @@
+{
+  "format": "witness-cpp-virtual-members-source/1",
+  "language": "cpp",
+  "source_sha256": "c36cfb85a76db3b5876ba0df0cd1e4b14f16de07b89f76bdee11197f84921281",
+  "classes": [
+    {
+      "site": 51,
+      "name": "Plain",
+      "abstract": false,
+      "bases": [],
+      "polymorphic": false,
+      "declares_destructor": false,
+      "destructor_virtual_as_written": false
+    },
+    {
+      "site": 68,
+      "name": "HasChild",
+      "abstract": false,
+      "bases": [
+        51
+      ],
+      "polymorphic": true,
+      "declares_destructor": false,
+      "destructor_virtual_as_written": false
+    },
+    {
+      "site": 120,
+      "name": "PlainLeaf",
+      "abstract": false,
+      "bases": [
+        68
+      ],
+      "polymorphic": true,
+      "declares_destructor": false,
+      "destructor_virtual_as_written": false
+    },
+    {
+      "site": 152,
+      "name": "VirtualRoot",
+      "abstract": false,
+      "bases": [],
+      "polymorphic": true,
+      "declares_destructor": true,
+      "destructor_virtual_as_written": true
+    },
+    {
+      "site": 210,
+      "name": "Implicit",
+      "abstract": false,
+      "bases": [
+        152
+      ],
+      "polymorphic": true,
+      "declares_destructor": false,
+      "destructor_virtual_as_written": false
+    },
+    {
+      "site": 244,
+      "name": "ImplicitLeaf",
+      "abstract": false,
+      "bases": [
+        210
+      ],
+      "polymorphic": true,
+      "declares_destructor": false,
+      "destructor_virtual_as_written": false
+    },
+    {
+      "site": 279,
+      "name": "Declares",
+      "abstract": false,
+      "bases": [
+        210
+      ],
+      "polymorphic": true,
+      "declares_destructor": true,
+      "destructor_virtual_as_written": false
+    },
+    {
+      "site": 343,
+      "name": "Isolated",
+      "abstract": false,
+      "bases": [],
+      "polymorphic": true,
+      "declares_destructor": false,
+      "destructor_virtual_as_written": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"claim":"(CWE.WriteChoice.FixedClear.negative_iff _ _).mp obligation0","obligations":{"assessment":"by set_option maxRecDepth 4096 in rfl"}}

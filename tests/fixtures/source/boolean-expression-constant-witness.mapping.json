@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "boolean-expression-constant-witness",
+    "revision": "fixture-1",
+    "policy": "static-default-actual-fallthrough-and-nonempty-universal-expression"
+  },
+  "profiles": [
+    "cwe/boolean-expression-protocol"
+  ],
+  "sources": [
+    {
+      "id": "branching-source",
+      "path": "boolean-expression-constant.lean",
+      "sha256": "f01dd9903806039dd450d8ad533571119f7a59eb829e3fcd32ba90849b434d76"
+    }
+  ],
+  "model": {
+    "path": "boolean-expression-constant.lean",
+    "sha256": "f01dd9903806039dd450d8ad533571119f7a59eb829e3fcd32ba90849b434d76"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBooleanExpressionConstant.program",
+      "source": "branching-source",
+      "start_byte": 0,
+      "end_byte": 672,
+      "sha256": "f01dd9903806039dd450d8ad533571119f7a59eb829e3fcd32ba90849b434d76",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed mathematical Lean source interpretation; no external-language parser is claimed. Fixed approved domain and branch intent, actual source Program, validated source AST, full actual interpreter evaluation, public result/report and raw error/audit execution are separately pinned. Missing default is a static multi-condition source property even for dead source or an exhaustive current approved input domain. Omitted break requires actual code from multiple condition-associated nonempty bodies along the real fallthrough path and independently approved stop intent; return, final case, grouped empty labels and intentional fallthrough are excluded. Always true/false requires one fixed actual AST, a nonempty approved domain and successful unique actual evaluation for every domain input; reports and unevaluated returned constants provide no expression execution. Missing source/input/operand and unsupported syntax return explicit audited errors, never default values. Audit preserves the complete prefix and records occurrence/count/error without input, state or source contents.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionConstant.environment = CWE.BooleanExpressionProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionConstant.program = (.constant true : CWE.BooleanExpressionProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionConstant.reporting = (.exact : CWE.BooleanExpressionProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionConstant.parsed = CWE.BooleanExpressionProtocol.sourceParse SourceBooleanExpressionConstant.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request, SourceBooleanExpressionConstant.evaluate request = CWE.BooleanExpressionProtocol.evaluate SourceBooleanExpressionConstant.environment SourceBooleanExpressionConstant.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request, SourceBooleanExpressionConstant.run request = CWE.BooleanExpressionProtocol.present SourceBooleanExpressionConstant.reporting (SourceBooleanExpressionConstant.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request history, SourceBooleanExpressionConstant.execute request history = CWE.BooleanExpressionProtocol.execute SourceBooleanExpressionConstant.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.BooleanExpressionProtocol in ∀ value, ¬ ExpressionAlwaysEvaluatesTo (CWE.BooleanExpressionProtocol.model SourceBooleanExpressionConstant.environment SourceBooleanExpressionConstant.program) () value",
+  "observation_axioms": []
+}

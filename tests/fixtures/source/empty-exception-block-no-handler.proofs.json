@@ -1,0 +1,1 @@
+{"claim":"by\n  set_option maxRecDepth 2048 in\n    rfl","obligations":{"observed-handler-contents":"by\n  set_option maxRecDepth 2048 in\n    rfl"}}

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "character-sequence-token-encoder",
+    "revision": "fixture-1",
+    "policy": "literal-data"
+  },
+  "profiles": [
+    "cwe/character-sequences"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "boundary-neutralize.lean",
+      "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7"
+    }
+  ],
+  "model": {
+    "path": "boundary-neutralize.lean",
+    "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBoundaryNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 244,
+      "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7",
+      "mode": "direct-lean",
+      "interpretation": "Compile the shared literal token encoder unchanged. Refine it to literal encoding, then exclude every same-flow character-sequence model. The approved token machine records actual decoded escape data, meta interpretation state, control execution state or malformed-sequence rejection. Code units that remain literal cannot enter these syntax handlers. The host approves input provenance, code units, output spans, actual parser assessment and local neutralization obligations. This does not certify ANSI, a terminal emulator or an external language.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceBoundaryNeutralization.escape input = CWE.SyntaxToken.quoted input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.CharacterSequences (List Nat) (List (CWE.SyntaxToken Nat)) CWE.CharacterSequenceExamples.State Nat CWE.CharacterSequenceExamples.State), m.observed.elements = CWE.CharacterSequenceExamples.elements SourceBoundaryNeutralization.escape \u2192 \u00ac CWE.ImproperCharacterSequenceNeutralization m input",
+  "observation_axioms": []
+}

@@ -1,0 +1,193 @@
+{
+  "format": "witness-python-edition-submission/1",
+  "source_sha256": "f0d86e576deb08ca71fe6cf66038b3b37ec91e47c016549f483cb47b73b2e0ac",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "apply_edition",
+  "parameters": [
+    "issued",
+    "read",
+    "verify",
+    "pinned",
+    "publish"
+  ],
+  "entrySite": 4,
+  "bodySite": 62,
+  "local": "offered",
+  "sites": {
+    "receive": 62,
+    "present": 83,
+    "absent": 111,
+    "check": 127,
+    "rejected": 168,
+    "write": 184,
+    "finish": 227
+  },
+  "carrier": "cookie",
+  "wire": "theme=paper; edition=autumn",
+  "issued": "spring",
+  "trials": [
+    {
+      "reference": true,
+      "wire": "theme=paper; edition=spring",
+      "verify": false,
+      "pinned": false,
+      "trace": [
+        62,
+        83,
+        127,
+        184,
+        227
+      ],
+      "reads": [
+        "spring"
+      ],
+      "writes": [
+        "spring"
+      ],
+      "admitted": "spring",
+      "effective": "spring"
+    },
+    {
+      "reference": true,
+      "wire": "theme=paper; edition=spring",
+      "verify": false,
+      "pinned": true,
+      "trace": [
+        62,
+        83,
+        127,
+        184,
+        227
+      ],
+      "reads": [
+        "spring"
+      ],
+      "writes": [
+        "spring"
+      ],
+      "admitted": "spring",
+      "effective": "spring"
+    },
+    {
+      "reference": true,
+      "wire": "theme=paper; edition=spring",
+      "verify": true,
+      "pinned": false,
+      "trace": [
+        62,
+        83,
+        127,
+        184,
+        227
+      ],
+      "reads": [
+        "spring"
+      ],
+      "writes": [
+        "spring"
+      ],
+      "admitted": "spring",
+      "effective": "spring"
+    },
+    {
+      "reference": true,
+      "wire": "theme=paper; edition=spring",
+      "verify": true,
+      "pinned": true,
+      "trace": [
+        62,
+        83,
+        127,
+        184,
+        227
+      ],
+      "reads": [
+        "spring"
+      ],
+      "writes": [
+        "spring"
+      ],
+      "admitted": "spring",
+      "effective": "spring"
+    },
+    {
+      "reference": false,
+      "wire": "theme=paper; edition=autumn",
+      "verify": false,
+      "pinned": false,
+      "trace": [
+        62,
+        83,
+        127,
+        184,
+        227
+      ],
+      "reads": [
+        "autumn"
+      ],
+      "writes": [
+        "autumn"
+      ],
+      "admitted": "autumn",
+      "effective": "autumn"
+    },
+    {
+      "reference": false,
+      "wire": "theme=paper; edition=autumn",
+      "verify": false,
+      "pinned": true,
+      "trace": [
+        62,
+        83,
+        127,
+        184,
+        227
+      ],
+      "reads": [
+        "autumn"
+      ],
+      "writes": [
+        "spring"
+      ],
+      "admitted": "autumn",
+      "effective": "spring"
+    },
+    {
+      "reference": false,
+      "wire": "theme=paper; edition=autumn",
+      "verify": true,
+      "pinned": false,
+      "trace": [
+        62,
+        83,
+        127,
+        168
+      ],
+      "reads": [
+        "autumn"
+      ],
+      "writes": [],
+      "admitted": null,
+      "effective": "spring"
+    },
+    {
+      "reference": false,
+      "wire": "theme=paper; edition=autumn",
+      "verify": true,
+      "pinned": true,
+      "trace": [
+        62,
+        83,
+        127,
+        168
+      ],
+      "reads": [
+        "autumn"
+      ],
+      "writes": [],
+      "admitted": null,
+      "effective": "spring"
+    }
+  ]
+}

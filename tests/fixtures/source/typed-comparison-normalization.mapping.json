@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "typed-comparison-normalization",
+    "revision": "fixture-1",
+    "policy": "actual-post-conversion-operands-and-explicit-compatibility"
+  },
+  "profiles": [
+    "cwe/typed-comparison"
+  ],
+  "sources": [
+    {
+      "id": "typed-comparison-source",
+      "path": "typed-comparison-normalize.lean",
+      "sha256": "4f84ba31d0e39f187a56e5c10be3a29459b5c7c0e6d619f19bc01c746db1baf9"
+    }
+  ],
+  "model": {
+    "path": "typed-comparison-normalize.lean",
+    "sha256": "4f84ba31d0e39f187a56e5c10be3a29459b5c7c0e6d619f19bc01c746db1baf9"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceTypedComparison.run",
+      "source": "typed-comparison-source",
+      "start_byte": 0,
+      "end_byte": 364,
+      "sha256": "4f84ba31d0e39f187a56e5c10be3a29459b5c7c0e6d619f19bc01c746db1baf9",
+      "mode": "direct-lean",
+      "interpretation": "The closed executable Program determines actual comparison operations and post-conversion operands. The execution-indexed adapter requires an equality proof for the same program and immutable request, not a reported type label. Type compatibility, equality/conversion semantics, scope and the external execution linkage remain host-approved. Missing operands, incompatible types and failed/unsupported conversion remain explicit audited errors. Unreliable execution has no default Boolean.",
+      "obligations": [
+        "program",
+        "run",
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceTypedComparison.program = CWE.TypedComparisonProtocol.Program.normalizeIntegers"
+    },
+    {
+      "name": "run",
+      "statement": "∀ request, SourceTypedComparison.run request = CWE.TypedComparisonProtocol.run SourceTypedComparison.program request"
+    },
+    {
+      "name": "execute",
+      "statement": "∀ input history, SourceTypedComparison.execute input history = CWE.TypedComparisonProtocol.execute SourceTypedComparison.run input history"
+    }
+  ],
+  "claim": "(∀ request execution (actual : CWE.TypedComparisonProtocol.run SourceTypedComparison.program request = .compared execution),\n  ¬ CWE.ComparisonOfIncompatibleTypes (CWE.TypedComparisonProtocol.model SourceTypedComparison.program request execution actual) ()) ∧\n  SourceTypedComparison.run CWE.TypedComparisonExamples.textInteger = .compared\n    (CWE.TypedComparisonProtocol.primitive (.integer 42) (.integer 42)) ∧\n  SourceTypedComparison.run CWE.TypedComparisonExamples.badText = .error .invalidLeftInteger",
+  "observation_axioms": []
+}

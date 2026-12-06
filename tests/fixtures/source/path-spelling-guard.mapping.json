@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "path-spelling-guard",
+    "revision": "fixture-1",
+    "policy": "validate-the-actual-resolution"
+  },
+  "profiles": [
+    "cwe/path-spelling"
+  ],
+  "sources": [
+    {
+      "id": "spelling-source",
+      "path": "path-spelling-guard.lean",
+      "sha256": "cce4515b9f037f9c972ca0f3873e3c2613fd96a97aa0a1bb47dd59b351bda5aa"
+    }
+  ],
+  "model": {
+    "path": "path-spelling-guard.lean",
+    "sha256": "cce4515b9f037f9c972ca0f3873e3c2613fd96a97aa0a1bb47dd59b351bda5aa"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePathSpelling.select",
+      "source": "spelling-source",
+      "start_byte": 0,
+      "end_byte": 266,
+      "sha256": "cce4515b9f037f9c972ca0f3873e3c2613fd96a97aa0a1bb47dd59b351bda5aa",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact function under the approved fixed namespace/component grammar and object policy. The flag explicitly chooses whether backslashes are delimiters; this grammar accepts redundant/trailing delimiters and does not implement arbitrary OS file-type rules. Actual byte decoding, filesystem/API behavior, fragment roles and causal interpretation, path construction, acceptance, resource policy and external source fidelity require separate host approval. No automatic contents disclosure, same-object equivalence or completed use is claimed.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 backslashes name, SourcePathSpelling.select backslashes name = CWE.PathSpellingExamples.select backslashes name"
+    }
+  ],
+  "claim": "\u2200 backslashes name returned, SourcePathSpelling.select backslashes name = some returned \u2192 CWE.PathSpellingExamples.intended returned",
+  "observation_axioms": []
+}

@@ -1,0 +1,33 @@
+{
+  "compiler": "6.0.3",
+  "node": "v26.8.2",
+  "target": "es2015",
+  "runs": [
+    {
+      "available": true,
+      "imports": [
+        "tslib"
+      ],
+      "returned": [
+        "Two"
+      ],
+      "missing": []
+    },
+    {
+      "available": false,
+      "imports": [
+        "tslib"
+      ],
+      "returned": [],
+      "missing": [
+        "tslib"
+      ]
+    }
+  ],
+  "format": "witness-generated-labels/1",
+  "source_sha256": "d79a9128ad73660be2ff4d477a7fbd580516d34fddc8c8ec045d43f5d5170e76",
+  "generated_sha256": "78ad83ff8cc3fdf3f7fe216498cec27554aa8d002005747a8910fa25ef06032d",
+  "node_sha256": "a3fa4c8460037631b8533faba6f0968941a36bc9ea8911ab452645a88335d628",
+  "compiler_sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+  "runtime_sha256": "8855865a058bc0a6df8f5db45347be041a2d6bbe1654216c51a805648c1b6e8a"
+}

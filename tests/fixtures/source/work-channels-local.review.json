@@ -1,0 +1,32 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "route",
+    "revision": "955e8ee7adf53ed4ff51367e775e40ddfd77e3a6208eb5a31554fc6c94980281"
+  },
+  "reportRevision": "f06ba1b0c9a96ea6c1e8a3fae127df644f9e332a81370c0e4f9289ab7d2438c4",
+  "primary": "desk",
+  "purpose": "administration",
+  "primaryRequirements": [
+    "catalogue registration",
+    "release approval"
+  ],
+  "comparisonMode": "ordered",
+  "comparison": [
+    "catalogue registration",
+    "release approval"
+  ],
+  "completeChannels": [
+    "desk"
+  ],
+  "gates": [
+    {
+      "callback": "listed",
+      "guarantee": "catalogue registration"
+    },
+    {
+      "callback": "released",
+      "guarantee": "release approval"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "named-parameter-handler",
+    "revision": "fixture-1",
+    "policy": "one-supported-name-or-rejection"
+  },
+  "profiles": [
+    "cwe/named-parameters"
+  ],
+  "sources": [
+    {
+      "id": "parameter-handler-source",
+      "path": "parameters-handle.lean",
+      "sha256": "185fedad1623f5d385e01d3e89f4cd4706ed11d556f9b580cd03dbf7f938e3e5"
+    }
+  ],
+  "model": {
+    "path": "parameters-handle.lean",
+    "sha256": "185fedad1623f5d385e01d3e89f4cd4706ed11d556f9b580cd03dbf7f938e3e5"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceParameters.handle",
+      "source": "parameter-handler-source",
+      "start_byte": 0,
+      "end_byte": 230,
+      "sha256": "185fedad1623f5d385e01d3e89f4cd4706ed11d556f9b580cd03dbf7f938e3e5",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact named-parameter handler unchanged and prove refinement to approved name and multiplicity checks. Parameter-value contents are a separate specification. The AST interpretation, slots, real positions and handling policy require host approval.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceParameters.handle input = CWE.ParameterHandlingExamples.repaired input"
+    }
+  ],
+  "claim": "∀ input, ¬ CWE.ImproperParameterHandling (CWE.ParameterHandlingExamples.model SourceParameters.handle) input",
+  "observation_axioms": []
+}

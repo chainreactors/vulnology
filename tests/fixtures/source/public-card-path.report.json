@@ -1,0 +1,23 @@
+{
+  "format": "witness-c-realpath/1",
+  "source_sha256": "84bc6a259c62586fe27179f769a40591e89a5b7778675b82c56bc518fbbd354a",
+  "compiler": "5b1ddb7e9c11b87a034fc88b212e8ac243cfe2b4db696d767aa44c79595fc09a",
+  "driver": "27fe702cf3101a390d926636551d9bd99d7389775f6c5f2e8d47db555e7d50fc",
+  "binary": "5e62272ea0982bad9f8ea3b24726c431f2d31a5a2b9b1d41ecdb9d415ff03a24",
+  "maximum": 1024,
+  "present": true,
+  "absent": false,
+  "capacity": 1024,
+  "declaration": {
+    "start_byte": 82,
+    "end_byte": 103
+  },
+  "callee": {
+    "start_byte": 116,
+    "end_byte": 124
+  },
+  "operand": {
+    "start_byte": 131,
+    "end_byte": 137
+  }
+}

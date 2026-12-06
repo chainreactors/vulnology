@@ -1,0 +1,300 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-storage-medium/erase-partial",
+    "revision": "fixture-1",
+    "policy": "fixed-cwe-5-0-actual-password-media-native-acl-and-effective-storage-access"
+  },
+  "profiles": [
+    "cwe/storage-medium-source-raw-password",
+    "cwe/storage-medium-source-witness-unknown-sensitivity"
+  ],
+  "sources": [
+    {
+      "id": "storage-source",
+      "path": "storage-medium-erase-partial.lean",
+      "sha256": "4384109c9dd68e7e0c72b157215e4463f40c08c1e0ebcd89ddad5f79903afa0e"
+    }
+  ],
+  "model": {
+    "path": "storage-medium-erase-partial.lean",
+    "sha256": "4384109c9dd68e7e0c72b157215e4463f40c08c1e0ebcd89ddad5f79903afa0e"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceStorageMediumErasePartial.recoverCarrier",
+      "source": "storage-source",
+      "start_byte": 78,
+      "end_byte": 593,
+      "sha256": "45cdded99ddb9e9a4e4bd69a14019893eca94c4abc2f4071a84e29f3560c59c1",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "recoverCarrier"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.executeImage",
+      "source": "storage-source",
+      "start_byte": 595,
+      "end_byte": 1135,
+      "sha256": "bc7c2e526552cd9104a4b6a560beddb64b7c77b50d2bc16970234709a6e8e962",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "executeImage"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.allocate",
+      "source": "storage-source",
+      "start_byte": 1137,
+      "end_byte": 1753,
+      "sha256": "bfcd6a9dcbd6d928e262620745c3e580ac1d33d4a38fafb029ff9a7f5606652f",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "allocate"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.remove",
+      "source": "storage-source",
+      "start_byte": 1755,
+      "end_byte": 2391,
+      "sha256": "45a2728be012653faf6589b4d8b8bc86565a1d1c2ffed3897d1bd00a0168f86f",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "remove"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.registrySet",
+      "source": "storage-source",
+      "start_byte": 2393,
+      "end_byte": 3188,
+      "sha256": "26d824ea5c95ff4c298a5df912e35f18a5fea929307a9ad9a76d01c6298bc8d5",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "registrySet"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.perform",
+      "source": "storage-source",
+      "start_byte": 3190,
+      "end_byte": 11229,
+      "sha256": "e1387416e0f5debe4f2c8823adc23cb24d99ff3a943129009429258bf8bdec48",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "perform"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.framed",
+      "source": "storage-source",
+      "start_byte": 11231,
+      "end_byte": 11856,
+      "sha256": "2c7cafe0c232cf0d955bf03e6671b8527b1598b14c45ddf014b629e9a4ea5753",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "framed"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.runIndexed",
+      "source": "storage-source",
+      "start_byte": 11858,
+      "end_byte": 12069,
+      "sha256": "ba32d97e248009b994ff05b3fc59dc072e49484f7abdc3e16d5768c9558e2e26",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "runIndexed"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.run",
+      "source": "storage-source",
+      "start_byte": 12071,
+      "end_byte": 12197,
+      "sha256": "705a6c929aaaeec7e7400b4f9720b2cad7a49b697610b67ee98e7fe4dfcb1bec",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "run"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.prepare",
+      "source": "storage-source",
+      "start_byte": 12199,
+      "end_byte": 12808,
+      "sha256": "494a42116ad912deabe34dba736a297cd48e577731a489f801d641ac29fcd5f6",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "prepare"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.initializeStorage",
+      "source": "storage-source",
+      "start_byte": 12810,
+      "end_byte": 13155,
+      "sha256": "f1d4cc482a30a30c7657e475477c116cded71450665cf8e15c58cd9637354b4e",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "initializeStorage"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.fail",
+      "source": "storage-source",
+      "start_byte": 13157,
+      "end_byte": 13311,
+      "sha256": "c1ca5b732e8ac187147e2a69b46c59882623c36df37c266319fbf025a2a53ba8",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "fail"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.stopped",
+      "source": "storage-source",
+      "start_byte": 13313,
+      "end_byte": 13793,
+      "sha256": "39cce80d17b991c26e774f30509bec0c3007f1bad1e6452e2f3cab0aa79f3a66",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "stopped"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.finishEvaluation",
+      "source": "storage-source",
+      "start_byte": 13795,
+      "end_byte": 14240,
+      "sha256": "0107823e41699c1e9d4171fbdff3e42c0218ac95b1d347ea7da29d7612eb0cd9",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "finishEvaluation"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.evaluate",
+      "source": "storage-source",
+      "start_byte": 14242,
+      "end_byte": 14630,
+      "sha256": "6f3c0f14dc545877aafa3edd09f6fdeaf60ff4d0d4f6f223223711d76e80436c",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.summarize",
+      "source": "storage-source",
+      "start_byte": 14632,
+      "end_byte": 14854,
+      "sha256": "5f42eb27708226f2fae88491512317b78e01477287ddb87dd731783bf0134516",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "summarize"
+      ]
+    },
+    {
+      "declaration": "SourceStorageMediumErasePartial.execute",
+      "source": "storage-source",
+      "start_byte": 14856,
+      "end_byte": 15061,
+      "sha256": "69cfe7d19d9e58871c39defc66660be28fa657775f51b8902aa6c9ca55b9b8b8",
+      "mode": "direct-lean",
+      "interpretation": "The exact actual finite storage execution: authoritative filesystem and typed heap, physical handles and carrier-key recovery, rooted registry and live widget facades, runnable source images, versioned snapshots, exact original request and stopped suffix, ordered private operation frames and complete redacted audit history.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "recoverCarrier",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ keys actor carrier, SourceStorageMediumErasePartial.recoverCarrier keys actor carrier = recoverCarrier keys actor carrier"
+    },
+    {
+      "name": "executeImage",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context world path budget, SourceStorageMediumErasePartial.executeImage context world path budget = executeImage context world path budget"
+    },
+    {
+      "name": "allocate",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context request machine, SourceStorageMediumErasePartial.allocate context request machine = allocate context request machine"
+    },
+    {
+      "name": "remove",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context site event machine, SourceStorageMediumErasePartial.remove context site event machine = remove context site event machine"
+    },
+    {
+      "name": "registrySet",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context id relative carriers machine, SourceStorageMediumErasePartial.registrySet context id relative carriers machine = registrySet context id relative carriers machine"
+    },
+    {
+      "name": "perform",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context command machine, SourceStorageMediumErasePartial.perform context command machine = perform context command machine"
+    },
+    {
+      "name": "framed",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ position operation action machine, SourceStorageMediumErasePartial.framed position operation action machine = framed position operation action machine"
+    },
+    {
+      "name": "runIndexed",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context commands machine, SourceStorageMediumErasePartial.runIndexed context commands machine = runIndexed context commands machine"
+    },
+    {
+      "name": "run",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context commands machine, SourceStorageMediumErasePartial.run context commands machine = run context commands machine"
+    },
+    {
+      "name": "prepare",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request, SourceStorageMediumErasePartial.prepare request = prepare request"
+    },
+    {
+      "name": "initializeStorage",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ context allocations machine, SourceStorageMediumErasePartial.initializeStorage context allocations machine = initializeStorage context allocations machine"
+    },
+    {
+      "name": "fail",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ machine reason, SourceStorageMediumErasePartial.fail machine reason = fail machine reason"
+    },
+    {
+      "name": "stopped",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request allocations position reason, SourceStorageMediumErasePartial.stopped request allocations position reason = stopped request allocations position reason"
+    },
+    {
+      "name": "finishEvaluation",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request allocations result, SourceStorageMediumErasePartial.finishEvaluation request allocations result = finishEvaluation request allocations result"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ request, SourceStorageMediumErasePartial.evaluate request = evaluate request"
+    },
+    {
+      "name": "summarize",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ actual, SourceStorageMediumErasePartial.summarize actual = summarize actual"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in ∀ operation request history, SourceStorageMediumErasePartial.execute operation request history = execute operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in (∀ sensitive critical, PlaintextPasswordStorage (passwordModel rawPasswordAdmission sensitive critical) ()) ∧ SourceStorageMediumErasePartial.evaluate rawPassword = StorageMediumStages.rawPassword_value"
+}

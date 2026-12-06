@@ -1,0 +1,69 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "function-arguments-drop-errors",
+    "revision": "fixture-1",
+    "policy": "fixed-full-signature-actual-callee-ordered-arguments-and-audited-errors"
+  },
+  "profiles": [
+    "cwe/function-arguments-protocol"
+  ],
+  "sources": [
+    {
+      "id": "call-source",
+      "path": "function-arguments-drop-errors.lean",
+      "sha256": "83e375b00fc01801bb09e960d15b0c0594de53aacce28c7b8f75a8c8ad873f3d"
+    }
+  ],
+  "model": {
+    "path": "function-arguments-drop-errors.lean",
+    "sha256": "83e375b00fc01801bb09e960d15b0c0594de53aacce28c7b8f75a8c8ad873f3d"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceFunctionArgumentsDropErrors.program",
+      "source": "call-source",
+      "start_byte": 0,
+      "end_byte": 827,
+      "sha256": "83e375b00fc01801bb09e960d15b0c0594de53aacce28c7b8f75a8c8ad873f3d",
+      "mode": "direct-lean",
+      "interpretation": "The actual closed interpreter evaluates each supplied expression against the same request store, derives runtime type and variable provenance, resolves the callee through the complete fixed approved registry, and performs the call. Static call text, return constants, and reported callee labels do not provide invocation evidence. The registry pins required, optional and variadic slots and all positional type/value/reference/role constraints. Optional operands are never synthesized and variadic tails require explicit approval. Missing request, signature, reference, variable binding, or runtime type is an explicit audited error; complete actual evaluation, public return/report and error/history execution have separate obligations. Audit records only occurrence, callee/count or error codes, never argument values. Direct Lean fixture scope is mathematical; no external language frontend or unknown-observation conversion is claimed.",
+      "obligations": [
+        "registry",
+        "program",
+        "reporting",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "registry",
+      "statement": "SourceFunctionArgumentsDropErrors.registry = CWE.FunctionArgumentsProtocol.approvedRegistry"
+    },
+    {
+      "name": "program",
+      "statement": "SourceFunctionArgumentsDropErrors.program = (.checkedInvoke .transfer [.variable (some .source), .variable (some .destination)] : CWE.FunctionArgumentsProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "SourceFunctionArgumentsDropErrors.reporting = (.exact : CWE.FunctionArgumentsProtocol.Reporting)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ request, SourceFunctionArgumentsDropErrors.evaluate request = CWE.FunctionArgumentsProtocol.evaluate SourceFunctionArgumentsDropErrors.registry SourceFunctionArgumentsDropErrors.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "∀ request, SourceFunctionArgumentsDropErrors.run request = CWE.FunctionArgumentsProtocol.present SourceFunctionArgumentsDropErrors.reporting (SourceFunctionArgumentsDropErrors.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ input history, SourceFunctionArgumentsDropErrors.execute input history = CWE.FunctionArgumentsProtocol.execute SourceFunctionArgumentsDropErrors.run input history"
+    }
+  ],
+  "claim": "(∀ request invocation (actual : CWE.FunctionArgumentsProtocol.evaluate SourceFunctionArgumentsDropErrors.registry SourceFunctionArgumentsDropErrors.program request = .called invocation),\n  ¬ CWE.FunctionCallWithIncorrectlySpecifiedArguments (CWE.FunctionArgumentsProtocol.model SourceFunctionArgumentsDropErrors.registry SourceFunctionArgumentsDropErrors.program request invocation actual) ()) ∧\n  (∀ request, SourceFunctionArgumentsDropErrors.run request = CWE.FunctionArgumentsProtocol.present .exact (CWE.FunctionArgumentsProtocol.evaluate CWE.FunctionArgumentsProtocol.approvedRegistry (.checkedInvoke .transfer [.variable (some .source), .variable (some .destination)]) request)) ∧\n  (∀ input history, (SourceFunctionArgumentsDropErrors.execute input history).2 = history ++\n    [⟨input.occurrence, CWE.FunctionArgumentsProtocol.auditOutcome (SourceFunctionArgumentsDropErrors.execute input history).1⟩])",
+  "observation_axioms": []
+}

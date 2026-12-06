@@ -1,0 +1,1 @@
+{"claim":"fun p => CWE.RegexEvaluation.one_transition_per_unit p List.length LetterRun.Plus.fullmatch (fun i => congrArg Prod.snd (obligation0 p i))","obligations":{"match-and-transitions":"LetterRun.Plus.fullmatch_result"}}

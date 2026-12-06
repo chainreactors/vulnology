@@ -1,0 +1,5 @@
+# witness documented design/1
+language: go
+source-sha256: 101d8576868ab2036453968daef0e8945146d20e2d9d7012e1ab5b6501c2854f
+callable: Label
+return: "blue"

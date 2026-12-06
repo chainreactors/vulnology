@@ -1,0 +1,62 @@
+{
+  "format": "witness-memory-access-source/1",
+  "language": "cpp",
+  "source_sha256": "57637bd76e2ac925c18f15ded342db552b3a09c37286750ada6c4dd04480e7f9",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "Probe",
+  "declaration": {
+    "name": "Probe",
+    "site": 5,
+    "declaration": {
+      "start_byte": 0,
+      "end_byte": 100
+    },
+    "parameters": [
+      {
+        "name": "buffer",
+        "site": 26,
+        "type": "unsigned char *"
+      },
+      {
+        "name": "index",
+        "site": 44,
+        "type": "long long"
+      },
+      {
+        "name": "value",
+        "site": 65,
+        "type": "unsigned char"
+      }
+    ]
+  },
+  "operation": "write",
+  "addressing": "subscript",
+  "access": {
+    "start_byte": 76,
+    "end_byte": 89
+  },
+  "base": {
+    "kind": "parameter",
+    "span": {
+      "start_byte": 76,
+      "end_byte": 82
+    },
+    "binding": 26
+  },
+  "offset": {
+    "kind": "parameter",
+    "span": {
+      "start_byte": 83,
+      "end_byte": 88
+    },
+    "binding": 44
+  },
+  "value": {
+    "kind": "parameter",
+    "span": {
+      "start_byte": 92,
+      "end_byte": 97
+    },
+    "binding": 65
+  }
+}

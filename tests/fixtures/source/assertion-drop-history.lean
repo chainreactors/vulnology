@@ -1,0 +1,14 @@
+namespace SourceAssertion
+open CWE.AssertionProtocol
+
+def program : List Command := repaired
+
+def transition : Operation := CWE.AssertionProtocol.step
+
+def evaluate : Operation := CWE.AssertionProtocol.run (some program)
+
+def execute (available : Option Environment) (request : Request) (state : Machine)
+    (history : List Audit) : Machine × List Audit :=
+  (evaluate available request state,[])
+
+end SourceAssertion

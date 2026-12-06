@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "path-character-guard",
+    "revision": "fixture-1",
+    "policy": "check-the-actually-interpreted-resource"
+  },
+  "profiles": [
+    "cwe/path-characters"
+  ],
+  "sources": [
+    {
+      "id": "character-source",
+      "path": "path-character-guard.lean",
+      "sha256": "61a7a628809dd1a6c26e1d96213e6481db875de14ca2555dfd8ddc7568919016"
+    }
+  ],
+  "model": {
+    "path": "path-character-guard.lean",
+    "sha256": "61a7a628809dd1a6c26e1d96213e6481db875de14ca2555dfd8ddc7568919016"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePathCharacter.select",
+      "source": "character-source",
+      "start_byte": 0,
+      "end_byte": 280,
+      "sha256": "61a7a628809dd1a6c26e1d96213e6481db875de14ca2555dfd8ddc7568919016",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact function under explicitly approved trailing-dot/space trimming, internal-dot/space filtering, leading-space trimming or literal interpretation. Space examples use U+0020 from the official descriptions; other whitespace, encodings, file types, real filesystem/API grammar, actual source-span effects, namespace and snapshot identity require host interpretation. The resolved object is checked after the actual interpretation. No arbitrary OS frontend, automatic alias/content disclosure, or external-language compiler refinement is claimed.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 mode raw, SourcePathCharacter.select mode raw = CWE.PathCharacterExamples.select mode raw"
+    }
+  ],
+  "claim": "\u2200 mode raw returned, SourcePathCharacter.select mode raw = some returned \u2192 CWE.PathCharacterExamples.intended returned",
+  "observation_axioms": []
+}

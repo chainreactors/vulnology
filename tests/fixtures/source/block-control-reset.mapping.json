@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "block-control-reset",
+    "revision": "fixture-1",
+    "policy": "fixed-parser-static-block-and-feasible-universal-path-contracts"
+  },
+  "profiles": [
+    "cwe/block-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "control-source",
+      "path": "block-control-reset.lean",
+      "sha256": "2ca1b607aaf0dd5968b7f4203f5856bebaba0f7d7a67f3d16da6672894d12707"
+    }
+  ],
+  "model": {
+    "path": "block-control-reset.lean",
+    "sha256": "2ca1b607aaf0dd5968b7f4203f5856bebaba0f7d7a67f3d16da6672894d12707"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBlockControlReset.program",
+      "source": "control-source",
+      "start_byte": 0,
+      "end_byte": 610,
+      "sha256": "2ca1b607aaf0dd5968b7f4203f5856bebaba0f7d7a67f3d16da6672894d12707",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed Lean source interpretation. The complete fixed host algorithm/intent and parser, actual Program, actual parsed source, full interpreter Evaluation, public output and raw error/audit execution are independent obligations. Block delimitation is a static property of actual source with an independently approved intended multi-statement region; it needs no current wrong output or actual traversal. Always-incorrect control flow requires a feasible actual path and every scoped traversal of that same path to violate the complete approved algorithm. Expression precedence requires an actual parser-produced grouping under the fixed host, a different approved intent and real denotational difference on an approved input; current result coincidence does not repair it and algebraically equivalent trees do not suffice. Constants, dead code and text cannot supply execution. Missing source, malformed syntax and missing input return explicit audited errors. Audit retains occurrence/path/count/error only, never state/operand values or source contents. These are mathematical language fixtures, not external language frontends or conversions of unknown observations.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlReset.environment = CWE.BlockControlProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlReset.program = (CWE.BlockControlProtocol.repaired : CWE.BlockControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlReset.reporting = (.exact : CWE.BlockControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlReset.parsed = CWE.BlockControlProtocol.sourceParse SourceBlockControlReset.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlReset.evaluate request = CWE.BlockControlProtocol.evaluate SourceBlockControlReset.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlReset.run request = CWE.BlockControlProtocol.present SourceBlockControlReset.reporting (SourceBlockControlReset.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.BlockControlProtocol in ∀ request history, SourceBlockControlReset.execute request history = CWE.BlockControlProtocol.execute SourceBlockControlReset.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.BlockControlProtocol in (¬ CWE.AlwaysIncorrectControlFlowImplementation (CWE.BlockControlProtocol.flowModel SourceBlockControlReset.program SourceBlockControlReset.environment)) ∧\n (¬ CWE.IncorrectBlockDelimitation (CWE.BlockControlProtocol.blockModel SourceBlockControlReset.program SourceBlockControlReset.environment) ()) ∧\n (∀ guard before, SourceBlockControlReset.run ⟨1,some guard,some before⟩ = CWE.BlockControlProtocol.present .exact (.ran (CWE.BlockControlProtocol.runParsed CWE.BlockControlProtocol.repairedParsed guard before))) ∧\n (∀ request, SourceBlockControlReset.run request = CWE.BlockControlProtocol.present .exact (CWE.BlockControlProtocol.evaluate CWE.BlockControlProtocol.repaired request)) ∧\n (∀ request history, (SourceBlockControlReset.execute request history).2 = history ++ [⟨request.occurrence,CWE.BlockControlProtocol.summary (SourceBlockControlReset.run request)⟩])",
+  "observation_axioms": []
+}

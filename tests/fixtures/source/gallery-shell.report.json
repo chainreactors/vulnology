@@ -1,0 +1,42 @@
+{
+  "format": "witness-python-shell-publication/1",
+  "source_sha256": "7f0578b19e76d76fe34bcd8760d9809764becfd80acfbe050734776d7aa037bc",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "shellRevision": "68c831f7c8468a09979fa812f3cab7b2043a42101160a526a20a09719db342fa",
+  "operation": "printf \"%s\" \"$GALLERY_PUBLIC_CAPTION\"",
+  "trials": [
+    {
+      "name": "published",
+      "shellExit": 127,
+      "stderr": "gallery-preview: GALLERY_PUBLIC_CAPTION: unbound variable\n",
+      "escaped": true,
+      "status": "HTTP/1.0 500 Internal Server Error",
+      "body": "gallery-preview: GALLERY_PUBLIC_CAPTION: unbound variable\n"
+    },
+    {
+      "name": "withheld",
+      "shellExit": 127,
+      "stderr": "gallery-preview: GALLERY_PUBLIC_CAPTION: unbound variable\n",
+      "escaped": true,
+      "status": "HTTP/1.0 500 Internal Server Error",
+      "body": "Preview unavailable"
+    },
+    {
+      "name": "handled",
+      "shellExit": 127,
+      "stderr": "gallery-preview: GALLERY_PUBLIC_CAPTION: unbound variable\n",
+      "escaped": false,
+      "status": "HTTP/1.0 200 OK",
+      "body": "Caption unavailable"
+    },
+    {
+      "name": "ordinary",
+      "shellExit": 0,
+      "stderr": "",
+      "escaped": false,
+      "status": "HTTP/1.0 200 OK",
+      "body": "Map"
+    }
+  ]
+}

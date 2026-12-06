@@ -1,0 +1,22 @@
+{
+  "sourceRevision": "a232d8ba6b077e6c1ed05391378f0f055f35fe18053f7c32877551736cf22484",
+  "reportRevision": "77e48e22670706dbe63ed3cb7138008da76d8619b0873b2fd28650f975690c4e",
+  "interpreter": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "scope": "in-process-gallery-api",
+  "api": "caption",
+  "userAccessible": true,
+  "arguments": {
+    "label": "map",
+    "countType": "int",
+    "countText": "1"
+  },
+  "contract": {
+    "labels": [
+      "map",
+      "leaf"
+    ],
+    "countType": "int",
+    "minimum": 1,
+    "maximum": 3
+  }
+}

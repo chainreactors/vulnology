@@ -1,0 +1,14 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "15897e6955a17cce6746d1f840f1e160914376346b5b855d68ddc1c59cbc5696",
+    "callable": "read_tag"
+  },
+  "reportRevision": "d0b4d4680d66c9cd611f9b2e678a2ad9f9eff79dc86385c1a3826d8e42000397",
+  "configuration": {
+    "ambient": "blocking",
+    "configure": false,
+    "argument": "2"
+  },
+  "peerIsRemote": true
+}

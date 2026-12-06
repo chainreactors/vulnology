@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "structural-version-agreement",
+    "revision": "fixture-1",
+    "policy": "whole-structural-group-agreement"
+  },
+  "profiles": [
+    "cwe/structure-agreement"
+  ],
+  "sources": [
+    {
+      "id": "agreement-source",
+      "path": "structure-agreement-first-two.lean",
+      "sha256": "0de40bdf9891c6cfee271bc5e8de631e977a8b7ef8e02b3cec964906a0d799c9"
+    }
+  ],
+  "model": {
+    "path": "structure-agreement-first-two.lean",
+    "sha256": "0de40bdf9891c6cfee271bc5e8de631e977a8b7ef8e02b3cec964906a0d799c9"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAgreement.handle",
+      "source": "agreement-source",
+      "start_byte": 0,
+      "end_byte": 367,
+      "sha256": "0de40bdf9891c6cfee271bc5e8de631e977a8b7ef8e02b3cec964906a0d799c9",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact handler and prove full-group agreement plus value preservation, independently of component-completeness policy. Structural classification, occurrence identities and must-agree sets are host-approved. A check of only the first two records cannot establish arbitrary-input safety.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceAgreement.handle input = CWE.StructuralConsistencyExamples.repaired input"
+    }
+  ],
+  "claim": "∀ input, ¬ CWE.ImproperInconsistentStructuralElementHandling (CWE.StructuralConsistencyExamples.model SourceAgreement.handle) input",
+  "observation_axioms": []
+}

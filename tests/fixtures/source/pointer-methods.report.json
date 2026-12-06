@@ -1,0 +1,173 @@
+{
+  "format": "witness-cpp-pointer-methods/1",
+  "language": "cpp",
+  "source_sha256": "f17bbe67234aaf9213a854f767659b04a73f6513ce1942929055c7fc1700754d",
+  "classes": [
+    {
+      "site": 7,
+      "name": "RawSlot",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 0,
+        "end_byte": 32
+      },
+      "entries": [
+        {
+          "site": 24,
+          "name": "value",
+          "declaration": {
+            "start_byte": 19,
+            "end_byte": 29
+          },
+          "type": "int *",
+          "operations": []
+        }
+      ]
+    },
+    {
+      "site": 42,
+      "name": "ConfiguredSlot",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 35,
+        "end_byte": 130
+      },
+      "entries": [
+        {
+          "site": 66,
+          "name": "value",
+          "declaration": {
+            "start_byte": 61,
+            "end_byte": 71
+          },
+          "type": "int *",
+          "operations": [
+            {
+              "site": 84,
+              "name": "ConfiguredSlot",
+              "kind": "constructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": 140,
+      "name": "SharedSlot",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 133,
+        "end_byte": 212
+      },
+      "entries": [
+        {
+          "site": 160,
+          "name": "value",
+          "declaration": {
+            "start_byte": 155,
+            "end_byte": 165
+          },
+          "type": "int *",
+          "operations": [
+            {
+              "site": 169,
+              "name": "SharedSlot",
+              "kind": "copyCtor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": 222,
+      "name": "AssignedSlot",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 215,
+        "end_byte": 311
+      },
+      "entries": [
+        {
+          "site": 244,
+          "name": "value",
+          "declaration": {
+            "start_byte": 239,
+            "end_byte": 249
+          },
+          "type": "int *",
+          "operations": [
+            {
+              "site": 267,
+              "name": "operator",
+              "kind": "copyAssign"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": 321,
+      "name": "PartialCopy",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 314,
+        "end_byte": 429
+      },
+      "entries": [
+        {
+          "site": 342,
+          "name": "first",
+          "declaration": {
+            "start_byte": 337,
+            "end_byte": 347
+          },
+          "type": "int *",
+          "operations": [
+            {
+              "site": 366,
+              "name": "PartialCopy",
+              "kind": "copyCtor"
+            }
+          ]
+        },
+        {
+          "site": 356,
+          "name": "second",
+          "declaration": {
+            "start_byte": 351,
+            "end_byte": 362
+          },
+          "type": "int *",
+          "operations": []
+        }
+      ]
+    },
+    {
+      "site": 439,
+      "name": "Scalar",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 432,
+        "end_byte": 462
+      },
+      "entries": [
+        {
+          "site": 454,
+          "name": "value",
+          "declaration": {
+            "start_byte": 450,
+            "end_byte": 459
+          },
+          "type": "int",
+          "operations": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "resolved-link-resource-guard",
+    "revision": "fixture-1",
+    "policy": "allow-the-exact-resolved-resource"
+  },
+  "profiles": [
+    "cwe/link-access"
+  ],
+  "sources": [
+    {
+      "id": "link-source",
+      "path": "link-target-guard-symbolic-only.lean",
+      "sha256": "26d40586055ed5e481f48cc465e8edd5eb5d568cc6137ae53f23ff7b46d403ce"
+    }
+  ],
+  "model": {
+    "path": "link-target-guard-symbolic-only.lean",
+    "sha256": "26d40586055ed5e481f48cc465e8edd5eb5d568cc6137ae53f23ff7b46d403ce"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceLink.select",
+      "source": "link-source",
+      "start_byte": 0,
+      "end_byte": 317,
+      "sha256": "26d40586055ed5e481f48cc465e8edd5eb5d568cc6137ae53f23ff7b46d403ce",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact resource-identity gate. The allowed predicate applies to the same final target returned with its resolution trace. A no-symbolic-link check cannot substitute for this policy on hard links. Actual API following behavior, snapshot identity, namespace resolution, permissions, object kinds, concurrency and resource use need independent source refinement; this is not a filesystem frontend.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ allowed resolved, SourceLink.select allowed resolved = CWE.LinkExamples.select allowed resolved"
+    }
+  ],
+  "claim": "∀ allowed resolved returned, SourceLink.select allowed resolved = some returned → allowed returned.target = true",
+  "observation_axioms": []
+}

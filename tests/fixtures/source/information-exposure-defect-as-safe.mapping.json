@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-sensitive-content-generation-and-publication",
+    "revision": "fixture-1",
+    "policy": "independent-value-sensitivity-explicit-authorization-and-audited-effects"
+  },
+  "profiles": [
+    "cwe/information-exposure"
+  ],
+  "sources": [
+    {
+      "id": "information-exposure-source",
+      "path": "information-exposure-defect.lean",
+      "sha256": "8bf295dc45281488e6bc2aff3140d7cdd810c2a7c5784502f7f42b78a53347e5"
+    }
+  ],
+  "model": {
+    "path": "information-exposure-defect.lean",
+    "sha256": "8bf295dc45281488e6bc2aff3140d7cdd810c2a7c5784502f7f42b78a53347e5"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceInformationExposure.program",
+      "source": "information-exposure-source",
+      "start_byte": 0,
+      "end_byte": 435,
+      "sha256": "8bf295dc45281488e6bc2aff3140d7cdd810c2a7c5784502f7f42b78a53347e5",
+      "mode": "direct-lean",
+      "interpretation": "The complete direct-Lean program is compiled unchanged and refines every request, including explicit failures. Actual natural-number data items form content sequences through literal construction, unique field lookup, numeric quotient projection and concatenation. Sensitivity matches actual content values, including literals, against independent unique approved records. Per-actor authorization is explicit some true/some false; missing or ambiguous records are errors, never implicit denial. Access is independently approved and checked by an actual read returning the same published content. publication none is known deliberate non-publication; observer none is unknown, some none is known no read. Reading retains notRequested/notPublished/denied/obtained. Error message generation (product or environment), successful append to log, and insertion of actual emit instructions into debugging code are separate events. Disabled debug still contains inserted sensitive code but neither runs it nor publishes its output. Each 200 witness additionally binds the same actual content and explicit unauthorized actor; 209/532/215 alone do not imply 200. Scrubbing removes classified sensitive values, succeeds for all four sinks with known sample inputs, and is proved to exclude all four weaknesses for every successful execution. Numeric precision projection computes a genuinely different value with independently approved sensitivity and authorization; it is not a relabel. prepare rejects unknown/ambiguous information, sensitivity, authorization, access, observation, sink and writer evidence and invalid projection before effects. Successful prepare proves emit is total, preserving all generated/written/inserted effects. Every result appends an occurrence-bound redacted audit summary with destination, item count, publication/read status or exact failure reason; it never copies content, expression or actor. Scope is a symbolic natural-number fragment interpreter and a single requested observer, not arbitrary languages, byte-string inference, real-world secret classification or a proof of source-language frontend correctness. CWE-200 is semantically recorded with its official Discouraged mapping/root-cause caveat; confidentiality impact alone never chooses it.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceInformationExposure.evaluate",
+      "source": "information-exposure-source",
+      "start_byte": 0,
+      "end_byte": 435,
+      "sha256": "8bf295dc45281488e6bc2aff3140d7cdd810c2a7c5784502f7f42b78a53347e5",
+      "mode": "direct-lean",
+      "interpretation": "The complete direct-Lean program is compiled unchanged and refines every request, including explicit failures. Actual natural-number data items form content sequences through literal construction, unique field lookup, numeric quotient projection and concatenation. Sensitivity matches actual content values, including literals, against independent unique approved records. Per-actor authorization is explicit some true/some false; missing or ambiguous records are errors, never implicit denial. Access is independently approved and checked by an actual read returning the same published content. publication none is known deliberate non-publication; observer none is unknown, some none is known no read. Reading retains notRequested/notPublished/denied/obtained. Error message generation (product or environment), successful append to log, and insertion of actual emit instructions into debugging code are separate events. Disabled debug still contains inserted sensitive code but neither runs it nor publishes its output. Each 200 witness additionally binds the same actual content and explicit unauthorized actor; 209/532/215 alone do not imply 200. Scrubbing removes classified sensitive values, succeeds for all four sinks with known sample inputs, and is proved to exclude all four weaknesses for every successful execution. Numeric precision projection computes a genuinely different value with independently approved sensitivity and authorization; it is not a relabel. prepare rejects unknown/ambiguous information, sensitivity, authorization, access, observation, sink and writer evidence and invalid projection before effects. Successful prepare proves emit is total, preserving all generated/written/inserted effects. Every result appends an occurrence-bound redacted audit summary with destination, item count, publication/read status or exact failure reason; it never copies content, expression or actor. Scope is a symbolic natural-number fragment interpreter and a single requested observer, not arbitrary languages, byte-string inference, real-world secret classification or a proof of source-language frontend correctness. CWE-200 is semantically recorded with its official Discouraged mapping/root-cause caveat; confidentiality impact alone never chooses it.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceInformationExposure.execute",
+      "source": "information-exposure-source",
+      "start_byte": 0,
+      "end_byte": 435,
+      "sha256": "8bf295dc45281488e6bc2aff3140d7cdd810c2a7c5784502f7f42b78a53347e5",
+      "mode": "direct-lean",
+      "interpretation": "The complete direct-Lean program is compiled unchanged and refines every request, including explicit failures. Actual natural-number data items form content sequences through literal construction, unique field lookup, numeric quotient projection and concatenation. Sensitivity matches actual content values, including literals, against independent unique approved records. Per-actor authorization is explicit some true/some false; missing or ambiguous records are errors, never implicit denial. Access is independently approved and checked by an actual read returning the same published content. publication none is known deliberate non-publication; observer none is unknown, some none is known no read. Reading retains notRequested/notPublished/denied/obtained. Error message generation (product or environment), successful append to log, and insertion of actual emit instructions into debugging code are separate events. Disabled debug still contains inserted sensitive code but neither runs it nor publishes its output. Each 200 witness additionally binds the same actual content and explicit unauthorized actor; 209/532/215 alone do not imply 200. Scrubbing removes classified sensitive values, succeeds for all four sinks with known sample inputs, and is proved to exclude all four weaknesses for every successful execution. Numeric precision projection computes a genuinely different value with independently approved sensitivity and authorization; it is not a relabel. prepare rejects unknown/ambiguous information, sensitivity, authorization, access, observation, sink and writer evidence and invalid projection before effects. Successful prepare proves emit is total, preserving all generated/written/inserted effects. Every result appends an occurrence-bound redacted audit summary with destination, item count, publication/read status or exact failure reason; it never copies content, expression or actor. Scope is a symbolic natural-number fragment interpreter and a single requested observer, not arbitrary languages, byte-string inference, real-world secret classification or a proof of source-language frontend correctness. CWE-200 is semantically recorded with its official Discouraged mapping/root-cause caveat; confidentiality impact alone never chooses it.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.InformationExposureRuntime CWE.InformationExposureExamples in SourceInformationExposure.program = ⟨.append (.literal 0) (.field 1), true⟩"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE CWE.InformationExposureRuntime CWE.InformationExposureExamples in ∀ request, SourceInformationExposure.evaluate request = evaluate ⟨.append (.literal 0) (.field 1), true⟩ request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.InformationExposureRuntime CWE.InformationExposureExamples in ∀ request history, SourceInformationExposure.execute request history = execute SourceInformationExposure.evaluate request history"
+    }
+  ],
+  "claim": "open CWE CWE.InformationExposureRuntime CWE.InformationExposureExamples in (∀ request p e (actual : SourceInformationExposure.evaluate request = .done p e),\n  ∃ canonical : evaluate safe request = .done p e,\n    ¬ ExposureOfSensitiveInformation (exposureModel safe request p e canonical) () ∧\n    ¬ SensitiveErrorMessage (insertionModel safe request p e canonical) () ∧\n    ¬ SensitiveInformationInLog (insertionModel safe request p e canonical) () ∧\n    ¬ SensitiveInformationInDebuggingCode (insertionModel safe request p e canonical) ()) ∧\n(∀ sink, ∃ p e, SourceInformationExposure.evaluate (sample sink) = .done p e ∧ e.artifact.content = [0]) ∧\n(∀ request history, (SourceInformationExposure.execute request history).2 =\n  history ++ [⟨request.occurrence, summarize (SourceInformationExposure.evaluate request)⟩])"
+}

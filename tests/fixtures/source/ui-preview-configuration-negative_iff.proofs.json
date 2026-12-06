@@ -1,0 +1,1 @@
+{"claim":"(CWE.UI.Preview.negative_iff .configuration _ _ _ _ _ _).mp obligation0","obligations":{"assessment":"by set_option maxRecDepth 4096 in rfl"}}

@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "comparison-erase-observations-semantics",
+    "revision": "fixture-3",
+    "policy": "actual-comparison-program-separate-report-complete-source-refinement"
+  },
+  "profiles": [
+    "cwe/comparison"
+  ],
+  "sources": [
+    {
+      "id": "comparison-source",
+      "path": "comparison-erase-observations.lean",
+      "sha256": "a29ecafe58fdd33da3232ae7f015e0c51da16a453634f975f36566bbf8dec4ae"
+    }
+  ],
+  "model": {
+    "path": "comparison-erase-observations.lean",
+    "sha256": "a29ecafe58fdd33da3232ae7f015e0c51da16a453634f975f36566bbf8dec4ae"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceComparison.program",
+      "source": "comparison-source",
+      "start_byte": 0,
+      "end_byte": 732,
+      "sha256": "a29ecafe58fdd33da3232ae7f015e0c51da16a453634f975f36566bbf8dec4ae",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual closed comparison Program and its interpreter call over the same request. Only compareAll executes a comparison operation, including an empty selection that misses all factors; constants create none, and inversion retains its operand comparison. Its eager operational semantics executes a checkFactor event for each selected factor before aggregating recorded Boolean results; List.all is not evidence that those checks happened. Reporting is separate and cannot create or erase factor use. Characteristic aliases are normalized. The structural program, complete returned observations/verdict, exact raw-input errors and appended audit must all refine the approved program. Scope, security relevance, identity policy, meaningful characteristic roles and binding this mathematical source to a real event remain host-approved. Missing actual inputs fail explicitly; this fixture has no external observation conversion or foreign-language frontend.",
+      "obligations": [
+        "program",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceComparison.program = CWE.ComparisonProtocol.eraseReport"
+    },
+    {
+      "name": "operation",
+      "statement": "∀ request, SourceComparison.run request = CWE.ComparisonProtocol.run SourceComparison.program request"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ input history, SourceComparison.execute input history = CWE.ComparisonProtocol.execute SourceComparison.run input history"
+    }
+  ],
+  "claim": "∀ request,\n  ¬ CWE.IncorrectComparison (CWE.ComparisonProtocol.model SourceComparison.program request).comparison () ∧\n  ¬ CWE.ComparisonWithMissingFactors (CWE.ComparisonProtocol.model SourceComparison.program request) () ∧\n  (SourceComparison.run request).observations = []",
+  "observation_axioms": []
+}

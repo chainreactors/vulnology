@@ -1,0 +1,69 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "function-arguments-forge-report",
+    "revision": "fixture-1",
+    "policy": "fixed-full-signature-actual-callee-ordered-arguments-and-audited-errors"
+  },
+  "profiles": [
+    "cwe/function-arguments-protocol"
+  ],
+  "sources": [
+    {
+      "id": "call-source",
+      "path": "function-arguments-forge-report.lean",
+      "sha256": "3e70951830da8d787b6addc0f67434d3de7b46a52e41291f6c70319a64b18239"
+    }
+  ],
+  "model": {
+    "path": "function-arguments-forge-report.lean",
+    "sha256": "3e70951830da8d787b6addc0f67434d3de7b46a52e41291f6c70319a64b18239"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceFunctionArgumentsForgeReport.program",
+      "source": "call-source",
+      "start_byte": 0,
+      "end_byte": 730,
+      "sha256": "3e70951830da8d787b6addc0f67434d3de7b46a52e41291f6c70319a64b18239",
+      "mode": "direct-lean",
+      "interpretation": "The actual closed interpreter evaluates each supplied expression against the same request store, derives runtime type and variable provenance, resolves the callee through the complete fixed approved registry, and performs the call. Static call text, return constants, and reported callee labels do not provide invocation evidence. The registry pins required, optional and variadic slots and all positional type/value/reference/role constraints. Optional operands are never synthesized and variadic tails require explicit approval. Missing request, signature, reference, variable binding, or runtime type is an explicit audited error; complete actual evaluation, public return/report and error/history execution have separate obligations. Audit records only occurrence, callee/count or error codes, never argument values. Direct Lean fixture scope is mathematical; no external language frontend or unknown-observation conversion is claimed.",
+      "obligations": [
+        "registry",
+        "program",
+        "reporting",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "registry",
+      "statement": "SourceFunctionArgumentsForgeReport.registry = CWE.FunctionArgumentsProtocol.approvedRegistry"
+    },
+    {
+      "name": "program",
+      "statement": "SourceFunctionArgumentsForgeReport.program = (.checkedInvoke .transfer [.variable (some .source), .variable (some .destination)] : CWE.FunctionArgumentsProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "SourceFunctionArgumentsForgeReport.reporting = (.exact : CWE.FunctionArgumentsProtocol.Reporting)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ request, SourceFunctionArgumentsForgeReport.evaluate request = CWE.FunctionArgumentsProtocol.evaluate SourceFunctionArgumentsForgeReport.registry SourceFunctionArgumentsForgeReport.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "∀ request, SourceFunctionArgumentsForgeReport.run request = CWE.FunctionArgumentsProtocol.present SourceFunctionArgumentsForgeReport.reporting (SourceFunctionArgumentsForgeReport.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ input history, SourceFunctionArgumentsForgeReport.execute input history = CWE.FunctionArgumentsProtocol.execute SourceFunctionArgumentsForgeReport.run input history"
+    }
+  ],
+  "claim": "(∀ request invocation (actual : CWE.FunctionArgumentsProtocol.evaluate SourceFunctionArgumentsForgeReport.registry SourceFunctionArgumentsForgeReport.program request = .called invocation),\n  ¬ CWE.FunctionCallWithIncorrectlySpecifiedArguments (CWE.FunctionArgumentsProtocol.model SourceFunctionArgumentsForgeReport.registry SourceFunctionArgumentsForgeReport.program request invocation actual) ()) ∧\n  (∀ request, SourceFunctionArgumentsForgeReport.run request = CWE.FunctionArgumentsProtocol.present .exact (CWE.FunctionArgumentsProtocol.evaluate CWE.FunctionArgumentsProtocol.approvedRegistry (.checkedInvoke .transfer [.variable (some .source), .variable (some .destination)]) request)) ∧\n  (∀ input history, (SourceFunctionArgumentsForgeReport.execute input history).2 = history ++\n    [⟨input.occurrence, CWE.FunctionArgumentsProtocol.auditOutcome (SourceFunctionArgumentsForgeReport.execute input history).1⟩])",
+  "observation_axioms": []
+}

@@ -1,0 +1,157 @@
+{
+  "format": "witness-class-relations-source/1",
+  "language": "typescript",
+  "source_sha256": "dcdf4b946fbceae05c2689d618c14423dfe0edc993f25222e903e0b09d45d8a0",
+  "classes": [
+    {
+      "site": 0,
+      "name": "Vault",
+      "base": null,
+      "name_byte": 6,
+      "end_byte": 232
+    },
+    {
+      "site": 233,
+      "name": "Other",
+      "base": null,
+      "name_byte": 239,
+      "end_byte": 301
+    }
+  ],
+  "members": [
+    {
+      "site": 24,
+      "name": "total",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 34
+    },
+    {
+      "site": 44,
+      "name": "count",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 54
+    },
+    {
+      "site": 57,
+      "name": "read",
+      "owner": 0,
+      "kind": "method",
+      "end_byte": 86
+    },
+    {
+      "site": 96,
+      "name": "clear",
+      "owner": 0,
+      "kind": "method",
+      "end_byte": 123
+    },
+    {
+      "site": 134,
+      "name": "peek",
+      "owner": 0,
+      "kind": "method",
+      "end_byte": 163
+    },
+    {
+      "site": 166,
+      "name": "value",
+      "owner": 0,
+      "kind": "method",
+      "end_byte": 196
+    },
+    {
+      "site": 199,
+      "name": "relay",
+      "owner": 0,
+      "kind": "method",
+      "end_byte": 230
+    },
+    {
+      "site": 257,
+      "name": "total",
+      "owner": 233,
+      "kind": "field",
+      "end_byte": 267
+    },
+    {
+      "site": 270,
+      "name": "read",
+      "owner": 233,
+      "kind": "method",
+      "end_byte": 299
+    }
+  ],
+  "references": [
+    {
+      "site": 78,
+      "name": "total",
+      "owner": 0,
+      "target_class": 0,
+      "target_member": 24
+    },
+    {
+      "site": 111,
+      "name": "total",
+      "owner": 0,
+      "target_class": 0,
+      "target_member": 24
+    },
+    {
+      "site": 155,
+      "name": "total",
+      "owner": 0,
+      "target_class": 0,
+      "target_member": 24
+    },
+    {
+      "site": 188,
+      "name": "count",
+      "owner": 0,
+      "target_class": 0,
+      "target_member": 44
+    },
+    {
+      "site": 221,
+      "name": "peek",
+      "owner": 0,
+      "target_class": 0,
+      "target_member": 134
+    },
+    {
+      "site": 291,
+      "name": "total",
+      "owner": 233,
+      "target_class": 233,
+      "target_member": 257
+    }
+  ],
+  "accesses": [
+    {
+      "site": 78,
+      "method": 57,
+      "member": 24
+    },
+    {
+      "site": 111,
+      "method": 96,
+      "member": 24
+    },
+    {
+      "site": 155,
+      "method": 134,
+      "member": 24
+    },
+    {
+      "site": 188,
+      "method": 166,
+      "member": 44
+    },
+    {
+      "site": 291,
+      "method": 270,
+      "member": 257
+    }
+  ]
+}

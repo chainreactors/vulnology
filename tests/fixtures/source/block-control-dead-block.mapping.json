@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "block-control-dead-block",
+    "revision": "fixture-1",
+    "policy": "fixed-parser-static-block-and-feasible-universal-path-contracts"
+  },
+  "profiles": [
+    "cwe/block-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "control-source",
+      "path": "block-control-dead-block.lean",
+      "sha256": "d9bfeb4ba22451d2cfc202a8e5f48c2e2aefa7a13f54ca64de5fabf5beddc0fc"
+    }
+  ],
+  "model": {
+    "path": "block-control-dead-block.lean",
+    "sha256": "d9bfeb4ba22451d2cfc202a8e5f48c2e2aefa7a13f54ca64de5fabf5beddc0fc"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBlockControlDeadBlock.program",
+      "source": "control-source",
+      "start_byte": 0,
+      "end_byte": 643,
+      "sha256": "d9bfeb4ba22451d2cfc202a8e5f48c2e2aefa7a13f54ca64de5fabf5beddc0fc",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed Lean source interpretation. The complete fixed host algorithm/intent and parser, actual Program, actual parsed source, full interpreter Evaluation, public output and raw error/audit execution are independent obligations. Block delimitation is a static property of actual source with an independently approved intended multi-statement region; it needs no current wrong output or actual traversal. Always-incorrect control flow requires a feasible actual path and every scoped traversal of that same path to violate the complete approved algorithm. Expression precedence requires an actual parser-produced grouping under the fixed host, a different approved intent and real denotational difference on an approved input; current result coincidence does not repair it and algebraically equivalent trees do not suffice. Constants, dead code and text cannot supply execution. Missing source, malformed syntax and missing input return explicit audited errors. Audit retains occurrence/path/count/error only, never state/operand values or source contents. These are mathematical language fixtures, not external language frontends or conversions of unknown observations.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlDeadBlock.environment = CWE.BlockControlProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlDeadBlock.program = (CWE.BlockControlProtocol.repaired : CWE.BlockControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlDeadBlock.reporting = (.exact : CWE.BlockControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlDeadBlock.parsed = CWE.BlockControlProtocol.sourceParse SourceBlockControlDeadBlock.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlDeadBlock.evaluate request = CWE.BlockControlProtocol.evaluate SourceBlockControlDeadBlock.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlDeadBlock.run request = CWE.BlockControlProtocol.present SourceBlockControlDeadBlock.reporting (SourceBlockControlDeadBlock.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.BlockControlProtocol in ∀ request history, SourceBlockControlDeadBlock.execute request history = CWE.BlockControlProtocol.execute SourceBlockControlDeadBlock.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.BlockControlProtocol in (¬ CWE.AlwaysIncorrectControlFlowImplementation (CWE.BlockControlProtocol.flowModel SourceBlockControlDeadBlock.program SourceBlockControlDeadBlock.environment)) ∧\n (¬ CWE.IncorrectBlockDelimitation (CWE.BlockControlProtocol.blockModel SourceBlockControlDeadBlock.program SourceBlockControlDeadBlock.environment) ()) ∧\n (∀ guard before, SourceBlockControlDeadBlock.run ⟨1,some guard,some before⟩ = CWE.BlockControlProtocol.present .exact (.ran (CWE.BlockControlProtocol.runParsed CWE.BlockControlProtocol.repairedParsed guard before))) ∧\n (∀ request, SourceBlockControlDeadBlock.run request = CWE.BlockControlProtocol.present .exact (CWE.BlockControlProtocol.evaluate CWE.BlockControlProtocol.repaired request)) ∧\n (∀ request history, (SourceBlockControlDeadBlock.execute request history).2 = history ++ [⟨request.occurrence,CWE.BlockControlProtocol.summary (SourceBlockControlDeadBlock.run request)⟩])",
+  "observation_axioms": []
+}

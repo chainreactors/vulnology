@@ -1,0 +1,5 @@
+<struts-config>
+  <form-beans>
+    <form-bean name="palette" type="palette.DynamicPalette"/>
+  </form-beans>
+</struts-config>

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "permission-sanitize",
+    "revision": "fixture-1",
+    "policy": "approved-permission-assignment-and-origin"
+  },
+  "profiles": [
+    "cwe/permission-assignment"
+  ],
+  "sources": [
+    {
+      "id": "permission-source",
+      "path": "permission-sanitize-world-write.lean",
+      "sha256": "50c63d5accb29fd64e9d7436cf5672adaa6dfd8638e5aaa73a7bf7a59bb74e20"
+    }
+  ],
+  "model": {
+    "path": "permission-sanitize-world-write.lean",
+    "sha256": "50c63d5accb29fd64e9d7436cf5672adaa6dfd8638e5aaa73a7bf7a59bb74e20"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePermissions.sanitize",
+      "source": "permission-source",
+      "start_byte": 0,
+      "end_byte": 254,
+      "sha256": "50c63d5accb29fd64e9d7436cf5672adaa6dfd8638e5aaa73a7bf7a59bb74e20",
+      "mode": "direct-lean",
+      "interpretation": "The installed-file protocol has unbounded actor identifiers and explicit owner/world ACL entries. The actual returned policy and its source origin are fixed by this code. Security requirements, file criticality, installation/runtime event identity and user awareness/involvement remain approved context. This proves configured grants, not an observed file access or an external OS chmod implementation.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourcePermissions.sanitize request = CWE.PermissionExamples.repaired request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.IncorrectCriticalResourcePermissions (CWE.PermissionExamples.critical SourcePermissions.sanitize) request \u2227 \u00ac CWE.IncorrectDefaultPermissions (CWE.PermissionExamples.installation SourcePermissions.sanitize) request \u2227 \u00ac CWE.InsecureInheritedPermissions (CWE.PermissionExamples.inheritance SourcePermissions.sanitize) request \u2227 \u00ac CWE.InsecurePreservedInheritedPermissions (CWE.PermissionExamples.inheritance SourcePermissions.sanitize) request",
+  "observation_axioms": []
+}

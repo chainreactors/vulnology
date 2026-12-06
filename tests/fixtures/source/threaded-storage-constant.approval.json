@@ -1,0 +1,1 @@
+{"reportSha256":"cddb75df82b2737450133f10011d91eb9477198024fc5ab22f659d2e7fcedda3","schedule":{"contract":"complete-permitted-local-access-pairs/1","overlappingAccesses":[[{"site":83,"thread":1},{"site":83,"thread":2}]],"threads":[1,2]},"scope":{"callable":"Record","language":"cpp","revision":"b0cff3a4c57fbb866987bfb12b9f86e3177d4ddba53154c9317a24bc04c8eba4"},"site":61}

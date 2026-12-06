@@ -1,0 +1,9 @@
+{
+  "format": "witness-behavioral-summary-policy/1",
+  "language": "go",
+  "callable": "Format",
+  "required": [
+    { "aspect": "input", "subject": "id", "acceptable": ["numeric identifier"] },
+    { "aspect": "output", "subject": "label", "acceptable": ["ASCII widget label"] }
+  ]
+}

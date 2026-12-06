@@ -1,0 +1,23 @@
+<w:definitions xmlns:w="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:s="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:t="urn:example:gallery:contract" xmlns:x="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="urn:example:gallery:contract" name="Gallery">
+  <w:message name="LabelRequest"><w:part name="color" type="x:string"/></w:message>
+  <w:message name="LabelResponse"><w:part name="caption" type="x:string"/></w:message>
+  <w:portType name="GalleryPort">
+    <w:operation name="PublicLabel">
+      <w:input message="t:LabelRequest"/><w:output message="t:LabelResponse"/>
+    </w:operation>
+  </w:portType>
+  <w:binding name="GalleryBinding" type="t:GalleryPort">
+    <s:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <w:operation name="PublicLabel">
+      <s:operation soapAction="urn:example:gallery:label"/>
+      <w:input><s:body use="literal" namespace="urn:example:gallery:contract"/></w:input>
+      <w:output><s:body use="literal" namespace="urn:example:gallery:contract"/></w:output>
+    </w:operation>
+  </w:binding>
+  <w:service name="Gallery">
+    <w:port name="LocalGallery" binding="t:GalleryBinding"><s:address location="urn:example:gallery:local"/></w:port>
+  </w:service>
+</w:definitions>

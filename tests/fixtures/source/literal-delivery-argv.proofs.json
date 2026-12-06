@@ -1,0 +1,1 @@
+{"claim":"open CWE CWE.LiteralDelivery CWE.LiteralDelivery.Source PythonDelivery in\nby\n  refine ⟨_, obligation0, ?_⟩\n  have preserved : report.decoded = ⟨policy.intendedControl, [policy.input]⟩ := by decide\n  exact ⟨preserved, command_preserved preserved⟩","obligations":{"delivery":"by set_option maxRecDepth 8192 in rfl"}}

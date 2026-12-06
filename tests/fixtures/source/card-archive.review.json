@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "ed5bd95b64f89e2b6437f265db4ed747327e658ddd424c5a58ab4d3853c5431a",
+    "callable": "archive_cards"
+  },
+  "reportRevision": "653b512d6e94e00dd2ca95da65ad752a731b04f6b2f9da6ee7ad1264e92a69ba",
+  "sqliteVersion": "3.54.1",
+  "joined": true,
+  "indexNote": true,
+  "document": 0,
+  "origins": [
+    {
+      "parameter": "heading",
+      "origin": "collection-office",
+      "trusted": true
+    },
+    {
+      "parameter": "annotation",
+      "origin": "visitor-notes",
+      "trusted": false
+    }
+  ],
+  "catalogueTrusted": true,
+  "primaryParameter": "heading"
+}

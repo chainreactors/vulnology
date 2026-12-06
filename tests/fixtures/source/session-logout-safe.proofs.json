@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "creation": "by intro state request; rfl",
+    "runtime": "by intro state request; rfl",
+    "observation": "by intro expected observed history; rfl"
+  },
+  "claim": "by\n  have create : SourceSession.create = CWE.SessionProtocol.establish := funext (fun state => funext (obligation0 state))\n  have handle : SourceSession.handle = CWE.SessionProtocol.handle := funext (fun state => funext (obligation1 state))\n  have observation : SourceSession.observe = CWE.SessionProtocol.observe := funext (fun expected => funext (fun observed => funext (obligation2 expected observed)))\n  rw [create, handle, observation]\n  exact ⟨⟨CWE.SessionLogoutExamples.checked_runtime_no_1465, CWE.SessionExamples.legitimate_creation_usable, CWE.SessionExamples.valid_session_access_has_effect, CWE.SessionLogoutExamples.observation_failure_keeps_history⟩, CWE.SessionLogoutExamples.checked_logout_survives_trace⟩"
+}

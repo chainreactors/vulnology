@@ -1,0 +1,95 @@
+{
+  "format": "witness-statement-removal-source/1",
+  "language": "go",
+  "source_sha256": "d55ce19876f392086bd09089fc103e62754fe9b9b1790fbce2836f21ff7b47df",
+  "function": "Live",
+  "start_byte": 399,
+  "end_byte": 452,
+  "statements": [
+    {
+      "site": 401,
+      "reads": [
+        {
+          "site": 404,
+          "binding": 372
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 413,
+      "reads": [
+        {
+          "site": 420,
+          "binding": 383
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 430,
+      "reads": [
+        {
+          "site": 430,
+          "binding": 383
+        }
+      ],
+      "writes": [
+        {
+          "site": 430,
+          "binding": 383
+        }
+      ]
+    },
+    {
+      "site": 439,
+      "reads": [
+        {
+          "site": 446,
+          "binding": 383
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 403
+    },
+    {
+      "origin": 403,
+      "destination": 415
+    },
+    {
+      "origin": 403,
+      "destination": 432
+    },
+    {
+      "origin": 415,
+      "destination": 1
+    },
+    {
+      "origin": 432,
+      "destination": 441
+    },
+    {
+      "origin": 441,
+      "destination": 1
+    }
+  ],
+  "reached_blocks": [
+    0,
+    1,
+    403,
+    415,
+    432,
+    441
+  ],
+  "removable_spans": [
+    {
+      "start_byte": 430,
+      "end_byte": 437
+    }
+  ]
+}

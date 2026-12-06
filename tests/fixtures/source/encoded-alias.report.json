@@ -1,0 +1,44 @@
+{
+  "format": "witness-python-framed-codec/1",
+  "source_sha256": "11827844e93c82ba2221a371794b5a667d55088ef8ca4ec934024e8374df6e26",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "secondDecoder": "right",
+  "normalized": false,
+  "sites": {
+    "first": 80,
+    "second": 120
+  },
+  "parts": [
+    {
+      "text": "bleu",
+      "argument": "latin_1",
+      "selected": "iso8859-1",
+      "bytes": [
+        98,
+        108,
+        101,
+        117
+      ]
+    },
+    {
+      "text": "\u00e9",
+      "argument": "latin-1",
+      "selected": "iso8859-1",
+      "bytes": [
+        233
+      ]
+    }
+  ],
+  "wire": [
+    98,
+    108,
+    101,
+    117,
+    233
+  ],
+  "boundary": 4,
+  "value": "bleu\u00e9",
+  "rejection": null,
+  "unicodeVersion": "17.0.0"
+}

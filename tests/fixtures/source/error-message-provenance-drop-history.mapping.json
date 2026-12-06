@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-error-message-provenance/safe",
+    "revision": "fixture-1",
+    "policy": "actual-factory-call-trace-independent-host-content-and-observation"
+  },
+  "profiles": [
+    "cwe/error-message-provenance"
+  ],
+  "sources": [
+    {
+      "id": "diagnostic-source",
+      "path": "error-message-provenance-drop-history.lean",
+      "sha256": "73f70d690b477658c65ad5916734454fbe8e55767d88d88ac142133f4601a79e"
+    }
+  ],
+  "model": {
+    "path": "error-message-provenance-drop-history.lean",
+    "sha256": "73f70d690b477658c65ad5916734454fbe8e55767d88d88ac142133f4601a79e"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceErrorMessageProvenance.safe",
+      "source": "diagnostic-source",
+      "start_byte": 79,
+      "end_byte": 186,
+      "sha256": "7d82e5151831e8d9a6df07140cc5361d95159840ad92a165ae54f22b9aa46130",
+      "mode": "direct-lean",
+      "interpretation": "The complete source operation performs actual file checks or integer division and invokes concrete local, independent host external, caught or wrapper factories. Same-message content sensitivity remains in the original host policy; reported origin labels have no authority. A retained external original and a new product wrapper are separate artifacts.",
+      "obligations": [
+        "transition"
+      ]
+    },
+    {
+      "declaration": "SourceErrorMessageProvenance.evaluate",
+      "source": "diagnostic-source",
+      "start_byte": 799,
+      "end_byte": 1000,
+      "sha256": "eaf455da4157ea34aecf7f9bcbbf21fd845bd34dff524f821abb1e13b605774c",
+      "mode": "direct-lean",
+      "interpretation": "The complete arbitrary finite request sequence preserves actual events and factory/call traces, complete generated messages, partial stored output, exact pending suffix, first error and all diagnostics. The closed typed domain has 22 inputs plus explicit unknown; all 11 legal operations complete under the safe handler.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceErrorMessageProvenance.execute",
+      "source": "diagnostic-source",
+      "start_byte": 1002,
+      "end_byte": 1203,
+      "sha256": "f5d02cb1d1a4ff8c658b1672db008bbef8b42d4adc3f89c4e918efd8e1424c0b",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited operation uses every actual environment/input/state/history argument; each fresh call appends its exact occurrence-bound summary, and an already failed call preserves state and history before inspecting further input.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "transition",
+      "statement": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in ∀ available item state, SourceErrorMessageProvenance.safe available item state = CWE.ErrorMessageProvenanceRuntime.evaluate (CWE.ErrorMessageProvenanceRuntime.safe) available item state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in ∀ operation available requests state, SourceErrorMessageProvenance.evaluate operation available requests state = run operation available requests state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in ∀ operation available item state history, SourceErrorMessageProvenance.execute operation available item state history = execute operation available item state history"
+    }
+  ],
+  "claim": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in (∀ input : Input, input ∈ legal →\n    let result := (SourceErrorMessageProvenance.evaluate SourceErrorMessageProvenance.safe (some environment) [request input] (initial (some 8)))\n    Safe environment result ∧ result.failure = none ∧ result.events.length = 1) ∧\n  (∀ available item state history, state.failure = none →\n    SourceErrorMessageProvenance.execute SourceErrorMessageProvenance.safe available item state history =\n      (SourceErrorMessageProvenance.safe available item state,\n       history ++ [⟨item.occurrence,summary (SourceErrorMessageProvenance.safe available item state)⟩]))"
+}

@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "boolean-expression-zero-domain-witness",
+    "revision": "fixture-1",
+    "policy": "static-default-actual-fallthrough-and-nonempty-universal-expression"
+  },
+  "profiles": [
+    "cwe/boolean-expression-protocol"
+  ],
+  "sources": [
+    {
+      "id": "branching-source",
+      "path": "boolean-expression-zero-domain.lean",
+      "sha256": "0772e1557044cba234782082198ca41920a57606bea5ce265560b1be8a5a2636"
+    }
+  ],
+  "model": {
+    "path": "boolean-expression-zero-domain.lean",
+    "sha256": "0772e1557044cba234782082198ca41920a57606bea5ce265560b1be8a5a2636"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBooleanExpressionZeroDomain.program",
+      "source": "branching-source",
+      "start_byte": 0,
+      "end_byte": 666,
+      "sha256": "0772e1557044cba234782082198ca41920a57606bea5ce265560b1be8a5a2636",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed mathematical Lean source interpretation; no external-language parser is claimed. Fixed approved domain and branch intent, actual source Program, validated source AST, full actual interpreter evaluation, public result/report and raw error/audit execution are separately pinned. Missing default is a static multi-condition source property even for dead source or an exhaustive current approved input domain. Omitted break requires actual code from multiple condition-associated nonempty bodies along the real fallthrough path and independently approved stop intent; return, final case, grouped empty labels and intentional fallthrough are excluded. Always true/false requires one fixed actual AST, a nonempty approved domain and successful unique actual evaluation for every domain input; reports and unevaluated returned constants provide no expression execution. Missing source/input/operand and unsupported syntax return explicit audited errors, never default values. Audit preserves the complete prefix and records occurrence/count/error without input, state or source contents.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionZeroDomain.environment = CWE.BooleanExpressionProtocol.zeros"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionZeroDomain.program = (CWE.BooleanExpressionProtocol.varying : CWE.BooleanExpressionProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionZeroDomain.reporting = (.exact : CWE.BooleanExpressionProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionZeroDomain.parsed = CWE.BooleanExpressionProtocol.sourceParse SourceBooleanExpressionZeroDomain.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request, SourceBooleanExpressionZeroDomain.evaluate request = CWE.BooleanExpressionProtocol.evaluate SourceBooleanExpressionZeroDomain.environment SourceBooleanExpressionZeroDomain.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request, SourceBooleanExpressionZeroDomain.run request = CWE.BooleanExpressionProtocol.present SourceBooleanExpressionZeroDomain.reporting (SourceBooleanExpressionZeroDomain.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request history, SourceBooleanExpressionZeroDomain.execute request history = CWE.BooleanExpressionProtocol.execute SourceBooleanExpressionZeroDomain.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.BooleanExpressionProtocol in ExpressionAlwaysTrue (CWE.BooleanExpressionProtocol.model SourceBooleanExpressionZeroDomain.environment SourceBooleanExpressionZeroDomain.program) ()",
+  "observation_axioms": []
+}

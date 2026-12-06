@@ -1,0 +1,67 @@
+{
+  "format": "witness-dotnet-bulletin-build/1",
+  "sourceRevision": "4a8384c3ee7c3c711ae14aa85eef8ac52e171f1a99b16783e77a2489965f3d87",
+  "projectRevision": "bac7a42b232a67c001fc7a0aa529f467b39997b8625b0152237cb24214a42b8b",
+  "sdk": "8.0.428",
+  "dotnet_sha256": "c41c35808de4ecb03fa03e5acf56cc488c2f52157304149eb61983a418299dab",
+  "editions": [
+    {
+      "configuration": "Debug",
+      "members": [
+        {
+          "name": "Bulletin.deps.json",
+          "sha256": "369548cc8f6524734b9fc3bc3f79074d6bbee52db75244d67c0c51a7465f6fd4"
+        },
+        {
+          "name": "Bulletin.dll",
+          "sha256": "c0801d872c785bf523c6ac38a4efafc4f2678cdeb6e679ced6af5fb70f42ccb5"
+        },
+        {
+          "name": "Bulletin.pdb",
+          "sha256": "391d3a892839ef4e5d24354c2afed2d73168464f01e82993917f3da6f7584860"
+        },
+        {
+          "name": "web.config",
+          "sha256": "ab2071bf3f62c55589161fddb1d0b62154064684c11e100576068970a1191cf7"
+        }
+      ],
+      "dllRevision": "c0801d872c785bf523c6ac38a4efafc4f2678cdeb6e679ced6af5fb70f42ccb5",
+      "metadata": {
+        "assembly": "Bulletin",
+        "debugModes": [
+          263
+        ],
+        "httpContext": true
+      }
+    },
+    {
+      "configuration": "Release",
+      "members": [
+        {
+          "name": "Bulletin.deps.json",
+          "sha256": "369548cc8f6524734b9fc3bc3f79074d6bbee52db75244d67c0c51a7465f6fd4"
+        },
+        {
+          "name": "Bulletin.dll",
+          "sha256": "0a4ad9e0f4c46860013401bd259edb4829bb11d004daf59198b831b776070dee"
+        },
+        {
+          "name": "Bulletin.pdb",
+          "sha256": "ba1b93895b1b2f843b041fd86ab5392f4b9ff83f5f8982b7674bb9bf3ca654ec"
+        },
+        {
+          "name": "web.config",
+          "sha256": "ab2071bf3f62c55589161fddb1d0b62154064684c11e100576068970a1191cf7"
+        }
+      ],
+      "dllRevision": "0a4ad9e0f4c46860013401bd259edb4829bb11d004daf59198b831b776070dee",
+      "metadata": {
+        "assembly": "Bulletin",
+        "debugModes": [
+          2
+        ],
+        "httpContext": true
+      }
+    }
+  ]
+}

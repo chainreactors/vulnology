@@ -1,0 +1,108 @@
+{
+  "format": "witness-c-login-context/1",
+  "source_sha256": "78ee4cfa783ccec2d811a6f9414fc2ca62ac119cecca007eb51d13bb5a27686a",
+  "compiler": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+  "header": "8d535079658f063bcef358ef4c1c1b52b8e88dacfc22cbf4db0f6bf8abe40637",
+  "driver": "185178118e8c1d96458ea5e40f585c2c664decc8389c239830227e5f51671bc0",
+  "binary": "bc1f9446c575cf582cf172ef51a7d38ab18c2155102983b07a49dc5a23532841",
+  "calls": [
+    {
+      "function": "edition_shared_login",
+      "functionSite": 27,
+      "target": "getlogin",
+      "signature": "char *(void)",
+      "callSite": 67,
+      "parameters": [],
+      "operands": []
+    },
+    {
+      "function": "edition_buffered_login",
+      "functionSite": 86,
+      "target": "getlogin_r",
+      "signature": "int (char *, size_t)",
+      "callSite": 150,
+      "parameters": [
+        115,
+        129
+      ],
+      "operands": [
+        161,
+        168
+      ]
+    }
+  ],
+  "nativeError": 34,
+  "unavailableError": 2,
+  "trials": [
+    {
+      "sequence": 1,
+      "phase": "before",
+      "operation": "shared",
+      "caller": 0,
+      "live": 1,
+      "status": 0,
+      "own": false,
+      "separate": false
+    },
+    {
+      "sequence": 2,
+      "phase": "worker",
+      "operation": "buffered",
+      "caller": 1,
+      "live": 2,
+      "status": 0,
+      "own": true,
+      "separate": false
+    },
+    {
+      "sequence": 3,
+      "phase": "parked",
+      "operation": "shared",
+      "caller": 0,
+      "live": 2,
+      "status": 0,
+      "own": false,
+      "separate": false
+    },
+    {
+      "sequence": 4,
+      "phase": "owned",
+      "operation": "buffered",
+      "caller": 0,
+      "live": 2,
+      "status": 0,
+      "own": true,
+      "separate": true
+    },
+    {
+      "sequence": 5,
+      "phase": "unavailable",
+      "operation": "shared",
+      "caller": 0,
+      "live": 2,
+      "status": 2,
+      "own": false,
+      "separate": false
+    },
+    {
+      "sequence": 6,
+      "phase": "empty",
+      "operation": "buffered",
+      "caller": 0,
+      "live": 2,
+      "status": 34,
+      "own": true,
+      "separate": true
+    },
+    {
+      "sequence": 7,
+      "phase": "after",
+      "operation": "shared",
+      "caller": 0,
+      "live": 1,
+      "status": 0,
+      "own": false,
+      "separate": false
+    }
+  ]
+}

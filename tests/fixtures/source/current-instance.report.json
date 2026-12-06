@@ -1,0 +1,93 @@
+{
+  "format": "witness-cpp-destruction-calls/1",
+  "language": "cpp",
+  "source_sha256": "1e20723afd2307a9875686ec9e50c9561e70e58f26e9978fcec15b723fbdb3cd",
+  "classes": [
+    {
+      "site": 7,
+      "name": "Token",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 0,
+        "end_byte": 36
+      },
+      "entries": []
+    },
+    {
+      "site": 46,
+      "name": "Session",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 39,
+        "end_byte": 95
+      },
+      "entries": [
+        {
+          "site": 74,
+          "expression": {
+            "start_byte": 74,
+            "end_byte": 90
+          },
+          "target": "Session",
+          "targetSite": 46,
+          "targetClass": "Session",
+          "form": "destructor",
+          "method": "finish",
+          "methodSite": 63
+        }
+      ]
+    },
+    {
+      "site": 105,
+      "name": "Lease",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 98,
+        "end_byte": 147
+      },
+      "entries": [
+        {
+          "site": 131,
+          "expression": {
+            "start_byte": 131,
+            "end_byte": 142
+          },
+          "target": "Lease",
+          "targetSite": 105,
+          "targetClass": "Lease",
+          "form": "delete",
+          "method": "finish",
+          "methodSite": 120
+        }
+      ]
+    },
+    {
+      "site": 157,
+      "name": "Envelope",
+      "abstract": false,
+      "bases": [],
+      "declaration": {
+        "start_byte": 150,
+        "end_byte": 218
+      },
+      "entries": [
+        {
+          "site": 200,
+          "expression": {
+            "start_byte": 200,
+            "end_byte": 213
+          },
+          "target": "part",
+          "targetSite": 176,
+          "targetClass": "Token",
+          "form": "destructor",
+          "method": "finish",
+          "methodSite": 189
+        }
+      ]
+    }
+  ]
+}

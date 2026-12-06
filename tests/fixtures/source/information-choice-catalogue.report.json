@@ -1,0 +1,44 @@
+{
+  "format": "witness-python-information-choice/1",
+  "source_sha256": "a040faef8cdf485eaf515ce4bf6054ace2287f896b85a4522372ad5166499c94",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "edition",
+  "parameters": [
+    "catalogue",
+    "bulletin",
+    "use_bulletin"
+  ],
+  "entrySite": 4,
+  "bodySite": 52,
+  "flagSite": 55,
+  "whenTrue": "bulletin",
+  "whenFalse": "catalogue",
+  "trueSite": 84,
+  "falseSite": 106,
+  "sites": {
+    "branch": 52,
+    "yes": 77,
+    "no": 99
+  },
+  "bindings": [
+    {
+      "parameter": "catalogue",
+      "digest": "4bb565012f6f38d7ad1a2b61c889a941ec65c7dc39aead6f650c49443ecc7d2a"
+    },
+    {
+      "parameter": "bulletin",
+      "digest": "4bb565012f6f38d7ad1a2b61c889a941ec65c7dc39aead6f650c49443ecc7d2a"
+    }
+  ],
+  "choice": false,
+  "trace": [
+    52,
+    99
+  ],
+  "calls": [
+    "catalogue"
+  ],
+  "returnedBy": "catalogue",
+  "returnedDigest": "4bb565012f6f38d7ad1a2b61c889a941ec65c7dc39aead6f650c49443ecc7d2a"
+}

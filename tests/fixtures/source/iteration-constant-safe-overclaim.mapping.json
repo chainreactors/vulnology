@@ -1,0 +1,69 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "iteration-constant-safe-overclaim",
+    "revision": "fixture-1",
+    "policy": "actual-recursive-stack-consumption-and-mathematically-unreachable-loop-exit"
+  },
+  "profiles": [
+    "cwe/iteration-properties"
+  ],
+  "sources": [
+    {
+      "id": "iteration-source",
+      "path": "iteration-faithful.lean",
+      "sha256": "6403f9204de8e4caf3582e33fd847fd720e86f14b086b0ac3cb688e1fa9a1452"
+    }
+  ],
+  "model": {
+    "path": "iteration-faithful.lean",
+    "sha256": "6403f9204de8e4caf3582e33fd847fd720e86f14b086b0ac3cb688e1fa9a1452"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceIterationFaithful.evaluate",
+      "source": "iteration-source",
+      "start_byte": 0,
+      "end_byte": 1305,
+      "sha256": "6403f9204de8e4caf3582e33fd847fd720e86f14b086b0ac3cb688e1fa9a1452",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed Nat countdown loop and explicit continuation-stack interpreter. Program, independent allowance and fuel are explicit parameters. Every source step, full run state/error/trace, request evaluation, report and append-only history is bound for all parameters. A push really allocates one stack unit; base/pop/return execute and compute the input result. Correct recursive availability covers every Nat input <= independent allowance with at least 2*input+2 steps, and loop availability every Nat input with at least input+1 steps. No infinite-execution conclusion comes from fuel, timeout or sampling. CWE-835 requires an actual iteration at every Nat position plus absence of exit over every finite reachable execution, including alternative paths. Errors preserve first-failure partial stack/counter/trace/history. No foreign frontend, operating-system stack, scheduler, or general-purpose halting decision claim.",
+      "obligations": [
+        "approval",
+        "step",
+        "run",
+        "evaluation",
+        "output",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "approval",
+      "statement": "open CWE.IterationRuntime in ∀ allowance, SourceIterationFaithful.approval allowance = allowance"
+    },
+    {
+      "name": "step",
+      "statement": "open CWE.IterationRuntime in ∀ program allowance state, SourceIterationFaithful.step program allowance state = CWE.IterationRuntime.step program allowance state"
+    },
+    {
+      "name": "run",
+      "statement": "open CWE.IterationRuntime in ∀ program allowance budget state trace, SourceIterationFaithful.run program allowance budget state trace = CWE.IterationRuntime.run program allowance budget state trace"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.IterationRuntime in ∀ program request, SourceIterationFaithful.evaluate program request = CWE.IterationRuntime.evaluate program request"
+    },
+    {
+      "name": "output",
+      "statement": "open CWE.IterationRuntime in ∀ program reporting request, SourceIterationFaithful.output program reporting request = present reporting (SourceIterationFaithful.evaluate program request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.IterationRuntime in ∀ program reporting request history, SourceIterationFaithful.execute program reporting request history = CWE.IterationRuntime.execute (SourceIterationFaithful.output program reporting) request history"
+    }
+  ],
+  "claim": "open CWE CWE.IterationRuntime in ∃ events, SourceIterationFaithful.evaluate (.constant 0) ⟨73,some 1,some 1,some 4⟩ = .ran ⟨⟨.done 1,[]⟩,events,none⟩",
+  "observation_axioms": []
+}

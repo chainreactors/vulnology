@@ -1,0 +1,1 @@
+{"after":5,"amount":5,"before":2,"completed":true,"defined":true,"expression":{"end_byte":84,"start_byte":69},"format":"witness-subtraction-environment/1","occurrence":41,"scope":{"callable":"Probe","language":"cpp","revision":"e1337e4a3fb86fac7e2f80355720327063fbaff224e049131282f254f05d7994"},"stable":true,"usage":"numeric-update"}

@@ -1,0 +1,11 @@
+{
+  "suite": "aes-gcm-counter",
+  "reference": "NIST SP 800-38D",
+  "section": "8.2.1",
+  "requirement": "per-key uniqueness",
+  "generator": "serialized 96-bit deterministic invocation field",
+  "goVersion": "go1.27.4",
+  "generatorBasis": null,
+  "systemScope": null,
+  "adequateUnpredictability": null
+}

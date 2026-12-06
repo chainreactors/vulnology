@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "profiles": [
+    "cwe/selected-path-source"
+  ],
+  "scope": {
+    "target": "selected-path-source-guarded-absolute-overclaim",
+    "revision": "dc1ad8d13c6b4a22d5cb975508b8bb69e68b3d536983557da16c0f2d85082f8a",
+    "policy": "exact-selected-target-with-independent-resource-use"
+  },
+  "sources": [
+    {
+      "id": "path-source",
+      "path": "path-confine.lean",
+      "sha256": "dc1ad8d13c6b4a22d5cb975508b8bb69e68b3d536983557da16c0f2d85082f8a"
+    }
+  ],
+  "model": {
+    "path": "path-confine.lean",
+    "sha256": "dc1ad8d13c6b4a22d5cb975508b8bb69e68b3d536983557da16c0f2d85082f8a"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePath.select",
+      "source": "path-source",
+      "start_byte": 0,
+      "end_byte": 158,
+      "sha256": "dc1ad8d13c6b4a22d5cb975508b8bb69e68b3d536983557da16c0f2d85082f8a",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact unchanged selector. Bind its actual returned target to the existing slash-component resolver and same-path parent/redirection mechanisms. Resolution of real files, platform semantics and same-target resource use remain independent interpretation obligations; a returned target is not an observed file operation.",
+      "obligations": [
+        "exact-selector"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "exact-selector",
+      "statement": "∀ root target, SourcePath.select root target = CWE.PathExamples.confine root target"
+    }
+  ],
+  "claim": "CWE.AbsolutePathTraversal (CWE.SelectedPathSource.restriction SourcePath.select CWE.PathExamples.root (fun _ _ _ => False)) \"/secret\"",
+  "observation_axioms": []
+}

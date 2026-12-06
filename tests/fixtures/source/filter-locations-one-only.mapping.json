@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "location-independent-complete-filter",
+    "revision": "fixture-2",
+    "policy": "single-data-record-with-original-literals"
+  },
+  "profiles": [
+    "cwe/filter-locations"
+  ],
+  "sources": [
+    {
+      "id": "filter-source",
+      "path": "filter-all-one-only.lean",
+      "sha256": "5a6a57612f1660138c3812f12f120ebe50b08176af36007acbce10c5319f82ab"
+    }
+  ],
+  "model": {
+    "path": "filter-all-one-only.lean",
+    "sha256": "5a6a57612f1660138c3812f12f120ebe50b08176af36007acbce10c5319f82ab"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceFiltering.strip",
+      "source": "filter-source",
+      "start_byte": 0,
+      "end_byte": 191,
+      "sha256": "5a6a57612f1660138c3812f12f120ebe50b08176af36007acbce10c5319f82ab",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact token filter and preserve stable original occurrence identities. Prove all separator instances are removed and literal data retain their intended record interpretation. This grammar does not claim to be a shell, SQL or external-language parser; external source identities, actual downstream forwarding and the approved removal policy require separate refinement.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ wire, SourceFiltering.strip wire = CWE.FilteringExamples.stripAll wire"
+    }
+  ],
+  "claim": "open CWE.FilterLocationExamples in ∀ locations input, ¬ CWE.LocationLimitedFiltering (atLocations locations SourceFiltering.strip) input",
+  "observation_axioms": []
+}

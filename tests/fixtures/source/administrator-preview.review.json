@@ -1,0 +1,15 @@
+{
+  "environment": "shared-reading-room",
+  "actor": "editor",
+  "administrators": ["editor"],
+  "completeCheckboxInterface": ["mask-title", "mask-footnote"],
+  "requirements": [
+    {"environment": "shared-reading-room", "field": "preview-body", "visible": false},
+    {"environment": "shared-reading-room", "field": "preview-title", "visible": false},
+    {"environment": "private-reading-room", "field": "preview-body", "visible": true}
+  ],
+  "observations": [
+    {"control": "body-control", "field": "preview-body", "reportRevision": "cdcfd73ca1086b788c1c0166fb13c251e5337998d85919e58547f1611222a82c"},
+    {"control": "title-control", "field": "preview-title", "reportRevision": "9f588c8baed7dae4f6fea1aac81ca14476ea024d4072d45e2986cc85ba515612"}
+  ]
+}

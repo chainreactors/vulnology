@@ -1,0 +1,1 @@
+{"claim":"⟨_, obligation0, CWE.SensitiveSignalRuntime.protected_program_excludes_432⟩","obligations":{"extraction":"by set_option maxRecDepth 8192 in rfl"}}

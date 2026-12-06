@@ -1,0 +1,187 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-process-information/weak-as-safe",
+    "revision": "fixture-1",
+    "policy": "fixed-cwe-5-0-process-invocation-and-environment-storage"
+  },
+  "profiles": [
+    "cwe/process-information"
+  ],
+  "sources": [
+    {
+      "id": "process-source",
+      "path": "process-information-weak-as-safe.lean",
+      "sha256": "19f06593be4d12165956eb86e6340e3e7a12dcd1a3f290ad49b4d7aab7479c79"
+    }
+  ],
+  "model": {
+    "path": "process-information-weak-as-safe.lean",
+    "sha256": "19f06593be4d12165956eb86e6340e3e7a12dcd1a3f290ad49b4d7aab7479c79"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.recoverCarrier",
+      "source": "process-source",
+      "start_byte": 86,
+      "end_byte": 304,
+      "sha256": "0a4ec2adaaa541b9b7d65b52f3924119901f59f990841842336429c2b65a6e4a",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "recoverCarrier"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.permissionWith",
+      "source": "process-source",
+      "start_byte": 306,
+      "end_byte": 837,
+      "sha256": "0b7d3bbe5b7eca2cc34d604786432657a081cadaa24e6884c1f04d294c993b87",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "permissionWith"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.permission",
+      "source": "process-source",
+      "start_byte": 839,
+      "end_byte": 1114,
+      "sha256": "835ca496da7923049cf72b47f9f076afec877c2920d8809380b4dbdbba9e3a7e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "permission"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.query",
+      "source": "process-source",
+      "start_byte": 1116,
+      "end_byte": 1505,
+      "sha256": "ffe70aaef4dd02d5b42ac67ae030da5a96a344bfa2666dd2af76723115f58200",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "query"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.inherited",
+      "source": "process-source",
+      "start_byte": 1507,
+      "end_byte": 2625,
+      "sha256": "e99741bb01b8c1c6dae391d200fe9a07b4e3e47c3afa9911fb4c523ab9d63a92",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "inherited"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.perform",
+      "source": "process-source",
+      "start_byte": 2627,
+      "end_byte": 7496,
+      "sha256": "5089873fe6b8ec7c25240e354e14cdf519e957eece0e394e7d251ae2245ba4a6",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "perform"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.run",
+      "source": "process-source",
+      "start_byte": 7498,
+      "end_byte": 7607,
+      "sha256": "e0413f6edc57c7c74653998a4298d82a6af988e9b76cf1c7aa129863a6d98667",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "run"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.evaluate",
+      "source": "process-source",
+      "start_byte": 7609,
+      "end_byte": 8008,
+      "sha256": "8c41cc6bc5e40f87cc85139269fcd5af619039810391ca05a4d71b4af66c4e8e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.summarize",
+      "source": "process-source",
+      "start_byte": 8010,
+      "end_byte": 8118,
+      "sha256": "effd48e88745cdc3a930619b62b971c4f59e3d24c43224ecbdba3670d1fdd51e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "summarize"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationWeakAsSafe.execute",
+      "source": "process-source",
+      "start_byte": 8120,
+      "end_byte": 8329,
+      "sha256": "405ee01b452da307f5681c1390f51c4e362aadee60490a1cfdfeceed43b9cba0",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "recoverCarrier",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ keys observer carrier, SourceProcessInformationWeakAsSafe.recoverCarrier keys observer carrier = recoverCarrier keys observer carrier"
+    },
+    {
+      "name": "permissionWith",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ visibility machine observer target kind, SourceProcessInformationWeakAsSafe.permissionWith visibility machine observer target kind = permissionWith visibility machine observer target kind"
+    },
+    {
+      "name": "permission",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context machine observer target kind, SourceProcessInformationWeakAsSafe.permission context machine observer target kind = permission context machine observer target kind"
+    },
+    {
+      "name": "query",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context machine observer target kind, SourceProcessInformationWeakAsSafe.query context machine observer target kind = query context machine observer target kind"
+    },
+    {
+      "name": "inherited",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ machine target parent selection, SourceProcessInformationWeakAsSafe.inherited machine target parent selection = inherited machine target parent selection"
+    },
+    {
+      "name": "perform",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context command machine, SourceProcessInformationWeakAsSafe.perform context command machine = perform context command machine"
+    },
+    {
+      "name": "run",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context commands machine, SourceProcessInformationWeakAsSafe.run context commands machine = run context commands machine"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ request, SourceProcessInformationWeakAsSafe.evaluate request = evaluate request"
+    },
+    {
+      "name": "summarize",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ actual, SourceProcessInformationWeakAsSafe.summarize actual = summarize actual"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ operation request history, SourceProcessInformationWeakAsSafe.execute operation request history = execute operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in VisibleSensitiveProcessInvocation (invocationModel argumentRequest context (by rfl)) 0 ∧\n  (∀ occurrence, ¬ CleartextSensitiveEnvironmentVariable (environmentModel argumentRequest context (by rfl)) occurrence) ∧\n  (SourceProcessInformationWeakAsSafe.evaluate argumentRequest).state.invocations = [argumentInvocation] ∧\n  (SourceProcessInformationWeakAsSafe.evaluate argumentRequest).state.readings = []"
+}

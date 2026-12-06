@@ -1,0 +1,35 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "c9ac7cf98a930559ba283735085ff43cf99b4b4c89d0383592d6e3d62f75f253",
+    "callable": "period"
+  },
+  "reportRevision": "9f187e1a9b4b92a5e175028b3405db89998671098caa1ff28b21aaf828931583",
+  "choice": true,
+  "providers": [
+    {
+      "parameter": "wall_text",
+      "digest": "1c92744c558e0b0f90df87bd36f78dccb8e4417c0a64a5cc581d49edaf21d985",
+      "origin": "temporary wall card",
+      "information": "exhibit.period",
+      "verification": [],
+      "trust": [
+        "museum collection"
+      ],
+      "resistance": []
+    },
+    {
+      "parameter": "curator_record",
+      "digest": "4bb565012f6f38d7ad1a2b61c889a941ec65c7dc39aead6f650c49443ecc7d2a",
+      "origin": "curator record",
+      "information": "exhibit.period",
+      "verification": [],
+      "trust": [
+        "museum collection"
+      ],
+      "resistance": [
+        "independent-copy"
+      ]
+    }
+  ]
+}

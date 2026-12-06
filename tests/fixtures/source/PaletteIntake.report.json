@@ -1,0 +1,57 @@
+{
+  "format": "witness-java-field-alias/1",
+  "source_sha256": "d3a7ec0e7c74afb82cf7832918e6e3d05635b77e7f64bf7cd78e976d632c5a6f",
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "a67dd1f2b7c62973d66a4c87d7143a7a3ea52430be599811e4b36f0f7913aa2a",
+      "b6556a59d156defd8e69d8b1e13f55fafb162383a42d75044f8d1b381b02bc6d",
+      "6e6da387d88abf96db281cfc58e694af3689b745a84a04b2da4dadc2f1883fa8",
+      "ab4e705c453b3f69423662b534d35ebfa79b978deaec793516c544f004bbc8f8"
+    ]
+  },
+  "method": {
+    "owner": "PaletteIntake",
+    "name": "accept",
+    "arity": 1,
+    "role": "ordinary"
+  },
+  "methodSite": 126,
+  "body": {
+    "start_byte": 147,
+    "end_byte": 180
+  },
+  "type": "int[]",
+  "fields": [
+    {
+      "name": "tones",
+      "visibility": "private",
+      "fixed": false,
+      "site": 47
+    },
+    {
+      "name": "spare",
+      "visibility": "private",
+      "fixed": false,
+      "site": 87
+    }
+  ],
+  "access": "private",
+  "assignment": true,
+  "origin": "given",
+  "target": "tones",
+  "copy": false,
+  "operandSite": 169,
+  "before": [
+    0,
+    1
+  ],
+  "input": 2,
+  "returned": null,
+  "after": [
+    2,
+    1
+  ]
+}

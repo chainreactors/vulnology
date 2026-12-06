@@ -1,0 +1,619 @@
+{
+  "format": "witness-c-memory-lock/1",
+  "source_sha256": "137ad9d472ae149af1dd6253960607123f3e84d289d1298e220bd6c89a0dabb4",
+  "compiler": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+  "headers": [
+    "07adbf7f11a601e6461ca508a2deca037103008600608f8dbe93a4b0887d46e9",
+    "d872aab626ae7c83b6451400de146b469e7d5a7454dbbf539524fe94f2e20ea7",
+    "40b7509ce3b64271d1947bfdf1328146ddb2b0cb5b337054e61a6e8e9749cba8"
+  ],
+  "observer": "6fd1baa49cbbf4233b7c56dc4f74089a34f7f5c2037df6ab29fb9769d790d5ef",
+  "binary": "c5d125adf4bb4522a9234bad94fdf35d9c5ade197058017408e48d01e1692c00",
+  "calls": [
+    {
+      "function": "edition_pin",
+      "functionSite": 27,
+      "target": "mlock",
+      "signature": "int (const void *, size_t)",
+      "callSite": 88,
+      "parameters": [
+        51,
+        67
+      ],
+      "operands": [
+        94,
+        103
+      ]
+    },
+    {
+      "function": "edition_unpin",
+      "functionSite": 119,
+      "target": "munlock",
+      "signature": "int (const void *, size_t)",
+      "callSite": 182,
+      "parameters": [
+        145,
+        161
+      ],
+      "operands": [
+        190,
+        199
+      ]
+    }
+  ],
+  "writer": {
+    "function": "edition_mark",
+    "site": 216,
+    "parameter": 244,
+    "operand": 255,
+    "value": 260
+  },
+  "trials": [
+    {
+      "generation": 0,
+      "pageSize": 4096,
+      "calls": [],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 1,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "before",
+          "operation": "pin",
+          "object": "edition",
+          "offset": 0,
+          "length": 1,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 0,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 2,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "before",
+          "operation": "pin",
+          "object": "edition",
+          "offset": 0,
+          "length": 1,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 0,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 1,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 3,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "before",
+          "operation": "pin",
+          "object": "edition",
+          "offset": 0,
+          "length": 8192,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 0,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 4096,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 4,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "before",
+          "operation": "pin",
+          "object": "edition",
+          "offset": 0,
+          "length": 8192,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "before",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 0,
+          "length": 8192,
+          "result": 0,
+          "error": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 5,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "before",
+          "operation": "pin",
+          "object": "edition",
+          "offset": 0,
+          "length": 8192,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "during",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 4096,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 0,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 6,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "before",
+          "operation": "pin",
+          "object": "spare",
+          "offset": 0,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "spare",
+          "offset": 0,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 7,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "during",
+          "operation": "pin",
+          "object": "edition",
+          "offset": 0,
+          "length": 8192,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 0,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        },
+        {
+          "when": "cleanup",
+          "operation": "unpin",
+          "object": "edition",
+          "offset": 4096,
+          "length": 4096,
+          "result": 0,
+          "error": 0
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    },
+    {
+      "generation": 8,
+      "pageSize": 4096,
+      "calls": [
+        {
+          "when": "before",
+          "operation": "pin",
+          "object": "edition",
+          "offset": 0,
+          "length": 8192,
+          "result": -1,
+          "error": 35
+        }
+      ],
+      "snapshots": [
+        {
+          "when": "initial",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "stored",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "retained",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "when": "cleanup",
+          "wires": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "storage": {
+        "offset": 4095,
+        "length": 2,
+        "marker": 65
+      }
+    }
+  ]
+}

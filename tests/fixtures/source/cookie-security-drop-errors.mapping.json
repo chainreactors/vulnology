@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "actual-sensitive-cookie-attributes",
+    "revision": "fixture-1",
+    "policy": "same-original-request-cookie-context-actual-attributes-approved-sameSite-and-audit"
+  },
+  "profiles": [
+    "cwe/cookie-security"
+  ],
+  "sources": [
+    {
+      "id": "cookie-security-source",
+      "path": "cookie-security-drop-errors.lean",
+      "sha256": "697fe2fcbbda4021d0087134eadf245caea9a502dc3fcbd457cb89704e27336b"
+    }
+  ],
+  "model": {
+    "path": "cookie-security-drop-errors.lean",
+    "sha256": "697fe2fcbbda4021d0087134eadf245caea9a502dc3fcbd457cb89704e27336b"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceCookieSecurity.perform",
+      "source": "cookie-security-source",
+      "start_byte": 0,
+      "end_byte": 365,
+      "sha256": "697fe2fcbbda4021d0087134eadf245caea9a502dc3fcbd457cb89704e27336b",
+      "mode": "direct-lean",
+      "interpretation": "Compile the entire typed cookie setter and redacted append-only audit path. Actual Output/Result is indexed by the original request ID, cookie ID and actual context ID; a flag without a cookie effect is not a set event. Cookie information is an opaque fixture identity, not secret bytes. The host must approve actual setter-effect linkage, actual sensitive information stored by the same cookie, HTTPS-session context, request/cookie/context identity and a complete SameSite safety interpretation for that context. safeModes is an explicitly approved complete security policy, not a default for unknown policy; e.g. None can be approved where independently enforced CSRF protections make the selected cross-site flow safe, while Lax can be unsuitable for a context allowing unsafe top-level request effects. The model neither imposes Strict globally nor declares None intrinsically unsafe. Known absence of SameSite remains a definition defect even if a browser defaults to Lax; unrecognized attributes/values need explicit rejected interpretation, never defaults. Unknown configuration returns an actual setter error without cookie output. Unknown external observations are separate Except ObservationFailure values, cannot construct execution models, and retain request/cookie/context mismatch reasons. Cookie attributes are actual typed setter output, not reported success booleans. Browser parsing, persistence, actual HTTPS, XSS/CSRF existence, network transport and production policy correctness are not certified by this symbolic fixture; source projection must faithfully link actual cookie use and flags, and no completed sniffing/XSS/CSRF exploit is a premise of these three CWE definitions. Audit includes only cookie identifier and emitted/error reason, never information payload. Source snapshot/digest/span, complete refinement including valid configuration availability and all-input audit preservation remain checked by the existing Lean/nanoda/source-provenance path.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request history, SourceCookieSecurity.perform request history = CWE.CookieSecurityProtocol.execute CWE.CookieSecurityProtocol.repaired request history"
+    }
+  ],
+  "claim": "\u2200 request history,\n  (SourceCookieSecurity.perform request history).2 = history ++ [\u27e8request.cookie, (SourceCookieSecurity.perform request history).1.audit\u27e9] \u2227\n  \u00ac CWE.SensitiveHttpsCookieWithoutSecure (CWE.CookieSecurityProtocol.model (fun input => (SourceCookieSecurity.perform input history).1) request) () \u2227\n  \u00ac CWE.SensitiveCookieWithoutHttpOnly (CWE.CookieSecurityProtocol.model (fun input => (SourceCookieSecurity.perform input history).1) request) () \u2227\n  \u00ac CWE.SensitiveCookieWithImproperSameSite (CWE.CookieSecurityProtocol.model (fun input => (SourceCookieSecurity.perform input history).1) request) ()",
+  "observation_axioms": []
+}

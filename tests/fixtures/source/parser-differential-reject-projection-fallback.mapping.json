@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "same-input-parser-differential",
+    "revision": "fixture-1",
+    "policy": "approved-components-shared-format-and-security-projection"
+  },
+  "profiles": [
+    "cwe/parser-differential-examples"
+  ],
+  "sources": [
+    {
+      "id": "parser-source",
+      "path": "parser-differential-projection-fallback.lean",
+      "sha256": "656ab65cce80478c0cdb7e5a8169bc2f063f40512d9fcdd8bbc25d613ac961cd"
+    }
+  ],
+  "model": {
+    "path": "parser-differential-projection-fallback.lean",
+    "sha256": "656ab65cce80478c0cdb7e5a8169bc2f063f40512d9fcdd8bbc25d613ac961cd"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceParserDifferential.program",
+      "source": "parser-source",
+      "start_byte": 104,
+      "end_byte": 137,
+      "sha256": "778f706b483a87cd94650c3116829d9e4c11f9acb2c13eb446637dead140c219",
+      "mode": "direct-lean",
+      "interpretation": "Compile the entire source declarations and refine every argument and complete result. Host-approved bindings select exact snapshot, component, parser identity and incarnation, shared format and independent security projection. The same ordered input is actually parsed by first-wins, last-wins or strict duplicate-rejecting algorithms. Ordinary output differences are distinct from security interpretation differences. Both actual receipts, dispatch effects and reports are retained. A checked dispatch contains disagreement but does not erase the CWE witness already established by parsing; absence of a local witness is not deployment-wide safety. Unknown inputs and metadata remain typed errors, while known empty input is actually parsed. Complete refinement preserves inputs, parsed results, original requests, failures and append-only history. Closed audit summaries omit input contents. These are executable mathematical source implementations, not extraction of arbitrary external language parsers.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceParserDifferential.evaluate",
+      "source": "parser-source",
+      "start_byte": 139,
+      "end_byte": 483,
+      "sha256": "0d4de26fe8612719bfd0daf3f64c827fa161196d8098853022b1d4037dfa2431",
+      "mode": "direct-lean",
+      "interpretation": "Compile the entire source declarations and refine every argument and complete result. Host-approved bindings select exact snapshot, component, parser identity and incarnation, shared format and independent security projection. The same ordered input is actually parsed by first-wins, last-wins or strict duplicate-rejecting algorithms. Ordinary output differences are distinct from security interpretation differences. Both actual receipts, dispatch effects and reports are retained. A checked dispatch contains disagreement but does not erase the CWE witness already established by parsing; absence of a local witness is not deployment-wide safety. Unknown inputs and metadata remain typed errors, while known empty input is actually parsed. Complete refinement preserves inputs, parsed results, original requests, failures and append-only history. Closed audit summaries omit input contents. These are executable mathematical source implementations, not extraction of arbitrary external language parsers.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceParserDifferential.execute",
+      "source": "parser-source",
+      "start_byte": 485,
+      "end_byte": 828,
+      "sha256": "ea5dd26426f92ae7a2db282c14fe66d5e5105903c0e23d11a07f8cda3989eed3",
+      "mode": "direct-lean",
+      "interpretation": "Compile the entire source declarations and refine every argument and complete result. Host-approved bindings select exact snapshot, component, parser identity and incarnation, shared format and independent security projection. The same ordered input is actually parsed by first-wins, last-wins or strict duplicate-rejecting algorithms. Ordinary output differences are distinct from security interpretation differences. Both actual receipts, dispatch effects and reports are retained. A checked dispatch contains disagreement but does not erase the CWE witness already established by parsing; absence of a local witness is not deployment-wide safety. Unknown inputs and metadata remain typed errors, while known empty input is actually parsed. Complete refinement preserves inputs, parsed results, original requests, failures and append-only history. Closed audit summaries omit input contents. These are executable mathematical source implementations, not extraction of arbitrary external language parsers.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceParserDifferential.program = (CWE.ParserDifferentialRuntime.Program.checked)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ environment input machine request, SourceParserDifferential.evaluate environment input machine request = CWE.ParserDifferentialRuntime.evaluate (.checked) environment input machine request"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ environment input machine request history, SourceParserDifferential.execute environment input machine request history = CWE.ParserDifferentialRuntime.execute (.checked) environment input machine request history"
+    }
+  ],
+  "claim": "(∀ environment input machine request known observation, (SourceParserDifferential.evaluate environment input machine request).2 = .completed known observation → observation.dispatched = true → CWE.ParserDifferentialRuntime.project known.field (CWE.ParserDifferentialRuntime.parse known.left.algorithm known.input) = CWE.ParserDifferentialRuntime.project known.field (CWE.ParserDifferentialRuntime.parse known.right.algorithm known.input)) ∧ (open CWE CWE.ParserDifferentialInput CWE.ParserDifferentialRuntime CWE.ParserDifferentialInterpretation CWE.ParserDifferentialExamples in\nSourceParserDifferential.evaluate environment (some conflicting) machine request =\n      ({ machine with parses := machine.parses ++ [(receipts (known conflicting)).1, (receipts (known conflicting)).2] },\n       .completed (known conflicting) (observation conflicting false false (some .securityDisagreement))) ∧\n    InsufficientlyControlledParserDifferential\n      (model (known conflicting) (observation conflicting false false (some .securityDisagreement))) ()) ∧ (open CWE CWE.ParserDifferentialInput CWE.ParserDifferentialRuntime CWE.ParserDifferentialInterpretation CWE.ParserDifferentialExamples in\nSourceParserDifferential.evaluate environment (some normal) machine request =\n      (⟨machine.parses ++ [(receipts (known normal)).1, (receipts (known normal)).2],\n        machine.dispatches ++ [receipts (known normal)]⟩,\n       .completed (known normal) (observation normal true true none)))",
+  "observation_axioms": []
+}

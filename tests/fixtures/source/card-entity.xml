@@ -1,0 +1,69 @@
+<!DOCTYPE ejb-jar PUBLIC "-//Sun Microsystems, Inc.//DTD Enterprise JavaBeans 2.0//EN" "http://java.sun.com/dtd/ejb-jar_2_0.dtd">
+<ejb-jar>
+  <enterprise-beans>
+    <entity>
+      <ejb-name>Card</ejb-name>
+      <home>sample.CardHome</home>
+      <remote>sample.RemoteCard</remote>
+      <local-home>sample.LocalCardHome</local-home>
+      <local>sample.LocalCard</local>
+      <ejb-class>sample.CardBean</ejb-class>
+      <persistence-type>Bean</persistence-type>
+      <prim-key-class>java.lang.String</prim-key-class>
+      <reentrant>False</reentrant>
+    </entity>
+  </enterprise-beans>
+  <assembly-descriptor>
+    <security-role>
+      <role-name>ANYONE</role-name>
+    </security-role>
+    <security-role>
+      <role-name>Editors</role-name>
+    </security-role>
+    <method-permission>
+      <role-name>Editors</role-name>
+      <method>
+        <ejb-name>Card</ejb-name>
+        <method-intf>Remote</method-intf>
+        <method-name>*</method-name>
+      </method>
+    </method-permission>
+    <method-permission>
+      <role-name>ANYONE</role-name>
+      <method>
+        <ejb-name>Card</ejb-name>
+        <method-intf>Remote</method-intf>
+        <method-name>caption</method-name>
+        <method-params />
+      </method>
+    </method-permission>
+    <method-permission>
+      <unchecked />
+      <method>
+        <ejb-name>Card</ejb-name>
+        <method-intf>Remote</method-intf>
+        <method-name>revise</method-name>
+        <method-params>
+          <method-param>java.lang.String</method-param>
+        </method-params>
+      </method>
+    </method-permission>
+    <method-permission>
+      <role-name>Editors</role-name>
+      <method>
+        <ejb-name>Card</ejb-name>
+        <method-intf>Local</method-intf>
+        <method-name>caption</method-name>
+        <method-params />
+      </method>
+    </method-permission>
+    <exclude-list>
+      <method>
+        <ejb-name>Card</ejb-name>
+        <method-intf>Remote</method-intf>
+        <method-name>blocked</method-name>
+        <method-params />
+      </method>
+    </exclude-list>
+  </assembly-descriptor>
+</ejb-jar>

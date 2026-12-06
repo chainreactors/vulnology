@@ -1,0 +1,257 @@
+{
+  "format": "witness-tomcat-session-storage/1",
+  "source_sha256": "a2ffe54e18bb021573316e1ec32189bcdc22261ebbe6c57b6f93c9424df3d7fc",
+  "slot": "swatch",
+  "container": "9.0.100.0",
+  "coreRevision": "8ec0cd13e25c1d5a748aae4d6e918b5400d44ebd32710c418b47d6187c6e9d49",
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "3ea62151c8108fbb21201b4d25bda8a99bae6ad17841cdb6b0b3f2ecbb7430a5"
+    ]
+  },
+  "trials": [
+    {
+      "sample": "label",
+      "store": false,
+      "sink": "idle",
+      "nominal": true,
+      "member": "absent",
+      "retained": false,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "label",
+      "store": false,
+      "sink": "memory",
+      "nominal": true,
+      "member": "absent",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "label",
+      "store": false,
+      "sink": "disk",
+      "nominal": true,
+      "member": "absent",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "label",
+      "store": true,
+      "sink": "idle",
+      "nominal": true,
+      "member": "absent",
+      "retained": true,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "label",
+      "store": true,
+      "sink": "memory",
+      "nominal": true,
+      "member": "absent",
+      "retained": true,
+      "submitted": true,
+      "bytes": 231
+    },
+    {
+      "sample": "label",
+      "store": true,
+      "sink": "disk",
+      "nominal": true,
+      "member": "absent",
+      "retained": true,
+      "submitted": true,
+      "bytes": 231
+    },
+    {
+      "sample": "plain",
+      "store": false,
+      "sink": "idle",
+      "nominal": false,
+      "member": "absent",
+      "retained": false,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "plain",
+      "store": false,
+      "sink": "memory",
+      "nominal": false,
+      "member": "absent",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "plain",
+      "store": false,
+      "sink": "disk",
+      "nominal": false,
+      "member": "absent",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "plain",
+      "store": true,
+      "sink": "idle",
+      "nominal": false,
+      "member": "absent",
+      "retained": true,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "plain",
+      "store": true,
+      "sink": "memory",
+      "nominal": false,
+      "member": "absent",
+      "retained": true,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "plain",
+      "store": true,
+      "sink": "disk",
+      "nominal": false,
+      "member": "absent",
+      "retained": true,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "card",
+      "store": false,
+      "sink": "idle",
+      "nominal": true,
+      "member": "label",
+      "retained": false,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "card",
+      "store": false,
+      "sink": "memory",
+      "nominal": true,
+      "member": "label",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "card",
+      "store": false,
+      "sink": "disk",
+      "nominal": true,
+      "member": "label",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "card",
+      "store": true,
+      "sink": "idle",
+      "nominal": true,
+      "member": "label",
+      "retained": true,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "card",
+      "store": true,
+      "sink": "memory",
+      "nominal": true,
+      "member": "label",
+      "retained": true,
+      "submitted": true,
+      "bytes": 231
+    },
+    {
+      "sample": "card",
+      "store": true,
+      "sink": "disk",
+      "nominal": true,
+      "member": "label",
+      "retained": true,
+      "submitted": true,
+      "bytes": 231
+    },
+    {
+      "sample": "opaqueCard",
+      "store": false,
+      "sink": "idle",
+      "nominal": true,
+      "member": "opaque",
+      "retained": false,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "opaqueCard",
+      "store": false,
+      "sink": "memory",
+      "nominal": true,
+      "member": "opaque",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "opaqueCard",
+      "store": false,
+      "sink": "disk",
+      "nominal": true,
+      "member": "opaque",
+      "retained": false,
+      "submitted": false,
+      "bytes": 205
+    },
+    {
+      "sample": "opaqueCard",
+      "store": true,
+      "sink": "idle",
+      "nominal": true,
+      "member": "opaque",
+      "retained": true,
+      "submitted": false,
+      "bytes": 0
+    },
+    {
+      "sample": "opaqueCard",
+      "store": true,
+      "sink": "memory",
+      "nominal": true,
+      "member": "opaque",
+      "retained": true,
+      "submitted": true,
+      "bytes": 231
+    },
+    {
+      "sample": "opaqueCard",
+      "store": true,
+      "sink": "disk",
+      "nominal": true,
+      "member": "opaque",
+      "retained": true,
+      "submitted": true,
+      "bytes": 231
+    }
+  ]
+}

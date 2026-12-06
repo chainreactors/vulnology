@@ -1,0 +1,49 @@
+{
+  "format": "witness-python-shelf-path/1",
+  "source_sha256": "a13fe1d0ded46654da478826bee634efb4f020e5923684429ced945e04ee4891",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "card_for",
+  "parameters": [
+    "rows",
+    "lookup"
+  ],
+  "entrySite": 4,
+  "bodySite": 32,
+  "layout": "\"folios/early maps\" plates leaves",
+  "separator": " ",
+  "parser": "python.csv.reader",
+  "parserSite": 43,
+  "lookupSite": 161,
+  "literalSite": 49,
+  "empty": {
+    "result": null,
+    "reads": [
+      [
+        "folios/early maps",
+        "folio"
+      ],
+      [
+        "plates",
+        "folio"
+      ],
+      [
+        "leaves",
+        "folio"
+      ]
+    ]
+  },
+  "published": {
+    "result": "card",
+    "reads": [
+      [
+        "folios/early maps",
+        "folio"
+      ],
+      [
+        "plates",
+        "folio"
+      ]
+    ]
+  }
+}

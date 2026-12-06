@@ -1,0 +1,16 @@
+{
+  "format": "witness-callable-documentation-source/1",
+  "language": "go",
+  "source_sha256": "833928cbf6fee38cf26bfaabb1726a2f208f3408cafbc9ee2c204916efd771eb",
+  "function": "Format",
+  "comments": [
+    {
+      "start_byte": 16,
+      "end_byte": 49
+    },
+    {
+      "start_byte": 50,
+      "end_byte": 89
+    }
+  ]
+}

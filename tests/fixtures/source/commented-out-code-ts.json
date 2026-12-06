@@ -1,0 +1,24 @@
+{
+  "format": "witness-body-comments-source/1",
+  "language": "typescript",
+  "source_sha256": "4f37cd4d132eb6384294ebfdf917773ca849f42b2fb1b073a86291ec9a5b31ff",
+  "function": "inspect",
+  "body": {
+    "start_byte": 20,
+    "end_byte": 207
+  },
+  "comments": [
+    {
+      "start_byte": 23,
+      "end_byte": 51
+    },
+    {
+      "start_byte": 115,
+      "end_byte": 160
+    },
+    {
+      "start_byte": 161,
+      "end_byte": 206
+    }
+  ]
+}

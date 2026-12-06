@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro backslashes root input; rfl"
+  },
+  "claim": "by\n  intro backslashes root input returned delivered\n  rw [obligation0 backslashes root input] at delivered\n  exact CWE.ParentPathExamples.select_returns_confined delivered"
+}

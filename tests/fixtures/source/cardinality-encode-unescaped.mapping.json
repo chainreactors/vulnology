@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "special-element-cardinality-frame-encoder",
+    "revision": "fixture-1",
+    "policy": "one-literal-quoted-frame"
+  },
+  "profiles": [
+    "cwe/quote-cardinality"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "quote-encode-unescaped.lean",
+      "sha256": "5360ed71d0de2831797110c503ab7f50428f4cd71265db8d0216ea478694010a"
+    }
+  ],
+  "model": {
+    "path": "quote-encode-unescaped.lean",
+    "sha256": "5360ed71d0de2831797110c503ab7f50428f4cd71265db8d0216ea478694010a"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceQuotation.encode",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 269,
+      "sha256": "5360ed71d0de2831797110c503ab7f50428f4cd71265db8d0216ea478694010a",
+      "mode": "direct-lean",
+      "interpretation": "Compile the existing complete quote frame encoder and refine it to the same single-frame literal implementation. Project actual quotation observations to the shared occurrence rules without changing the same input, wire or handling outcome. Required slots, capacities and actual distinct positions are host-approved. Missing expected elements and forbidden or excess elements must accompany unintended handling; correct rejection is permitted by an appropriate handling policy. The same source encoder preserves arbitrary data, excluding all bound missing/additional models. This does not certify an external language or parser.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceQuotation.encode input = CWE.QuotingExamples.encode input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.SpecialElementCardinality (List Nat) (List CWE.NeutralizationExamples.Symbol) CWE.QuotingExamples.Meaning), m.observed.elements = CWE.QuotingExamples.elements SourceQuotation.encode \u2192 \u00ac CWE.ImproperMissingSpecialElementHandling m input \u2227 \u00ac CWE.ImproperAdditionalSpecialElementHandling m input",
+  "observation_axioms": []
+}

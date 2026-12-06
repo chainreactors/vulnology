@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "transition": "by intro available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl"
+  },
+  "claim": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in semantic_boundary_cut_is_not_just_a_prefix.1"
+}

@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "step": "by intro context index input state; rfl",
+    "evaluate": "by intro available request state; rfl",
+    "execute": "by intro available request state history; rfl",
+    "capture": "by intro store history invocations; rfl"
+  },
+  "claim": "CWE.BackupFileSourceExamples.actual_raw_contents_refine_same_boundary_literal"
+}

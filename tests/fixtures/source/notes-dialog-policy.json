@@ -1,0 +1,38 @@
+{
+  "sourceRevision": "f98629ef001bf3b78957415700e3ae53ddd630a57780a14432d2040c24e8a6ec",
+  "reports": {
+    "brief": "bb98695e9330d768fbdda4cf193a0da881e9525666fc24af03cbfb59689873d2",
+    "paused": "2aef3ecc0cb26c09081f0a447f50c96c6344fed43b5678476afebfc45fd7ac89",
+    "yes": "05be836480b20b13aecd5ce44d7dc6e0718ec8e11bc91f40a76eff1ea170aab7",
+    "no": "bdc77ad84d5d4770ed17b4d038c3565a6d6c7b5d2fd5e004b5c2330e7997bbde",
+    "preset": "166c9d7010ef612fde244a51cb6523502b738fca37274365356edfe350684f08",
+    "blocked": "96578712cddc3cf903a2f2f05eaffc01b835e684008a8f2a0cefd3736664decd",
+    "late": "0b073eb4a3f7dd818a2ad97ebf153ae7f0ded9e6aa20e57d42847a2b45dcfa13"
+  },
+  "consent": {
+    "owner": "editor",
+    "keyboardUser": "editor",
+    "presetOwner": "editor-preset",
+    "proxies": [
+      "editor-preset"
+    ],
+    "operation": "preview-notes",
+    "emittedLine": "Sample notes.",
+    "question": "Allow preview with notes?",
+    "questionAction": "preview-notes",
+    "otherMessages": [
+      "Preview includes sample notes."
+    ],
+    "presetAction": "preview-notes",
+    "critical": true,
+    "requiresHuman": true
+  },
+  "notice": {
+    "warning": "Preview includes sample notes.",
+    "otherMessages": [
+      "Allow preview with notes?"
+    ],
+    "dangerousOrSensitive": true,
+    "requiresPause": true
+  }
+}

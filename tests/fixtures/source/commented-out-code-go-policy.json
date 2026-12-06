@@ -1,0 +1,6 @@
+{
+  "format": "witness-commented-out-code-policy/1",
+  "language": "go",
+  "callable": "Count",
+  "max_lines": 1
+}

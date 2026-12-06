@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro wire; rfl"
+  },
+  "claim": "by\n  intro wire\n  rw [obligation0 wire]\n  exact \u27e8CWE.FilteringExamples.stripAll_preserves_payload wire, CWE.FilteringExamples.stripAll_removes_separator wire\u27e9"
+}

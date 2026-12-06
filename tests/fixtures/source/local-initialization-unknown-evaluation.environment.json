@@ -1,0 +1,1 @@
+{"activation":17,"evaluated":null,"format":"witness-local-initialization-environment/1","initialized":false,"occurrence":41,"scope":{"callable":"Probe","language":"cpp","revision":"bcdf2933f44d81ca9037114a8c1a38c41acd782eb2c94edd71e55ea47f0767d5"},"site":140,"usage":"probe-local-initialization","use":{"binding":140,"kind":"local","span":{"end_byte":161,"start_byte":156}}}

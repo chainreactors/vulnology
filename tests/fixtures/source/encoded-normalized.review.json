@@ -1,0 +1,22 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "receive",
+    "revision": "2dd2e5b043d870470bac80a97f2122ab2e3c488fe1015639f7e3b98913e63718"
+  },
+  "reportRevision": "7e384e0955c24fc9ff32318e6d81d0444901ee9dd20c54dcead112dbc2bf5242",
+  "pythonRevision": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "sphere": "palette-display",
+  "primary": "latin1",
+  "valid": [
+    "latin1",
+    "utf8",
+    "ascii"
+  ],
+  "original": "café",
+  "requirement": "deliver",
+  "equivalent": [
+    "café"
+  ],
+  "unicodeVersion": "17.0.0"
+}

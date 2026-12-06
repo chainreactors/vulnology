@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "transition": "by intro available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl"
+  },
+  "claim": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in partial_delivery_keeps_generated_secret_and_actual_public_prefix.1"
+}

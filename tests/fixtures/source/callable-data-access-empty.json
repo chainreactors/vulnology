@@ -1,0 +1,16 @@
+{
+  "format": "witness-data-access-source/1",
+  "language": "go",
+  "source_sha256": "b926c3553997586051bff53550ec45839ea983e456515c01da46d8d4b8e7bcc1",
+  "function": "Empty",
+  "caller": {
+    "name": "Empty",
+    "site": 367,
+    "declaration": {
+      "start_byte": 362,
+      "end_byte": 428
+    },
+    "parameters": []
+  },
+  "accesses": []
+}

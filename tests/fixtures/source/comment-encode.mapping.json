@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "comment-delimiter-token-encoder",
+    "revision": "fixture-1",
+    "policy": "literal-data"
+  },
+  "profiles": [
+    "cwe/comment-delimiters"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "boundary-neutralize.lean",
+      "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7"
+    }
+  ],
+  "model": {
+    "path": "boundary-neutralize.lean",
+    "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBoundaryNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 244,
+      "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7",
+      "mode": "direct-lean",
+      "interpretation": "Compile the same literal token encoder and refine to complete literal encoding. The approved comment parser records actual suppressed body data or malformed unclosed-comment rejection in the same output and outcome. Source code units, delimiter spans, parser semantics, original input attribution and the local neutralization obligation require host approval. The token protocol has message-end # comments and non-nested /* ... */ comments; it does not certify an external language.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceBoundaryNeutralization.escape input = CWE.SyntaxToken.quoted input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.CommentDelimiters (List Nat) (List (CWE.SyntaxToken Nat)) (List Nat) Nat), m.observed.elements = CWE.CommentDelimiterExamples.elements SourceBoundaryNeutralization.escape \u2192 \u00ac CWE.ImproperCommentDelimiterNeutralization m input",
+  "observation_axioms": []
+}

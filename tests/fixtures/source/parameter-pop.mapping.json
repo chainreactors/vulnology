@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "argument-stack-cleanup",
+    "revision": "fixture-1",
+    "policy": "preserve-caller-frame-or-reject-before-pop"
+  },
+  "profiles": [
+    "cwe/missing-parameter-pop"
+  ],
+  "sources": [
+    {
+      "id": "stack-cleanup-source",
+      "path": "parameter-pop.lean",
+      "sha256": "91cfef89d98378938b99558af9c68661600ff485dfc93ebda9cd6cd0f2a2ce9e"
+    }
+  ],
+  "model": {
+    "path": "parameter-pop.lean",
+    "sha256": "91cfef89d98378938b99558af9c68661600ff485dfc93ebda9cd6cd0f2a2ce9e"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceParameterPop.cleanup",
+      "source": "stack-cleanup-source",
+      "start_byte": 0,
+      "end_byte": 330,
+      "sha256": "91cfef89d98378938b99558af9c68661600ff485dfc93ebda9cd6cd0f2a2ce9e",
+      "mode": "direct-lean",
+      "interpretation": "Compile exact stack cleanup source, bind actual supplied argument positions, expected and requested pop counts, and retain rejection plus resulting stack effects. Refinement proves caller-frame safety for this approved calling-convention model; it certifies no external compiler or native ABI.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceParameterPop.cleanup input = CWE.MissingParameterPopExamples.repaired input"
+    }
+  ],
+  "claim": "∀ input, ¬ CWE.FailureToHandleMissingParameter (CWE.MissingParameterPopExamples.model SourceParameterPop.cleanup) input",
+  "observation_axioms": []
+}

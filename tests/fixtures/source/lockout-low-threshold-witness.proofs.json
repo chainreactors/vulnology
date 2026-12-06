@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "implementation": "by intro policy state request; rfl",
+    "configuration": "by rfl",
+    "entry": "by intro state request; rfl"
+  },
+  "claim": "by\n  have implementation : SourceLockout.step = CWE.LockoutProtocol.run := funext (fun policy => funext (fun state => funext (obligation0 policy state)))\n  have entry : SourceLockout.enter = CWE.LockoutProtocol.run SourceLockout.configured := by\n    funext state request\n    rw [obligation2 state request]\n    exact obligation0 _ _ _\n  rw [entry, implementation, obligation1]\n  exact ⟨CWE.LockoutExamples.overly_restrictive_lockout, CWE.LockoutExamples.same_account_locked⟩"
+}

@@ -1,0 +1,102 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "ea0d6217c0312824c24aba287d39d824a48d971a8bc9d3792052fcf5170f1a65",
+    "callable": "edit_swatches"
+  },
+  "reportRevision": "c07f5a04fee5d40855875c3d6028c0c98dc163a2ca2549a539d35481b88795ce",
+  "owner": "module",
+  "live": true,
+  "members": [
+    "ink",
+    "edge",
+    "tone"
+  ],
+  "keys": [
+    "ink",
+    "edge"
+  ],
+  "allowed": [
+    "ink",
+    "edge"
+  ],
+  "site": 118,
+  "target": "edge",
+  "actor": "reader",
+  "rights": [
+    {
+      "actor": "reader",
+      "member": "ink",
+      "operation": "read",
+      "allowed": true
+    },
+    {
+      "actor": "reader",
+      "member": "ink",
+      "operation": "write",
+      "allowed": false
+    },
+    {
+      "actor": "reader",
+      "member": "edge",
+      "operation": "read",
+      "allowed": true
+    },
+    {
+      "actor": "reader",
+      "member": "edge",
+      "operation": "write",
+      "allowed": false
+    },
+    {
+      "actor": "reader",
+      "member": "tone",
+      "operation": "read",
+      "allowed": true
+    },
+    {
+      "actor": "reader",
+      "member": "tone",
+      "operation": "write",
+      "allowed": true
+    },
+    {
+      "actor": "editor",
+      "member": "ink",
+      "operation": "read",
+      "allowed": true
+    },
+    {
+      "actor": "editor",
+      "member": "ink",
+      "operation": "write",
+      "allowed": true
+    },
+    {
+      "actor": "editor",
+      "member": "edge",
+      "operation": "read",
+      "allowed": true
+    },
+    {
+      "actor": "editor",
+      "member": "edge",
+      "operation": "write",
+      "allowed": true
+    },
+    {
+      "actor": "editor",
+      "member": "tone",
+      "operation": "read",
+      "allowed": true
+    },
+    {
+      "actor": "editor",
+      "member": "tone",
+      "operation": "write",
+      "allowed": true
+    }
+  ],
+  "managed": true,
+  "upstream": true
+}

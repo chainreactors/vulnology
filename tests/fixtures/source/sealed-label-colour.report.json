@@ -1,0 +1,113 @@
+{
+  "format": "witness-go-sealed-label/1",
+  "sourceRevision": "8836bc17a22a4a167ac8f0db2094e3c1aa28d71c2cc3c7ea96b2e4393fed6f24",
+  "entry": "FileColour",
+  "bindings": [
+    "box",
+    "label",
+    "deliver",
+    "send",
+    "sealed"
+  ],
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "suite": "crypto/aes+cipher.NewGCMWithRandomNonce",
+  "go": "go1.27.4",
+  "trials": [
+    {
+      "medium": "storage",
+      "deliver": false,
+      "keyBits": 128,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 0,
+      "writes": 0,
+      "opened": "blue",
+      "sameEnvelope": false,
+      "received": null
+    },
+    {
+      "medium": "storage",
+      "deliver": true,
+      "keyBits": 128,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 32,
+      "writes": 1,
+      "opened": "blue",
+      "sameEnvelope": true,
+      "received": "blue"
+    },
+    {
+      "medium": "transfer",
+      "deliver": false,
+      "keyBits": 128,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 0,
+      "writes": 0,
+      "opened": "blue",
+      "sameEnvelope": false,
+      "received": null
+    },
+    {
+      "medium": "transfer",
+      "deliver": true,
+      "keyBits": 128,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 32,
+      "writes": 1,
+      "opened": "blue",
+      "sameEnvelope": true,
+      "received": "blue"
+    },
+    {
+      "medium": "storage",
+      "deliver": false,
+      "keyBits": 256,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 0,
+      "writes": 0,
+      "opened": "blue",
+      "sameEnvelope": false,
+      "received": null
+    },
+    {
+      "medium": "storage",
+      "deliver": true,
+      "keyBits": 256,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 32,
+      "writes": 1,
+      "opened": "blue",
+      "sameEnvelope": true,
+      "received": "blue"
+    },
+    {
+      "medium": "transfer",
+      "deliver": false,
+      "keyBits": 256,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 0,
+      "writes": 0,
+      "opened": "blue",
+      "sameEnvelope": false,
+      "received": null
+    },
+    {
+      "medium": "transfer",
+      "deliver": true,
+      "keyBits": 256,
+      "label": "blue",
+      "sealedBytes": 32,
+      "copiedBytes": 32,
+      "writes": 1,
+      "opened": "blue",
+      "sameEnvelope": true,
+      "received": "blue"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"claim":"open CWE CWE.DisclosureMessage CWE.InformationExposureRuntime CWE.InformationExposureExamples in \nby intro allow actual policy; exact system_iff allow policy","obligations":{"delivery":"by exact CWE.DisclosureMessage.delivered","evaluation":"by intro request; rfl","execution":"by intro request history; rfl","failure":"by intro allow history; rfl","program":"by rfl"}}

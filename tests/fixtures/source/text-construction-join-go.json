@@ -1,0 +1,48 @@
+{
+  "format": "witness-text-construction-source/1",
+  "language": "go",
+  "source_sha256": "1d9f0c83f6a0af304b3facf1bc6034224c53f8c2ee9909f64afe8f6c60a443b6",
+  "function": "Join",
+  "caller": {
+    "name": "Join",
+    "site": 19,
+    "declaration": {
+      "start_byte": 14,
+      "end_byte": 75
+    },
+    "parameters": [
+      {
+        "name": "left",
+        "site": 24,
+        "type": "string"
+      },
+      {
+        "name": "right",
+        "site": 30,
+        "type": "string"
+      }
+    ]
+  },
+  "expression": {
+    "start_byte": 61,
+    "end_byte": 73
+  },
+  "operands": [
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 61,
+        "end_byte": 66
+      },
+      "binding": 30
+    },
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 69,
+        "end_byte": 73
+      },
+      "binding": 24
+    }
+  ]
+}

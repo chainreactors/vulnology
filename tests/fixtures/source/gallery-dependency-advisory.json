@@ -1,0 +1,12 @@
+{
+  "id": "GHSA-3xgq-45jj-v275",
+  "source": "https://github.com/advisories/GHSA-3xgq-45jj-v275",
+  "ecosystem": "npm",
+  "name": "cross-spawn",
+  "reviewDate": 20250101,
+  "status": "known",
+  "context": "published-npm-distribution",
+  "reviewedMajor": 7,
+  "introduced": "7.0.0",
+  "fixed": "7.0.5"
+}

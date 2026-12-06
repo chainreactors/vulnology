@@ -1,0 +1,15 @@
+{
+  "scheme": "https",
+  "handler": "show_title",
+  "installed": true,
+  "actors": [
+    "catalogue",
+    "reader"
+  ],
+  "delivered": [
+    "catalogue",
+    "reader"
+  ],
+  "gate": "open",
+  "allowed": []
+}

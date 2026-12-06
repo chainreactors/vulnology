@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "pointer-expression-safe",
+    "revision": "fixture-1",
+    "policy": "actual-pointer-expression-and-independent-unit-or-purpose-contract"
+  },
+  "profiles": [
+    "cwe/pointer-expressions"
+  ],
+  "sources": [
+    {
+      "id": "pointer-expression-source",
+      "path": "pointer-expression-safe.lean",
+      "sha256": "d3deab29f3f2784d239cc522decd5c21f40f14e3a2b2c9f655d4fb3be6275c11"
+    }
+  ],
+  "model": {
+    "path": "pointer-expression-safe.lean",
+    "sha256": "d3deab29f3f2784d239cc522decd5c21f40f14e3a2b2c9f655d4fb3be6275c11"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePointerExpressions.run",
+      "source": "pointer-expression-source",
+      "start_byte": 0,
+      "end_byte": 455,
+      "sha256": "d3deab29f3f2784d239cc522decd5c21f40f14e3a2b2c9f655d4fb3be6275c11",
+      "mode": "direct-lean",
+      "interpretation": "The closed interpreted Program produces actual sizeof/advance/subtraction events on the original operands; returned integers or audit labels cannot establish these events. The host approves actual ABI/type layout, byte-versus-element API intention, size purpose, lifetime-instance provenance and external source linkage. A type-size query is unevaluated and does not dereference a pointer. Known undefined operations have no invented integer result; unknown environment, missing actions and invalid snapshots are explicit audited errors.",
+      "obligations": [
+        "program",
+        "run",
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourcePointerExpressions.program = CWE.PointerExpressionProtocol.repaired"
+    },
+    {
+      "name": "run",
+      "statement": "∀ environment request, SourcePointerExpressions.run environment request = CWE.PointerExpressionProtocol.run SourcePointerExpressions.program environment request"
+    },
+    {
+      "name": "execute",
+      "statement": "∀ environment input history, SourcePointerExpressions.execute environment input history = CWE.PointerExpressionProtocol.execute SourcePointerExpressions.run environment input history"
+    }
+  ],
+  "claim": "(∀ environment request,\n  ¬ CWE.SizeofPointerInsteadOfPointee (CWE.PointerExpressionProtocol.sizeModel SourcePointerExpressions.program environment request) () ∧\n  ¬ CWE.IncorrectPointerScaling (CWE.PointerExpressionProtocol.scaleModel SourcePointerExpressions.program environment request) () ∧\n  ¬ CWE.PointerSubtractionAcrossChunks (CWE.PointerExpressionProtocol.subtractionModel SourcePointerExpressions.program environment request) ()) ∧\n  (∀ environment request, SourcePointerExpressions.run environment request = CWE.PointerExpressionProtocol.run CWE.PointerExpressionProtocol.repaired environment request) ∧\n  (∀ environment input history, (SourcePointerExpressions.execute environment input history).2 = history ++\n    [⟨input.occurrence, CWE.PointerExpressionProtocol.auditOutcome (SourcePointerExpressions.execute environment input history).1⟩])",
+  "observation_axioms": []
+}

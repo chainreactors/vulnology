@@ -1,0 +1,35 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "a040faef8cdf485eaf515ce4bf6054ace2287f896b85a4522372ad5166499c94",
+    "callable": "edition"
+  },
+  "reportRevision": "2e97424e3c5ad33d197ea62befacc106df00f79bfc687db4475f819ad469e75b",
+  "choice": false,
+  "providers": [
+    {
+      "parameter": "catalogue",
+      "digest": "4bb565012f6f38d7ad1a2b61c889a941ec65c7dc39aead6f650c49443ecc7d2a",
+      "origin": "museum catalogue office",
+      "information": "exhibit.edition",
+      "verification": [
+        "catalogue-registration"
+      ],
+      "trust": [
+        "museum collection"
+      ],
+      "resistance": []
+    },
+    {
+      "parameter": "bulletin",
+      "digest": "4bb565012f6f38d7ad1a2b61c889a941ec65c7dc39aead6f650c49443ecc7d2a",
+      "origin": "public bulletin desk",
+      "information": "exhibit.edition",
+      "verification": [],
+      "trust": [
+        "museum collection"
+      ],
+      "resistance": []
+    }
+  ]
+}

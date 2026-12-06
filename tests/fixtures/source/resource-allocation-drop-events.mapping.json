@@ -1,0 +1,123 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-reusable-resource-pool/drop-events",
+    "revision": "fixture-1",
+    "policy": "independent-allocation-maintenance-peak-contracts"
+  },
+  "profiles": [
+    "cwe/resource-allocation"
+  ],
+  "sources": [
+    {
+      "id": "resource-source",
+      "path": "resource-allocation-drop-events.lean",
+      "sha256": "595def897bb27dfd4d5d985d5af1c476ae504fb40e414f092ed024708388aad7"
+    }
+  ],
+  "model": {
+    "path": "resource-allocation-drop-events.lean",
+    "sha256": "595def897bb27dfd4d5d985d5af1c476ae504fb40e414f092ed024708388aad7"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceResourceAllocationDropEvents.evaluate",
+      "source": "resource-source",
+      "start_byte": 82,
+      "end_byte": 279,
+      "sha256": "7a4616ca299a60271fcca1128526e7d4443fce6f72bf1ace81ed34b0257e9fc2",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationDropEvents.execute",
+      "source": "resource-source",
+      "start_byte": 281,
+      "end_byte": 496,
+      "sha256": "c76b4e2865ba08e45256a0c83b9dd1851587c4d828927be969663e187a0fa13e",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "execute"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationDropEvents.assessCapacity",
+      "source": "resource-source",
+      "start_byte": 498,
+      "end_byte": 876,
+      "sha256": "8b116ee402b76e3fee977a281bd68d5fd6e3d7274c56e799f720e62ce1c6b332",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "assessCapacity"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationDropEvents.executeCapacity",
+      "source": "resource-source",
+      "start_byte": 878,
+      "end_byte": 1135,
+      "sha256": "654e53148dbdebd56c1e4f19d6a288461be21dc009329b5426ff841bb3fcccb0",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "executeCapacity"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationDropEvents.observeWorkload",
+      "source": "resource-source",
+      "start_byte": 1137,
+      "end_byte": 1709,
+      "sha256": "09a932d6ca00ccfc80f15728fe300ac9f2f6bee73d8d20f672f20a781be68f54",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "observeWorkload"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationDropEvents.executeWorkload",
+      "source": "resource-source",
+      "start_byte": 1711,
+      "end_byte": 2029,
+      "sha256": "7e75648d53d4f281262c623d7bb678a5fba2d0462c3362e051f8112084914d22",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "executeWorkload"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ program request, SourceResourceAllocationDropEvents.evaluate program request = evaluate program request"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ operation request history, SourceResourceAllocationDropEvents.execute operation request history = execute operation request history"
+    },
+    {
+      "name": "assessCapacity",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ request, SourceResourceAllocationDropEvents.assessCapacity request = assessCapacity request"
+    },
+    {
+      "name": "executeCapacity",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ operation request history, SourceResourceAllocationDropEvents.executeCapacity operation request history = executeCapacity operation request history"
+    },
+    {
+      "name": "observeWorkload",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ request, SourceResourceAllocationDropEvents.observeWorkload request = observeWorkload request"
+    },
+    {
+      "name": "executeWorkload",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ operation request history, SourceResourceAllocationDropEvents.executeWorkload operation request history = executeWorkload operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ¬ AllocationWithoutIntendedLimits (model checkedProgram referenceApprovals 6) ∧\n  ∀ size, size ∈ [1,2] →\n    (SourceResourceAllocationDropEvents.evaluate checkedProgram (referenceRequest [.allocate 1 0 size])).error = none ∧\n    (SourceResourceAllocationDropEvents.evaluate checkedProgram (referenceRequest [.allocate 1 0 size])).state.events =\n      [.allocated (allocationFor checkedProgram size)] ∧\n    used (SourceResourceAllocationDropEvents.evaluate checkedProgram (referenceRequest [.allocate 1 0 size])).state = size"
+}

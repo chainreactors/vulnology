@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro environment response machine request; rfl",
+    "execution": "by intro environment response machine request history; rfl"
+  },
+  "claim": "by rw [obligation1]; exact CWE.ExternalIdentityExamples.pre_verification_abort_has_no_association"
+}

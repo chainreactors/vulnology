@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro result; cases result <;> rfl"
+  },
+  "claim": "by\n  have implementation : SourceStatus.report = CWE.StatusExamples.repaired := funext obligation0\n  rw [implementation]\n  exact CWE.StatusExamples.repaired_excludes_wrong_status"
+}

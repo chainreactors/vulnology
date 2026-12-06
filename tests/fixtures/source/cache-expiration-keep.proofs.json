@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro environment cache request; rfl",
+    "execution": "by intro environment cache request history; rfl"
+  },
+  "claim": "by refine ⟨?_, CWE.CacheExpirationExamples.supported_without_read_is_1473⟩; rw [obligation1]; exact CWE.CacheExpirationExamples.supported_without_read_full_result"
+}

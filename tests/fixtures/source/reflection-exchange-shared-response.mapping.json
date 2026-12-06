@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "reflection-exchange",
+    "revision": "fixture-1",
+    "policy": "approved-context-no-implicit-fallback"
+  },
+  "profiles": [
+    "cwe/reflection"
+  ],
+  "sources": [
+    {
+      "id": "reflection-exchange-source",
+      "path": "reflection-exchange-shared-response.lean",
+      "sha256": "25914a45732787e04b91b67611855ef8a2d9e59084469f2397135b466de72bb7"
+    }
+  ],
+  "model": {
+    "path": "reflection-exchange-shared-response.lean",
+    "sha256": "25914a45732787e04b91b67611855ef8a2d9e59084469f2397135b466de72bb7"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceReflection.respond",
+      "source": "reflection-exchange-source",
+      "start_byte": 56,
+      "end_byte": 133,
+      "sha256": "e895a98108ccf7370e303db841182c183bb04039dc1247a6334e96b0790b42ff",
+      "mode": "direct-lean",
+      "interpretation": "The compiled endpoint emits a symbolic protected server-purpose proof for the actual key and challenge. The protected purpose is part of the sealed atom, not attacker-controlled outer event metadata. Key identifiers and symbolic sealing do not establish concrete cryptographic security or key possession; the approved runtime interpretation must justify unforgeability and secret knowledge independently.",
+      "obligations": [
+        "response-refinement"
+      ]
+    },
+    {
+      "declaration": "SourceReflection.accept",
+      "source": "reflection-exchange-source",
+      "start_byte": 134,
+      "end_byte": 323,
+      "sha256": "2a5ce5ecda439db046be344af6da9382e209644b9dc4a918f292bd3f2c02fc33",
+      "mode": "direct-lean",
+      "interpretation": "The compiled endpoint compares the entire protected peer-purpose proof for the requested key and pending challenge, and actual identity establishment follows the independent check through AuthenticationOutcome.gated. Refinement covers every proof, including legitimate peer proofs, so rejecting every request cannot discharge the obligation.",
+      "obligations": [
+        "acceptance-refinement"
+      ]
+    },
+    {
+      "declaration": "SourceReflection.execute",
+      "source": "reflection-exchange-source",
+      "start_byte": 324,
+      "end_byte": 405,
+      "sha256": "96b24dbb7a02ddefc64da16d7208155617955421d6aafc782b3eb63351530b41",
+      "mode": "direct-lean",
+      "interpretation": "The compiled entry point reuses the actual four-event, two-connection engine, preserving every event, source edge, pending challenge, outcome and operational error for every setup. Source references are resolved against actual occurrence IDs without a default event. The host approves and binds target/key/identity trust, connection identities, feasibility, oracle availability, response visibility and key knowledge; caller labels are not evidence. Operational failures retain event prefixes and explicit error records; a checked refusal remains check=some false and established=none.",
+      "obligations": [
+        "trace-refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "response-refinement",
+      "statement": "∀ key challenge, SourceReflection.respond key challenge = CWE.ReflectionProtocol.serverProof key challenge"
+    },
+    {
+      "name": "acceptance-refinement",
+      "statement": "∀ identity key challenge proof, SourceReflection.accept identity key challenge proof = CWE.ReflectionProtocol.checkPeer identity key challenge proof"
+    },
+    {
+      "name": "trace-refinement",
+      "statement": "∀ setup, SourceReflection.execute setup = CWE.ReflectionProtocol.repaired setup"
+    }
+  ],
+  "claim": "open CWE CWE.ReflectionProtocol CWE.ReflectionExamples in\n(∀ setup original query reply accepted,\n  ¬ AuthenticationReflectionAttack (model true setup (SourceReflection.execute setup)) original query reply accepted) ∧\n(∀ identity key challenge,\n  (SourceReflection.accept identity key challenge (peerProof key challenge)).established = some identity)",
+  "observation_axioms": []
+}

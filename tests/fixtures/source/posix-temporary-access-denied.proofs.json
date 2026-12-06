@@ -1,0 +1,1 @@
+{"claim":"open CWE.TemporaryPermissions CWE.TemporaryPermissions.Posix PosixReadSource in\nby\n  refine ⟨_, obligation0, fun intent => ?_⟩\n  exact ⟨(DirectoryObservation.insecure_iff _ intent).mpr (by decide), (access_iff _ _ intent).mpr (by decide)⟩","obligations":{"access":"by set_option maxRecDepth 8192 in rfl"}}

@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "policy": "by rfl",
+    "plan": "by rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.UrlByteCodec CWE.UrlHandlingRuntime CWE.UrlHandlingExamples in by\n  have source : SourceUrlHandlingDropErrorAudit.evaluate = CWE.UrlHandlingRuntime.evaluate (.single .uriComponent) := by\n    funext request\n    rw [obligation2,obligation1]\n  refine ⟨?_, ?_, ?_⟩\n  · rw [obligation0,source]\n    exact single_correct_no_177 _\n  · intro request\n    rw [source]\n  · intro request history\n    rw [obligation3]\n    rfl"
+}

@@ -1,0 +1,17 @@
+{
+  "direct": {
+    "query": "database-unpooled.py",
+    "schema": "sqlite-ledger.sql",
+    "report": "database-pool-direct.report.json"
+  },
+  "queue": {
+    "query": "database-pooled.py",
+    "schema": "sqlite-ledger.sql",
+    "report": "database-pool-queue.report.json"
+  },
+  "empty": {
+    "query": "database-unpooled.py",
+    "schema": "sqlite-empty-ledger.sql",
+    "report": "database-pool-empty.report.json"
+  }
+}

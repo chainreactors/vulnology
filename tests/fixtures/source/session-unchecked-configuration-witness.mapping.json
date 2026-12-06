@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "user-session-creation-timeout-and-invalidation",
+    "revision": "fixture-1",
+    "policy": "approved-duration-bounds-and-full-server-session-transition-contract"
+  },
+  "profiles": [
+    "cwe/session"
+  ],
+  "sources": [
+    {
+      "id": "session-source",
+      "path": "session-unchecked-configuration.lean",
+      "sha256": "b656494e972773efc649721fef3cd293efb69f53bb14a343b9a5cd7c0e91b5ac"
+    }
+  ],
+  "model": {
+    "path": "session-unchecked-configuration.lean",
+    "sha256": "b656494e972773efc649721fef3cd293efb69f53bb14a343b9a5cd7c0e91b5ac"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSession.create",
+      "source": "session-source",
+      "start_byte": 0,
+      "end_byte": 673,
+      "sha256": "b656494e972773efc649721fef3cd293efb69f53bb14a343b9a5cd7c0e91b5ac",
+      "mode": "direct-lean",
+      "interpretation": "Compile these actual entry points and their calls to the existing shared server-session machine. Refine the complete creation, handling and observation outputs, including all error/audit history. The same actual authenticated principal, allocated logical session handle, settings, state and invocation chain are bound; bearer/cookie identifiers are not equated with the logical handle. Inactivity and absolute duration policies are separate approved limits. Required logout, revocation and expiry duties are distinguished from configuration defects. Effective termination means no actual future protected access until separate reauthentication, not just an inactive field or client-side deletion. External unknown state/configuration/activity and wrong handles are independent observation errors, not empty sessions or safe outputs. Clock/context/policy units, credential possession, protected-effect interpretation and complete observation snapshots are host-approved; no cryptographic token strength or arbitrary-language parser is claimed. Audits carry only handle, moment and outcome.",
+      "obligations": [
+        "creation",
+        "runtime",
+        "observation"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "creation",
+      "statement": "∀ state request, SourceSession.create state request = CWE.SessionProtocol.uncheckedEstablish state request"
+    },
+    {
+      "name": "runtime",
+      "statement": "∀ state request, SourceSession.handle state request = CWE.SessionProtocol.handle state request"
+    },
+    {
+      "name": "observation",
+      "statement": "∀ expected observed history, SourceSession.observe expected observed history = CWE.SessionProtocol.observe expected observed history"
+    }
+  ],
+  "claim": "CWE.InsufficientSessionTimeout (CWE.SessionExamples.timeoutModel (let __src := CWE.SessionExamples.login; { __src with timeouts := ⟨none, some 20⟩ }) (SourceSession.create CWE.SessionProtocol.initial (let __src := CWE.SessionExamples.login; { __src with timeouts := ⟨none, some 20⟩ })) (let __src := CWE.SessionExamples.original; { __src with timeouts := ⟨none, some 20⟩ })) false 21 ∧ CWE.ImproperSessionManagement (CWE.SessionExamples.managementModel (let __src := CWE.SessionExamples.login; { __src with timeouts := ⟨none, some 20⟩ }) (SourceSession.create CWE.SessionProtocol.initial (let __src := CWE.SessionExamples.login; { __src with timeouts := ⟨none, some 20⟩ })) (let __src := CWE.SessionExamples.original; { __src with timeouts := ⟨none, some 20⟩ }) SourceSession.create SourceSession.handle) false",
+  "observation_axioms": []
+}

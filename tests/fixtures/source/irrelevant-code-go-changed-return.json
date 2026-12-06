@@ -1,0 +1,79 @@
+{
+  "format": "witness-statement-removal-source/1",
+  "language": "go",
+  "source_sha256": "97c38d09cb989b7539e3d7a40fd8135058ee2dd5cd3c09d11541c58d02adb7ea",
+  "function": "Branches",
+  "start_byte": 275,
+  "end_byte": 359,
+  "statements": [
+    {
+      "site": 277,
+      "reads": [
+        {
+          "site": 280,
+          "binding": 248
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 289,
+      "reads": [
+        {
+          "site": 296,
+          "binding": 259
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 314,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "site": 346,
+      "reads": [
+        {
+          "site": 353,
+          "binding": 259
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 279
+    },
+    {
+      "origin": 279,
+      "destination": 291
+    },
+    {
+      "origin": 279,
+      "destination": 316
+    },
+    {
+      "origin": 291,
+      "destination": 1
+    },
+    {
+      "origin": 316,
+      "destination": 1
+    },
+    {
+      "origin": 348,
+      "destination": 1
+    }
+  ],
+  "reached_blocks": [
+    0,
+    1,
+    279,
+    291,
+    316
+  ],
+  "removable_spans": []
+}

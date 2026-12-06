@@ -1,0 +1,11 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "publish_reading",
+    "revision": "92921b83fe2f49f969fb16ad423d00b5d1eddeaab3c69b0dc9f8fa1143245a35"
+  },
+  "reportRevision": "65f30c969ed5899cfdf59d883ea99cf59368206ecd36fcef84e7186d010d8831",
+  "interpreterRevision": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "protocolOrder": "little",
+  "readerOrder": "big"
+}

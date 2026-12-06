@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro attempt; rfl"
+  },
+  "claim": "by\n  have implementation : SourceIdentity.enter = CWE.AuthenticationEntryProtocol.repaired := funext obligation0\n  rw [implementation]\n  intro attempt\n  exact ⟨CWE.AuthenticationExecutionExamples.repaired_excludes_unsupported_spoofing attempt, CWE.AuthenticationExecutionExamples.repaired_excludes_spoofing_with_evidence_soundness attempt⟩"
+}

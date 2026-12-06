@@ -1,0 +1,33 @@
+{
+  "scope": {
+    "language": "xml",
+    "revision": "7e3545833c5024c215e687f8d797f3808a61acc949debd1733002b0930c9cf9b",
+    "callable": "cross-domain-policy"
+  },
+  "reportRevision": "24f03632a5746a0a5a78cac2143db3dd01c3c52d843a9a81f4ece72c22e7b5b5",
+  "readerRevision": "f76bf3fcf4691395e3955f5f496600b752cb0691a029028eae08b09cd6db418d",
+  "deployment": {
+    "target": "catalog.invalid",
+    "scheme": "https",
+    "path": "/crossdomain.xml",
+    "sourceRevision": "7e3545833c5024c215e687f8d797f3808a61acc949debd1733002b0930c9cf9b",
+    "clientAppliesPolicy": true
+  },
+  "use": {
+    "target": "catalog.invalid",
+    "resource": "public-edition",
+    "operation": "read-data",
+    "peer": "studio.invalid",
+    "scheme": "https"
+  },
+  "trust": {
+    "use": {
+      "target": "catalog.invalid",
+      "resource": "public-edition",
+      "operation": "read-data",
+      "peer": "studio.invalid",
+      "scheme": "https"
+    },
+    "trusted": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "step": "by intro context index input state; rfl",
+    "evaluate": "by intro available request state; rfl",
+    "execute": "by intro available request state history; rfl",
+    "capture": "by intro store history invocations; rfl"
+  },
+  "claim": "CWE.BackupFileSourceExamples.authorized_access_preserves_real_copy_and_listing"
+}

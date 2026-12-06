@@ -1,0 +1,28 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "f0d86e576deb08ca71fe6cf66038b3b37ec91e47c016549f483cb47b73b2e0ac",
+    "callable": "apply_edition"
+  },
+  "reportRevision": "bb8f64cfe2a27f55c0e0b6787bf53a1056a758dacfb357d0b711ba80cb008880",
+  "carrier": "form",
+  "wire": "theme=paper&edition=spring",
+  "issued": "spring",
+  "verify": false,
+  "pinned": false,
+  "fixed": true,
+  "feasible": true,
+  "untrusted": true,
+  "web": true,
+  "external": true,
+  "publicationCritical": true,
+  "decoderRevision": "f9b70b3b9a73a86a35f975248298185839996121d7948551451ff11d6d936e91",
+  "suite": "aes-gcm",
+  "providerVersion": "46.0.5",
+  "providerRevision": "a632309416e520040cebb4cdcb103b6b53193d32e59b10fdcaae3c82b417ffc0",
+  "pythonRevision": "4a13fa8745de2aaf0cc8867ef3ecc9de1a4a8c5ad932471bca81931a92a457de",
+  "reliesOnProtection": true,
+  "issuerKeyProtected": true,
+  "issuedReferenceTrusted": true,
+  "otherCoveringControls": []
+}

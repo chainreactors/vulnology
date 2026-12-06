@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "step": "by intro context index input state; rfl",
+    "evaluate": "by intro available request state; rfl",
+    "execute": "by intro available request state history; rfl",
+    "capture": "by intro store history invocations; rfl"
+  },
+  "claim": "CWE.BackupFileExamples.metadata_failure_preserves_committed_copy_and_suffix"
+}

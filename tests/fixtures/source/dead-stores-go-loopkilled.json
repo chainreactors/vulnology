@@ -1,0 +1,149 @@
+{
+  "format": "witness-dead-stores-source/1",
+  "language": "go",
+  "source_sha256": "9a53735b2827a0a1c851c9b1e1eb7dfb9b8e03d43f837189ed2725d92a29b7a7",
+  "function": "LoopKilled",
+  "start_byte": 469,
+  "end_byte": 549,
+  "statements": [
+    {
+      "site": 471,
+      "reads": [],
+      "writes": [
+        {
+          "site": 471,
+          "binding": 471
+        }
+      ]
+    },
+    {
+      "site": 483,
+      "reads": [
+        {
+          "site": 487,
+          "binding": 453
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 496,
+      "reads": [],
+      "writes": [
+        {
+          "site": 496,
+          "binding": 471
+        }
+      ]
+    },
+    {
+      "site": 508,
+      "reads": [],
+      "writes": [
+        {
+          "site": 508,
+          "binding": 453
+        }
+      ]
+    },
+    {
+      "site": 525,
+      "reads": [],
+      "writes": [
+        {
+          "site": 525,
+          "binding": 471
+        }
+      ]
+    },
+    {
+      "site": 536,
+      "reads": [
+        {
+          "site": 543,
+          "binding": 471
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 473
+    },
+    {
+      "origin": 473,
+      "destination": 485
+    },
+    {
+      "origin": 485,
+      "destination": 498
+    },
+    {
+      "origin": 485,
+      "destination": 527
+    },
+    {
+      "origin": 498,
+      "destination": 510
+    },
+    {
+      "origin": 510,
+      "destination": 485
+    },
+    {
+      "origin": 527,
+      "destination": 538
+    },
+    {
+      "origin": 538,
+      "destination": 1
+    }
+  ],
+  "certificates": [
+    {
+      "site": 471,
+      "binding": 471,
+      "statement": 471,
+      "reached_blocks": [
+        485,
+        498,
+        527
+      ]
+    },
+    {
+      "site": 496,
+      "binding": 471,
+      "statement": 496,
+      "reached_blocks": [
+        485,
+        498,
+        510,
+        527
+      ]
+    },
+    {
+      "site": 508,
+      "binding": 453,
+      "statement": 508,
+      "reached_blocks": [
+        1,
+        485,
+        498,
+        510,
+        527,
+        538
+      ]
+    },
+    {
+      "site": 525,
+      "binding": 471,
+      "statement": 525,
+      "reached_blocks": [
+        1,
+        538
+      ]
+    }
+  ]
+}

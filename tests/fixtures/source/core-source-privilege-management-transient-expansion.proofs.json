@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request stage; rfl"
+  },
+  "claim": "by\n  refine ⟨trivial, 7, ?_⟩\n  change ¬ (7 ∈ SourcePrivilegeContext.switch CWE.PrivilegeContextExamples.lateral .activating ↔ 7 ∈ [9])\n  rw [obligation0]\n  change ¬ (7 ∈ [7] ↔ 7 ∈ [9])\n  decide"
+}

@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request; rfl"
+  },
+  "claim": "by\n  have implementation : SourceCertificate.validate = CWE.CertificateProtocol.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact \u27e8CWE.CertificateExamples.repaired_excludes_295 request, CWE.CertificateExamples.repaired_excludes_296 request, CWE.CertificateExamples.repaired_excludes_297 request, CWE.CertificateExamples.repaired_excludes_298 request, CWE.CertificateExamples.repaired_excludes_299 request\u27e9"
+}

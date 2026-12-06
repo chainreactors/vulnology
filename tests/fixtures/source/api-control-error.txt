@@ -1,0 +1,9 @@
+control-parameter-contract/1
+standard=sample-dispatch
+edition=error
+entry=Sink
+parameter=enabled
+role=control
+value=false
+at-value=defined
+at-every-other-value=defined-error

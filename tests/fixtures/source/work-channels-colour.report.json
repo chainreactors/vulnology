@@ -1,0 +1,134 @@
+{
+  "format": "witness-python-work-channels/1",
+  "source_sha256": "561fcd382e090d2534d2a82001642d9384bca2a6f787aadca70885a45570c61c",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "colour",
+  "parameters": [
+    "front",
+    "back",
+    "use_front",
+    "tag",
+    "checked",
+    "signed",
+    "index",
+    "display"
+  ],
+  "entrySite": 4,
+  "bodySite": 78,
+  "arms": [
+    {
+      "channel": "front",
+      "gates": [
+        "checked"
+      ],
+      "worker": "index"
+    },
+    {
+      "channel": "back",
+      "gates": [
+        "signed"
+      ],
+      "worker": "index"
+    }
+  ],
+  "transport": "queue.Queue(1)",
+  "observed": [
+    "front",
+    "back"
+  ],
+  "trials": [
+    {
+      "channel": "front",
+      "firstPass": false,
+      "secondPass": false,
+      "events": [
+        "check:checked:blue:hold"
+      ],
+      "returned": []
+    },
+    {
+      "channel": "front",
+      "firstPass": false,
+      "secondPass": true,
+      "events": [
+        "check:checked:blue:hold"
+      ],
+      "returned": []
+    },
+    {
+      "channel": "front",
+      "firstPass": true,
+      "secondPass": false,
+      "events": [
+        "check:checked:blue:pass",
+        "send:front:blue",
+        "receive:front:blue",
+        "work:index:blue"
+      ],
+      "returned": [
+        "index:blue"
+      ]
+    },
+    {
+      "channel": "front",
+      "firstPass": true,
+      "secondPass": true,
+      "events": [
+        "check:checked:blue:pass",
+        "send:front:blue",
+        "receive:front:blue",
+        "work:index:blue"
+      ],
+      "returned": [
+        "index:blue"
+      ]
+    },
+    {
+      "channel": "back",
+      "firstPass": false,
+      "secondPass": false,
+      "events": [
+        "check:signed:blue:hold"
+      ],
+      "returned": []
+    },
+    {
+      "channel": "back",
+      "firstPass": false,
+      "secondPass": true,
+      "events": [
+        "check:signed:blue:pass",
+        "send:back:blue",
+        "receive:back:blue",
+        "work:index:blue"
+      ],
+      "returned": [
+        "index:blue"
+      ]
+    },
+    {
+      "channel": "back",
+      "firstPass": true,
+      "secondPass": false,
+      "events": [
+        "check:signed:blue:hold"
+      ],
+      "returned": []
+    },
+    {
+      "channel": "back",
+      "firstPass": true,
+      "secondPass": true,
+      "events": [
+        "check:signed:blue:pass",
+        "send:back:blue",
+        "receive:back:blue",
+        "work:index:blue"
+      ],
+      "returned": [
+        "index:blue"
+      ]
+    }
+  ]
+}

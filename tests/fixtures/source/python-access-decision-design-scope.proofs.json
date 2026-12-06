@@ -1,0 +1,1 @@
+{"claim":"open CWE CWE.StagedAccessDecision CWE.StagedAccessReplay PythonAccessDecision in\nstep_up_design_scope obligation0","obligations":{"receipts":"open CWE CWE.StagedAccessDecision CWE.StagedAccessReplay PythonAccessDecision in\nby\n  set_option maxRecDepth 8192 in\n  intro p a\n  cases a with\n  | none => cases p <;> rfl\n  | some a => cases p <;> cases a <;> rfl"}}

@@ -70382,5 +70382,943 @@
     ],
     "goal": "open CWE CWE.CookieSecurity CWE.CookieSecurity.ReadAssignmentExamples in SensitiveCookieWithoutHttpOnly cookie () ∧\n      ¬ IncorrectCriticalResourcePermissions (cookie.readPermissions (assignment (some issued) true true)) ()",
     "proof": "@CWE.CookieSecurity.ReadAssignmentExamples.approvedRead"
+  },
+  {
+    "name": "integrity-explicit-receiver-return",
+    "modules": [
+      "material",
+      "record-integrity-source"
+    ],
+    "goal": "open CWE.Material CWE.RecordIntegrity in ((Lean.fromJson? (material_json% \"{\\\"sent\\\": [22], \\\"received\\\": [22], \\\"comparisons\\\": []}\") : Except String Trial).isOk) = false ∧ ((Lean.fromJson? (material_json% \"{\\\"sent\\\": [22], \\\"received\\\": [22], \\\"comparisons\\\": [], \\\"delivered\\\": null}\") : Except String Trial).isOk) = true",
+    "proof": "by decide"
+  },
+  {
+    "name": "meter-recorded-empty-uses",
+    "modules": [
+      "material",
+      "meter-table-source"
+    ],
+    "goal": "open CWE.Material CWE.MeterTable in ((Lean.fromJson? (material_json% \"{\\\"entries\\\": [], \\\"returned\\\": []}\") : Except String Lookup).isOk) = false ∧ ((Lean.fromJson? (material_json% \"{\\\"entries\\\": [], \\\"returned\\\": [], \\\"used\\\": []}\") : Except String Lookup).isOk) = true",
+    "proof": "by decide"
+  },
+  {
+    "name": "639-to-284-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ImproperAccessControl unitAccessViolation () ∧ ¬ UserControlledKeyBypass unmodifiableKeyAccess ()",
+    "proof": "CWE.SoftwareAccessParents.accessControl_without_keyBypass_boundary"
+  },
+  {
+    "name": "775-to-404-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ImproperResourceRelease unopenedHandleManagement.release () () ∧ ¬ MissingHandleRelease unopenedHandleManagement () ()",
+    "proof": "CWE.SoftwareResourceParents.improperRelease_without_handleLeak_boundary"
+  },
+  {
+    "name": "364-to-362-transfer",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ∀ {Machine Event Handler Signal Invocation Context Resource Assumption Actor : Type} {execution : SignalExecution Machine Event Handler Signal Invocation Context} {timing : SignalTimingContract execution Resource Assumption} {race : RaceWindow Machine Event Resource Actor} {initial : Machine} (sameStep : race.synchronization.step = execution.step) (child : SignalTimingRace execution timing initial) (bridge : ∀ active action after handler invocation interrupted resource assumption, execution.executing active handler invocation → execution.suspended active invocation interrupted → timing.sensitiveWork active interrupted resource assumption → timing.access active action after handler invocation resource → ¬ timing.permitted active action interrupted resource assumption → ∃ owner modifier, race.synchronization.inScope resource ∧ race.synchronization.shared resource ∧ race.synchronization.requiresExclusive resource ∧ race.exclusiveWindow active resource owner ∧ race.concurrent active action after resource owner modifier ∧ owner ≠ modifier ∧ race.eventActor action modifier ∧ race.modifies active action after resource), ConcurrentExecutionRace race initial",
+    "proof": "@CWE.SoftwareConcurrencyParents.signalTimingRace_implies_concurrentExecutionRace"
+  },
+  {
+    "name": "364-to-362-boundary",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ConcurrentExecutionRace unitRace () ∧ ¬ SignalHandlerRace noSignalExec emptyTiming emptyReturn emptyCard ()",
+    "proof": "CWE.SoftwareConcurrencyParents.race_without_signal_boundary"
+  },
+  {
+    "name": "367-to-362-transfer",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ∀ {Machine Event Resource Ticket Actor : Type} {p : CheckedResourceUse Machine Event Resource Ticket} {race : RaceWindow Machine Event Resource Actor} {initial : Machine} (sameStep : race.synchronization.step = p.step) (child : TimeOfCheckUseRace p initial) (bridge : ∀ checked before event after resource ticket, p.inScope resource → p.conclusionHolds checked resource ticket → p.conclusionHolds before resource ticket → ¬ p.conclusionHolds after resource ticket → p.step before event after → ∃ owner modifier, race.synchronization.inScope resource ∧ race.synchronization.shared resource ∧ race.synchronization.requiresExclusive resource ∧ race.exclusiveWindow before resource owner ∧ race.concurrent before event after resource owner modifier ∧ owner ≠ modifier ∧ race.eventActor event modifier ∧ race.modifies before event after resource), ConcurrentExecutionRace race initial",
+    "proof": "@CWE.SoftwareConcurrencyParents.toctou_implies_concurrentExecutionRace"
+  },
+  {
+    "name": "367-to-362-boundary",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ConcurrentExecutionRace unitRace () ∧ ¬ TimeOfCheckUseRace noCheckUse ()",
+    "proof": "CWE.SoftwareConcurrencyParents.race_without_toctou_boundary"
+  },
+  {
+    "name": "368-to-362-transfer",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ∀ {Machine Event Switch Context Resource Actor : Type} {p : SecurityContextSwitch Machine Event Switch Context} {race : RaceWindow Machine Event Resource Actor} {initial : Machine} (sameStep : race.synchronization.step = p.step) (child : ContextSwitchRace p initial) (bridge : ∀ exposed attack after occurrence source target, p.inScope occurrence → p.crossesBoundary source target → p.pending exposed occurrence source target → p.attackerEffect exposed attack after occurrence source target → ∃ resource owner modifier, race.synchronization.inScope resource ∧ race.synchronization.shared resource ∧ race.synchronization.requiresExclusive resource ∧ race.exclusiveWindow exposed resource owner ∧ race.concurrent exposed attack after resource owner modifier ∧ owner ≠ modifier ∧ race.eventActor attack modifier ∧ race.modifies exposed attack after resource), ConcurrentExecutionRace race initial",
+    "proof": "@CWE.SoftwareConcurrencyParents.contextSwitchRace_implies_concurrentExecutionRace"
+  },
+  {
+    "name": "368-to-362-boundary",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ConcurrentExecutionRace unitRace () ∧ ¬ ContextSwitchRace noSwitch ()",
+    "proof": "CWE.SoftwareConcurrencyParents.race_without_contextSwitch_boundary"
+  },
+  {
+    "name": "432-to-364-transfer",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ∀ {Machine Event Handler Signal Invocation Context Resource Scope Assumption Effect : Type} {execution : SignalExecution Machine Event Handler Signal Invocation Context} {exclusion : SignalHandlerExclusion execution Resource Scope} {timing : SignalTimingContract execution Resource Assumption} {control : SignalReturnContract execution} {cardinality : SignalCardinalityContract execution Scope Effect} {initial : Machine} (child : DangerousSignalHandlerNotDisabled execution exclusion initial) (bridge : ∀ active incomingDelivery after original incoming originalInvocation incomingInvocation incomingInterrupted resource scope, exclusion.running active original originalInvocation → exclusion.sharedState original incoming resource scope → exclusion.requiresPrevention active original originalInvocation incoming resource scope → exclusion.entryWhileSensitive active incomingDelivery after original originalInvocation incoming incomingInvocation resource scope → ∃ between action final assumption, TransitionSystem.Runs execution.step after between final ∧ execution.executing final incoming incomingInvocation ∧ execution.suspended final incomingInvocation incomingInterrupted ∧ timing.sensitiveWork final incomingInterrupted resource assumption ∧ ∃ afterAction, execution.step final action afterAction ∧ timing.access final action afterAction incoming incomingInvocation resource ∧ ¬ timing.permitted final action incomingInterrupted resource assumption), SignalHandlerRace execution timing control cardinality initial",
+    "proof": "@CWE.SoftwareConcurrencyParents.dangerousSignalHandler_implies_signalHandlerRace"
+  },
+  {
+    "name": "432-to-364-boundary",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in SignalHandlerRace unitSignalExec unitTiming unitReturn unitCard () ∧ ¬ DangerousSignalHandlerNotDisabled unitSignalExec noExclusion ()",
+    "proof": "CWE.SoftwareConcurrencyParents.signalRace_without_nestedHandler_boundary"
+  },
+  {
+    "name": "663-to-662-transfer",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ∀ {Machine Event Frame Function Resource Actor : Type} {p : ConcurrentInvocation Machine Event Frame Function Resource} {sync : SynchronizationProtocol Machine Event Resource Actor} {initial : Machine} (sameStep : sync.step = p.step) (child : ConcurrentNonReentrantCall p initial) (bridge : ∀ (opportunity : TransitionSystem.History.Move Machine Event) original competitor function resource, p.nonReentrantFunction function → p.active opportunity.before original → p.competing opportunity.before original competitor → ((∃ nested, p.invokes opportunity.before opportunity.event opportunity.after competitor nested function resource) ∨ p.influences opportunity.before opportunity.event opportunity.after competitor resource) → sync.inScope resource ∧ sync.shared resource ∧ sync.requiresExclusive resource ∧ ∃ first second, sync.overlaps opportunity.after resource first second ∧ first ≠ second), ImproperSynchronization sync initial",
+    "proof": "@CWE.SoftwareConcurrencyParents.concurrentNonReentrantCall_implies_improperSynchronization"
+  },
+  {
+    "name": "663-to-662-boundary",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ImproperSynchronization unitRace.synchronization () ∧ ¬ ConcurrentNonReentrantCall noNonReentrant ()",
+    "proof": "CWE.SoftwareConcurrencyParents.sync_without_nonReentrantCall_boundary"
+  },
+  {
+    "name": "1265-to-662-transfer",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ∀ {Machine Event Frame Function Resource Value Actor : Type} {p : NestedInvocation Machine Event Frame Function Resource Value} {sync : SynchronizationProtocol Machine Event Resource Actor} {initial : Machine} (sameStep : sync.step = p.step) (child : UnintendedNestedNonReentrantInvocation p initial) (bridge : ∀ (nested effect : TransitionSystem.History.Move Machine Event) entryFrame parent nestedFrame nestedFunction resource, p.active nested.before entryFrame → p.within nested.before entryFrame parent → p.invokes nested.before nested.event nested.after parent nestedFrame nestedFunction resource → p.nonReentrantFunction nestedFunction → p.active effect.before entryFrame → p.active effect.after entryFrame → sync.inScope resource ∧ sync.shared resource ∧ sync.requiresExclusive resource ∧ ∃ first second, sync.overlaps effect.after resource first second ∧ first ≠ second), ImproperSynchronization sync initial",
+    "proof": "@CWE.SoftwareConcurrencyParents.unintendedNestedInvocation_implies_improperSynchronization"
+  },
+  {
+    "name": "1265-to-662-boundary",
+    "modules": [
+      "software-concurrency-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareConcurrencyParents in ImproperSynchronization unitRace.synchronization () ∧ ¬ UnintendedNestedNonReentrantInvocation noNestedBelief ()",
+    "proof": "CWE.SoftwareConcurrencyParents.sync_without_nestedInvocation_boundary"
+  },
+  {
+    "name": "466-to-119-transfer",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ∀ {Call Pointer Buffer Request : Type} {m : PointerReturn Call Pointer Buffer} {b : BufferAccess Request Buffer} {call : Call} {request : Request} (child : PointerReturnOutsideExpectedRange m call) (bridge : ∀ pointer, m.inScope call → m.returnsPointer call pointer → ¬ m.withinExpectedBuffer (m.expectedBuffer call) pointer → b.inScope request ∧ ∃ offset, (b.reads request (m.expectedBuffer call) offset ∨ b.writes request (m.expectedBuffer call) offset) ∧ ¬ BufferPositionValid (b.extent (m.expectedBuffer call)) offset), ImproperBufferBounds b request",
+    "proof": "@CWE.SoftwarePointerParents.pointerReturnOutsideRange_implies_bufferBounds"
+  },
+  {
+    "name": "466-to-119-boundary",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ImproperBufferBounds unitOobBuffer () ∧ ¬ PointerReturnOutsideExpectedRange validReturnModel ()",
+    "proof": "CWE.SoftwarePointerParents.bufferBounds_without_pointerReturn_boundary"
+  },
+  {
+    "name": "476-to-754-transfer",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ∀ {Site Pointer Condition : Type} {m : PointerDereference Site Pointer} {e : ExceptionalConditionCheck Site Condition} {site : Site} (child : NullPointerDereference m site) (bridge : ∀ pointer, m.inScope site → m.dereferences site pointer → m.expectedValid site pointer → m.isNull pointer → e.inScope site ∧ e.reached site ∧ ∃ condition, e.unusual site condition ∧ e.required site condition ∧ ¬ Decision.Correct (e.holds site condition) (e.check site condition)), ImproperExceptionalConditionCheck e site",
+    "proof": "@CWE.SoftwarePointerParents.nullPointerDereference_implies_exceptionalCheck"
+  },
+  {
+    "name": "476-to-754-boundary",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ImproperExceptionalConditionCheck unitExceptionalCheck () ∧ ¬ NullPointerDereference nonNullDeref ()",
+    "proof": "CWE.SoftwarePointerParents.exceptionalCheck_without_nullDeref_boundary"
+  },
+  {
+    "name": "587-to-758-transfer",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ∀ {Occurrence Pointer Address Request Entity Usage Environment Outcome Property : Type} {m : PointerLiteralAssignment Occurrence Pointer Address} {e : EntityReliance Request Entity Usage Environment Outcome Property} {occurrence : Occurrence} {request : Request} (child : FixedNonNullPointerAssignment m occurrence) (bridge : ∀ pointer address, m.inScope occurrence → m.assignsLiteral occurrence pointer address → ¬ m.isNull address → e.inScope request ∧ ∃ entity usage environment outcome property, e.uses request entity usage environment outcome ∧ e.relies request entity usage environment outcome property ∧ ¬ e.guaranteed entity usage environment property), RelianceOnUnguaranteedBehavior e request",
+    "proof": "@CWE.SoftwarePointerParents.fixedPointerAssignment_implies_unguaranteedBehavior"
+  },
+  {
+    "name": "587-to-758-boundary",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in RelianceOnUnguaranteedBehavior unitUnguaranteed () ∧ ¬ FixedNonNullPointerAssignment nullOnlyLiteral ()",
+    "proof": "CWE.SoftwarePointerParents.unguaranteedBehavior_without_fixedPointer_boundary"
+  },
+  {
+    "name": "588-to-704-transfer",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ∀ {Resource Moment TypeTag Access Cast Pointer Field Request Source Result : Type} {m : StructurePointerAccess Resource Moment TypeTag Access Cast Pointer Field} {c : TypeConversion Request Source Result TypeTag} {original : Moment} {cast : Cast} {access : Access} {request : Request} (child : NonstructurePointerFieldAccess m original cast access) (bridge : ∀ resource originalType structureType castMoment current pointer field, m.resource.history.inScope resource current → m.nonstructureType originalType → m.structureType structureType → m.casts cast resource castMoment pointer originalType structureType → m.resource.accesses access resource current structureType → m.field access field → c.inScope request ∧ c.sourceType request ≠ c.targetType request ∧ ∃ result, c.calculation.produced request result ∧ ¬ c.calculation.correct request result), IncorrectTypeConversion c request",
+    "proof": "@CWE.SoftwarePointerParents.nonstructurePointerAccess_implies_incorrectTypeConversion"
+  },
+  {
+    "name": "588-to-704-boundary",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in IncorrectTypeConversion unitBadConversion () ∧ ¬ NonstructurePointerFieldAccess emptyStructAccess () () ()",
+    "proof": "CWE.SoftwarePointerParents.typeConversion_without_nonstructurePointer_boundary"
+  },
+  {
+    "name": "588-to-758-transfer",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ∀ {Resource Moment TypeTag Access Cast Pointer Field Request Entity Usage Environment Outcome Property : Type} {m : StructurePointerAccess Resource Moment TypeTag Access Cast Pointer Field} {e : EntityReliance Request Entity Usage Environment Outcome Property} {original : Moment} {cast : Cast} {access : Access} {request : Request} (child : NonstructurePointerFieldAccess m original cast access) (bridge : ∀ resource originalType structureType castMoment current pointer field, m.resource.history.inScope resource current → m.nonstructureType originalType → m.structureType structureType → m.casts cast resource castMoment pointer originalType structureType → m.resource.accesses access resource current structureType → m.field access field → e.inScope request ∧ ∃ entity usage environment outcome property, e.uses request entity usage environment outcome ∧ e.relies request entity usage environment outcome property ∧ ¬ e.guaranteed entity usage environment property), RelianceOnUnguaranteedBehavior e request",
+    "proof": "@CWE.SoftwarePointerParents.nonstructurePointerAccess_implies_unguaranteedBehavior"
+  },
+  {
+    "name": "588-to-758-boundary",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in RelianceOnUnguaranteedBehavior unitUnguaranteed () ∧ ¬ NonstructurePointerFieldAccess emptyStructAccess () () ()",
+    "proof": "CWE.SoftwarePointerParents.unguaranteedBehavior_without_nonstructurePointer_boundary"
+  },
+  {
+    "name": "824-to-119-transfer",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ∀ {Resource Moment Use Request Buffer : Type} {m : InitializationUse Resource Moment Use} {isPointer : Resource → Prop} {use : Use} {b : BufferAccess Request Buffer} {request : Request} (child : AccessOfUninitializedPointer m isPointer use) (bridge : ∀ resource moment, m.initialization.history.inScope resource moment → isPointer resource → m.usedUninitialized use resource moment → b.inScope request ∧ ∃ buffer offset, (b.reads request buffer offset ∨ b.writes request buffer offset) ∧ ¬ BufferPositionValid (b.extent buffer) offset), ImproperBufferBounds b request",
+    "proof": "@CWE.SoftwarePointerParents.uninitializedPointerAccess_implies_bufferBounds"
+  },
+  {
+    "name": "824-to-119-boundary",
+    "modules": [
+      "software-pointer-parents"
+    ],
+    "goal": "open CWE CWE.SoftwarePointerParents in ImproperBufferBounds unitOobBuffer () ∧ ¬ AccessOfUninitializedPointer initializedPointerModel (fun _ => True) ()",
+    "proof": "CWE.SoftwarePointerParents.bufferBounds_without_uninitializedPointer_boundary"
+  },
+  {
+    "name": "299-to-404-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Occurrence Certificate Resource Moment : Type} {m : CertificateRevocation Occurrence Certificate} {r : ResourceRelease Resource Moment} {occurrence : Occurrence} {resource : Resource} {observed : Moment} (child : ImproperCertificateRevocation m occurrence) (bridge : m.validation.validation.Applies occurrence → ¬ m.validation.validation.Correct occurrence → ImproperResourceRelease r resource observed), ImproperResourceRelease r resource observed",
+    "proof": "@CWE.SoftwareResourceParents.certificateRevocation_implies_improperResourceRelease"
+  },
+  {
+    "name": "299-to-404-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ImproperResourceRelease unitUnfinishedRelease () () ∧ ¬ ImproperCertificateRevocation goodRevocation ()",
+    "proof": "CWE.SoftwareResourceParents.improperRelease_without_revocationFailure_boundary"
+  },
+  {
+    "name": "415-to-672-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Allocation Moment Address : Type} {m : MemoryManagement Allocation Moment Address} {allocation : Allocation} {second : Moment} (child : DoubleFree m allocation second) (firstReleases : ∀ first address, m.freeCall allocation first address → m.release.history.released allocation first) (secondOperates : ∀ address, m.freeCall allocation second address → m.release.history.operates allocation second), OperationAfterRelease m.release.history allocation second",
+    "proof": "@CWE.SoftwareResourceParents.doubleFree_implies_operationAfterRelease"
+  },
+  {
+    "name": "415-to-672-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in OperationAfterRelease expiredOpMemory.release.history () 2 ∧ ¬ DoubleFree expiredOpMemory () 2",
+    "proof": "CWE.SoftwareResourceParents.operationAfterRelease_without_doubleFree_boundary"
+  },
+  {
+    "name": "416-to-672-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Allocation Moment Address : Type} {m : MemoryManagement Allocation Moment Address} {allocation : Allocation} {current : Moment} (child : UseAfterFree m allocation current) (binding : ∀ address, m.references allocation current address → m.release.history.operates allocation current), OperationAfterRelease m.release.history allocation current",
+    "proof": "@CWE.SoftwareResourceParents.useAfterFree_implies_operationAfterRelease"
+  },
+  {
+    "name": "416-to-672-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in OperationAfterRelease expiredOpMemory.release.history () 2 ∧ ¬ UseAfterFree expiredOpMemory () 2",
+    "proof": "CWE.SoftwareResourceParents.operationAfterRelease_without_useAfterFree_boundary"
+  },
+  {
+    "name": "514-to-1229-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Run Fact Actor View Path S E R G A U : Type} {m : Channel.Use Run Fact Actor View Path} {e : EmergentResource.Model S E R G A U} {before : S} {event : E} {after : S} (child : CovertChannel m) (bridge : ∀ p sender receiver a b, m.Transfer p sender receiver a b → CreationOfEmergentResource e before event after), CreationOfEmergentResource e before event after",
+    "proof": "@CWE.SoftwareResourceParents.covertChannel_implies_emergentResource"
+  },
+  {
+    "name": "514-to-1229-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in CreationOfEmergentResource unitEmergentModel false () true ∧ ¬ CovertChannel noCovertChannel",
+    "proof": "CWE.SoftwareResourceParents.emergentResource_without_covertChannel_boundary"
+  },
+  {
+    "name": "532-to-200-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Occurrence Artifact Information Actor : Type} {ins : InformationInsertion Occurrence Artifact Information} {exp : InformationExposure Occurrence Artifact Information Actor} {occurrence : Occurrence} (sameContent : exp.content = ins.content) (child : SensitiveInformationInLog ins occurrence) (reachable : ∀ artifact information, ins.content.SensitiveAt occurrence artifact information → ins.writtenLog occurrence artifact → ∃ actor, exp.obtainable occurrence artifact actor information ∧ exp.authorization actor information = some false), ExposureOfSensitiveInformation exp occurrence",
+    "proof": "@CWE.SoftwareResourceParents.sensitiveLog_implies_informationExposure"
+  },
+  {
+    "name": "532-to-200-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ExposureOfSensitiveInformation unitExposure () ∧ ¬ SensitiveInformationInLog nonLogInsertion ()",
+    "proof": "CWE.SoftwareResourceParents.informationExposure_without_log_boundary"
+  },
+  {
+    "name": "617-to-705-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Context Input State Event Site Run Task Condition Location : Type} {m : AssertionExecution Context Input State Event Site} {c : ControlResume.Model Run Task Condition Location} {context : Context} {run : Run} (child : ReachableAssertion m context) (bridge : ∀ input before event after site, m.inScope context → m.attackerCanSupply context input → m.assertionFailed context input before event after site → (m.applicationExit before after ∨ m.moreSevereThanNecessary context input site before after) → IncorrectControlFlowScoping c run), IncorrectControlFlowScoping c run",
+    "proof": "@CWE.SoftwareResourceParents.reachableAssertion_implies_controlFlowScoping"
+  },
+  {
+    "name": "617-to-705-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in IncorrectControlFlowScoping unitBadResume () ∧ ¬ ReachableAssertion noAssertionFail ()",
+    "proof": "CWE.SoftwareResourceParents.controlFlowScoping_without_assertion_boundary"
+  },
+  {
+    "name": "617-to-670-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Context Input State Event Site Request Behavior Path : Type} {m : AssertionExecution Context Input State Event Site} {c : ControlFlowImplementation Request Behavior Path} {context : Context} (child : ReachableAssertion m context) (bridge : ∀ input before event after site, m.inScope context → m.attackerCanSupply context input → m.assertionFailed context input before event after site → (m.applicationExit before after ∨ m.moreSevereThanNecessary context input site before after) → AlwaysIncorrectControlFlowImplementation c), AlwaysIncorrectControlFlowImplementation c",
+    "proof": "@CWE.SoftwareResourceParents.reachableAssertion_implies_alwaysIncorrectControlFlow"
+  },
+  {
+    "name": "617-to-670-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in AlwaysIncorrectControlFlowImplementation unitBadControlFlow ∧ ¬ ReachableAssertion noAssertionFail ()",
+    "proof": "CWE.SoftwareResourceParents.alwaysIncorrectControlFlow_without_assertion_boundary"
+  },
+  {
+    "name": "763-to-404-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {Resource Moment Pointer Allocator Deallocator Attempt : Type} {m : MemoryRelease Resource Moment Pointer Allocator Deallocator Attempt} {r : ResourceRelease Resource Moment} {original : Moment} {attempt : Attempt} (sameHistory : r.history = m.history) (child : InvalidMemoryRelease m original attempt) (bridge : ∀ resource allocator current pointer deallocator, m.Bound original attempt resource allocator current pointer deallocator → ¬ m.contract resource original allocator attempt pointer deallocator → r.releaseDue resource current ∧ ¬ ∃ released, r.history.AtOrBefore released current ∧ r.history.released resource released ∧ r.correctRelease resource released), ∃ resource current, ImproperResourceRelease r resource current",
+    "proof": "@CWE.SoftwareResourceParents.invalidMemoryRelease_implies_improperResourceRelease"
+  },
+  {
+    "name": "763-to-404-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ImproperResourceRelease unitUnfinishedRelease () () ∧ ¬ InvalidMemoryRelease noMemoryReleaseAttempt () ()",
+    "proof": "CWE.SoftwareResourceParents.improperRelease_without_invalidMemoryRelease_boundary"
+  },
+  {
+    "name": "770-to-665-transfer",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ∀ {State Event Resource Actor Site Dimension Candidate Moment : Type} {m : AllocationRestriction State Event Resource Actor Site Dimension Candidate} {init : ResourceInitialization Resource Moment} (child : AllocationWithoutIntendedLimits m) (bridge : ∀ before event after resource actor site dimension bound, m.control.allocation before event after resource → m.allocatesFor before event after resource actor site → m.control.limited resource → m.reusable resource → m.control.protocol.inScope after resource → m.required site actor resource dimension bound → ¬ EffectiveAppliedRestriction m before event after site actor resource dimension bound → ∃ moment, ImproperInitialization init resource moment), ∃ resource moment, ImproperInitialization init resource moment",
+    "proof": "@CWE.SoftwareResourceParents.allocationWithoutLimits_implies_improperInitialization"
+  },
+  {
+    "name": "770-to-665-boundary",
+    "modules": [
+      "software-resource-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareResourceParents in ImproperInitialization unitBadInit () () ∧ ¬ AllocationWithoutIntendedLimits noLimitAllocation",
+    "proof": "CWE.SoftwareResourceParents.improperInit_without_unlimitedAllocation_boundary"
+  },
+  {
+    "name": "93-to-74-transfer",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in ∀ {Input Wire Meaning Token : Type} {m : CRLFNeutralization Input Wire Meaning Token} {input : Input} (child : ImproperCRLFNeutralization m input) (external : m.use.boundary.elements.externallyInfluenced input) (constructed : m.use.boundary.elements.constructed input) (changes : ∀ wire use start length, m.use.ResidualAt input wire use start length → m.HasCRLF wire use → m.crlfUses input wire use → ∃ outcome, SpecialElementChange m.use.boundary.elements input wire outcome), DownstreamInjection m.use.boundary.elements input",
+    "proof": "@CWE.SoftwareNeutralizationParents.crlfNeutralization_implies_downstreamInjection"
+  },
+  {
+    "name": "93-to-74-boundary",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in DownstreamInjection unitSpecialFlow () ∧ ¬ ImproperCRLFNeutralization noCRLFModel ()",
+    "proof": "CWE.SoftwareNeutralizationParents.downstreamInjection_without_crlf_boundary"
+  },
+  {
+    "name": "94-to-913-transfer",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in ∀ {Input Wire Meaning Resource : Type} {c : CodeFlow Input Wire Meaning} {a : CodeResourceAccess Resource} {managed : Resource → Prop} {input : Input} {resource : Resource} (child : CodeInjection c input) (isManaged : managed resource) (bridge : DownstreamInjection c.elements input → (∃ wire outcome, SpecialElementChange c.elements input wire outcome ∧ c.reaches input wire (c.use input)) → a.unrestricted resource), ImproperControlOfDynamicallyManagedCodeResources a managed resource",
+    "proof": "@CWE.SoftwareNeutralizationParents.codeInjection_implies_dynamicCodeResourceControl"
+  },
+  {
+    "name": "94-to-913-boundary",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in ImproperControlOfDynamicallyManagedCodeResources unitUnrestrictedCode (fun _ => True) () ∧ ¬ CodeInjection safeCodeFlow ()",
+    "proof": "CWE.SoftwareNeutralizationParents.dynamicCodeResource_without_codeInjection_boundary"
+  },
+  {
+    "name": "113-to-436-transfer",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in ∀ {Input Wire Meaning Token Agent Context Entity Behavior State : Type} {m : HTTPHeaderNeutralization Input Wire Meaning Token Agent} {i : InterpretingInteraction Context Entity Behavior Input State} {input : Input} {context : Context} (child : ImproperHTTPHeaderNeutralization m input) (bridge : ∀ agent direction wire use start length, m.fromAgent input start length agent → m.includedInHeaders input wire use direction → m.use.ResidualAt input wire use start length → m.headerUses input wire use direction → InterpretationConflict i context), InterpretationConflict i context",
+    "proof": "@CWE.SoftwareNeutralizationParents.httpHeaderNeutralization_implies_interpretationConflict"
+  },
+  {
+    "name": "113-to-436-boundary",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in InterpretationConflict unitInterpretationConflict () ∧ ¬ ImproperHTTPHeaderNeutralization noHttpHeaderModel ()",
+    "proof": "CWE.SoftwareNeutralizationParents.interpretationConflict_without_httpHeader_boundary"
+  },
+  {
+    "name": "182-to-790-transfer",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in ∀ {Request Value Input Wire Meaning : Type} {d : DataFilter Request Value} {f : SpecialElementFiltering Input Wire Meaning} {request : Request} {input : Input} (child : UnsafeDataCollapse d request) (bridge : d.transformation.inScope request → d.transformation.Applied request → d.reduces request (d.transformation.input request) (d.transformation.output request) → ¬ d.transformation.required request (d.transformation.output request) → ImproperSpecialElementFiltering f input), ImproperSpecialElementFiltering f input",
+    "proof": "@CWE.SoftwareNeutralizationParents.unsafeDataCollapse_implies_improperFiltering"
+  },
+  {
+    "name": "182-to-790-boundary",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in ImproperSpecialElementFiltering unitBadFiltering () ∧ ¬ UnsafeDataCollapse noReduceFilter ()",
+    "proof": "CWE.SoftwareNeutralizationParents.improperFiltering_without_unsafeCollapse_boundary"
+  },
+  {
+    "name": "422-to-420-transfer",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in ∀ {E L S Ch Op T K : Type} {m : WindowMessages.Model E L S} {c : FunctionChannels Ch Op T K} {p a : Ch} {f : Op} (child : UnprotectedWindowsMessagingChannel m) (bridge : m.elevated → ∀ e s, m.windowMessage e → m.trust.locationGrantsControl e (m.trust.location e) → m.lowerPrivileged s → m.trust.exposed e s → UnprotectedAlternateChannel c p a f), UnprotectedAlternateChannel c p a f",
+    "proof": "@CWE.SoftwareNeutralizationParents.windowsMessaging_implies_unprotectedAlternateChannel"
+  },
+  {
+    "name": "422-to-420-boundary",
+    "modules": [
+      "software-neutralization-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareNeutralizationParents in UnprotectedAlternateChannel unitAltChannels false true () ∧ ¬ UnprotectedWindowsMessagingChannel nonElevatedWindows",
+    "proof": "CWE.SoftwareNeutralizationParents.alternateChannel_without_windowsMessaging_boundary"
+  },
+  {
+    "name": "291-to-923-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Site Field Value Occurrence Channel Peer : Type} {m : IPAuthentication Site Field Value} {e : EndpointRestriction Occurrence Channel Peer} {site : Site} {occurrence : Occurrence} (child : IPAddressAuthentication m site) (bridge : m.input.Applies site → m.authenticates site → ∀ field, m.isIPAddress field → m.input.Depends site field → ImproperRestrictionOfChannelToIntendedEndpoints e occurrence), ImproperRestrictionOfChannelToIntendedEndpoints e occurrence",
+    "proof": "@CWE.SoftwareChannelParents.ipAuthentication_implies_endpointRestriction"
+  },
+  {
+    "name": "291-to-923-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ImproperRestrictionOfChannelToIntendedEndpoints unitUnrestrictedEndpoint () ∧ ¬ IPAddressAuthentication noIPAuth ()",
+    "proof": "CWE.SoftwareChannelParents.endpointRestriction_without_ipAuth_boundary"
+  },
+  {
+    "name": "296-to-573-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Occurrence Certificate Context Subject Scenario Outcome Specification : Type} {m : CertificateChainValidation Occurrence Certificate} {c : CallerSpecification.Model Context Subject Scenario Outcome Specification} {occurrence : Occurrence} {context : Context} (child : ImproperCertificateTrustChain m occurrence) (bridge : m.validation.validation.Applies occurrence → ¬ m.validation.validation.Correct occurrence → ImproperFollowingOfSpecificationByCaller c context), ImproperFollowingOfSpecificationByCaller c context",
+    "proof": "@CWE.SoftwareChannelParents.certChain_implies_callerSpecification"
+  },
+  {
+    "name": "296-to-573-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ImproperFollowingOfSpecificationByCaller unitCallerSpec () ∧ ¬ ImproperCertificateTrustChain goodCertChain ()",
+    "proof": "CWE.SoftwareChannelParents.callerSpecification_without_certChain_boundary"
+  },
+  {
+    "name": "297-to-923-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Occurrence Certificate Host Channel Peer : Type} {m : CertificateHostValidation Occurrence Certificate Host} {e : EndpointRestriction Occurrence Channel Peer} {occurrence : Occurrence} (child : ImproperCertificateHostValidation m occurrence) (bridge : m.communicating occurrence → m.validation.validation.Applies occurrence → ¬ m.validation.validation.Correct occurrence → ImproperRestrictionOfChannelToIntendedEndpoints e occurrence), ImproperRestrictionOfChannelToIntendedEndpoints e occurrence",
+    "proof": "@CWE.SoftwareChannelParents.certHost_implies_endpointRestriction"
+  },
+  {
+    "name": "297-to-923-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ImproperRestrictionOfChannelToIntendedEndpoints unitUnrestrictedEndpoint () ∧ ¬ ImproperCertificateHostValidation goodCertHost ()",
+    "proof": "CWE.SoftwareChannelParents.endpointRestriction_without_certHost_boundary"
+  },
+  {
+    "name": "302-to-807-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Site Field Value Actor : Type} {m : AssumedImmutableAuthentication Site Field Value} {u : UntrustedSecurityInput Site Field Value Actor} {site : Site} (sameInput : u.input = m.input) (child : AssumedImmutableAuthenticationData m site) (required : u.required site) (bridge : ∀ field, m.assumedImmutable site field → m.input.Depends site field → m.input.AttackerControls site field → ∃ original, u.CausedBypass site field original), RelianceOnUntrustedInputs u site",
+    "proof": "@CWE.SoftwareChannelParents.assumedImmutable_implies_untrustedInputs"
+  },
+  {
+    "name": "302-to-807-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in RelianceOnUntrustedInputs unitUntrustedInput () ∧ ¬ AssumedImmutableAuthenticationData noImmutableAuth ()",
+    "proof": "CWE.SoftwareChannelParents.untrustedInputs_without_assumedImmutable_boundary"
+  },
+  {
+    "name": "304-to-573-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Context Input Output Step Assurance Subject Scenario Outcome Specification : Type} {m : AuthenticationSteps Context Input Output Step Assurance} {c : CallerSpecification.Model Context Subject Scenario Outcome Specification} {context : Context} (child : MissingCriticalAuthenticationStep m context) (bridge : m.algorithm.inScope context → m.techniqueUsed context → ∀ input step, m.algorithm.inputAllowed context input → m.requiredStep context step → ¬ m.performed context input step → m.Weakened context input step → ImproperFollowingOfSpecificationByCaller c context), ImproperFollowingOfSpecificationByCaller c context",
+    "proof": "@CWE.SoftwareChannelParents.missingAuthStep_implies_callerSpecification"
+  },
+  {
+    "name": "304-to-573-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ImproperFollowingOfSpecificationByCaller unitCallerSpec () ∧ ¬ MissingCriticalAuthenticationStep noSkippedAuthStep ()",
+    "proof": "CWE.SoftwareChannelParents.callerSpecification_without_missingAuthStep_boundary"
+  },
+  {
+    "name": "350-to-807-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Site Address Hostname Field Value Actor : Type} {m : ReverseDNSValidation Site Address Hostname} {u : UntrustedSecurityInput Site Field Value Actor} {site : Site} (child : ImproperReverseDNSAssociation m site) (bridge : m.Applies site → ¬ m.Ensured site → RelianceOnUntrustedInputs u site), RelianceOnUntrustedInputs u site",
+    "proof": "@CWE.SoftwareChannelParents.reverseDNS_implies_untrustedInputs"
+  },
+  {
+    "name": "350-to-807-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in RelianceOnUntrustedInputs unitUntrustedInput () ∧ ¬ ImproperReverseDNSAssociation noReverseDNS ()",
+    "proof": "CWE.SoftwareChannelParents.untrustedInputs_without_reverseDNS_boundary"
+  },
+  {
+    "name": "614-to-319-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Occurrence Request Cookie CookieContext Information SameSite Carrier Resource Channel Actor : Type} {m : CookieSecurity Occurrence Request Cookie CookieContext Information SameSite} {d : DataDisclosure Occurrence Information Carrier Resource Channel Actor} {occurrence : Occurrence} (child : SensitiveHttpsCookieWithoutSecure m occurrence) (bridge : ∀ event, m.SensitiveUse occurrence event → m.httpsSession event.request event.context → event.attributes.secure = false → CleartextTransmissionOfSensitiveData d occurrence), CleartextTransmissionOfSensitiveData d occurrence",
+    "proof": "@CWE.SoftwareChannelParents.cookieWithoutSecure_implies_cleartextTransmission"
+  },
+  {
+    "name": "614-to-319-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in CleartextTransmissionOfSensitiveData unitCleartextDisclosure () ∧ ¬ SensitiveHttpsCookieWithoutSecure noCookieEvent ()",
+    "proof": "CWE.SoftwareChannelParents.cleartextTransmission_without_cookieSecure_boundary"
+  },
+  {
+    "name": "784-to-565-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Site Field Value Actor Cookie User Target Setting Input Result : Type} {m : CookieSecurityDecision Site Field Value Actor Cookie User Target} {op : CookieOperation User Setting Input Result} {site : Site} {actual : Input} (child : RelianceOnCookiesWithoutValidation m site) (bridge : m.security.Applies site → ∀ field original, m.cookieField site field → m.security.CausedBypass site field original → ¬ m.Valid site → RelianceOnCookieWithoutUserValidation op actual), RelianceOnCookieWithoutUserValidation op actual",
+    "proof": "@CWE.SoftwareChannelParents.cookieSecurityDecision_implies_cookieOperation"
+  },
+  {
+    "name": "784-to-565-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in RelianceOnCookieWithoutUserValidation unitCookieOp2 true ∧ ¬ RelianceOnCookiesWithoutValidation validCookieDecision ()",
+    "proof": "CWE.SoftwareChannelParents.cookieOperation_without_784_boundary"
+  },
+  {
+    "name": "1275-to-923-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Occurrence Request Cookie CookieContext Information SameSite Channel Peer : Type} {m : CookieSecurity Occurrence Request Cookie CookieContext Information SameSite} {e : EndpointRestriction Occurrence Channel Peer} {occurrence : Occurrence} (child : SensitiveCookieWithImproperSameSite m occurrence) (bridge : ∀ event, m.SensitiveUse occurrence event → (event.attributes.sameSite = none ∨ ∃ value, event.attributes.sameSite = some value ∧ m.insecureSameSite event.context value) → ImproperRestrictionOfChannelToIntendedEndpoints e occurrence), ImproperRestrictionOfChannelToIntendedEndpoints e occurrence",
+    "proof": "@CWE.SoftwareChannelParents.cookieSameSite_implies_endpointRestriction"
+  },
+  {
+    "name": "1275-to-923-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ImproperRestrictionOfChannelToIntendedEndpoints unitUnrestrictedEndpoint () ∧ ¬ SensitiveCookieWithImproperSameSite noCookieEvent ()",
+    "proof": "CWE.SoftwareChannelParents.endpointRestriction_without_cookieSameSite_boundary"
+  },
+  {
+    "name": "1470-to-923-transfer",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ∀ {Occurrence Account User Identifier Channel Peer : Type} {m : ExternalIdentityVerification Occurrence Account User Identifier} {e : EndpointRestriction Occurrence Channel Peer} {occurrence : Occurrence} (child : ImproperExternalIdentityVerification m occurrence) (bridge : m.inScope occurrence → ∀ account user identifier, m.supportsAccount occurrence account → m.associated occurrence account user identifier → ¬ m.properlyVerifiesControl occurrence account user identifier → ImproperRestrictionOfChannelToIntendedEndpoints e occurrence), ImproperRestrictionOfChannelToIntendedEndpoints e occurrence",
+    "proof": "@CWE.SoftwareChannelParents.externalIdentity_implies_endpointRestriction"
+  },
+  {
+    "name": "1470-to-923-boundary",
+    "modules": [
+      "software-channel-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareChannelParents in ImproperRestrictionOfChannelToIntendedEndpoints unitUnrestrictedEndpoint () ∧ ¬ ImproperExternalIdentityVerification verifiedExternalIdentity ()",
+    "proof": "CWE.SoftwareChannelParents.endpointRestriction_without_externalIdentity_boundary"
+  },
+  {
+    "name": "273-to-271-transfer",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Attempt Capability Event Actor Resource Privilege : Type} {m : PrivilegeDropCheck Attempt Capability} {h : PrivilegedResourceHandoff Event Actor Resource Privilege} {attempt : Attempt} {event : Event} (child : ImproperPrivilegeDropCheck m attempt) (bridge : m.inScope attempt → m.attempted attempt → ¬ Decision.Correct (m.Succeeded attempt) (m.check attempt) → PrivilegeDropBeforeHandoffFailure h event), PrivilegeDropBeforeHandoffFailure h event",
+    "proof": "@CWE.SoftwareAccessParents.privilegeDropCheck_implies_handoffFailure"
+  },
+  {
+    "name": "273-to-271-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in PrivilegeDropBeforeHandoffFailure unitHandoffFailure () ∧ ¬ ImproperPrivilegeDropCheck checkedDrop ()",
+    "proof": "CWE.SoftwareAccessParents.handoffFailure_without_dropCheck_boundary"
+  },
+  {
+    "name": "274-to-269-transfer",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Site Privilege Response Actor Priv Cap : Type} {m : PrivilegeOperationHandling Site Privilege Response} {p : PrivilegeManagement Actor Priv Cap} {site : Site} {actor : Actor} (child : ImproperInsufficientPrivilegeHandling m site) (bridge : m.inScope site → m.reached site → m.attempted site → ¬ m.sufficient site (m.held site) → ∀ response, m.responded site response → ¬ m.intended site response → ImproperPrivilegeManagement p actor), ImproperPrivilegeManagement p actor",
+    "proof": "@CWE.SoftwareAccessParents.insufficientPrivilegeHandling_implies_privilegeManagement"
+  },
+  {
+    "name": "274-to-269-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ImproperPrivilegeManagement unitPrivMgmt () ∧ ¬ ImproperInsufficientPrivilegeHandling sufficientHandling ()",
+    "proof": "CWE.SoftwareAccessParents.privilegeManagement_without_insufficientHandling_boundary"
+  },
+  {
+    "name": "282-to-284-transfer",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Event Entity Resource Request : Type} {m : OwnershipManagement Event Entity Resource} {c : AccessControl Request} {event : Event} {request : Request} (child : ImproperOwnershipManagement m event) (bridge : m.inScope event → m.reached event → ((m.assigned event ∧ ¬ m.Proper event) ∨ (m.verificationRequired event ∧ ¬ Decision.Correct (m.Proper event) (m.check event))) → ImproperAccessControl c request), ImproperAccessControl c request",
+    "proof": "@CWE.SoftwareAccessParents.ownershipManagement_implies_accessControl"
+  },
+  {
+    "name": "282-to-284-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ImproperAccessControl unitAccessViolation () ∧ ¬ ImproperOwnershipManagement properOwnership ()",
+    "proof": "CWE.SoftwareAccessParents.accessControl_without_ownership_boundary"
+  },
+  {
+    "name": "286-to-284-transfer",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Environment User Operation Scenario Outcome Request : Type} {m : SpecifiedBehavior.Model (Environment × User) Operation Scenario Outcome} {c : AccessControl Request} {environment : Environment} {user : User} {request : Request} (child : IncorrectUserManagement m environment user) (bridge : SpecifiedBehavior.Violation m (environment, user) → ImproperAccessControl c request), ImproperAccessControl c request",
+    "proof": "@CWE.SoftwareAccessParents.userManagement_implies_accessControl"
+  },
+  {
+    "name": "286-to-284-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ImproperAccessControl unitAccessViolation () ∧ ¬ IncorrectUserManagement conformingUserMgmt () ()",
+    "proof": "CWE.SoftwareAccessParents.accessControl_without_userManagement_boundary"
+  },
+  {
+    "name": "287-to-284-transfer",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Site Identity Evidence Request : Type} {m : Authentication Site Identity Evidence} {c : AccessControl Request} {site : Site} {request : Request} (child : ImproperAuthentication m site) (bridge : m.Applies site → ¬ m.CheckSufficient site → ImproperAccessControl c request), ImproperAccessControl c request",
+    "proof": "@CWE.SoftwareAccessParents.authentication_implies_accessControl"
+  },
+  {
+    "name": "287-to-284-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ImproperAccessControl unitAccessViolation () ∧ ¬ ImproperAuthentication soundAuth ()",
+    "proof": "CWE.SoftwareAccessParents.accessControl_without_authentication_boundary"
+  },
+  {
+    "name": "522-to-668-transfer",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Occurrence Information Carrier Resource Channel Actor Sphere Behavior : Type} {m : CredentialProtection Occurrence Information Carrier Resource Channel Actor} {c : ControlSphereExposure Occurrence Sphere Actor Resource Behavior} {occurrence : Occurrence} (child : InsufficientlyProtectedCredentials m occurrence) (bridge : m.authenticationCredential (m.disclosure.handling.information occurrence) → ∀ carrier location actor, m.disclosure.handling.Present occurrence carrier location → ¬ m.disclosure.authorized actor (m.disclosure.handling.information occurrence) → m.disclosure.canObserve actor location carrier → m.disclosure.canRecover actor carrier (m.disclosure.handling.information occurrence) → ExposureOfResourceToWrongSphere c occurrence), ExposureOfResourceToWrongSphere c occurrence",
+    "proof": "@CWE.SoftwareAccessParents.credentialProtection_implies_wrongSphere"
+  },
+  {
+    "name": "522-to-668-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ExposureOfResourceToWrongSphere unitWrongSphere () ∧ ¬ InsufficientlyProtectedCredentials noCredentialProtectionFailure ()",
+    "proof": "CWE.SoftwareAccessParents.wrongSphere_without_credentialProtection_boundary"
+  },
+  {
+    "name": "1470-to-285-transfer",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ∀ {Occurrence Account User Identifier Request : Type} {m : ExternalIdentityVerification Occurrence Account User Identifier} {a : Authorization Request} {occurrence : Occurrence} {request : Request} (child : ImproperExternalIdentityVerification m occurrence) (bridge : m.inScope occurrence → ∀ account user identifier, m.supportsAccount occurrence account → m.associated occurrence account user identifier → ¬ m.properlyVerifiesControl occurrence account user identifier → ImproperAuthorization a request), ImproperAuthorization a request",
+    "proof": "@CWE.SoftwareAccessParents.externalIdentity_implies_authorization"
+  },
+  {
+    "name": "1470-to-285-boundary",
+    "modules": [
+      "software-access-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAccessParents in ImproperAuthorization unitBadAuthz () ∧ ¬ ImproperExternalIdentityVerification verifiedExtId ()",
+    "proof": "CWE.SoftwareAccessParents.authorization_without_externalIdentity_boundary"
+  },
+  {
+    "name": "290-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Identity Evidence Actor : Type} {m : AuthenticationExecution Site Identity Evidence Actor} {site : Site} (child : AuthenticationSpoofing m site) (enforced : ∀ identity, m.establishes site identity → m.authentication.check site = some true) (legitimateSupport : ∀ identity, m.authentication.supports site (m.authentication.evidence site) identity → m.canPresent site (m.actor site) (m.authentication.evidence site) → m.legitimate site (m.actor site) identity), ImproperAuthentication m.authentication site",
+    "proof": "@CWE.SoftwareAuthParents.spoofing_implies_improperAuthentication"
+  },
+  {
+    "name": "290-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication nonSpoofingExec.authentication () ∧ ¬ AuthenticationSpoofing nonSpoofingExec ()",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_spoofing_boundary"
+  },
+  {
+    "name": "291-to-290-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Field Value Identity Evidence Actor : Type} {m : IPAuthentication Site Field Value} {e : AuthenticationExecution Site Identity Evidence Actor} {site : Site} (child : IPAddressAuthentication m site) (bridge : m.input.Applies site → m.authenticates site → ∀ field, m.isIPAddress field → m.input.Depends site field → AuthenticationSpoofing e site), AuthenticationSpoofing e site",
+    "proof": "@CWE.SoftwareAuthParents.ipAuth_implies_spoofing"
+  },
+  {
+    "name": "291-to-290-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in AuthenticationSpoofing unitSpoofingExec () ∧ ¬ IPAddressAuthentication noIPAuth ()",
+    "proof": "CWE.SoftwareAuthParents.spoofing_without_ipAuth_boundary"
+  },
+  {
+    "name": "293-to-290-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Field Value Identity Evidence Actor : Type} {m : RefererAuthentication Site Field Value} {e : AuthenticationExecution Site Identity Evidence Actor} {site : Site} (child : RefererFieldAuthentication m site) (bridge : m.input.Applies site → (m.authenticates site ∨ m.checksMessageIntegrity site) → ∀ field, m.isReferer field → m.input.Depends site field → m.input.AttackerControls site field → AuthenticationSpoofing e site), AuthenticationSpoofing e site",
+    "proof": "@CWE.SoftwareAuthParents.refererAuth_implies_spoofing"
+  },
+  {
+    "name": "293-to-290-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in AuthenticationSpoofing unitSpoofingExec () ∧ ¬ RefererFieldAuthentication noRefererAuth ()",
+    "proof": "CWE.SoftwareAuthParents.spoofing_without_refererAuth_boundary"
+  },
+  {
+    "name": "294-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Identity Evidence Actor Message Target Moment : Type} {m : AuthenticationReplay Site Identity Evidence Actor Message Target Moment} {original replay : Site} (child : CaptureReplay m original replay) (enforced : ∀ identity, m.execution.establishes replay identity → m.execution.authentication.check replay = some true) (freshSupport : ∀ identity, m.execution.authentication.claimed replay = some identity → ¬ m.replayAuthorized original replay → ¬ m.execution.authentication.supports replay (m.execution.authentication.evidence replay) identity), ImproperAuthentication m.execution.authentication replay",
+    "proof": "@CWE.SoftwareAuthParents.captureReplay_implies_improperAuthentication"
+  },
+  {
+    "name": "294-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication noReplayModel.execution.authentication () ∧ ¬ CaptureReplay noReplayModel () ()",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_captureReplay_boundary"
+  },
+  {
+    "name": "295-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Occurrence Certificate Site Identity Evidence : Type} {m : CertificateValidation Occurrence Certificate} {a : Authentication Site Identity Evidence} {occurrence : Occurrence} {site : Site} (child : ImproperCertificateValidation m occurrence) (bridge : m.validation.Applies occurrence → ¬ m.validation.Correct occurrence → ImproperAuthentication a site), ImproperAuthentication a site",
+    "proof": "@CWE.SoftwareAuthParents.certValidation_implies_improperAuthentication"
+  },
+  {
+    "name": "295-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication unitBadAuth () ∧ ¬ ImproperCertificateValidation goodCertVal ()",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_certValidation_boundary"
+  },
+  {
+    "name": "307-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Key Site Identity Evidence : Type} [DecidableEq Key] {m : AuthenticationAttemptRestriction Key} {window : AuthenticationAttemptWindow Key} {a : Authentication Site Identity Evidence} {site : Site} (child : ImproperAuthenticationAttemptRestriction m window) (bridge : m.inScope window → m.required window → m.feasible window → m.short window → 0 < window.width → window.budget < window.failedCount m.events → ImproperAuthentication a site), ImproperAuthentication a site",
+    "proof": "@CWE.SoftwareAuthParents.excessiveAuthAttempts_implies_improperAuthentication"
+  },
+  {
+    "name": "307-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication unitBadAuth () ∧ ¬ ImproperAuthenticationAttemptRestriction noAuthAttempts ⟨(), 0, 10, 3⟩",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_excessiveAttempts_boundary"
+  },
+  {
+    "name": "350-to-290-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Address Hostname Identity Evidence Actor : Type} {m : ReverseDNSValidation Site Address Hostname} {e : AuthenticationExecution Site Identity Evidence Actor} {site : Site} (child : ImproperReverseDNSAssociation m site) (bridge : m.Applies site → ¬ m.Ensured site → AuthenticationSpoofing e site), AuthenticationSpoofing e site",
+    "proof": "@CWE.SoftwareAuthParents.reverseDNS_implies_spoofing"
+  },
+  {
+    "name": "350-to-290-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in AuthenticationSpoofing unitSpoofingExec () ∧ ¬ ImproperReverseDNSAssociation noReverseDNS ()",
+    "proof": "CWE.SoftwareAuthParents.spoofing_without_reverseDNS_boundary"
+  },
+  {
+    "name": "521-to-1391-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Password Deployment Plan : Type} {m : PasswordRequirements Site Password} {c : CredentialAcquisition Site Deployment Password Plan} {site : Site} (child : WeakPasswordRequirements m site) (bridge : ∀ password, m.inScope site → m.reached site → m.required site → m.eligible site password → m.allows site password = true → ¬ m.strong site password → c.use.Used site password ∧ c.Obtainable site password), UseOfWeakCredentials c site",
+    "proof": "@CWE.SoftwareAuthParents.weakPasswordReq_implies_weakCredentials"
+  },
+  {
+    "name": "521-to-1391-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in UseOfWeakCredentials unitWeakCred () ∧ ¬ WeakPasswordRequirements strongPasswordPolicy ()",
+    "proof": "CWE.SoftwareAuthParents.weakCredentials_without_weakPasswordReq_boundary"
+  },
+  {
+    "name": "521-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Password Identity Evidence : Type} {m : PasswordRequirements Site Password} {a : Authentication Site Identity Evidence} {site : Site} (child : WeakPasswordRequirements m site) (bridge : ∀ password, m.inScope site → m.reached site → m.required site → m.eligible site password → m.allows site password = true → ¬ m.strong site password → ImproperAuthentication a site), ImproperAuthentication a site",
+    "proof": "@CWE.SoftwareAuthParents.weakPasswordReq_implies_improperAuthentication"
+  },
+  {
+    "name": "521-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication unitBadAuth () ∧ ¬ WeakPasswordRequirements strongPasswordPolicy ()",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_weakPasswordReq_boundary"
+  },
+  {
+    "name": "522-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Occurrence Information Carrier Resource Channel Actor Site Identity Evidence : Type} {m : CredentialProtection Occurrence Information Carrier Resource Channel Actor} {a : Authentication Site Identity Evidence} {occurrence : Occurrence} {site : Site} (child : InsufficientlyProtectedCredentials m occurrence) (bridge : m.authenticationCredential (m.disclosure.handling.information occurrence) → ∀ carrier location actor, m.disclosure.handling.Present occurrence carrier location → ¬ m.disclosure.authorized actor (m.disclosure.handling.information occurrence) → m.disclosure.canObserve actor location carrier → m.disclosure.canRecover actor carrier (m.disclosure.handling.information occurrence) → ImproperAuthentication a site), ImproperAuthentication a site",
+    "proof": "@CWE.SoftwareAuthParents.credentialProtection_implies_improperAuthentication"
+  },
+  {
+    "name": "522-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication unitBadAuth () ∧ ¬ InsufficientlyProtectedCredentials noCredProtFail ()",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_credentialProtection_boundary"
+  },
+  {
+    "name": "640-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Identity Evidence Actor Address Credential Plan : Type} [DecidableEq Identity] [DecidableEq Actor] {m : PasswordRecovery Site Identity Evidence Actor Address Credential Plan} {site : Site} (child : WeakPasswordRecovery m site) (bridge : m.Applies site → ((m.setting.changed site ∧ ¬ m.setting.Verified site) ∨ WeakRecoveryQuestion m site ∨ RecoveryMisdelivery m site ∨ RecoveryResetDenial m site ∨ RecoveryOriginalPasswordSent m site) → ImproperAuthentication m.setting.authentication site), ImproperAuthentication m.setting.authentication site",
+    "proof": "@CWE.SoftwareAuthParents.weakRecovery_implies_improperAuthentication"
+  },
+  {
+    "name": "640-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication noRecoveryFlow.setting.authentication () ∧ ¬ WeakPasswordRecovery noRecoveryFlow ()",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_weakRecovery_boundary"
+  },
+  {
+    "name": "645-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Request Payload Actor Site Identity Evidence : Type} {m : AccountLockout Request Payload Actor} {a : Authentication Site Identity Evidence} {site : Site} (child : OverlyRestrictiveAccountLockout m) (bridge : ∀ victim, m.inScope victim → m.required victim → m.authentic victim → ImproperAuthentication a site), ImproperAuthentication a site",
+    "proof": "@CWE.SoftwareAuthParents.lockout_implies_improperAuthentication"
+  },
+  {
+    "name": "645-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication unitBadAuth () ∧ ¬ OverlyRestrictiveAccountLockout noLockoutModel",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_lockout_boundary"
+  },
+  {
+    "name": "798-to-287-transfer",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ∀ {Site Deployment Credential Identity Evidence : Type} {m : HardCodedCredential Site Deployment Credential} {a : Authentication Site Identity Evidence} {site : Site} (child : UseOfHardCodedCredentials m site) (bridge : ∀ credential, m.At site credential → ImproperAuthentication a site), ImproperAuthentication a site",
+    "proof": "@CWE.SoftwareAuthParents.hardCodedCred_implies_improperAuthentication"
+  },
+  {
+    "name": "798-to-287-boundary",
+    "modules": [
+      "software-auth-parents"
+    ],
+    "goal": "open CWE CWE.SoftwareAuthParents in ImproperAuthentication unitBadAuth () ∧ ¬ UseOfHardCodedCredentials noHardCodedCred ()",
+    "proof": "CWE.SoftwareAuthParents.improperAuth_without_hardCodedCred_boundary"
+  },
+  {
+    "name": "644-script-header-definition",
+    "modules": [
+      "header-scripting"
+    ],
+    "goal": "open CWE CWE.HeaderScripting in ImproperHTTPHeaderScriptingNeutralization (⟨true,true,true,true⟩ : Sample).model ()",
+    "proof": "by decide"
   }
 ]

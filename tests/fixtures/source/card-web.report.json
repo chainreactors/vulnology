@@ -1,0 +1,84 @@
+{
+  "format": "witness-servlet-transport/1",
+  "source_sha256": "54c52bdaa37d4592cd5795f77e9baca04b738bf0c4f0de23c2aba7eb1e0bca14",
+  "dtdRevision": "ff3e86f439d497ff479421ad6d7a8433a49c95604bd15f18ddca0a61d191896c",
+  "validatorRevision": "f76bf3fcf4691395e3955f5f496600b752cb0691a029028eae08b09cd6db418d",
+  "constraints": [
+    {
+      "collections": [
+        {
+          "name": "Pages",
+          "patterns": [
+            "/pages/*"
+          ],
+          "methods": [
+            "GET"
+          ]
+        }
+      ],
+      "authorizedRoles": [
+        "Reader"
+      ],
+      "guarantee": "CONFIDENTIAL"
+    },
+    {
+      "collections": [
+        {
+          "name": "Editorial",
+          "patterns": [
+            "/pages/*"
+          ],
+          "methods": [
+            "POST"
+          ]
+        }
+      ],
+      "authorizedRoles": [
+        "Reader"
+      ],
+      "guarantee": "NONE"
+    },
+    {
+      "collections": [
+        {
+          "name": "Checks",
+          "patterns": [
+            "*.card"
+          ],
+          "methods": []
+        }
+      ],
+      "authorizedRoles": null,
+      "guarantee": "INTEGRAL"
+    },
+    {
+      "collections": [
+        {
+          "name": "Welcome",
+          "patterns": [
+            "/welcome"
+          ],
+          "methods": []
+        }
+      ],
+      "authorizedRoles": null,
+      "guarantee": null
+    },
+    {
+      "collections": [
+        {
+          "name": "Closed",
+          "patterns": [
+            "/internal"
+          ],
+          "methods": []
+        }
+      ],
+      "authorizedRoles": [],
+      "guarantee": "NONE"
+    }
+  ],
+  "roles": [
+    "Reader"
+  ]
+}

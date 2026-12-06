@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "authentication-on-every-available-entry",
+    "revision": "fixture-1",
+    "policy": "same-function-primary-and-alternate-entry"
+  },
+  "profiles": [
+    "cwe/authentication-paths"
+  ],
+  "sources": [
+    {
+      "id": "authentication-entry-source",
+      "path": "authentication-enter-alternate.lean",
+      "sha256": "1699501b347e0cc1eaefaa409f502935277c9d1d0919472548b1f336c9e344b8"
+    }
+  ],
+  "model": {
+    "path": "authentication-enter-alternate.lean",
+    "sha256": "1699501b347e0cc1eaefaa409f502935277c9d1d0919472548b1f336c9e344b8"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAuthenticationPath.enter",
+      "source": "authentication-entry-source",
+      "start_byte": 0,
+      "end_byte": 287,
+      "sha256": "1699501b347e0cc1eaefaa409f502935277c9d1d0919472548b1f336c9e344b8",
+      "mode": "direct-lean",
+      "interpretation": "Compile the full entry routine recording actual authentication result and admission. Available primary/alternate paths are approved routes to the same functionality under one fixed request context. A missing result with granted admission is feasible in this routine, not inferred from a missing log or a hypothetical gate argument. Existing credential authentication is reused; route exposure, actual functionality and evidence provenance remain host-approved. No external server registration or observed exploit is attested.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request path, SourceAuthenticationPath.enter request path = CWE.AuthenticationPathExamples.repaired request path"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.AlternateAuthenticationPath (CWE.AuthenticationPathExamples.paths SourceAuthenticationPath.enter) request",
+  "observation_axioms": []
+}

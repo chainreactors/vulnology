@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "run": "by intro environment request; rfl",
+    "execute": "by intro environment input history; rfl"
+  },
+  "claim": "by\n  refine ⟨?_, ?_, ?_⟩\n  · intro environment request\n    rw [obligation0]\n    exact ⟨CWE.PointerExpressionProtocol.repaired_no_467 environment request,\n      CWE.PointerExpressionProtocol.repaired_no_468 environment request,\n      CWE.PointerExpressionProtocol.repaired_no_469 environment request⟩\n  · intro environment request\n    rw [obligation1 environment request, obligation0]\n  · intro environment input history\n    rw [obligation2 environment input history]\n    exact CWE.PointerExpressionProtocol.execute_audit _ _ _ _"
+}

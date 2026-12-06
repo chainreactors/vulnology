@@ -1,0 +1,74 @@
+{
+  "format": "witness-loop-data-access-source/1",
+  "language": "go",
+  "source_sha256": "66b4f754c43133abf77fbb1a5527882a60a1015d2bf20e9f1bfd5ea3a8de3869",
+  "function": "Body",
+  "caller": {
+    "name": "Body",
+    "site": 55,
+    "declaration": {
+      "start_byte": 50,
+      "end_byte": 190
+    },
+    "parameters": [
+      {
+        "name": "file",
+        "site": 60,
+        "type": "*os.File"
+      },
+      {
+        "name": "pages",
+        "site": 75,
+        "type": "int"
+      }
+    ]
+  },
+  "accesses": [
+    {
+      "receiver": {
+        "kind": "parameter",
+        "span": {
+          "start_byte": 89,
+          "end_byte": 93
+        },
+        "binding": 60
+      },
+      "method": "WriteString",
+      "site": 94
+    },
+    {
+      "receiver": {
+        "kind": "parameter",
+        "span": {
+          "start_byte": 136,
+          "end_byte": 140
+        },
+        "binding": 60
+      },
+      "method": "WriteString",
+      "site": 141
+    },
+    {
+      "receiver": {
+        "kind": "parameter",
+        "span": {
+          "start_byte": 165,
+          "end_byte": 169
+        },
+        "binding": 60
+      },
+      "method": "WriteString",
+      "site": 170
+    }
+  ],
+  "loops": [
+    {
+      "site": 116,
+      "condition": null,
+      "body": {
+        "start_byte": 133,
+        "end_byte": 162
+      }
+    }
+  ]
+}

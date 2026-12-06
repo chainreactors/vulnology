@@ -1,0 +1,5 @@
+# witness evolving literal/1
+language: go
+source-sha256: unrelated-revision
+callable: Label
+may-change: yes

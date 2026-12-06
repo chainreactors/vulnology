@@ -1,0 +1,6 @@
+namespace SourceCertificate
+
+def validate (request : CWE.CertificateProtocol.Request) : CWE.CertificateProtocol.Results :=
+  CWE.CertificateProtocol.skipHost request
+
+end SourceCertificate

@@ -1,0 +1,52 @@
+{
+  "format": "witness-callback-body-source/1",
+  "language": "cpp",
+  "source_sha256": "42df867d498a51d2eeee61a4259429f7c31c0e8d5e7f9c4cd501cd5d3ed3c9c0",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "quiet",
+  "callback": {
+    "name": "quiet",
+    "site": 159,
+    "declaration": {
+      "start_byte": 154,
+      "end_byte": 188
+    },
+    "parameters": [
+      {
+        "name": "code",
+        "site": 169,
+        "type": "int"
+      }
+    ]
+  },
+  "operations": [
+    {
+      "kind": "call",
+      "span": {
+        "start_byte": 179,
+        "end_byte": 185
+      },
+      "target": {
+        "name": "note",
+        "site": 12,
+        "span": {
+          "start_byte": 0,
+          "end_byte": 18
+        }
+      }
+    }
+  ],
+  "table": {
+    "name": "routes",
+    "site": 244,
+    "span": {
+      "start_byte": 231,
+      "end_byte": 283
+    }
+  },
+  "members": [
+    "collect",
+    "mark",
+    "quiet"
+  ]
+}

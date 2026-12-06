@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "permission-user-assign",
+    "revision": "fixture-1",
+    "policy": "approved-permission-assignment-and-origin"
+  },
+  "profiles": [
+    "cwe/permission-assignment"
+  ],
+  "sources": [
+    {
+      "id": "permission-source",
+      "path": "permission-user-assign.lean",
+      "sha256": "ddfb5a144411f6ddc2f6b7e7a8cf97d3eabdd3e5f6dfeec21b72db4ca17f1e70"
+    }
+  ],
+  "model": {
+    "path": "permission-user-assign.lean",
+    "sha256": "ddfb5a144411f6ddc2f6b7e7a8cf97d3eabdd3e5f6dfeec21b72db4ca17f1e70"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceRuntimePermissions.assign",
+      "source": "permission-source",
+      "start_byte": 0,
+      "end_byte": 196,
+      "sha256": "ddfb5a144411f6ddc2f6b7e7a8cf97d3eabdd3e5f6dfeec21b72db4ca17f1e70",
+      "mode": "direct-lean",
+      "interpretation": "Compile runtime assignment of the user-specified policy. User policy is fixed independently from the security reference, so correct assignment does not certify that the requested policy is secure. The approved calling context fixes that this is a real permission-setting event, not an access-time authorization check.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourceRuntimePermissions.assign request = CWE.PermissionExamples.userAssigned request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.IncorrectExecutionAssignedPermissions (CWE.PermissionExamples.runtime SourceRuntimePermissions.assign) request",
+  "observation_axioms": []
+}

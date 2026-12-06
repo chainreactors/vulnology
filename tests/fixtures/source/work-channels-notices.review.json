@@ -1,0 +1,33 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "notices",
+    "revision": "8c5b0befa3c182332a65e4fff310be7a6e6c911fcdafb980c21e1202db376ed8"
+  },
+  "reportRevision": "3d3ec06544d47385463a31aed93ebf61877ec6d626c57cafe9233aed5f0f41e6",
+  "primary": "paper",
+  "purpose": "administration",
+  "primaryRequirements": [
+    "catalogue registration",
+    "release approval"
+  ],
+  "comparisonMode": "ordered",
+  "comparison": [
+    "catalogue registration",
+    "release approval"
+  ],
+  "completeChannels": [
+    "paper",
+    "screen"
+  ],
+  "gates": [
+    {
+      "callback": "ready",
+      "guarantee": "catalogue registration"
+    },
+    {
+      "callback": "dated",
+      "guarantee": "release approval"
+    }
+  ]
+}

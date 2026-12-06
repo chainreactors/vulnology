@@ -1,0 +1,9 @@
+namespace CodecSource
+
+open CWE.Material CWE.TextCodec
+
+def source := GroundedSource.snippet0
+def receipt : Report := material% GroundedSource.snippet1
+def policy : Policy := material% GroundedSource.snippet2
+
+end CodecSource

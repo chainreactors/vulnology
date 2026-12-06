@@ -1,0 +1,15 @@
+{
+  "obligations": {
+    "recoverCarrier": "by intros; rfl",
+    "permissionWith": "by intros; rfl",
+    "permission": "by intros; rfl",
+    "query": "by intros; rfl",
+    "inherited": "by intros; rfl",
+    "perform": "by intros; rfl",
+    "run": "by intros; rfl",
+    "evaluate": "by intros; rfl",
+    "summarize": "by intros; rfl",
+    "execute": "by intros; rfl"
+  },
+  "claim": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in by exact ⟨public_encoding_is_214,public_encoding_is_actual_unencrypted_environment_526,rfl⟩"
+}

@@ -1,0 +1,7 @@
+{
+  "format": "witness-naming-policy/1",
+  "scope": "sample",
+  "language": "go",
+  "role": "type",
+  "spelling": "upper-initial"
+}

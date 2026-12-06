@@ -1,0 +1,45 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "actual-sensitive-data-and-login-credential-protection",
+    "revision": "fixture-1",
+    "policy": "same-information-carrier-location-authorized-recovery-and-redacted-errors"
+  },
+  "profiles": [
+    "cwe/data-protection",
+    "cwe/data-protection-report"
+  ],
+  "sources": [
+    {
+      "id": "data-protection-source",
+      "path": "data-protection-wrong-location.lean",
+      "sha256": "5f7615400a262ccbec22cecc6b31c6649c2fd3c8225bd8ba8c04e9a3544a1d26"
+    }
+  ],
+  "model": {
+    "path": "data-protection-wrong-location.lean",
+    "sha256": "5f7615400a262ccbec22cecc6b31c6649c2fd3c8225bd8ba8c04e9a3544a1d26"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceDataProtection.perform",
+      "source": "data-protection-source",
+      "start_byte": 0,
+      "end_byte": 319,
+      "sha256": "5f7615400a262ccbec22cecc6b31c6649c2fd3c8225bd8ba8c04e9a3544a1d26",
+      "mode": "direct-lean",
+      "interpretation": "The complete source produces the actual stored/wire carrier at the requested boundary and appends a redacted occurrence/reason audit result. Information identities are opaque handles; carries binds the same information, not a password hash/derived verifier by assumption. Ideal sealed carriers model a successful encryption operation with a key protected from unauthorized actors. The host must approve actual operation linkage, sensitive/critical/credential classification, product control sphere, actual location and observation/recovery capabilities, the complete relevant key-knowledge projection, intended endpoints and authentic peer attestation. authenticatedPeer is that approved actual-peer premise, not a wire-provided TLS label; tlsLabel cannot establish protection. This ideal cryptographic interpretation does not certify cipher implementations, entropy, side channels or PKI. Public encoding is cleartext; weak encryption and exposed keys may satisfy encryption while failing credential confidentiality. Actual protection failures are execution Result errors with no emitted artifact. Unknown observations are distinct Except ObservationFailure values and cannot instantiate the handling execution model; observe records a separate redacted observationError. Neither path emits a clear fallback or logs carrier/key/information values. No attack-success observation is needed for capability-based susceptibility. Storage does not require peer authentication. Login adequacy here is a selected strong-sealing/key/peer policy; abstract semantic adequacy can instead represent approved physical channel measures. Lean source refinement and exact digest/span bind this interpretation to the selected source snapshot; these external meanings remain explicit host obligations. Actual execution Artifact/Result types are indexed by the original occurrence and location; another occurrence/channel cannot inhabit this Result. Unbound external observations validate both identifiers with occurrenceMismatch/locationMismatch analysis errors and redacted audits. The request location, endpoints and peer attestation are one complete approved snapshot of this original boundary. Other channels have no inherited endpoint or peer protection evidence.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request history, SourceDataProtection.perform request history = CWE.DataProtectionReport.approved request history"
+    }
+  ],
+  "claim": "Witness.InvocationReport.Supports SourceDataProtection.perform CWE.DataProtectionExamples.executionContract",
+  "observation_axioms": []
+}

@@ -1,0 +1,19 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "stage_card",
+    "revision": "1a5b36186fd282b8bb676853b2d5d36d2d4620efff8cd8dd34260cace224ba17"
+  },
+  "reportRevision": "0224e0987f4c34db7974dcf329b7d35b08e588eb7934fd161919d89960154485",
+  "pythonRevision": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "grammar": "classic-dos-final-component/1",
+  "root": "C:\\Shelf",
+  "label": "sheet",
+  "configured": "AUX",
+  "useForm": true,
+  "mode": "file",
+  "accepted": [
+    "hold"
+  ],
+  "external": true
+}

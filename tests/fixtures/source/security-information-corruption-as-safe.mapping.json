@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-security-information-transform-and-use/corrupt",
+    "revision": "fixture-1",
+    "policy": "independent-original-reference-and-same-record-counterfactual-consumption"
+  },
+  "profiles": [
+    "cwe/security-information"
+  ],
+  "sources": [
+    {
+      "id": "information-source",
+      "path": "security-information-actual.lean",
+      "sha256": "32175a9a051fc0396fe221539da21bdc8f7abb9cf6e28fcc68768aad05a794f3"
+    }
+  ],
+  "model": {
+    "path": "security-information-actual.lean",
+    "sha256": "32175a9a051fc0396fe221539da21bdc8f7abb9cf6e28fcc68768aad05a794f3"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSecurityInformation.corrupt",
+      "source": "information-source",
+      "start_byte": 303,
+      "end_byte": 378,
+      "sha256": "c6362b7bbd38fefca93d03e01798671078af3f077a15eb95ab01f318a625f9c7",
+      "mode": "direct-lean",
+      "interpretation": "The complete source operation applies a real token transformation or omission. Original approved content/relevance remains in the host; actual consumers parse their exact observed record snapshot, never a claimed decision label.",
+      "obligations": [
+        "transition"
+      ]
+    },
+    {
+      "declaration": "SourceSecurityInformation.evaluate",
+      "source": "information-source",
+      "start_byte": 541,
+      "end_byte": 739,
+      "sha256": "4bf9ba3c6804064d9167d083ce06af906044fdf834342289953c4483a6383861",
+      "mode": "direct-lean",
+      "interpretation": "The complete arbitrary finite request sequence preserves actual channel outputs, original occurrence identity, exact consumer snapshots and prior captures, pending cells, first failure and all trace. The closed raw input universe has 46 inputs plus explicit unknown; 12 legal source/channel workflows complete capture, decision and later analysis.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceSecurityInformation.execute",
+      "source": "information-source",
+      "start_byte": 741,
+      "end_byte": 984,
+      "sha256": "13d6808e0fa7755e3df8acc32cb89daa3b1ed2c9fcfd6e051e5934f963d1ab65",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited command uses actual environment, request, state and full history; fresh results append the exact occurrence-bound summary, and failed calls preserve state/history before inspecting later input.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "transition",
+      "statement": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in ∀ available item state, SourceSecurityInformation.corrupt available item state = CWE.SecurityInformationRuntime.evaluate .corrupt available item state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in ∀ operation available requests state, SourceSecurityInformation.evaluate operation available requests state = run operation available requests state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in ∀ operation available item state history, SourceSecurityInformation.execute operation available item state history = execute operation available item state history"
+    }
+  ],
+  "claim": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in ¬InformationLossOrOmission (lossModel environment (SourceSecurityInformation.evaluate SourceSecurityInformation.corrupt (some environment) [request (.capture .attack .record),request (.decide .attack .record),request (.analyze .attack .record)] (initial (some 8)))) ()"
+}

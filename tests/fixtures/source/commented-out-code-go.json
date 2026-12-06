@@ -1,0 +1,20 @@
+{
+  "format": "witness-body-comments-source/1",
+  "language": "go",
+  "source_sha256": "ae5ddc8494215c6e8003eb197fcb62b0d2d06fa7e6e26e859c9d6b166aa1a5b8",
+  "function": "Count",
+  "body": {
+    "start_byte": 30,
+    "end_byte": 119
+  },
+  "comments": [
+    {
+      "start_byte": 32,
+      "end_byte": 74
+    },
+    {
+      "start_byte": 76,
+      "end_byte": 118
+    }
+  ]
+}

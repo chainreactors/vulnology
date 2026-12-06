@@ -1,0 +1,41 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "06a55da9a89c649872d5063e1e1a50aafe88355eeb4f6a2e9ef9e802fa08adcf",
+    "callable": "album_seal"
+  },
+  "reportRevision": "94f0b7cef658fee40fee6ea312706ede9f388dd9ec154630c2f3666b8c995fdd",
+  "callSite": 63,
+  "cryptographicNeed": true,
+  "applicable": {
+    "name": "Local archive cryptographic implementation standard",
+    "edition": "2"
+  },
+  "assessment": {
+    "reference": "Archive build qualification record wide (public fixture)",
+    "standard": {
+      "name": "Local archive cryptographic implementation standard",
+      "edition": "2"
+    },
+    "algorithm": "blake2b",
+    "build": {
+      "runtime": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+      "interpreter": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+      "provider": "_blake2",
+      "entrypoint": "blake2b",
+      "image": "e0ccd28aeae5d293e09447488431eb3035607749ea0998086641a66f5c634704"
+    },
+    "nonstandard": false,
+    "unproven": false,
+    "noncompliant": false,
+    "permittedBuilds": [
+      {
+        "runtime": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+        "interpreter": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+        "provider": "_blake2",
+        "entrypoint": "blake2b",
+        "image": "e0ccd28aeae5d293e09447488431eb3035607749ea0998086641a66f5c634704"
+      }
+    ]
+  }
+}

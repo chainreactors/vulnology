@@ -1,0 +1,32 @@
+{
+  "scan": {
+    "query": "sqlite-balances.sql",
+    "schema": "sqlite-ledger.sql",
+    "report": "sqlite-scan.report.json"
+  },
+  "range": {
+    "query": "sqlite-balances.sql",
+    "schema": "sqlite-indexed-ledger.sql",
+    "report": "sqlite-range.report.json"
+  },
+  "duplicates": {
+    "query": "sqlite-duplicates.sql",
+    "schema": "sqlite-indexed-ledger.sql",
+    "report": "sqlite-duplicates.report.json"
+  },
+  "point": {
+    "query": "sqlite-point.sql",
+    "schema": "sqlite-indexed-ledger.sql",
+    "report": "sqlite-point.report.json"
+  },
+  "traversal": {
+    "query": "sqlite-traversal.sql",
+    "schema": "sqlite-indexed-ledger.sql",
+    "report": "sqlite-traversal.report.json"
+  },
+  "miss": {
+    "query": "sqlite-miss.sql",
+    "schema": "sqlite-ledger.sql",
+    "report": "sqlite-miss.report.json"
+  }
+}

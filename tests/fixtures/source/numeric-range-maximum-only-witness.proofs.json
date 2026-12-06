@@ -1,0 +1,7 @@
+{
+  "obligations": {
+    "checker": "by intro request; rfl",
+    "execution": "by intro input history; rfl"
+  },
+  "claim": "by\n  have checker : SourceNumericRange.check = CWE.NumericRangeProtocol.maximumOnly := funext obligation0\n  rw [checker]\n  exact ⟨CWE.NumericRangeExamples.maximum_only_missing, rfl⟩"
+}

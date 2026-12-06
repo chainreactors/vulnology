@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.CaseResourceRuntime CWE.CaseResourceExamples in by\n  refine ⟨?_, ?_, ?_⟩\n  · rw [obligation0]\n    intro request event actual matching\n    apply target_comparison_no_178 actual\n    simpa only [matching] using (event_comparison actual).2.1\n  · intro request\n    rw [obligation1,obligation0]\n  · intro request history\n    rw [obligation2]\n    rfl"
+}

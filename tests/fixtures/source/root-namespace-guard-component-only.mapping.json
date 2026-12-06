@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "resolved-namespace-guard",
+    "revision": "fixture-2",
+    "policy": "same-namespace-and-directory-components"
+  },
+  "profiles": [
+    "cwe/path-roots"
+  ],
+  "sources": [
+    {
+      "id": "namespace-source",
+      "path": "root-namespace-guard-component-only.lean",
+      "sha256": "675645bf9cce6f4e10267130d2834ad7ecccf064ecb36de5c7f6798a7be3604e"
+    }
+  ],
+  "model": {
+    "path": "root-namespace-guard-component-only.lean",
+    "sha256": "675645bf9cce6f4e10267130d2834ad7ecccf064ecb36de5c7f6798a7be3604e"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceRootPath.select",
+      "source": "namespace-source",
+      "start_byte": 0,
+      "end_byte": 224,
+      "sha256": "675645bf9cce6f4e10267130d2834ad7ecccf064ecb36de5c7f6798a7be3604e",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact resolved-resource guard. Its approved identity includes the volume or server/share namespace and innermost-first directory components. Real prefix grammar, construction, per-drive cwd, share/volume identity, filesystem aliases and downstream resource use must separately refine to these resolved identities; this is not a Windows or POSIX frontend.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ root target, SourceRootPath.select root target = CWE.RootPathExamples.select root target"
+    }
+  ],
+  "claim": "∀ root target returned, SourceRootPath.select root target = some returned → CWE.RootPathExamples.beneath root returned",
+  "observation_axioms": []
+}

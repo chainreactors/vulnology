@@ -1,0 +1,5 @@
+<Context>
+  <Manager>
+    <SessionIdGenerator sessionIdLength="8" jvmRoute="western"/>
+  </Manager>
+</Context>

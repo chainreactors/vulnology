@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by\n  intro attempt state\n  by_cases bounded : state.payload.length ≤ state.capacity\n  · simp [SourcePrimaryBypass.enter, CWE.AuthenticationPrimaryBypassProtocol.repaired, CWE.AuthenticationPrimaryBypassProtocol.execute, CWE.AuthenticationPrimaryBypassProtocol.transfer, bounded, Nat.not_lt.mpr bounded]\n  · have outside : state.capacity < state.payload.length := Nat.lt_of_not_ge bounded\n    simp [SourcePrimaryBypass.enter, CWE.AuthenticationPrimaryBypassProtocol.repaired, CWE.AuthenticationPrimaryBypassProtocol.execute, CWE.AuthenticationPrimaryBypassProtocol.transfer, bounded, outside]"
+  },
+  "claim": "by\n  have implementation : SourcePrimaryBypass.enter = CWE.AuthenticationPrimaryBypassProtocol.repaired := funext (fun attempt => funext (obligation0 attempt))\n  rw [implementation]\n  exact ⟨CWE.AuthenticationPrimaryBypassExamples.repaired_rejects_unsupported, CWE.AuthenticationPrimaryBypassExamples.repaired_excludes_primary_bypass, CWE.AuthenticationPrimaryBypassProtocol.bounded_repaired_admission⟩"
+}

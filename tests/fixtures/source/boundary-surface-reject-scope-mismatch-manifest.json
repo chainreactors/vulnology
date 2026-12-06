@@ -1,0 +1,11 @@
+{
+  "format": "witness-boundary-inventory/1",
+  "scope": "preview boundary",
+  "interfaces": [
+    {
+      "id": "a",
+      "kind": "service",
+      "reachability": "boundary"
+    }
+  ]
+}

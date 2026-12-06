@@ -1,0 +1,38 @@
+{
+  "format": "witness-python-record-integrity/1",
+  "source_sha256": "1b13a999638b20bfc8b8b9881387976a07f02f2613d5b017da18b7e4ac30646b",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "grammar": "!B",
+  "validation": true,
+  "original": 21,
+  "alternate": 22,
+  "emitted": [
+    21
+  ],
+  "trials": [
+    {
+      "sent": [
+        21
+      ],
+      "comparisons": [],
+      "received": [
+        21
+      ],
+      "delivered": 21
+    },
+    {
+      "sent": [
+        22
+      ],
+      "comparisons": [],
+      "received": [
+        22
+      ],
+      "delivered": 22
+    }
+  ],
+  "layoutSite": 4,
+  "encodeSite": 55,
+  "receiveSite": 125
+}

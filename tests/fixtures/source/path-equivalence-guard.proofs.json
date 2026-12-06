@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro name; rfl"
+  },
+  "claim": "by\n  intro name returned delivered\n  rw [obligation0 name] at delivered\n  exact CWE.PathEquivalenceExamples.select_returns_intended delivered"
+}

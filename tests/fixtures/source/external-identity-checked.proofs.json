@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro environment response machine request; rfl",
+    "execution": "by intro environment response machine request history; rfl"
+  },
+  "claim": "by\n  refine ⟨?_, ?_⟩\n  · intro environment response machine request known observation completed\n    rw [obligation1] at completed\n    exact CWE.ExternalIdentityInterpretation.checked_execution_excludes_1470 _ _ _ _ _ _ completed\n  · rw [obligation1]; exact CWE.ExternalIdentityExamples.checked_performs_verification_association_and_consumption"
+}

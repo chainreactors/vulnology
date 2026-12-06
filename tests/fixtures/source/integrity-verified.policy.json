@@ -1,0 +1,10 @@
+{
+  "source_sha256": "3d424d19b915db0271350b7369ffee3cd42fb8d72886060c80102999d6ebba68",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "grammar": "!BI",
+  "validation": true,
+  "original": 21,
+  "alternate": 22,
+  "requiresValueCheck": true,
+  "deliveryScope": "original-or-one-octet-substitution-preserving-field"
+}

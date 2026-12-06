@@ -1,0 +1,1 @@
+{"claim":"by simp [CWE.Division.zero_iff, ObservedCall.run, SampleAverage.meanWith, StateT.run, Function.comp_def]","obligations":{"quotient":"by intro s; rfl","trace":"by intro s; by_cases h : s.2 = 0 <;> simp [ObservedCall.run, SampleAverage.meanWith, SampleAverage.meanAfterWith, SampleAverage.mean, h, StateT.run, Function.comp_def] <;> rfl"}}

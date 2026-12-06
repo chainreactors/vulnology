@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "mode": "by rfl",
+    "evaluation": "by intro request; rw [← obligation0]; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.ServedFileRuntime CWE.ServedFileExamples in by\n  refine ⟨obligation1 ftpRequest,obligation1 webRequest,obligation1 deniedRequest,obligation1 partialRequest,\n    actual_sensitive_ftp_storage_is_220_without_a_read,actual_unhandled_code_under_web_root_is_433,\n    known_unhandled_with_deny_default_remains_433_after_delivery_failure,nonsensitive_raw_content_also_satisfies_433.1,?_⟩\n  intro request history\n  rw [obligation2]\n  rfl"
+}

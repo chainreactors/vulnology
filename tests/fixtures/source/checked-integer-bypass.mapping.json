@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "checked-integer",
+    "revision": "fixture-2",
+    "policy": "checked-integer-range"
+  },
+  "profiles": [
+    "cwe/numeric-calculation"
+  ],
+  "sources": [
+    {
+      "id": "integer-source",
+      "path": "checked-integer-bypass.lean",
+      "sha256": "b2d181ea0f745d70304a2ea5c83e86cd306c5eb62f9acb18476ee957f0e347bc"
+    }
+  ],
+  "model": {
+    "path": "checked-integer-bypass.lean",
+    "sha256": "b2d181ea0f745d70304a2ea5c83e86cd306c5eb62f9acb18476ee957f0e347bc"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceArithmetic.checked",
+      "source": "integer-source",
+      "start_byte": 0,
+      "end_byte": 151,
+      "sha256": "b2d181ea0f745d70304a2ea5c83e86cd306c5eb62f9acb18476ee957f0e347bc",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact checked arithmetic guard. Rejection is a valid outcome; a returned mathematical integer must equal the exact input and fit the approved inclusive representation range. This is not an external language overflow semantics.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 (range : CWE.IntegerRange) value, SourceArithmetic.checked range.lower range.upper value = CWE.IntegerEvaluation.checkedValue range value"
+    }
+  ],
+  "claim": "\u2200 (range : CWE.IntegerRange) value returned, SourceArithmetic.checked range.lower range.upper value = some returned \u2192 returned = value \u2227 range.Contains returned",
+  "observation_axioms": []
+}

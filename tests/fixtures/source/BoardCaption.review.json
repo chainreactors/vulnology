@@ -1,0 +1,19 @@
+{
+  "scope": {
+    "language": "java",
+    "revision": "745eda6c54cfc6581f5ec1cd49034f31cc77386c5cdf11b57b08486e3f5db7b6",
+    "callable": "tones.BoardCaption.caption"
+  },
+  "reportRevision": "9a387b76f96aaa6d9f185c56a58510efbd9c38df6380ad53824d0571bfd71ea2",
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "a67dd1f2b7c62973d66a4c87d7143a7a3ea52430be599811e4b36f0f7913aa2a",
+      "b32c85199186be93b2a3420ae223c76e866121594e8682bf2d67bb7375426168",
+      "866b6e309a0306dc4175e4f34d4b81989c90a96609ad2d7082c5c05f769d61df"
+    ]
+  },
+  "site": 95
+}

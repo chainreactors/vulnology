@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "creation": "by intro state request; rfl",
+    "runtime": "by intro state request; rfl",
+    "observation": "by intro expected observed history; rfl"
+  },
+  "claim": "by\n  have create : SourceSession.create = CWE.SessionProtocol.establish := funext (fun state => funext (obligation0 state))\n  have handle : SourceSession.handle = CWE.SessionProtocol.ignoreTimeout := funext (fun state => funext (obligation1 state))\n  rw [create, handle]\n  exact ⟨CWE.SessionExamples.ignored_idle_expiration, CWE.SessionExamples.expired_session_has_real_effect, CWE.SessionExamples.correct_timeout_configuration_no_1463, CWE.SessionExamples.bad_runtime_is_management_defect⟩"
+}

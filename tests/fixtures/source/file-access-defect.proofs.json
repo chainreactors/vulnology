@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "mode": "by rfl",
+    "evaluation": "by intro request; rw [← obligation0]; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.FileAccessRuntime CWE.FileAccessExamples in by\n  refine ⟨obligation1 fileRequest,obligation1 listingRequest,obligation1 ordinaryPartialRequest,\n    public_file_is_really_accessible_to_denied_actor,disallowed_index_of_public_resources_is_548,\n    allowed_container_but_disallowed_listing_is_not_552,?_⟩\n  intro request history\n  rw [obligation2]\n  rfl"
+}

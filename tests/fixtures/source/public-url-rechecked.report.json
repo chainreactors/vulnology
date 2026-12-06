@@ -1,0 +1,46 @@
+{
+  "format": "witness-python-public-url-plan/1",
+  "source_sha256": "c9c6c232e6b1094ed6aa0c249c39632f8a0b077dd1a3e9360059ce0fcde430c9",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "preview",
+  "parameters": [
+    "address",
+    "public"
+  ],
+  "entrySite": 4,
+  "bodySite": 34,
+  "plan": [
+    {
+      "kind": "parser",
+      "site": 34
+    },
+    {
+      "kind": "observe",
+      "site": 72
+    },
+    {
+      "kind": "resolve",
+      "site": 108
+    },
+    {
+      "kind": "resolved",
+      "site": 144
+    },
+    {
+      "kind": "returnTarget",
+      "site": 176
+    }
+  ],
+  "address": "https://labels.invalid/blue",
+  "resolver": "urllib.parse.urlsplit.path",
+  "resolver_sha256": "178fce6bb504b9e544ac22015778554234c63865d94374913f988bb731e0d825",
+  "parts": [
+    "https",
+    "labels.invalid",
+    "/blue",
+    "",
+    ""
+  ],
+  "target": "/blue"
+}

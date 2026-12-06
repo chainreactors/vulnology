@@ -1,0 +1,1 @@
+{"claim":"by\n  set_option maxRecDepth 2048 in\n    refine ⟨obligation1, ?_⟩\n    apply (CWE.ExpectedBehavior.Source.positive_assessment_iff _ _).mp\n    exact congrArg Prod.fst obligation1","obligations":{"audited-assessment":"by set_option maxRecDepth 2048 in rfl","source-and-specification":"by set_option maxRecDepth 2048 in rfl"}}

@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "case-resource-sensitive",
+    "revision": "fixture-1",
+    "policy": "actual-case-comparison-bound-resource-and-approved-target-semantics"
+  },
+  "profiles": [
+    "cwe/case-resource"
+  ],
+  "sources": [
+    {
+      "id": "case-source",
+      "path": "case-resource-sensitive.lean",
+      "sha256": "d322af1ccde02dd37b21ea9403c230de6ff7798ae5929a8bb9d16423ee1adef0"
+    }
+  ],
+  "model": {
+    "path": "case-resource-sensitive.lean",
+    "sha256": "d322af1ccde02dd37b21ea9403c230de6ff7798ae5929a8bb9d16423ee1adef0"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceCaseResourceSensitive.program",
+      "source": "case-source",
+      "start_byte": 0,
+      "end_byte": 407,
+      "sha256": "d322af1ccde02dd37b21ea9403c230de6ff7798ae5929a8bb9d16423ee1adef0",
+      "mode": "direct-lean",
+      "interpretation": "Closed Lean ASCII byte-name resource access/property interpreter, with fixed actual comparison policy and independently approved target policy/identity/canonical name. Safe claims are scoped to targets whose actual policy matches the fixed implementation. Actual comparison, continuation, full result, errors and audit history are bound separately. Wrong target policy results must be repaired by changing only the comparison result in the same continuation. Constants cannot supply comparison events. Unknown names/targets and invalid bytes are errors, never fabricated names or default resources. No Unicode, filesystem or foreign-language frontend is claimed.",
+      "obligations": [
+        "program",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.CaseResourceRuntime CWE.CaseResourceExamples in SourceCaseResourceSensitive.program = (exactProgram : Program)"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE CWE.CaseResourceRuntime CWE.CaseResourceExamples in ∀ request, SourceCaseResourceSensitive.evaluate request = CWE.CaseResourceRuntime.evaluate SourceCaseResourceSensitive.program request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.CaseResourceRuntime CWE.CaseResourceExamples in ∀ request history, SourceCaseResourceSensitive.execute request history = CWE.CaseResourceRuntime.execute SourceCaseResourceSensitive.evaluate request history"
+    }
+  ],
+  "claim": "open CWE CWE.CaseResourceRuntime CWE.CaseResourceExamples in (∀ request event (actual : CWE.CaseResourceRuntime.evaluate SourceCaseResourceSensitive.program request = .ran event), event.target.policy = (.sensitive : Policy) → ¬ImproperHandlingOfCaseSensitivity (model SourceCaseResourceSensitive.program request event actual) ()) ∧ (∀ request, SourceCaseResourceSensitive.evaluate request = CWE.CaseResourceRuntime.evaluate exactProgram request) ∧ (∀ request history, (SourceCaseResourceSensitive.execute request history).2 = history ++ [⟨request.occurrence,summarize (SourceCaseResourceSensitive.evaluate request)⟩])",
+  "observation_axioms": []
+}

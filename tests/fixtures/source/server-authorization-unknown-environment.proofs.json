@@ -1,0 +1,1 @@
+{"claim":"by\n  intro request state\n  rw [obligation0]\n  exact ⟨rfl, rfl⟩","obligations":{"environment":"by intro occurrence observed history; rfl","execution":"by intro available request state; rfl","observation":"by intro environment request before observed history; rfl"}}

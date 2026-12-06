@@ -1,0 +1,1 @@
+{"entryManagers":[],"managerBindings":[[123,10]],"scope":{"callable":"Client.Collect","language":"go","revision":"b926c3553997586051bff53550ec45839ea983e456515c01da46d8d4b8e7bcc1"},"uses":[{"binding":123,"component":10,"site":1}]}

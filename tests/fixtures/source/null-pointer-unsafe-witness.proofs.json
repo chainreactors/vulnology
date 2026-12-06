@@ -1,0 +1,12 @@
+{
+  "obligations": {
+    "allocate-refinement": "by intros; rfl",
+    "produce-refinement": "by intros; rfl",
+    "check-refinement": "by intros; rfl",
+    "read-refinement": "by intros; rfl",
+    "run-refinement": "by intros; rfl",
+    "observePointer-refinement": "by intros; rfl",
+    "observeOutcome-refinement": "by intros; rfl"
+  },
+  "claim": "by\n  rw [obligation4, obligation4, obligation3, obligation3, obligation1, obligation1]\n  exact ⟨rfl, rfl, rfl, rfl,\n    CWE.NullPointerExamples.same_unchecked_failure_return_forms_complete_chain,\n    CWE.NullPointerExamples.chain_reuses_same_unchecked_return_witness,\n    CWE.NullPointerExamples.real_failed_return_reaches_actual_null_dereference,\n    CWE.NullPointerExamples.both_leaf_weaknesses_without_the_actual_chain⟩"
+}

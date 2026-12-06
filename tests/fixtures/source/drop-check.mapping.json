@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "privilege-drop-check",
+    "revision": "fixture-1",
+    "policy": "verify-all-post-drop-authority"
+  },
+  "profiles": [
+    "cwe/drop-exceptional"
+  ],
+  "sources": [
+    {
+      "id": "drop-check-source",
+      "path": "drop-check.lean",
+      "sha256": "872273b48ba971a17a0a59535112c9eb61b08503026ee28c5788bca781067867"
+    }
+  ],
+  "model": {
+    "path": "drop-check.lean",
+    "sha256": "872273b48ba971a17a0a59535112c9eb61b08503026ee28c5788bca781067867"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceDrop.check",
+      "source": "drop-check-source",
+      "start_byte": 0,
+      "end_byte": 179,
+      "sha256": "872273b48ba971a17a0a59535112c9eb61b08503026ee28c5788bca781067867",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact post-state check and prove its decision for every state. Actual drop-attempt evidence, complete authority extraction and the required resulting privileges remain host-approved. This is a state-query check, not an assertion that inspecting one return code or user ID certifies all OS privileges.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 state, SourceDrop.check state = CWE.PrivilegeDropExamples.repaired state"
+    }
+  ],
+  "claim": "\u2200 attempt, \u00ac CWE.ImproperPrivilegeDropCheck (CWE.PrivilegeDropExamples.drops SourceDrop.check) attempt \u2227 \u00ac CWE.ImproperExceptionalConditionCheck ((CWE.PrivilegeDropExamples.drops SourceDrop.check).exceptionalChecks (fun _ => True)) attempt",
+  "observation_axioms": []
+}

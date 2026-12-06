@@ -1,0 +1,13 @@
+{
+  "obligations": {
+    "create-refinement": "by intros; rfl",
+    "store-refinement": "by intros; rfl",
+    "initializeResource-refinement": "by intros; rfl",
+    "read-refinement": "by intros; rfl",
+    "run-refinement": "by intros; rfl",
+    "knowledge-refinement": "by intros; rfl",
+    "approved-refinement": "by intros; rfl",
+    "observeState-refinement": "by intros; rfl"
+  },
+  "claim": "by\n  simp only [obligation0, obligation1, obligation2, obligation3, obligation4, obligation5, obligation6, obligation7]\n  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl,\n    CWE.InitializationExamples.missing_critical_resource_needs_no_use,\n    CWE.InitializationExamples.missing_critical_variable_needs_no_use,\n    CWE.InitializationExamples.actual_read_of_same_uninitialized_cell,\n    CWE.InitializationExamples.same_variable_use_has_indeterminate_result,\n    CWE.InitializationExamples.wrong_initializer_is_real_incorrect_attempt,\n    CWE.InitializationExamples.wrong_initializer_violates_independent_class_contract,\n    CWE.InitializationExamples.actual_use_of_partial_uninitialized_field,\n    CWE.InitializationExamples.actual_language_default_can_have_unintended_result⟩"
+}

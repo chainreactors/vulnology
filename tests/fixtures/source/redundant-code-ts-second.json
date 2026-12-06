@@ -1,0 +1,25 @@
+{
+  "format": "witness-halstead-source/1",
+  "language": "typescript",
+  "source_sha256": "a49ae258fcb93c4dcba629709ca08a2f7aae2d1251ebb5ad99b39a86701490d5",
+  "function": "second",
+  "start_byte": 50,
+  "end_byte": 61,
+  "tokens": [
+    {
+      "start_byte": 51,
+      "end_byte": 57,
+      "role": "operator"
+    },
+    {
+      "start_byte": 58,
+      "end_byte": 59,
+      "role": "operand"
+    },
+    {
+      "start_byte": 59,
+      "end_byte": 60,
+      "role": "operator"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "bindings": [
+    {
+      "declaration": "LabelValidation.checkInput",
+      "end_byte": 443,
+      "interpretation": "Compile the two single-gate functions with stateful callbacks. The host designates the normalizer as the protective operation and requires validation of the transformed label. Its ability to change a value is an explicit premise. Observe both callback operands and the returned value.",
+      "mode": "direct-lean",
+      "obligations": [
+        "checked-input"
+      ],
+      "sha256": "b0345a3728cd61c372466cecbfb7f108c9812c192a83f44aa99d009f181fe83b",
+      "source": "source",
+      "start_byte": 0
+    },
+    {
+      "declaration": "LabelValidation.checkOutput",
+      "end_byte": 443,
+      "interpretation": "Compile the two single-gate functions with stateful callbacks. The host designates the normalizer as the protective operation and requires validation of the transformed label. Its ability to change a value is an explicit premise. Observe both callback operands and the returned value.",
+      "mode": "direct-lean",
+      "obligations": [
+        "checked-output"
+      ],
+      "sha256": "b0345a3728cd61c372466cecbfb7f108c9812c192a83f44aa99d009f181fe83b",
+      "source": "source",
+      "start_byte": 0
+    }
+  ],
+  "claim": "open CWE.ValidationTrace in\n∀ (V : Type) (protect : V → V) (valid : V → Bool) (input : V), ¬ Witness (run LabelValidation.checkOutput protect valid input) input protect valid True",
+  "format": "witness-source-mapping/1",
+  "model": {
+    "path": "label-validation.lean",
+    "sha256": "b0345a3728cd61c372466cecbfb7f108c9812c192a83f44aa99d009f181fe83b"
+  },
+  "obligations": [
+    {
+      "name": "checked-input",
+      "statement": "open CWE.ValidationTrace in\n∀ (V : Type) (protect : V → V) (valid : V → Bool) (input : V), run LabelValidation.checkInput protect valid input = (if valid input then (some (protect input), [.checked input true, .transformed input (protect input)]) else (none, [.checked input false]))"
+    },
+    {
+      "name": "checked-output",
+      "statement": "open CWE.ValidationTrace in\n∀ (V : Type) (protect : V → V) (valid : V → Bool) (input : V), run LabelValidation.checkOutput protect valid input = ((if valid (protect input) then some (protect input) else none), [.transformed input (protect input), .checked (protect input) (valid (protect input))])"
+    }
+  ],
+  "observation_axioms": [],
+  "profiles": [
+    "cwe/validation-order-trace"
+  ],
+  "scope": {
+    "policy": "Compile the two single-gate functions with stateful callbacks. The host designates the normalizer as the protective operation and requires validation of the transformed label. Its ability to change a value is an explicit premise. Observe both callback operands and the returned value.",
+    "revision": "b0345a3728cd61c372466cecbfb7f108c9812c192a83f44aa99d009f181fe83b",
+    "target": "early-validation-output-check"
+  },
+  "sources": [
+    {
+      "id": "source",
+      "path": "label-validation.lean",
+      "sha256": "b0345a3728cd61c372466cecbfb7f108c9812c192a83f44aa99d009f181fe83b"
+    }
+  ]
+}

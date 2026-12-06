@@ -1,0 +1,1 @@
+{"claim":"by intro b; rw [obligation0]; intro h; cases h","obligations":{"assessment":"by set_option maxRecDepth 8192 in rfl"}}

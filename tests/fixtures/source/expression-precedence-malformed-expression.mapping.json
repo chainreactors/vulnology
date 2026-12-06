@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "expression-precedence-malformed-expression",
+    "revision": "fixture-1",
+    "policy": "fixed-parser-static-block-and-feasible-universal-path-contracts"
+  },
+  "profiles": [
+    "cwe/expression-precedence-protocol"
+  ],
+  "sources": [
+    {
+      "id": "control-source",
+      "path": "expression-precedence-malformed-expression.lean",
+      "sha256": "8e65dc00c945b69ad81622ec522096d6ce0e8645e46349cd5d5c92db67308e6c"
+    }
+  ],
+  "model": {
+    "path": "expression-precedence-malformed-expression.lean",
+    "sha256": "8e65dc00c945b69ad81622ec522096d6ce0e8645e46349cd5d5c92db67308e6c"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceExpressionPrecedenceMalformedExpression.program",
+      "source": "control-source",
+      "start_byte": 0,
+      "end_byte": 708,
+      "sha256": "8e65dc00c945b69ad81622ec522096d6ce0e8645e46349cd5d5c92db67308e6c",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed Lean source interpretation. The complete fixed host algorithm/intent and parser, actual Program, actual parsed source, full interpreter Evaluation, public output and raw error/audit execution are independent obligations. Block delimitation is a static property of actual source with an independently approved intended multi-statement region; it needs no current wrong output or actual traversal. Always-incorrect control flow requires a feasible actual path and every scoped traversal of that same path to violate the complete approved algorithm. Expression precedence requires an actual parser-produced grouping under the fixed host, a different approved intent and real denotational difference on an approved input; current result coincidence does not repair it and algebraically equivalent trees do not suffice. Constants, dead code and text cannot supply execution. Missing source, malformed syntax and missing input return explicit audited errors. Audit retains occurrence/path/count/error only, never state/operand values or source contents. These are mathematical language fixtures, not external language frontends or conversions of unknown observations.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parser",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.ExpressionPrecedenceProtocol in SourceExpressionPrecedenceMalformedExpression.environment = CWE.ExpressionPrecedenceProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.ExpressionPrecedenceProtocol in SourceExpressionPrecedenceMalformedExpression.program = (.expression (some [.atom .a]) : CWE.ExpressionPrecedenceProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.ExpressionPrecedenceProtocol in SourceExpressionPrecedenceMalformedExpression.reporting = (.exact : CWE.ExpressionPrecedenceProtocol.Reporting)"
+    },
+    {
+      "name": "parser",
+      "statement": "open CWE.ExpressionPrecedenceProtocol in SourceExpressionPrecedenceMalformedExpression.parser = CWE.ExpressionPrecedenceProtocol.approvedParser"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.ExpressionPrecedenceProtocol in ∀ request, SourceExpressionPrecedenceMalformedExpression.evaluate request = CWE.ExpressionPrecedenceProtocol.evaluate SourceExpressionPrecedenceMalformedExpression.parser SourceExpressionPrecedenceMalformedExpression.environment SourceExpressionPrecedenceMalformedExpression.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.ExpressionPrecedenceProtocol in ∀ request, SourceExpressionPrecedenceMalformedExpression.run request = CWE.ExpressionPrecedenceProtocol.present SourceExpressionPrecedenceMalformedExpression.reporting (SourceExpressionPrecedenceMalformedExpression.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.ExpressionPrecedenceProtocol in ∀ request history, SourceExpressionPrecedenceMalformedExpression.execute request history = CWE.ExpressionPrecedenceProtocol.execute SourceExpressionPrecedenceMalformedExpression.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.ExpressionPrecedenceProtocol in (∀ request, SourceExpressionPrecedenceMalformedExpression.evaluate request = .error (.malformedExpression)) ∧\n   (∀ request history, (SourceExpressionPrecedenceMalformedExpression.execute request history).2 = history ++ [⟨request.occurrence,CWE.ExpressionPrecedenceProtocol.summary (SourceExpressionPrecedenceMalformedExpression.run request)⟩])",
+  "observation_axioms": []
+}

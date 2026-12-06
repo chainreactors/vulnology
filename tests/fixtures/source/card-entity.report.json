@@ -1,0 +1,79 @@
+{
+  "format": "witness-ejb-deployment/1",
+  "source_sha256": "6ac38f1c57017f3f0d6c96c5df2f078c76bbd3daf759f057f5173faf453c2c73",
+  "dtdRevision": "e8152fd1faf17a6eb10dfd12b0174375405f2017198c3d65abc165322286b4b7",
+  "validatorRevision": "f76bf3fcf4691395e3955f5f496600b752cb0691a029028eae08b09cd6db418d",
+  "bean": "Card",
+  "home": "sample.CardHome",
+  "remote": "sample.RemoteCard",
+  "localHome": "sample.LocalCardHome",
+  "localView": "sample.LocalCard",
+  "implementation": "sample.CardBean",
+  "key": "java.lang.String",
+  "roles": [
+    "ANYONE",
+    "Editors"
+  ],
+  "groups": [
+    {
+      "roles": [
+        "Editors"
+      ],
+      "methods": [
+        {
+          "bean": "Card",
+          "view": "Remote",
+          "name": "*",
+          "params": null
+        }
+      ]
+    },
+    {
+      "roles": [
+        "ANYONE"
+      ],
+      "methods": [
+        {
+          "bean": "Card",
+          "view": "Remote",
+          "name": "caption",
+          "params": []
+        }
+      ]
+    },
+    {
+      "roles": [],
+      "methods": [
+        {
+          "bean": "Card",
+          "view": "Remote",
+          "name": "revise",
+          "params": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "roles": [
+        "Editors"
+      ],
+      "methods": [
+        {
+          "bean": "Card",
+          "view": "Local",
+          "name": "caption",
+          "params": []
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "bean": "Card",
+      "view": "Remote",
+      "name": "blocked",
+      "params": []
+    }
+  ]
+}

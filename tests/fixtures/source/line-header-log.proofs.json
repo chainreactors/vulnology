@@ -1,0 +1,1 @@
+{"claim":"by\n  intro input history\n  rw [obligation0 input history]\n  exact ⟨rfl,rfl,rfl,Iff.rfl,Iff.rfl,Iff.rfl⟩","obligations":{"complete-preservation":"by intro input history; rfl"}}

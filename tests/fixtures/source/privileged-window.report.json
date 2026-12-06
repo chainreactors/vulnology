@@ -1,0 +1,92 @@
+{
+  "format": "witness-c-privileged-window/1",
+  "sourceRevision": "2cad1c5bf6d106e98a72d01686727655ca61e296611f49554a804015113e56ec",
+  "decisionRevision": "6ca0885a5a888a775b643669f7a3e2ab87aabca5a215568139c34b00074cf156",
+  "driverRevision": "aec4c3f40cb3d3dfabec613e805df109b2cc42ec174333d66bdf8b310500cafe",
+  "mingw": "x86_64-w64-mingw32-gcc (GCC) 16.2.0",
+  "mingwRevision": "7d955431e0ad0e39788a0ef7d1bd7e9e1996e2d321d1afc5f928f1268e104ed9",
+  "objdump": "GNU objdump (GNU Binutils) 2.47.20260726",
+  "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "clangRevision": "5b1ddb7e9c11b87a034fc88b212e8ac243cfe2b4db696d767aa44c79595fc09a",
+  "windowsFlags": [
+    "-municode",
+    "-mwindows",
+    "-O2",
+    "-Wall",
+    "-Werror"
+  ],
+  "imports": {
+    "KERNEL32.dll": [
+      "DeleteCriticalSection",
+      "EnterCriticalSection",
+      "GetLastError",
+      "GetStartupInfoW",
+      "InitializeCriticalSection",
+      "LeaveCriticalSection",
+      "SetUnhandledExceptionFilter",
+      "Sleep",
+      "TlsGetValue",
+      "VirtualProtect",
+      "VirtualQuery"
+    ],
+    "USER32.dll": [
+      "CreateWindowExW",
+      "DefWindowProcW",
+      "DispatchMessageW",
+      "GetMessageW",
+      "RegisterClassW",
+      "SetTimer"
+    ]
+  },
+  "decisions": [
+    {
+      "name": "own-timer",
+      "message": 275,
+      "w": 7,
+      "l": 0,
+      "acts": true
+    },
+    {
+      "name": "timer-callback",
+      "message": 275,
+      "w": 7,
+      "l": 4198400,
+      "acts": false
+    },
+    {
+      "name": "other-timer",
+      "message": 275,
+      "w": 8,
+      "l": 0,
+      "acts": false
+    },
+    {
+      "name": "copy-data",
+      "message": 74,
+      "w": 0,
+      "l": 4096,
+      "acts": false
+    },
+    {
+      "name": "close",
+      "message": 16,
+      "w": 0,
+      "l": 0,
+      "acts": false
+    },
+    {
+      "name": "user-command",
+      "message": 1024,
+      "w": 1,
+      "l": 0,
+      "acts": false
+    },
+    {
+      "name": "null",
+      "message": 0,
+      "w": 0,
+      "l": 0,
+      "acts": false
+    }
+  ]
+}

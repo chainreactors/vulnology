@@ -1,0 +1,87 @@
+{
+  "format": "witness-direct-call-source/1",
+  "language": "go",
+  "source_sha256": "fcf07c8aaedf03ac03b1e9b25b76e1c7ae30bec9d768caf6c47e63e25ab29fe4",
+  "function": "Forward",
+  "caller": {
+    "name": "Forward",
+    "site": 102,
+    "declaration": {
+      "start_byte": 97,
+      "end_byte": 188
+    },
+    "parameters": [
+      {
+        "name": "source",
+        "site": 110,
+        "type": "int"
+      },
+      {
+        "name": "destination",
+        "site": 118,
+        "type": "int"
+      },
+      {
+        "name": "enabled",
+        "site": 135,
+        "type": "bool"
+      }
+    ]
+  },
+  "callee": {
+    "name": "Sink",
+    "site": 22,
+    "declaration": {
+      "start_byte": 17,
+      "end_byte": 57
+    },
+    "parameters": [
+      {
+        "name": "from",
+        "site": 27,
+        "type": "int"
+      },
+      {
+        "name": "to",
+        "site": 33,
+        "type": "int"
+      },
+      {
+        "name": "enabled",
+        "site": 41,
+        "type": "bool"
+      }
+    ]
+  },
+  "call": {
+    "start_byte": 152,
+    "end_byte": 186
+  },
+  "reference": 152,
+  "arguments": [
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 157,
+        "end_byte": 168
+      },
+      "binding": 118
+    },
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 170,
+        "end_byte": 176
+      },
+      "binding": 110
+    },
+    {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 178,
+        "end_byte": 185
+      },
+      "binding": 135
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "structural-element-handler",
+    "revision": "fixture-1",
+    "policy": "required-components-and-value-preservation"
+  },
+  "profiles": [
+    "cwe/structural-elements"
+  ],
+  "sources": [
+    {
+      "id": "structure-source",
+      "path": "structure-handle.lean",
+      "sha256": "c0e9a1e2eb8d2df778e426d8d4bb7cddee30b924c68309c51b62342e39b05026"
+    }
+  ],
+  "model": {
+    "path": "structure-handle.lean",
+    "sha256": "c0e9a1e2eb8d2df778e426d8d4bb7cddee30b924c68309c51b62342e39b05026"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceStructures.handle",
+      "source": "structure-source",
+      "start_byte": 0,
+      "end_byte": 302,
+      "sha256": "c0e9a1e2eb8d2df778e426d8d4bb7cddee30b924c68309c51b62342e39b05026",
+      "mode": "direct-lean",
+      "interpretation": "Compile exact element-processing source and prove refinement to approved completeness checks plus value preservation. AST interpretation, complex-structure context, required component multiplicities and physical positions are host-approved; this certifies no external parser.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceStructures.handle input = CWE.StructuralElementsExamples.repaired input"
+    }
+  ],
+  "claim": "∀ input, ¬ CWE.ImproperStructuralElementHandling (CWE.StructuralElementsExamples.structures SourceStructures.handle) input ∧ ¬ CWE.FailureToHandleIncompleteElement (CWE.StructuralElementsExamples.completeness SourceStructures.handle) input ∧ ¬ CWE.ImproperIncompleteStructuralElementHandling (CWE.StructuralElementsExamples.structuralCompleteness SourceStructures.handle) input",
+  "observation_axioms": []
+}

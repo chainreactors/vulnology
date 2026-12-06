@@ -1,0 +1,69 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "function-arguments-wrong-type-witness",
+    "revision": "fixture-1",
+    "policy": "fixed-full-signature-actual-callee-ordered-arguments-and-audited-errors"
+  },
+  "profiles": [
+    "cwe/function-arguments-protocol"
+  ],
+  "sources": [
+    {
+      "id": "call-source",
+      "path": "function-arguments-wrong-type.lean",
+      "sha256": "8bc5bdf7216f813b05e111563a6e1fcd6183a895a8e1d18844a050a619f8c9fb"
+    }
+  ],
+  "model": {
+    "path": "function-arguments-wrong-type.lean",
+    "sha256": "8bc5bdf7216f813b05e111563a6e1fcd6183a895a8e1d18844a050a619f8c9fb"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceFunctionArgumentsWrongType.program",
+      "source": "call-source",
+      "start_byte": 0,
+      "end_byte": 708,
+      "sha256": "8bc5bdf7216f813b05e111563a6e1fcd6183a895a8e1d18844a050a619f8c9fb",
+      "mode": "direct-lean",
+      "interpretation": "The actual closed interpreter evaluates each supplied expression against the same request store, derives runtime type and variable provenance, resolves the callee through the complete fixed approved registry, and performs the call. Static call text, return constants, and reported callee labels do not provide invocation evidence. The registry pins required, optional and variadic slots and all positional type/value/reference/role constraints. Optional operands are never synthesized and variadic tails require explicit approval. Missing request, signature, reference, variable binding, or runtime type is an explicit audited error; complete actual evaluation, public return/report and error/history execution have separate obligations. Audit records only occurrence, callee/count or error codes, never argument values. Direct Lean fixture scope is mathematical; no external language frontend or unknown-observation conversion is claimed.",
+      "obligations": [
+        "registry",
+        "program",
+        "reporting",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "registry",
+      "statement": "SourceFunctionArgumentsWrongType.registry = CWE.FunctionArgumentsProtocol.approvedRegistry"
+    },
+    {
+      "name": "program",
+      "statement": "SourceFunctionArgumentsWrongType.program = (.invoke .transfer [.variable (some .flag), .variable (some .destination)] : CWE.FunctionArgumentsProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "SourceFunctionArgumentsWrongType.reporting = (.erase : CWE.FunctionArgumentsProtocol.Reporting)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ request, SourceFunctionArgumentsWrongType.evaluate request = CWE.FunctionArgumentsProtocol.evaluate SourceFunctionArgumentsWrongType.registry SourceFunctionArgumentsWrongType.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "∀ request, SourceFunctionArgumentsWrongType.run request = CWE.FunctionArgumentsProtocol.present SourceFunctionArgumentsWrongType.reporting (SourceFunctionArgumentsWrongType.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ input history, SourceFunctionArgumentsWrongType.execute input history = CWE.FunctionArgumentsProtocol.execute SourceFunctionArgumentsWrongType.run input history"
+    }
+  ],
+  "claim": "∃ invocation, ∃ actual : CWE.FunctionArgumentsProtocol.evaluate SourceFunctionArgumentsWrongType.registry SourceFunctionArgumentsWrongType.program (⟨41,some (.number 3),some (.number 7),some (.number 3),some (.number 4),some (.flag true),some .opaque⟩ : CWE.FunctionArgumentsProtocol.Request) = .called invocation,\n  CWE.FunctionCallWithIncorrectArgumentType (CWE.FunctionArgumentsProtocol.model SourceFunctionArgumentsWrongType.registry SourceFunctionArgumentsWrongType.program (⟨41,some (.number 3),some (.number 7),some (.number 3),some (.number 4),some (.flag true),some .opaque⟩ : CWE.FunctionArgumentsProtocol.Request) invocation actual) ()",
+  "observation_axioms": []
+}

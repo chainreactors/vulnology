@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "character-type-handler",
+    "revision": "fixture-1",
+    "policy": "actual-ascii-digit-before-decoding"
+  },
+  "profiles": [
+    "cwe/element-types"
+  ],
+  "sources": [
+    {
+      "id": "type-source",
+      "path": "type-handle.lean",
+      "sha256": "f0559298d50f5d5ee057abd581a19ace553978ef70aaa373121ae66cf0876c4a"
+    }
+  ],
+  "model": {
+    "path": "type-handle.lean",
+    "sha256": "f0559298d50f5d5ee057abd581a19ace553978ef70aaa373121ae66cf0876c4a"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceTypes.handle",
+      "source": "type-source",
+      "start_byte": 0,
+      "end_byte": 262,
+      "sha256": "f0559298d50f5d5ee057abd581a19ace553978ef70aaa373121ae66cf0876c4a",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact character handler, classify actual code units independently of claimed tags, and prove all-input digit handling or correct rejection. Expected lexical types, source-to-field interpretation and handling policy are host-approved. This is no external language type inference or compiler certification.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceTypes.handle input = CWE.ElementTypeExamples.repaired input"
+    }
+  ],
+  "claim": "∀ input, ¬ CWE.ImproperUnexpectedDataTypeHandling (CWE.ElementTypeExamples.model SourceTypes.handle) input",
+  "observation_axioms": []
+}

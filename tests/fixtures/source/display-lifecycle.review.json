@@ -1,0 +1,30 @@
+{
+  "sourceRevision": "0e873ad066c50099db85ceddc8259a8075fbcb1f5a66229d58d51a302e8580fa",
+  "reportRevision": "6d64e073f18a29ac7df8567337534898bd6b1e98e9ccf7323a0a6e39476db7f7",
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "a67dd1f2b7c62973d66a4c87d7143a7a3ea52430be599811e4b36f0f7913aa2a",
+      "b6556a59d156defd8e69d8b1e13f55fafb162383a42d75044f8d1b381b02bc6d",
+      "6e6da387d88abf96db281cfc58e694af3689b745a84a04b2da4dadc2f1883fa8",
+      "ad5eec2dcfb6aecd5b52bc14a073e37b0267d39ee24ec388d28784821d05f968"
+    ]
+  },
+  "method": {
+    "owner": "DisplayLifecycle",
+    "name": "finish",
+    "arity": 3
+  },
+  "selectedSite": 234,
+  "selectedTarget": {
+    "owner": "java.lang.System",
+    "name": "exit",
+    "arity": 1,
+    "parameterTypes": [
+      "int"
+    ]
+  },
+  "inEnterpriseApplication": true
+}

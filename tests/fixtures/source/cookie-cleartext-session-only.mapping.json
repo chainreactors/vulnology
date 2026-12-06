@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-cookie-cleartext",
+    "revision": "fixture-1",
+    "policy": "actual-jar-cleartext-current-and-historical-storage-with-explicit-key-adapter"
+  },
+  "profiles": [
+    "cwe/cookie-cleartext"
+  ],
+  "sources": [
+    {
+      "id": "cookie-cleartext-source",
+      "path": "cookie-cleartext-session-only.lean",
+      "sha256": "0731a00c828c6f0a571b9eb7bcdc6ae7c351f40191c82ad2538d397da43c012b"
+    }
+  ],
+  "model": {
+    "path": "cookie-cleartext-session-only.lean",
+    "sha256": "0731a00c828c6f0a571b9eb7bcdc6ae7c351f40191c82ad2538d397da43c012b"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceCookieCleartext.mode",
+      "source": "cookie-cleartext-source",
+      "start_byte": 64,
+      "end_byte": 87,
+      "sha256": "e1cf96b0cd8066c3bdae5ddff155ab9642f265c5f8d02df5e543ed9a24a3b002",
+      "mode": "direct-lean",
+      "interpretation": "CWE 5.0 CWE-315 is Variant/Draft, mapping Allowed, and its literal Description requires actual sensitive-information storage in a cleartext cookie. The Terminology Note includes public encodings such as base64 as cleartext, and distinguishes cryptographic plaintext terminology. Neither persistence/disk, an unauthorized or outside actor, a completed read, a credential, insecure flags nor missing key knowledge is an added premise. Cleartext is positive same-carrier/same-information evidence, not a missing encryption attestation in an arbitrary host. Generic CleartextCookieInformation reuses InformationContent. Concrete current and trace-position historical views reuse the exact BrowserStorageRuntime current jar and same-version committed cookieStored snapshots, including actual represented payload; no second machine, shadow store, lookup, lifetime parser, value interpreter or audit protocol. Shared DataProtectionProtocol carries/cleartext/encrypted/represent/Carrier.information and closed-constructor algebra are reused. The source adapter transforms only known clear/publicEncoding issue representations to idealSealed with an explicit mandatory program key; existing weak encryption and sealed representations remain as supplied, and unknown representation remains unknown through Option.map. It encrypts all known clear cookie representations as an explicit source policy, without claiming public clear cookies violate 315. Actual source expressions/values, cookie/context identities, attributes, expiry and every other command remain original. The original BrowserStorageRuntime.evaluate false and execute perform actual content rendering/classification, typed setter, browser receipt, jar write, deletion, clocks, restart, read and key-dependent recovery. A general source theorem derives encrypted actual issue payloads, then encrypted actual packets and every committed historical cookie snapshot through the unchanged perform/step/run, excluding current and every historical 315 occurrence. It covers this execution only; arbitrary old audit history is retained without a claim that old records are safe. Session clear sensitive cookies can satisfy 315 without539; sealed persistent cookies can satisfy539 without315; clear persistent cookies satisfy both; repairing315 leaves actual persistence and539 intact. Weak encryption is encryption for this literal property, not a confidentiality guarantee. Setter/header-only creates no storage witness. Delete, expiry and actual restart can clear current315 without erasing its earlier trace-position occurrence. Actual repaired recovery uses explicit key knowledge and never invents capabilities; no universal before/after equivalence for cleartext recovery is claimed. Unknown or ambiguous relevant metadata, original first typed failure, prior actual committed state, ordered attempt/failure trace and stopped suffix remain observable. Arbitrary prior audit is appended exactly through AuditedEvaluation.record with original redacted BrowserStorage summary. All complete source files are compiled unchanged against runtime-only dependencies; source bindings use exact typed mode/evaluate/execute declaration fragments plus the unchanged complete compiled module, with all helper code retained. Complete-source mutant differences compare actual source evaluate/execute on the same key/request/history, including unchanged actual baseline source. This is a finite symbolic typed browser fragment with natural-number information and ideal/weak carriers, not host cryptography, an RFC-complete browser/HTTP parser or an automatic classifier. ChildOf312 alone cannot supply312's additional other-sphere/access premises.",
+      "obligations": [
+        "mode"
+      ]
+    },
+    {
+      "declaration": "SourceCookieCleartext.evaluate",
+      "source": "cookie-cleartext-source",
+      "start_byte": 313,
+      "end_byte": 473,
+      "sha256": "2422efc7ebbb9c938db47733b38990b087904613a1601a83b64e08ce3b726ed8",
+      "mode": "direct-lean",
+      "interpretation": "CWE 5.0 CWE-315 is Variant/Draft, mapping Allowed, and its literal Description requires actual sensitive-information storage in a cleartext cookie. The Terminology Note includes public encodings such as base64 as cleartext, and distinguishes cryptographic plaintext terminology. Neither persistence/disk, an unauthorized or outside actor, a completed read, a credential, insecure flags nor missing key knowledge is an added premise. Cleartext is positive same-carrier/same-information evidence, not a missing encryption attestation in an arbitrary host. Generic CleartextCookieInformation reuses InformationContent. Concrete current and trace-position historical views reuse the exact BrowserStorageRuntime current jar and same-version committed cookieStored snapshots, including actual represented payload; no second machine, shadow store, lookup, lifetime parser, value interpreter or audit protocol. Shared DataProtectionProtocol carries/cleartext/encrypted/represent/Carrier.information and closed-constructor algebra are reused. The source adapter transforms only known clear/publicEncoding issue representations to idealSealed with an explicit mandatory program key; existing weak encryption and sealed representations remain as supplied, and unknown representation remains unknown through Option.map. It encrypts all known clear cookie representations as an explicit source policy, without claiming public clear cookies violate 315. Actual source expressions/values, cookie/context identities, attributes, expiry and every other command remain original. The original BrowserStorageRuntime.evaluate false and execute perform actual content rendering/classification, typed setter, browser receipt, jar write, deletion, clocks, restart, read and key-dependent recovery. A general source theorem derives encrypted actual issue payloads, then encrypted actual packets and every committed historical cookie snapshot through the unchanged perform/step/run, excluding current and every historical 315 occurrence. It covers this execution only; arbitrary old audit history is retained without a claim that old records are safe. Session clear sensitive cookies can satisfy 315 without539; sealed persistent cookies can satisfy539 without315; clear persistent cookies satisfy both; repairing315 leaves actual persistence and539 intact. Weak encryption is encryption for this literal property, not a confidentiality guarantee. Setter/header-only creates no storage witness. Delete, expiry and actual restart can clear current315 without erasing its earlier trace-position occurrence. Actual repaired recovery uses explicit key knowledge and never invents capabilities; no universal before/after equivalence for cleartext recovery is claimed. Unknown or ambiguous relevant metadata, original first typed failure, prior actual committed state, ordered attempt/failure trace and stopped suffix remain observable. Arbitrary prior audit is appended exactly through AuditedEvaluation.record with original redacted BrowserStorage summary. All complete source files are compiled unchanged against runtime-only dependencies; source bindings use exact typed mode/evaluate/execute declaration fragments plus the unchanged complete compiled module, with all helper code retained. Complete-source mutant differences compare actual source evaluate/execute on the same key/request/history, including unchanged actual baseline source. This is a finite symbolic typed browser fragment with natural-number information and ideal/weak carriers, not host cryptography, an RFC-complete browser/HTTP parser or an automatic classifier. ChildOf312 alone cannot supply312's additional other-sphere/access premises.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceCookieCleartext.execute",
+      "source": "cookie-cleartext-source",
+      "start_byte": 474,
+      "end_byte": 633,
+      "sha256": "2be5d47be3bad880821fa28fc49a6737db487451193cc48ea172595cf40de6db",
+      "mode": "direct-lean",
+      "interpretation": "CWE 5.0 CWE-315 is Variant/Draft, mapping Allowed, and its literal Description requires actual sensitive-information storage in a cleartext cookie. The Terminology Note includes public encodings such as base64 as cleartext, and distinguishes cryptographic plaintext terminology. Neither persistence/disk, an unauthorized or outside actor, a completed read, a credential, insecure flags nor missing key knowledge is an added premise. Cleartext is positive same-carrier/same-information evidence, not a missing encryption attestation in an arbitrary host. Generic CleartextCookieInformation reuses InformationContent. Concrete current and trace-position historical views reuse the exact BrowserStorageRuntime current jar and same-version committed cookieStored snapshots, including actual represented payload; no second machine, shadow store, lookup, lifetime parser, value interpreter or audit protocol. Shared DataProtectionProtocol carries/cleartext/encrypted/represent/Carrier.information and closed-constructor algebra are reused. The source adapter transforms only known clear/publicEncoding issue representations to idealSealed with an explicit mandatory program key; existing weak encryption and sealed representations remain as supplied, and unknown representation remains unknown through Option.map. It encrypts all known clear cookie representations as an explicit source policy, without claiming public clear cookies violate 315. Actual source expressions/values, cookie/context identities, attributes, expiry and every other command remain original. The original BrowserStorageRuntime.evaluate false and execute perform actual content rendering/classification, typed setter, browser receipt, jar write, deletion, clocks, restart, read and key-dependent recovery. A general source theorem derives encrypted actual issue payloads, then encrypted actual packets and every committed historical cookie snapshot through the unchanged perform/step/run, excluding current and every historical 315 occurrence. It covers this execution only; arbitrary old audit history is retained without a claim that old records are safe. Session clear sensitive cookies can satisfy 315 without539; sealed persistent cookies can satisfy539 without315; clear persistent cookies satisfy both; repairing315 leaves actual persistence and539 intact. Weak encryption is encryption for this literal property, not a confidentiality guarantee. Setter/header-only creates no storage witness. Delete, expiry and actual restart can clear current315 without erasing its earlier trace-position occurrence. Actual repaired recovery uses explicit key knowledge and never invents capabilities; no universal before/after equivalence for cleartext recovery is claimed. Unknown or ambiguous relevant metadata, original first typed failure, prior actual committed state, ordered attempt/failure trace and stopped suffix remain observable. Arbitrary prior audit is appended exactly through AuditedEvaluation.record with original redacted BrowserStorage summary. All complete source files are compiled unchanged against runtime-only dependencies; source bindings use exact typed mode/evaluate/execute declaration fragments plus the unchanged complete compiled module, with all helper code retained. Complete-source mutant differences compare actual source evaluate/execute on the same key/request/history, including unchanged actual baseline source. This is a finite symbolic typed browser fragment with natural-number information and ideal/weak carriers, not host cryptography, an RFC-complete browser/HTTP parser or an automatic classifier. ChildOf312 alone cannot supply312's additional other-sphere/access premises.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "mode",
+      "statement": "open CWE in open CWE.BrowserStorageRuntime hiding cookie evaluate execute in open CWE.CookieCleartextRuntime in open CWE.CookieCleartextExamples in SourceCookieCleartext.mode = true"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE in open CWE.BrowserStorageRuntime hiding cookie evaluate execute in open CWE.CookieCleartextRuntime in open CWE.CookieCleartextExamples in ∀ key request, SourceCookieCleartext.evaluate key request = evaluate key true request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE in open CWE.BrowserStorageRuntime hiding cookie evaluate execute in open CWE.CookieCleartextRuntime in open CWE.CookieCleartextExamples in ∀ key request history, SourceCookieCleartext.execute key request history = CWE.BrowserStorageRuntime.execute (SourceCookieCleartext.evaluate key) request history"
+    }
+  ],
+  "claim": "open CWE in open CWE.BrowserStorageRuntime hiding cookie evaluate execute in open CWE.CookieCleartextRuntime in open CWE.CookieCleartextExamples in (∀ key request policy (bound : request.policy = some policy),\n  ∃ observed : Execution, observed.request = adaptRequest key request ∧ observed.policy = policy ∧\n    observed.result = SourceCookieCleartext.evaluate key request ∧\n    (¬ CleartextSensitiveCookie (currentModel observed) () ∧\n     (∀ occurrence, ¬ CleartextSensitiveCookie (historicalModel observed) occurrence) ∧\n     observed.result.state.packets.all packetEncrypted = true)) ∧\n(∀ scenario : Legal, (SourceCookieCleartext.evaluate 50 (legalProgram scenario)).outcome = .done) ∧\n(∀ key request history, (SourceCookieCleartext.execute key request history).2 =\n  history ++ [⟨request.occurrence,summarize (SourceCookieCleartext.evaluate key request)⟩])"
+}

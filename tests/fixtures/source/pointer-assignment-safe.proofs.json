@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "apply": "by intro environment state request; rfl",
+    "execute": "by intro environment state request; rfl"
+  },
+  "claim": "by\n  refine ⟨?_, ?_, ?_⟩\n  · intro environment state request\n    rw [obligation0]\n    exact CWE.PointerAssignmentProtocol.resolve_no_587 environment state request\n  · intro environment state request address known\n    rw [obligation1, obligation0]\n    exact CWE.PointerAssignmentProtocol.resolved_assignment_available environment state request address known\n  · intro environment state request\n    have operation : SourcePointerAssignment.apply = CWE.PointerAssignmentProtocol.apply SourcePointerAssignment.program := by\n      funext environment state request; exact obligation1 environment state request\n    rw [obligation2, operation]\n    exact CWE.PointerAssignmentProtocol.execute_audit _ _ _ _"
+}

@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "exact-selector": "by intro root target; rfl"
+  },
+  "claim": "by\n  intro used actualUse\n  refine ⟨trivial, \"../secret\", [\"secret\"], rfl, ?_, actualUse, by change ¬ CWE.PathExamples.beneath CWE.PathExamples.root [\"secret\"]; decide⟩\n  change SourcePath.select CWE.PathExamples.root (CWE.PathExamples.resolve CWE.PathExamples.root \"../secret\") = some [\"secret\"]\n  rw [obligation0]\n  rfl"
+}

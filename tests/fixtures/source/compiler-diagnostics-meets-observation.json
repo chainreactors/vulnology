@@ -1,0 +1,15 @@
+{
+  "format": "witness-compiler-diagnostics-observation/1",
+  "scope": "sample release compilation",
+  "invoked": true,
+  "effective": [
+    {
+      "name": "unused-local",
+      "level": "error"
+    },
+    {
+      "name": "implicit-conversion",
+      "level": "error"
+    }
+  ]
+}

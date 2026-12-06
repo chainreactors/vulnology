@@ -1,0 +1,1 @@
+{"claim":"CWE.ControlledReference.Archive.joined (crossed := false) obligation0.1 obligation0.2.1 obligation0.2.2","obligations":{"joint-assessment":"by set_option maxRecDepth 8192 in exact ⟨rfl,rfl,_,rfl,rfl⟩"}}

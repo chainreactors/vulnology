@@ -1,0 +1,19 @@
+{
+  "scope": {
+    "language": "java",
+    "revision": "85ae2f3d223fa7cccce03639fac58d4c7e625e2b48c99e25c89c1825a0d9da3e",
+    "callable": "tones.PrivateLevels.levels"
+  },
+  "reportRevision": "309d523327e65915347766c6df879e9108ed28aa5c47fb808380644563d563b1",
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "a67dd1f2b7c62973d66a4c87d7143a7a3ea52430be599811e4b36f0f7913aa2a",
+      "b32c85199186be93b2a3420ae223c76e866121594e8682bf2d67bb7375426168",
+      "866b6e309a0306dc4175e4f34d4b81989c90a96609ad2d7082c5c05f769d61df"
+    ]
+  },
+  "site": 76
+}

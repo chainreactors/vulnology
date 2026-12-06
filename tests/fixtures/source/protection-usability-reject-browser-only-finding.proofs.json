@@ -1,0 +1,1 @@
+{"claim":"by\n  obtain ⟨e, evidence, conditional⟩ := (CWE.SecurityUsability.Preview.positive_iff _ _ _).mp obligation0\n  refine ⟨e, evidence, conditional.2 _ _ |>.mpr ?_⟩\n  exact True.intro","obligations":{"assessment":"by set_option maxRecDepth 4096 in rfl"}}

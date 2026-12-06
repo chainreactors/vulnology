@@ -1,0 +1,36 @@
+{
+  "format": "witness-data-initializer-source/1",
+  "language": "go",
+  "source_sha256": "8cdb20fd7d61e2f35d45141b35fe4a851e12ab3f15d92dea757e6eb13ba5adef",
+  "function": "Configured",
+  "caller": {
+    "name": "Configured",
+    "site": 234,
+    "declaration": {
+      "start_byte": 229,
+      "end_byte": 305
+    },
+    "parameters": [
+      {
+        "name": "relay",
+        "site": 245,
+        "type": "string"
+      }
+    ]
+  },
+  "local": {
+    "name": "endpoint",
+    "site": 269,
+    "statement": {
+      "start_byte": 269,
+      "end_byte": 286
+    },
+    "value": {
+      "start_byte": 281,
+      "end_byte": 286
+    }
+  },
+  "returned": 295,
+  "binding": 245,
+  "constant": null
+}

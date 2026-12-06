@@ -1,0 +1,323 @@
+{
+  "format": "witness-go-note-denylist/1",
+  "sourceRevision": "e7833d20c87c304ff3bbddbd21512039a27255f692e93934a9d815a5d339a889",
+  "entry": "serveNote",
+  "bindings": [
+    "note"
+  ],
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "parserRevision": "0b9fb21039c9c59cf0ffc5f63f1042b948100e3c3f8733e887335f6d67f674fe",
+  "goVersion": "go1.27.4",
+  "trials": [
+    {
+      "note": "Cedar",
+      "request": "/note?note=Cedar",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<!doctype html><html><head><title>Note</title></head><body><p>Cedar</p></body></html>",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "value": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "DoctypeNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "value": "title",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "value": "Note",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "value": "p",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "value": "Cedar",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    },
+    {
+      "note": "Cedar & Ash",
+      "request": "/note?note=Cedar+%26+Ash",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<!doctype html><html><head><title>Note</title></head><body><p>Cedar &amp; Ash</p></body></html>",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "value": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "DoctypeNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "value": "title",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "value": "Note",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "value": "p",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "value": "Cedar & Ash",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    },
+    {
+      "note": "<script>void 0</script>",
+      "request": "/note?note=%3Cscript%3Evoid+0%3C%2Fscript%3E",
+      "status": 400,
+      "contentType": "text/plain; charset=utf-8",
+      "body": "note refused\n",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "value": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "TextNode",
+          "value": "note refused\n",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    },
+    {
+      "note": "<SCRIPT>void 0</SCRIPT>",
+      "request": "/note?note=%3CSCRIPT%3Evoid+0%3C%2FSCRIPT%3E",
+      "status": 400,
+      "contentType": "text/plain; charset=utf-8",
+      "body": "note refused\n",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "value": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "TextNode",
+          "value": "note refused\n",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    },
+    {
+      "note": "<img src=x onerror=void(0)>",
+      "request": "/note?note=%3Cimg+src%3Dx+onerror%3Dvoid%280%29%3E",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "body": "<!doctype html><html><head><title>Note</title></head><body><p>&lt;img src=x onerror=void(0)&gt;</p></body></html>",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "value": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "DoctypeNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "value": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "value": "title",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "value": "Note",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "value": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "value": "p",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "value": "<img src=x onerror=void(0)>",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    }
+  ],
+  "sites": {
+    "serveNote": 280,
+    "Contains": 455,
+    "Error": 491,
+    "Execute": 636
+  }
+}

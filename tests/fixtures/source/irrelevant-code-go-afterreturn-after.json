@@ -1,0 +1,50 @@
+{
+  "format": "witness-statement-removal-source/1",
+  "language": "go",
+  "source_sha256": "51b87fcb719f0a2a7b8362917bd4103ec97a6e1261deb244dc2dd0864389114d",
+  "function": "AfterReturn",
+  "start_byte": 96,
+  "end_byte": 134,
+  "statements": [
+    {
+      "site": 98,
+      "reads": [
+        {
+          "site": 105,
+          "binding": 80
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 121,
+      "reads": [
+        {
+          "site": 128,
+          "binding": 80
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 100
+    },
+    {
+      "origin": 100,
+      "destination": 1
+    },
+    {
+      "origin": 123,
+      "destination": 1
+    }
+  ],
+  "reached_blocks": [
+    0,
+    1,
+    100
+  ],
+  "removable_spans": []
+}

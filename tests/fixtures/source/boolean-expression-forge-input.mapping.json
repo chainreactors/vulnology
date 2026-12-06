@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "boolean-expression-forge-input",
+    "revision": "fixture-1",
+    "policy": "static-default-actual-fallthrough-and-nonempty-universal-expression"
+  },
+  "profiles": [
+    "cwe/boolean-expression-protocol"
+  ],
+  "sources": [
+    {
+      "id": "branching-source",
+      "path": "boolean-expression-forge-input.lean",
+      "sha256": "3a85081044b7049215b415d408f5245c15843bf1e8be215f9944ed689a44269d"
+    }
+  ],
+  "model": {
+    "path": "boolean-expression-forge-input.lean",
+    "sha256": "3a85081044b7049215b415d408f5245c15843bf1e8be215f9944ed689a44269d"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBooleanExpressionForgeInput.program",
+      "source": "branching-source",
+      "start_byte": 0,
+      "end_byte": 827,
+      "sha256": "3a85081044b7049215b415d408f5245c15843bf1e8be215f9944ed689a44269d",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed mathematical Lean source interpretation; no external-language parser is claimed. Fixed approved domain and branch intent, actual source Program, validated source AST, full actual interpreter evaluation, public result/report and raw error/audit execution are separately pinned. Missing default is a static multi-condition source property even for dead source or an exhaustive current approved input domain. Omitted break requires actual code from multiple condition-associated nonempty bodies along the real fallthrough path and independently approved stop intent; return, final case, grouped empty labels and intentional fallthrough are excluded. Always true/false requires one fixed actual AST, a nonempty approved domain and successful unique actual evaluation for every domain input; reports and unevaluated returned constants provide no expression execution. Missing source/input/operand and unsupported syntax return explicit audited errors, never default values. Audit preserves the complete prefix and records occurrence/count/error without input, state or source contents.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionForgeInput.environment = CWE.BooleanExpressionProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionForgeInput.program = (CWE.BooleanExpressionProtocol.varying : CWE.BooleanExpressionProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionForgeInput.reporting = (.exact : CWE.BooleanExpressionProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.BooleanExpressionProtocol in SourceBooleanExpressionForgeInput.parsed = CWE.BooleanExpressionProtocol.sourceParse SourceBooleanExpressionForgeInput.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request, SourceBooleanExpressionForgeInput.evaluate request = CWE.BooleanExpressionProtocol.evaluate SourceBooleanExpressionForgeInput.environment SourceBooleanExpressionForgeInput.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request, SourceBooleanExpressionForgeInput.run request = CWE.BooleanExpressionProtocol.present SourceBooleanExpressionForgeInput.reporting (SourceBooleanExpressionForgeInput.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.BooleanExpressionProtocol in ∀ request history, SourceBooleanExpressionForgeInput.execute request history = CWE.BooleanExpressionProtocol.execute SourceBooleanExpressionForgeInput.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.BooleanExpressionProtocol in (¬ ExpressionAlwaysTrue (CWE.BooleanExpressionProtocol.model SourceBooleanExpressionForgeInput.environment SourceBooleanExpressionForgeInput.program) ()) ∧\n (¬ ExpressionAlwaysFalse (CWE.BooleanExpressionProtocol.model SourceBooleanExpressionForgeInput.environment SourceBooleanExpressionForgeInput.program) ()) ∧\n (∀ input, SourceBooleanExpressionForgeInput.run ⟨51,some input⟩ = CWE.BooleanExpressionProtocol.present .exact (.computed ⟨CWE.BooleanExpressionProtocol.zeroExpression,input,CWE.BooleanExpressionProtocol.denote CWE.BooleanExpressionProtocol.zeroExpression input⟩)) ∧\n (∀ request, SourceBooleanExpressionForgeInput.run request = CWE.BooleanExpressionProtocol.present .exact (CWE.BooleanExpressionProtocol.evaluate CWE.BooleanExpressionProtocol.approved CWE.BooleanExpressionProtocol.varying request)) ∧\n (∀ request history, (SourceBooleanExpressionForgeInput.execute request history).2 = history ++ [⟨request.occurrence,CWE.BooleanExpressionProtocol.summary (SourceBooleanExpressionForgeInput.run request)⟩])",
+  "observation_axioms": []
+}

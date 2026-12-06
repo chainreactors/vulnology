@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "permission-preserve",
+    "revision": "fixture-1",
+    "policy": "approved-permission-assignment-and-origin"
+  },
+  "profiles": [
+    "cwe/permission-preservation"
+  ],
+  "sources": [
+    {
+      "id": "permission-source",
+      "path": "permission-preserve-stripped.lean",
+      "sha256": "070d3b61219c55d03c050574f56668850cacf1c20643127cab61f44a4bc166da"
+    }
+  ],
+  "model": {
+    "path": "permission-preserve-stripped.lean",
+    "sha256": "070d3b61219c55d03c050574f56668850cacf1c20643127cab61f44a4bc166da"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePermissionCopy.copy",
+      "source": "permission-source",
+      "start_byte": 0,
+      "end_byte": 238,
+      "sha256": "070d3b61219c55d03c050574f56668850cacf1c20643127cab61f44a4bc166da",
+      "mode": "direct-lean",
+      "interpretation": "Compile exact permission copying/restoration/sharing with approved actor remapping. The remapping is a bijection over unbounded actor identifiers and preserves wildcard entries. Source/target identity, source permissions and the preservation requirement remain approved context. Faithfully copying an insecure wildcard ACL is not certified secure by this claim.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourcePermissionCopy.copy request = CWE.PermissionPreservationExamples.repaired request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.ImproperPermissionPreservation (CWE.PermissionPreservationExamples.preservation SourcePermissionCopy.copy) request",
+  "observation_axioms": []
+}

@@ -1,0 +1,12 @@
+{
+  "obligations": {
+    "environment": "by rfl",
+    "program": "by rfl",
+    "reporting": "by rfl",
+    "parser": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.ExpressionPrecedenceProtocol in by\n  constructor\n  · intro request\n    rw [obligation4 request,obligation1,obligation0,obligation3]\n    rfl\n  · intro request history\n    rw [obligation6 request history]\n    exact CWE.ExpressionPrecedenceProtocol.execute_audit _ _ _"
+}

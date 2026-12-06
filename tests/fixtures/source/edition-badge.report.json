@@ -1,0 +1,338 @@
+{
+  "format": "witness-go-edition-badge/1",
+  "sourceRevision": "7895ba1d65d63497fe9f0fa28d1c62cb20362f6e968047d8d5a6dec70b6a02d4",
+  "entry": "renderBadge",
+  "bindings": [
+    "key"
+  ],
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "parserRevision": "0b9fb21039c9c59cf0ffc5f63f1042b948100e3c3f8733e887335f6d67f674fe",
+  "goVersion": "go1.27.4",
+  "trials": [
+    {
+      "key": [
+        109,
+        97,
+        114,
+        107
+      ],
+      "status": "rendered",
+      "body": "<!doctype html><title>Edition</title><p><mark>Card</mark></p>",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "data": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "DoctypeNode",
+          "data": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "data": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "data": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "data": "title",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "data": "Edition",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "data": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "data": "p",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "ElementNode",
+          "data": "mark",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 5,
+          "kind": "TextNode",
+          "data": "Card",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    },
+    {
+      "key": [
+        104,
+        105,
+        103,
+        104,
+        108,
+        105,
+        103,
+        104,
+        116
+      ],
+      "status": "rendered",
+      "body": "<!doctype html><title>Edition</title><p><mark>Card</mark></p>",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "data": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "DoctypeNode",
+          "data": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "data": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "data": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "data": "title",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "data": "Edition",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "data": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "data": "p",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "ElementNode",
+          "data": "mark",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 5,
+          "kind": "TextNode",
+          "data": "Card",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    },
+    {
+      "key": [
+        101,
+        109
+      ],
+      "status": "rendered",
+      "body": "<!doctype html><title>Edition</title><p><em>Card</em></p>",
+      "nodes": [
+        {
+          "depth": 0,
+          "kind": "DocumentNode",
+          "data": "",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "DoctypeNode",
+          "data": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 1,
+          "kind": "ElementNode",
+          "data": "html",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "data": "head",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "data": "title",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "TextNode",
+          "data": "Edition",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 2,
+          "kind": "ElementNode",
+          "data": "body",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 3,
+          "kind": "ElementNode",
+          "data": "p",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 4,
+          "kind": "ElementNode",
+          "data": "em",
+          "namespace": "",
+          "attributes": 0
+        },
+        {
+          "depth": 5,
+          "kind": "TextNode",
+          "data": "Card",
+          "namespace": "",
+          "attributes": 0
+        }
+      ]
+    },
+    {
+      "key": [
+        109,
+        97,
+        97,
+        114,
+        107
+      ],
+      "status": "unknown identifier",
+      "body": "",
+      "nodes": []
+    },
+    {
+      "key": [
+        109,
+        97,
+        63,
+        114,
+        107
+      ],
+      "status": "invalid identifier character",
+      "body": "",
+      "nodes": []
+    },
+    {
+      "key": [
+        109,
+        97,
+        255,
+        114,
+        107
+      ],
+      "status": "invalid identifier encoding",
+      "body": "",
+      "nodes": []
+    },
+    {
+      "key": [
+        63,
+        109,
+        97,
+        114,
+        107
+      ],
+      "status": "invalid identifier character",
+      "body": "",
+      "nodes": []
+    },
+    {
+      "key": [
+        109,
+        97,
+        114,
+        107,
+        63
+      ],
+      "status": "invalid identifier character",
+      "body": "",
+      "nodes": []
+    },
+    {
+      "key": [
+        110,
+        111,
+        116,
+        101
+      ],
+      "status": "unknown identifier",
+      "body": "",
+      "nodes": []
+    }
+  ],
+  "sites": {
+    "renderBadge": 502,
+    "Valid": 557,
+    "ExecuteTemplate": 856
+  }
+}

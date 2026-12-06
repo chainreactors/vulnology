@@ -1,0 +1,16 @@
+{
+  "format": "witness-sqlite-query/1",
+  "source_sha256": "89626fb4e8b831e8c60226dc057a322825156f2db5d827a139f899efda8ac5fe",
+  "schema_sha256": "13f7df807a182b9cab32aa02cc6b33e88dd67bc3c6079e228e8b5ae466c28f72",
+  "sqlite_sha256": "86d40fb27e525bf736a68cd7c66515f650a5783ba1aea3e9219b0a4e2d04fff3",
+  "relation": "ledger",
+  "site": 20,
+  "relation_kind": "table",
+  "base_table": "ledger",
+  "engine": "2025-06-12 13:14:41 f0ca7bba1c5e232e5d279fad6338121ab55af0c8c68c84cdfb18ba5114dcaapl",
+  "plan": "SCAN ledger USING COVERING INDEX ledger_account",
+  "path": "indexTraversal",
+  "loops": 1,
+  "visited_rows": 4,
+  "table_rows": 4
+}

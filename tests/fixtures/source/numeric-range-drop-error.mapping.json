@@ -1,0 +1,49 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "numeric-range-drop-error",
+    "revision": "fixture-1",
+    "policy": "approved-inclusive-range-and-exact-check-and-audit-trace"
+  },
+  "profiles": [
+    "cwe/numeric-range-validation"
+  ],
+  "sources": [
+    {
+      "id": "range-source",
+      "path": "numeric-range-drop-error.lean",
+      "sha256": "02ef0dd6c1b43afdad5b5ff8263c632bf90616aa72d51a8b609525654f9164f6"
+    }
+  ],
+  "model": {
+    "path": "numeric-range-drop-error.lean",
+    "sha256": "02ef0dd6c1b43afdad5b5ff8263c632bf90616aa72d51a8b609525654f9164f6"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceNumericRange.check",
+      "source": "range-source",
+      "start_byte": 0,
+      "end_byte": 755,
+      "sha256": "02ef0dd6c1b43afdad5b5ff8263c632bf90616aa72d51a8b609525654f9164f6",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact upper/lower verdicts, admission and raw-input execution with append-only audit. The same mathematical integer and independently approved ordered inclusive range are bound at this occurrence. Reversed bounds are explicit errors; unknown bounds require a separate analysis error and cannot be invented. A lower verdict may reflect a proved type invariant or still-valid earlier check only when that evidence is explicitly bound. This fixture models mathematical integers, not another language or machine-width semantics.",
+      "obligations": [
+        "checker",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "checker",
+      "statement": "∀ request, SourceNumericRange.check request = CWE.NumericRangeProtocol.repaired request"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ input history, SourceNumericRange.execute input history = CWE.NumericRangeProtocol.execute SourceNumericRange.check input history"
+    }
+  ],
+  "claim": "(∀ request, ¬ CWE.NumericRangeComparisonWithoutMinimumCheck\n  (CWE.NumericRangeProtocol.model SourceNumericRange.check) request) ∧\n  (∀ request, (SourceNumericRange.check request).accepted = true ↔ request.range.Contains request.value) ∧\n  (∀ input history, (SourceNumericRange.execute input history).2 =\n    history ++ [⟨input, (SourceNumericRange.execute input history).1⟩])",
+  "observation_axioms": []
+}

@@ -1,0 +1,30 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "0baf0c4b62b0897009d99394d4fb12d40378f5b28e2885a72b9de69b9dabcbf8",
+    "callable": "choose_card"
+  },
+  "reportRevision": "6fbef60b40b5d8a71f877ac6d2ebf4dffd7057bfe9f5db69da69e884d64b7d39",
+  "selected": {
+    "run": "short-first",
+    "initiator": "sender",
+    "responder": "reader",
+    "mechanism": "card-record-hmac"
+  },
+  "goal": {
+    "run": "short-first",
+    "initiator": "sender",
+    "responder": "reader",
+    "mechanism": "card-record-hmac",
+    "identifier": "card-authentication",
+    "protection": true
+  },
+  "comparison": {
+    "run": "short-first",
+    "initiator": "sender",
+    "responder": "reader",
+    "mechanism": "card-record-hmac",
+    "goal": "card-authentication",
+    "order": "tagBits"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "sourceRevision": "aaff09089b313c6cfd3f4b2ae7f5fedba961bd33e634d5ac6a8e4498930f6b49",
+  "reportRevision": "2962fa3ba779096133ddd6cf8b8413dc261e94b77cfe25b73bb7d7c300b99f5e",
+  "parserRevision": "f76bf3fcf4691395e3955f5f496600b752cb0691a029028eae08b09cd6db418d",
+  "canonicalRevision": "c0527333616ccfcf059a4f5f24ff32aa25b8cc92b001dab8f352467634a281fd",
+  "scope": "local-read",
+  "actor": "local-xml-reader",
+  "selected": {
+    "service": "Gallery",
+    "port": "LocalGallery",
+    "operation": "PublicLabel",
+    "kind": "operation",
+    "part": "",
+    "value": "PublicLabel"
+  },
+  "authority": {
+    "actor": "local-xml-reader",
+    "field": {
+      "service": "Gallery",
+      "port": "LocalGallery",
+      "operation": "PublicLabel",
+      "kind": "operation",
+      "part": "",
+      "value": "PublicLabel"
+    },
+    "sensitive": false,
+    "permitted": true
+  }
+}

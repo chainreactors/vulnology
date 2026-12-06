@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "block-control-wrong-branch",
+    "revision": "fixture-1",
+    "policy": "fixed-parser-static-block-and-feasible-universal-path-contracts"
+  },
+  "profiles": [
+    "cwe/block-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "control-source",
+      "path": "block-control-wrong-branch.lean",
+      "sha256": "526c9c8bbb66debe5bd335562db1045f7a71f3049a2f531337577044f230fd97"
+    }
+  ],
+  "model": {
+    "path": "block-control-wrong-branch.lean",
+    "sha256": "526c9c8bbb66debe5bd335562db1045f7a71f3049a2f531337577044f230fd97"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBlockControlWrongBranch.program",
+      "source": "control-source",
+      "start_byte": 0,
+      "end_byte": 682,
+      "sha256": "526c9c8bbb66debe5bd335562db1045f7a71f3049a2f531337577044f230fd97",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed Lean source interpretation. The complete fixed host algorithm/intent and parser, actual Program, actual parsed source, full interpreter Evaluation, public output and raw error/audit execution are independent obligations. Block delimitation is a static property of actual source with an independently approved intended multi-statement region; it needs no current wrong output or actual traversal. Always-incorrect control flow requires a feasible actual path and every scoped traversal of that same path to violate the complete approved algorithm. Expression precedence requires an actual parser-produced grouping under the fixed host, a different approved intent and real denotational difference on an approved input; current result coincidence does not repair it and algebraically equivalent trees do not suffice. Constants, dead code and text cannot supply execution. Missing source, malformed syntax and missing input return explicit audited errors. Audit retains occurrence/path/count/error only, never state/operand values or source contents. These are mathematical language fixtures, not external language frontends or conversions of unknown observations.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlWrongBranch.environment = CWE.BlockControlProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlWrongBranch.program = (CWE.BlockControlProtocol.repaired : CWE.BlockControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlWrongBranch.reporting = (.exact : CWE.BlockControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.BlockControlProtocol in SourceBlockControlWrongBranch.parsed = CWE.BlockControlProtocol.sourceParse SourceBlockControlWrongBranch.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlWrongBranch.evaluate request = CWE.BlockControlProtocol.evaluate SourceBlockControlWrongBranch.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.BlockControlProtocol in ∀ request, SourceBlockControlWrongBranch.run request = CWE.BlockControlProtocol.present SourceBlockControlWrongBranch.reporting (SourceBlockControlWrongBranch.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.BlockControlProtocol in ∀ request history, SourceBlockControlWrongBranch.execute request history = CWE.BlockControlProtocol.execute SourceBlockControlWrongBranch.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.BlockControlProtocol in (¬ CWE.AlwaysIncorrectControlFlowImplementation (CWE.BlockControlProtocol.flowModel SourceBlockControlWrongBranch.program SourceBlockControlWrongBranch.environment)) ∧\n (¬ CWE.IncorrectBlockDelimitation (CWE.BlockControlProtocol.blockModel SourceBlockControlWrongBranch.program SourceBlockControlWrongBranch.environment) ()) ∧\n (∀ guard before, SourceBlockControlWrongBranch.run ⟨1,some guard,some before⟩ = CWE.BlockControlProtocol.present .exact (.ran (CWE.BlockControlProtocol.runParsed CWE.BlockControlProtocol.repairedParsed guard before))) ∧\n (∀ request, SourceBlockControlWrongBranch.run request = CWE.BlockControlProtocol.present .exact (CWE.BlockControlProtocol.evaluate CWE.BlockControlProtocol.repaired request)) ∧\n (∀ request history, (SourceBlockControlWrongBranch.execute request history).2 = history ++ [⟨request.occurrence,CWE.BlockControlProtocol.summary (SourceBlockControlWrongBranch.run request)⟩])",
+  "observation_axioms": []
+}

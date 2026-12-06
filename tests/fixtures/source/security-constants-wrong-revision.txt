@@ -1,0 +1,5 @@
+# witness security-critical literal/1
+language: typescript
+source-sha256: 0000000000000000000000000000000000000000000000000000000000000000
+callable: defaultRole
+security-critical: yes

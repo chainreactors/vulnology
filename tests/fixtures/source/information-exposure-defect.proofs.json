@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.InformationExposureRuntime CWE.InformationExposureExamples in by\n  refine ⟨rfl, ?_, ?_, ?_, ?_, ?_⟩\n  · exact self_error_is_209_and_200.1\n  · exact self_error_is_209_and_200.2\n  · exact log_is_532_and_appends.1\n  · exact disabled_debug_still_215_without_runtime_exposure.1\n  · intro request history\n    rfl"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "witness-constant-return-source/1",
+  "language": "go",
+  "source_sha256": "734c68461b917829fbab379646ef1ea2da68c638f062ee93eac9067980bf55d2",
+  "function": "Label",
+  "declaration": {
+    "start_byte": 16,
+    "end_byte": 53
+  }
+}

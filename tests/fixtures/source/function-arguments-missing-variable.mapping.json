@@ -1,0 +1,69 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "function-arguments-missing-variable",
+    "revision": "fixture-1",
+    "policy": "fixed-full-signature-actual-callee-ordered-arguments-and-audited-errors"
+  },
+  "profiles": [
+    "cwe/function-arguments-protocol"
+  ],
+  "sources": [
+    {
+      "id": "call-source",
+      "path": "function-arguments-missing-variable.lean",
+      "sha256": "8bf51762392ef74b2d129fe3d8356582d4e3fa34a4d32ff190ea87877204eec3"
+    }
+  ],
+  "model": {
+    "path": "function-arguments-missing-variable.lean",
+    "sha256": "8bf51762392ef74b2d129fe3d8356582d4e3fa34a4d32ff190ea87877204eec3"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceFunctionArgumentsMissingVariable.program",
+      "source": "call-source",
+      "start_byte": 0,
+      "end_byte": 692,
+      "sha256": "8bf51762392ef74b2d129fe3d8356582d4e3fa34a4d32ff190ea87877204eec3",
+      "mode": "direct-lean",
+      "interpretation": "The actual closed interpreter evaluates each supplied expression against the same request store, derives runtime type and variable provenance, resolves the callee through the complete fixed approved registry, and performs the call. Static call text, return constants, and reported callee labels do not provide invocation evidence. The registry pins required, optional and variadic slots and all positional type/value/reference/role constraints. Optional operands are never synthesized and variadic tails require explicit approval. Missing request, signature, reference, variable binding, or runtime type is an explicit audited error; complete actual evaluation, public return/report and error/history execution have separate obligations. Audit records only occurrence, callee/count or error codes, never argument values. Direct Lean fixture scope is mathematical; no external language frontend or unknown-observation conversion is claimed.",
+      "obligations": [
+        "registry",
+        "program",
+        "reporting",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "registry",
+      "statement": "SourceFunctionArgumentsMissingVariable.registry = CWE.FunctionArgumentsProtocol.approvedRegistry"
+    },
+    {
+      "name": "program",
+      "statement": "SourceFunctionArgumentsMissingVariable.program = (.invoke .transfer [.variable (some .unbound)] : CWE.FunctionArgumentsProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "SourceFunctionArgumentsMissingVariable.reporting = (.exact : CWE.FunctionArgumentsProtocol.Reporting)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ request, SourceFunctionArgumentsMissingVariable.evaluate request = CWE.FunctionArgumentsProtocol.evaluate SourceFunctionArgumentsMissingVariable.registry SourceFunctionArgumentsMissingVariable.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "∀ request, SourceFunctionArgumentsMissingVariable.run request = CWE.FunctionArgumentsProtocol.present SourceFunctionArgumentsMissingVariable.reporting (SourceFunctionArgumentsMissingVariable.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ input history, SourceFunctionArgumentsMissingVariable.execute input history = CWE.FunctionArgumentsProtocol.execute SourceFunctionArgumentsMissingVariable.run input history"
+    }
+  ],
+  "claim": "(∀ request, SourceFunctionArgumentsMissingVariable.evaluate request = .error (.missingVariable .unbound)) ∧\n (∀ input history, (SourceFunctionArgumentsMissingVariable.execute input history).2 = history ++\n  [⟨input.occurrence,CWE.FunctionArgumentsProtocol.auditOutcome (SourceFunctionArgumentsMissingVariable.execute input history).1⟩])",
+  "observation_axioms": []
+}

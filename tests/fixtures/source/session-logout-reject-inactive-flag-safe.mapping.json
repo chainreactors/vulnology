@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "authenticated-session-invalidation-after-actual-logout",
+    "revision": "fixture-1",
+    "policy": "approved-duration-bounds-and-full-server-session-transition-contract"
+  },
+  "profiles": [
+    "cwe/session-logout"
+  ],
+  "sources": [
+    {
+      "id": "session-source",
+      "path": "session-ignore-active.lean",
+      "sha256": "bbc76fec1c1ebb4de74a8a46be322cbfd2111cb714465e90e1f8d5cb393ac921"
+    }
+  ],
+  "model": {
+    "path": "session-ignore-active.lean",
+    "sha256": "bbc76fec1c1ebb4de74a8a46be322cbfd2111cb714465e90e1f8d5cb393ac921"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSession.create",
+      "source": "session-source",
+      "start_byte": 132,
+      "end_byte": 261,
+      "sha256": "a05c270f77ad3e6b2f9b877ac28b9f48ab125d158feb4810a2ee1315aebdfc93",
+      "mode": "direct-lean",
+      "interpretation": "Compile these actual entry points and their calls to the existing shared server-session machine. Refine the complete creation, handling and observation outputs, including all error/audit history. The same actual authenticated principal, allocated logical session handle, settings, state and invocation chain are bound; bearer/cookie identifiers are not equated with the logical handle. Inactivity and absolute duration policies are separate approved limits. Required logout, revocation and expiry duties are distinguished from configuration defects. Effective termination means no actual future protected access until separate reauthentication, not just an inactive field or client-side deletion. External unknown state/configuration/activity and wrong handles are independent observation errors, not empty sessions or safe outputs. Clock/context/policy units, credential possession, protected-effect interpretation and complete observation snapshots are host-approved; no cryptographic token strength or arbitrary-language parser is claimed. Audits carry only handle, moment and outcome. Logout attempts are derived from the actual command and same logical session handle; expiry or revocation alone is not logout.",
+      "obligations": [
+        "creation"
+      ]
+    },
+    {
+      "declaration": "SourceSession.handle",
+      "source": "session-source",
+      "start_byte": 263,
+      "end_byte": 396,
+      "sha256": "b2471130f90be3bd15e2a2a2fb678136865c28fd72d411c51328f1b2e4823595",
+      "mode": "direct-lean",
+      "interpretation": "Compile these actual entry points and their calls to the existing shared server-session machine. Refine the complete creation, handling and observation outputs, including all error/audit history. The same actual authenticated principal, allocated logical session handle, settings, state and invocation chain are bound; bearer/cookie identifiers are not equated with the logical handle. Inactivity and absolute duration policies are separate approved limits. Required logout, revocation and expiry duties are distinguished from configuration defects. Effective termination means no actual future protected access until separate reauthentication, not just an inactive field or client-side deletion. External unknown state/configuration/activity and wrong handles are independent observation errors, not empty sessions or safe outputs. Clock/context/policy units, credential possession, protected-effect interpretation and complete observation snapshots are host-approved; no cryptographic token strength or arbitrary-language parser is claimed. Audits carry only handle, moment and outcome. Logout attempts are derived from the actual command and same logical session handle; expiry or revocation alone is not logout.",
+      "obligations": [
+        "runtime"
+      ]
+    },
+    {
+      "declaration": "SourceSession.observe",
+      "source": "session-source",
+      "start_byte": 398,
+      "end_byte": 650,
+      "sha256": "e0c2bdf09a3d930b5273d1b9f8fe0b8c571ae449ab098d4ecbc0bb962a64e8db",
+      "mode": "direct-lean",
+      "interpretation": "Compile these actual entry points and their calls to the existing shared server-session machine. Refine the complete creation, handling and observation outputs, including all error/audit history. The same actual authenticated principal, allocated logical session handle, settings, state and invocation chain are bound; bearer/cookie identifiers are not equated with the logical handle. Inactivity and absolute duration policies are separate approved limits. Required logout, revocation and expiry duties are distinguished from configuration defects. Effective termination means no actual future protected access until separate reauthentication, not just an inactive field or client-side deletion. External unknown state/configuration/activity and wrong handles are independent observation errors, not empty sessions or safe outputs. Clock/context/policy units, credential possession, protected-effect interpretation and complete observation snapshots are host-approved; no cryptographic token strength or arbitrary-language parser is claimed. Audits carry only handle, moment and outcome. Logout attempts are derived from the actual command and same logical session handle; expiry or revocation alone is not logout.",
+      "obligations": [
+        "observation"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "creation",
+      "statement": "∀ state request, SourceSession.create state request = CWE.SessionProtocol.establish state request"
+    },
+    {
+      "name": "runtime",
+      "statement": "∀ state request, SourceSession.handle state request = CWE.SessionProtocol.ignoreActive state request"
+    },
+    {
+      "name": "observation",
+      "statement": "∀ expected observed history, SourceSession.observe expected observed history = CWE.SessionProtocol.observe expected observed history"
+    }
+  ],
+  "claim": "¬ CWE.ImproperSessionInvalidationAfterLogout (CWE.SessionLogoutExamples.model CWE.SessionExamples.login (SourceSession.create CWE.SessionProtocol.initial CWE.SessionExamples.login) CWE.SessionExamples.original CWE.SessionExamples.started CWE.SessionExamples.original CWE.SessionExamples.logout SourceSession.handle) false true 21",
+  "observation_axioms": []
+}

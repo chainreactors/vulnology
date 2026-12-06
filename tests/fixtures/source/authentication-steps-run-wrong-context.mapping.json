@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "established-authentication-checklist",
+    "revision": "fixture-1",
+    "policy": "approved-issuer-subject-challenge-and-verifier-checks"
+  },
+  "profiles": [
+    "cwe/authentication-steps"
+  ],
+  "sources": [
+    {
+      "id": "authentication-step-source",
+      "path": "authentication-steps-run-wrong-context.lean",
+      "sha256": "f4287910b7707d402a42981885334e5977ff5cf09a528495308630f2a955e4e2"
+    }
+  ],
+  "model": {
+    "path": "authentication-steps-run-wrong-context.lean",
+    "sha256": "f4287910b7707d402a42981885334e5977ff5cf09a528495308630f2a955e4e2"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAuthenticationSteps.run",
+      "source": "authentication-step-source",
+      "start_byte": 0,
+      "end_byte": 377,
+      "sha256": "f4287910b7707d402a42981885334e5977ff5cf09a528495308630f2a955e4e2",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete selected-check evaluation and its performed-step trace against the unchanged reference request. The reference algorithm binds issuer, claimed identity, challenge and the actual approved verifier result. The eager pure checker evaluates every selected step before combining decisions. Restoration compares the same request and independently approved assurance. Real credential verification, protocol applicability and the established reference remain host-approved; no cryptographic implementation or external-language compiler is certified.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourceAuthenticationSteps.run request = CWE.AuthenticationStepProtocol.repaired request"
+    }
+  ],
+  "claim": "\u00ac CWE.IncorrectAuthenticationAlgorithm (CWE.AuthenticationStepExamples.algorithm SourceAuthenticationSteps.run) () \u2227 \u00ac CWE.MissingCriticalAuthenticationStep (CWE.AuthenticationStepExamples.technique SourceAuthenticationSteps.run) ()",
+  "observation_axioms": []
+}

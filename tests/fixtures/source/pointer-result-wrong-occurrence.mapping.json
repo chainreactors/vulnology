@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "pointer-result-wrong-occurrence",
+    "revision": "fixture-1",
+    "policy": "actual-pointer-return-and-approved-buffer-range"
+  },
+  "profiles": [
+    "cwe/pointer-results"
+  ],
+  "sources": [
+    {
+      "id": "pointer-result-source",
+      "path": "pointer-result-wrong-occurrence.lean",
+      "sha256": "5183fbb0087af05cc85d6c5746ddae05d44c1256ca0473ef141830633c487edd"
+    }
+  ],
+  "model": {
+    "path": "pointer-result-wrong-occurrence.lean",
+    "sha256": "5183fbb0087af05cc85d6c5746ddae05d44c1256ca0473ef141830633c487edd"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePointerResult.run",
+      "source": "pointer-result-source",
+      "start_byte": 0,
+      "end_byte": 489,
+      "sha256": "5183fbb0087af05cc85d6c5746ddae05d44c1256ca0473ef141830633c487edd",
+      "mode": "direct-lean",
+      "interpretation": "The closed symbolic interpreter returns actual allocation-relative pointers without reading memory. The approved expected sub-buffer, lifetime identities, complete allocation snapshot and endpoint-sentinel policy remain outside raw input. A pointer may lie inside its enclosing allocation and outside its intended sub-buffer. One-past formation does not assert a valid read. NULL and plain integers provide no pointer-return event. Unknown environment, unresolved allocations, invalid expected range, missing index and invalid formation are explicit audited errors. The host approves source/return binding, complete allocator snapshot, buffer identity and legal endpoint policy. This is a direct-Lean interpreted fixture, not a native C/C++ frontend or arbitrary memory access theorem.",
+      "obligations": [
+        "program",
+        "run",
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourcePointerResult.program = (CWE.PointerResultProtocol.Program.checked)"
+    },
+    {
+      "name": "run",
+      "statement": "∀ environment request, SourcePointerResult.run environment request = CWE.PointerResultProtocol.run SourcePointerResult.program environment request"
+    },
+    {
+      "name": "execute",
+      "statement": "∀ environment request history, SourcePointerResult.execute environment request history = CWE.PointerResultProtocol.execute SourcePointerResult.run environment request history"
+    }
+  ],
+  "claim": "(∀ environment request, ¬ CWE.PointerReturnOutsideExpectedRange\n  (CWE.PointerResultProtocol.model SourcePointerResult.program environment request) ()) ∧\n(∀ environment request index extent, CWE.PointerResultProtocol.checkEnvironment environment = .ok () →\n  request.index = some index → environment.allocations environment.expected.allocation = some extent →\n  0 ≤ environment.expected.start + index → environment.expected.start + index ≤ extent →\n  CWE.PointerResultProtocol.Expected environment.expected ⟨environment.expected.allocation, environment.expected.start + index⟩ →\n  SourcePointerResult.run (some environment) request = .pointer ⟨environment.expected.allocation, environment.expected.start + index⟩) ∧\n(∀ environment request history, (SourcePointerResult.execute environment request history).2 = history ++\n  [⟨request.occurrence, CWE.PointerResultProtocol.outcome (SourcePointerResult.execute environment request history).1⟩])",
+  "observation_axioms": []
+}

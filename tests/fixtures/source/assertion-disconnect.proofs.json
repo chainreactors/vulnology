@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "transition": "by intro available request state; rfl",
+    "evaluate": "by intro available request state; rfl",
+    "execute": "by intro available request state history; rfl"
+  },
+  "claim": "open CWE CWE.AssertionProtocol CWE.AssertionExamples in by exact ⟨collateral_disconnect_is_617,rfl,rfl,rfl⟩"
+}

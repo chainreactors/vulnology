@@ -1,0 +1,114 @@
+{
+  "format": "witness-python-edition-salt/1",
+  "source_sha256": "b63ecc1a646930adc17ffb800d6a9e260ba0be1f9373b3d86549b76823c126e6",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "enroll_edition",
+  "parameters": [
+    "value",
+    "use_public_salt",
+    "enroll",
+    "derive"
+  ],
+  "entrySite": 4,
+  "bodySite": 64,
+  "sites": {
+    "choice": 64,
+    "call": 123
+  },
+  "publicLiteralSite": 71,
+  "kdfRevision": "18b365cfd21e76230abb62c54141a838e8a0965c9da0a5c93ec2dcc34e49756a",
+  "kdfEntry": "enrollment",
+  "kdfSites": {
+    "imported": 49,
+    "guard": 85,
+    "derived": 104,
+    "skipped": 168
+  },
+  "trials": [
+    {
+      "public": false,
+      "enroll": false,
+      "trace": [
+        64,
+        123
+      ],
+      "calls": [
+        {
+          "rounds": 640000,
+          "saltBytes": 0,
+          "saltDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kdfTrace": [
+            49,
+            85,
+            168
+          ],
+          "resultBytes": 0
+        }
+      ]
+    },
+    {
+      "public": false,
+      "enroll": true,
+      "trace": [
+        64,
+        123
+      ],
+      "calls": [
+        {
+          "rounds": 640000,
+          "saltBytes": 0,
+          "saltDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "kdfTrace": [
+            49,
+            85,
+            104
+          ],
+          "resultBytes": 32
+        }
+      ]
+    },
+    {
+      "public": true,
+      "enroll": false,
+      "trace": [
+        64,
+        123
+      ],
+      "calls": [
+        {
+          "rounds": 640000,
+          "saltBytes": 16,
+          "saltDigest": "bf9baa1b96ceed36a3bd3d4269725c15b739157321d926469b1495d6ceb96555",
+          "kdfTrace": [
+            49,
+            85,
+            168
+          ],
+          "resultBytes": 0
+        }
+      ]
+    },
+    {
+      "public": true,
+      "enroll": true,
+      "trace": [
+        64,
+        123
+      ],
+      "calls": [
+        {
+          "rounds": 640000,
+          "saltBytes": 16,
+          "saltDigest": "bf9baa1b96ceed36a3bd3d4269725c15b739157321d926469b1495d6ceb96555",
+          "kdfTrace": [
+            49,
+            85,
+            104
+          ],
+          "resultBytes": 32
+        }
+      ]
+    }
+  ]
+}

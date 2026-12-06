@@ -1,0 +1,1 @@
+{"attributions":[{"identities":[],"kind":"read","site":402},{"identities":["validate-freight"],"kind":"condition","site":375},{"identities":["freight"],"kind":"write","site":349},{"identities":["goods"],"kind":"write","site":319}],"reportSha256":"5b12891620d43a963003472c1ca1d76b6d97817fc167aa8de55bd1a5eb6d3fdf","target":{"binding":349,"name":"amount"}}

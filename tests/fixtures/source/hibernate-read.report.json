@@ -1,0 +1,69 @@
+{
+  "format": "witness-hibernate-read/1",
+  "source_sha256": "8ca0763bf175636aca55237f34d0da18ccf325f5c58152ac70fc466bc3f04068",
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "f4aab4ec8535c950bccb8d221bd17573273428c37d1aee3ccd3445248eb23ad9"
+    ]
+  },
+  "classpath": "1d265c92bae8085d328b19355618df11c7b8d08e5f6b68c7328147daad7170b2",
+  "hibernate": "6.6.41.Final",
+  "database": "2.3.232 (2024-08-11)",
+  "methods": [
+    {
+      "api": "hql",
+      "operation": "createSelectionQuery",
+      "template": "select cast(:label as String)",
+      "createSite": 137,
+      "templateSite": 159,
+      "bindSite": 218,
+      "runSite": 260
+    },
+    {
+      "api": "nativeSQL",
+      "operation": "createNativeQuery",
+      "template": "select cast(:label as varchar(32))",
+      "createSite": 370,
+      "templateSite": 389,
+      "bindSite": 453,
+      "runSite": 495
+    }
+  ],
+  "trials": [
+    {
+      "api": "hql",
+      "label": "blue",
+      "prepared": "select cast(? as varchar)",
+      "bound": "blue",
+      "executions": 1,
+      "returned": "blue"
+    },
+    {
+      "api": "hql",
+      "label": "green",
+      "prepared": "select cast(? as varchar)",
+      "bound": "green",
+      "executions": 1,
+      "returned": "green"
+    },
+    {
+      "api": "nativeSQL",
+      "label": "blue",
+      "prepared": "select cast(? as varchar(32))",
+      "bound": "blue",
+      "executions": 1,
+      "returned": "blue"
+    },
+    {
+      "api": "nativeSQL",
+      "label": "green",
+      "prepared": "select cast(? as varchar(32))",
+      "bound": "green",
+      "executions": 1,
+      "returned": "green"
+    }
+  ]
+}

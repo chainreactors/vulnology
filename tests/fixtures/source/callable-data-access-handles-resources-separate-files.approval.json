@@ -1,0 +1,1 @@
+{"clientMaximum":null,"clientRole":null,"grouping":"perResource","reportSha256":"44f49066b10a795de98d272e486a08b9c3bf50928c30b012f8f9e48b62152779","resourceKeys":[[42,1],[45,2]],"resourceMaximum":1,"scope":{"callable":"Mirror","language":"go","revision":"51e8de620a5f11c3e5bed5cfd1c6cc66ad663ca62125a6ec2a53d0f87a79295f"}}

@@ -1,0 +1,60 @@
+{
+  "format": "witness-integer-store-source/1",
+  "language": "cpp",
+  "source_sha256": "4f1533cff2c00d900db8917db341a28e1a58202139213ff1f06f9dfb73f5596d",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "Probe",
+  "declaration": {
+    "name": "Probe",
+    "site": 5,
+    "declaration": {
+      "start_byte": 0,
+      "end_byte": 88
+    },
+    "parameters": [
+      {
+        "name": "count",
+        "site": 31,
+        "type": "unsigned long long *"
+      },
+      {
+        "name": "amount",
+        "site": 57,
+        "type": "unsigned long long"
+      }
+    ]
+  },
+  "expression": {
+    "start_byte": 69,
+    "end_byte": 85
+  },
+  "operation": "subtract",
+  "address": {
+    "access": {
+      "start_byte": 69,
+      "end_byte": 75
+    },
+    "addressing": "direct-pointer",
+    "base": {
+      "kind": "parameter",
+      "span": {
+        "start_byte": 70,
+        "end_byte": 75
+      },
+      "binding": 31
+    },
+    "offset": {
+      "kind": "zero",
+      "span": null,
+      "binding": null
+    }
+  },
+  "amount": {
+    "kind": "parameter",
+    "span": {
+      "start_byte": 79,
+      "end_byte": 85
+    },
+    "binding": 57
+  }
+}

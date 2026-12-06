@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in by exact ⟨reversed_is_696, rfl⟩"
+}

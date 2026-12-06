@@ -1,0 +1,41 @@
+{
+  "format": "witness-statement-reachability-source/1",
+  "language": "go",
+  "source_sha256": "e85cbfa1d0830ffa303209a1b8a650eeabb396c64f209cc4bb02ee4db683687b",
+  "function": "Unreachable",
+  "start_byte": 172,
+  "end_byte": 198,
+  "statements": [
+    173,
+    185,
+    192
+  ],
+  "reached_blocks": [
+    0,
+    1,
+    175,
+    187
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 175
+    },
+    {
+      "origin": 175,
+      "destination": 187
+    },
+    {
+      "origin": 175,
+      "destination": 1
+    },
+    {
+      "origin": 187,
+      "destination": 1
+    },
+    {
+      "origin": 194,
+      "destination": 175
+    }
+  ]
+}

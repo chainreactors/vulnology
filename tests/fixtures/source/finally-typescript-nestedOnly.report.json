@@ -1,0 +1,22 @@
+{
+  "format": "witness-finally-returns-source/1",
+  "language": "typescript",
+  "source_sha256": "311885097c8122a678a758fb3fc4560366867b4af7ded7f4850251c46d3ca25b",
+  "function": "nestedOnly",
+  "body": {
+    "start_byte": 206,
+    "end_byte": 374
+  },
+  "returns": [
+    219
+  ],
+  "finalizers": [
+    {
+      "site": 240,
+      "body": {
+        "start_byte": 249,
+        "end_byte": 372
+      }
+    }
+  ]
+}

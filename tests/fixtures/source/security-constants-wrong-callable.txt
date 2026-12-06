@@ -1,0 +1,5 @@
+# witness security-critical literal/1
+language: typescript
+source-sha256: de4315ad46444d064ee880abedda4bc0fdfeab900b3f08f0e380c166c45df987
+callable: unrelated
+security-critical: yes

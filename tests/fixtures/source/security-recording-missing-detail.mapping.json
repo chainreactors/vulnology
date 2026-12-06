@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-security-information-recording/incomplete",
+    "revision": "fixture-1",
+    "policy": "independent-channel-canonical-event-details-and-processing-contract"
+  },
+  "profiles": [
+    "cwe/security-recording"
+  ],
+  "sources": [
+    {
+      "id": "recording-source",
+      "path": "security-recording-actual.lean",
+      "sha256": "62ed9f315d8a3fda24b62dd452174337363ba0b118960a1c1bf1329989f91166"
+    }
+  ],
+  "model": {
+    "path": "security-recording-actual.lean",
+    "sha256": "62ed9f315d8a3fda24b62dd452174337363ba0b118960a1c1bf1329989f91166"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSecurityRecording.incomplete",
+      "source": "recording-source",
+      "start_byte": 356,
+      "end_byte": 459,
+      "sha256": "a80545ef294939832189d209197a7bb3a5346fb3ba41cef9bcde27cb5eb3d985",
+      "mode": "direct-lean",
+      "interpretation": "The complete source operation fixes real credential comparison, approved canonical resolution and actual event-specific log/display tokens. Original host relevance, delivery, criticality and canonical obligations are independent of source reports.",
+      "obligations": [
+        "transition"
+      ]
+    },
+    {
+      "declaration": "SourceSecurityRecording.evaluate",
+      "source": "recording-source",
+      "start_byte": 877,
+      "end_byte": 1073,
+      "sha256": "8e5ea726152979c90d535509bce42311f6c47be1126d53a52dd93fce76d72f63",
+      "mode": "direct-lean",
+      "interpretation": "The complete finite request-list evaluation uses every actual argument and retains events, persisted prefix, exact unwritten entries, first failure and full error trace. The closed input type has 51 exhaustive raw inputs plus explicit unknown input; 26 legal inputs include both actors, all known names, credential outcomes, safety decisions and heartbeat.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceSecurityRecording.execute",
+      "source": "recording-source",
+      "start_byte": 1075,
+      "end_byte": 1316,
+      "sha256": "eea594995dc5c1003231a0fdcefd34ac663b6b089c4d53cbf45b59085f24b9f0",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited execution uses actual host/input/state/history arguments and preserves original history on failed calls; fresh calls append the exact occurrence-bound result. Reporting a write count cannot establish an actual record.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "transition",
+      "statement": "open CWE CWE.SecurityRecordingRuntime CWE.SecurityRecordingExamples in ∀ available item state, SourceSecurityRecording.incomplete available item state = CWE.SecurityRecordingRuntime.evaluate ({ faithful with source := false }) available item state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.SecurityRecordingRuntime CWE.SecurityRecordingExamples in ∀ operation available requests state, SourceSecurityRecording.evaluate operation available requests state = run operation available requests state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.SecurityRecordingRuntime CWE.SecurityRecordingExamples in ∀ operation available item state history, SourceSecurityRecording.execute operation available item state history = execute operation available item state history"
+    }
+  ],
+  "claim": "open CWE CWE.SecurityRecordingRuntime CWE.SecurityRecordingExamples in InsufficientLogging (loggingModel environment (SourceSecurityRecording.incomplete (some environment) request (initial (some 8)))) ()"
+}

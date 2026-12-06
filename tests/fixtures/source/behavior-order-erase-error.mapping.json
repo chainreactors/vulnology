@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-product-behavior-order",
+    "revision": "fixture-1",
+    "policy": "independently-approved-order-and-actual-related-product-actions"
+  },
+  "profiles": [
+    "cwe/behavior-order"
+  ],
+  "sources": [
+    {
+      "id": "product-source",
+      "path": "behavior-order-erase-error.lean",
+      "sha256": "268c08be25253183048cfef0df5cf83c4b1006093c5e1391e6578f836cc68bef"
+    }
+  ],
+  "model": {
+    "path": "behavior-order-erase-error.lean",
+    "sha256": "268c08be25253183048cfef0df5cf83c4b1006093c5e1391e6578f836cc68bef"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBehaviorOrderEraseError.program",
+      "source": "product-source",
+      "start_byte": 71,
+      "end_byte": 121,
+      "sha256": "321763349a3292392a59b2a7ff970bbc526bca5c1b50a36d9bb5410ef917c5ad",
+      "mode": "direct-lean",
+      "interpretation": "The complete source program fixes actual product commands independently of the immutable approved request order. No omitted or actor-performed behavior is invented.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceBehaviorOrderEraseError.evaluate",
+      "source": "product-source",
+      "start_byte": 122,
+      "end_byte": 302,
+      "sha256": "e2cd945143e3784cf18e7a94e5df9c71f257a347bf4f1991d3d4bb1a4925bb74",
+      "mode": "direct-lean",
+      "interpretation": "The complete function refines actual checks, actual cell increments, their ordered event occurrences, explicit unknown/rejected errors and exact partial state. Report labels do not establish performed events.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceBehaviorOrderEraseError.execute",
+      "source": "product-source",
+      "start_byte": 303,
+      "end_byte": 448,
+      "sha256": "ed18d0fa315c8800f6414007c925df0287814e9c9f192fe28367f606a4c822c1",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited entry point preserves every prior record and appends one occurrence-bound closed summary, including the first error.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in SourceBehaviorOrderEraseError.program = ⟨.approved, .actual⟩"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ∀ request, SourceBehaviorOrderEraseError.evaluate request = evaluate ⟨.approved, .actual⟩ request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ∀ request history, SourceBehaviorOrderEraseError.execute request history = execute SourceBehaviorOrderEraseError.evaluate request history"
+    }
+  ],
+  "claim": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ¬IncorrectBehaviorOrder (model SourceBehaviorOrderEraseError.program) ∧\n  (∀ order occurrence before, (SourceBehaviorOrderEraseError.evaluate ⟨occurrence,some order,some true,some before⟩).state.cell = some (before + 1) ∧\n    (SourceBehaviorOrderEraseError.evaluate ⟨occurrence,some order,some true,some before⟩).state.failure = none ∧\n    (SourceBehaviorOrderEraseError.evaluate ⟨occurrence,some order,some true,some before⟩).state.trace.length = 2) ∧\n  (∀ request history, (SourceBehaviorOrderEraseError.execute request history).2 = history ++ [⟨request.occurrence,summarize (SourceBehaviorOrderEraseError.evaluate request)⟩])"
+}

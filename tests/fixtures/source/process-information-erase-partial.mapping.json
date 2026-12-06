@@ -1,0 +1,187 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-process-information/erase-partial",
+    "revision": "fixture-1",
+    "policy": "fixed-cwe-5-0-process-invocation-and-environment-storage"
+  },
+  "profiles": [
+    "cwe/process-information"
+  ],
+  "sources": [
+    {
+      "id": "process-source",
+      "path": "process-information-erase-partial.lean",
+      "sha256": "9c6f8dadd355379427d93299e99ff81cd7e2715edbd45d0ed8e526cabf426afd"
+    }
+  ],
+  "model": {
+    "path": "process-information-erase-partial.lean",
+    "sha256": "9c6f8dadd355379427d93299e99ff81cd7e2715edbd45d0ed8e526cabf426afd"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceProcessInformationErasePartial.recoverCarrier",
+      "source": "process-source",
+      "start_byte": 88,
+      "end_byte": 306,
+      "sha256": "0a4ec2adaaa541b9b7d65b52f3924119901f59f990841842336429c2b65a6e4a",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "recoverCarrier"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.permissionWith",
+      "source": "process-source",
+      "start_byte": 308,
+      "end_byte": 839,
+      "sha256": "0b7d3bbe5b7eca2cc34d604786432657a081cadaa24e6884c1f04d294c993b87",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "permissionWith"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.permission",
+      "source": "process-source",
+      "start_byte": 841,
+      "end_byte": 1116,
+      "sha256": "835ca496da7923049cf72b47f9f076afec877c2920d8809380b4dbdbba9e3a7e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "permission"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.query",
+      "source": "process-source",
+      "start_byte": 1118,
+      "end_byte": 1507,
+      "sha256": "ffe70aaef4dd02d5b42ac67ae030da5a96a344bfa2666dd2af76723115f58200",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "query"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.inherited",
+      "source": "process-source",
+      "start_byte": 1509,
+      "end_byte": 2627,
+      "sha256": "e99741bb01b8c1c6dae391d200fe9a07b4e3e47c3afa9911fb4c523ab9d63a92",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "inherited"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.perform",
+      "source": "process-source",
+      "start_byte": 2629,
+      "end_byte": 7378,
+      "sha256": "f4f362124aeceb546aa77c788075e9c7a7b5af03509f748e58663606e74d7492",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "perform"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.run",
+      "source": "process-source",
+      "start_byte": 7380,
+      "end_byte": 7489,
+      "sha256": "e0413f6edc57c7c74653998a4298d82a6af988e9b76cf1c7aa129863a6d98667",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "run"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.evaluate",
+      "source": "process-source",
+      "start_byte": 7491,
+      "end_byte": 7896,
+      "sha256": "503504b91ea7cade4eec530914d389f0bba41596229a8379ce06f25060d9a9b3",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.summarize",
+      "source": "process-source",
+      "start_byte": 7898,
+      "end_byte": 8006,
+      "sha256": "effd48e88745cdc3a930619b62b971c4f59e3d24c43224ecbdba3670d1fdd51e",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "summarize"
+      ]
+    },
+    {
+      "declaration": "SourceProcessInformationErasePartial.execute",
+      "source": "process-source",
+      "start_byte": 8008,
+      "end_byte": 8217,
+      "sha256": "405ee01b452da307f5681c1390f51c4e362aadee60490a1cfdfeceed43b9cba0",
+      "mode": "direct-lean",
+      "interpretation": "Complete actual process inheritance/invocation, independent OS metadata visibility and carrier-key recovery, real environment/readings/recoveries, first-error partial state, ordered redacted trace and complete outer audit history.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "recoverCarrier",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ keys observer carrier, SourceProcessInformationErasePartial.recoverCarrier keys observer carrier = recoverCarrier keys observer carrier"
+    },
+    {
+      "name": "permissionWith",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ visibility machine observer target kind, SourceProcessInformationErasePartial.permissionWith visibility machine observer target kind = permissionWith visibility machine observer target kind"
+    },
+    {
+      "name": "permission",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context machine observer target kind, SourceProcessInformationErasePartial.permission context machine observer target kind = permission context machine observer target kind"
+    },
+    {
+      "name": "query",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context machine observer target kind, SourceProcessInformationErasePartial.query context machine observer target kind = query context machine observer target kind"
+    },
+    {
+      "name": "inherited",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ machine target parent selection, SourceProcessInformationErasePartial.inherited machine target parent selection = inherited machine target parent selection"
+    },
+    {
+      "name": "perform",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context command machine, SourceProcessInformationErasePartial.perform context command machine = perform context command machine"
+    },
+    {
+      "name": "run",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ context commands machine, SourceProcessInformationErasePartial.run context commands machine = run context commands machine"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ request, SourceProcessInformationErasePartial.evaluate request = evaluate request"
+    },
+    {
+      "name": "summarize",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ actual, SourceProcessInformationErasePartial.summarize actual = summarize actual"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in ∀ operation request history, SourceProcessInformationErasePartial.execute operation request history = execute operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.ProcessInformationRuntime CWE.ProcessInformationExamples in VisibleSensitiveProcessInvocation (invocationModel argumentRequest context (by rfl)) 0 ∧\n  (∀ occurrence, ¬ CleartextSensitiveEnvironmentVariable (environmentModel argumentRequest context (by rfl)) occurrence) ∧\n  (SourceProcessInformationErasePartial.evaluate argumentRequest).state.invocations = [argumentInvocation] ∧\n  (SourceProcessInformationErasePartial.evaluate argumentRequest).state.readings = []"
+}

@@ -1,0 +1,53 @@
+{
+  "format": "witness-java-exceptions/1",
+  "source_sha256": "65ef7774789920634115753ac72569c2c51414a2b0fadb36e80a799ba042e6b8",
+  "release": 17,
+  "java_sha256": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+  "owner": "OtherNotice",
+  "method": "parse",
+  "jdk": "25.0.4+-16339643-b508.27",
+  "classes": [
+    [
+      "OtherNotice.Exception",
+      "java.lang.RuntimeException",
+      "java.lang.Exception",
+      "java.lang.Throwable"
+    ],
+    [
+      "java.io.IOException",
+      "java.lang.Exception",
+      "java.lang.Throwable"
+    ],
+    [
+      "java.lang.Exception",
+      "java.lang.Throwable"
+    ],
+    [
+      "java.lang.RuntimeException",
+      "java.lang.Exception",
+      "java.lang.Throwable"
+    ],
+    [
+      "java.lang.Throwable"
+    ],
+    [
+      "java.sql.SQLException",
+      "java.lang.Exception",
+      "java.lang.Throwable"
+    ]
+  ],
+  "sites": [
+    {
+      "role": "construct",
+      "site": 774,
+      "spelling": "Exception",
+      "typeName": "OtherNotice.Exception"
+    },
+    {
+      "role": "catch",
+      "site": 804,
+      "spelling": "Exception",
+      "typeName": "OtherNotice.Exception"
+    }
+  ]
+}

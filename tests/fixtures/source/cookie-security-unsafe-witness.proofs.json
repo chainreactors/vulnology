@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request history; rfl"
+  },
+  "claim": "by\n  have implementation : SourceCookieSecurity.perform = CWE.CookieSecurityProtocol.execute CWE.CookieSecurityProtocol.unchecked := funext (fun request => funext (fun history => obligation0 request history))\n  rw [implementation]\n  exact CWE.CookieSecurityExamples.unchecked_all_three"
+}

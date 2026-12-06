@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "status-check",
+    "revision": "fixture-1",
+    "policy": "recognize-all-nonzero-statuses"
+  },
+  "profiles": [
+    "cwe/return-exceptional"
+  ],
+  "sources": [
+    {
+      "id": "return-check-source",
+      "path": "return-check-wrong-comparison.lean",
+      "sha256": "0d6d47822aff8ebfaf3122b38ab8302d5fb7e9496c2d28905fd2c925c2594f08"
+    }
+  ],
+  "model": {
+    "path": "return-check-wrong-comparison.lean",
+    "sha256": "0d6d47822aff8ebfaf3122b38ab8302d5fb7e9496c2d28905fd2c925c2594f08"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceReturn.check",
+      "source": "return-check-source",
+      "start_byte": 0,
+      "end_byte": 110,
+      "sha256": "0d6d47822aff8ebfaf3122b38ab8302d5fb7e9496c2d28905fd2c925c2594f08",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact return-status decision function and prove its result for every integer. The approved calling interpretation supplies completed calls, required checks, error meaning, legitimate values and caller expectations. This proves conditional check correctness; it does not attest that any external call completed or certify an external language ABI.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 value, SourceReturn.check value = CWE.ReturnExamples.repaired value"
+    }
+  ],
+  "claim": "\u2200 call, \u00ac CWE.UncheckedReturnValue (CWE.ReturnExamples.fromCheck SourceReturn.check) call \u2227 \u00ac CWE.IncorrectReturnValueCheck (CWE.ReturnExamples.fromCheck SourceReturn.check) call \u2227 \u00ac CWE.UnexpectedReturnValue (CWE.ReturnExamples.unexpected SourceReturn.check) call",
+  "observation_axioms": []
+}

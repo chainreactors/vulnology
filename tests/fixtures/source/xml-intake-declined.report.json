@@ -1,0 +1,32 @@
+{
+  "format": "witness-python-xml-intake/1",
+  "source_sha256": "b4517490a26ec2251a7a69026522ea0c412b63daadeae22c7e6dcf4c3862166e",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "receive",
+  "entrySite": 4,
+  "sites": {
+    "read": 62,
+    "gate": 87,
+    "reject": 138,
+    "admit": 155,
+    "append": 173,
+    "done": 198
+  },
+  "inputName": "xml-intake-count.xml",
+  "document": "<count>7</count>\n",
+  "schema": "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\">\n  <xs:element name=\"count\" type=\"xs:integer\"/>\n</xs:schema>\n",
+  "documentDigest": "3d611aa16b1f30a057f220e068eca679da3390d1931a57cb12588d550792ca9c",
+  "schemaDigest": "a1b7be818b89028aee87585a96a523253bdef5128becb0ea7836e5a9cb5fea5b",
+  "check": false,
+  "allow": false,
+  "decisions": [],
+  "accepted": [],
+  "returned": false,
+  "trace": [
+    62,
+    87,
+    155,
+    198
+  ]
+}

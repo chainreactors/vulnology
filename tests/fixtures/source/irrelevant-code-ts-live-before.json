@@ -1,0 +1,95 @@
+{
+  "format": "witness-statement-removal-source/1",
+  "language": "typescript",
+  "source_sha256": "7644a4791b7ef0e2029948fd954c5aaaea90a592ff25207b7554815d75b75d3a",
+  "function": "Live",
+  "start_byte": 465,
+  "end_byte": 523,
+  "statements": [
+    {
+      "site": 468,
+      "reads": [
+        {
+          "site": 472,
+          "binding": 426
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 480,
+      "reads": [
+        {
+          "site": 487,
+          "binding": 441
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 498,
+      "reads": [
+        {
+          "site": 498,
+          "binding": 441
+        }
+      ],
+      "writes": [
+        {
+          "site": 498,
+          "binding": 441
+        }
+      ]
+    },
+    {
+      "site": 509,
+      "reads": [
+        {
+          "site": 516,
+          "binding": 441
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 470
+    },
+    {
+      "origin": 470,
+      "destination": 482
+    },
+    {
+      "origin": 470,
+      "destination": 500
+    },
+    {
+      "origin": 482,
+      "destination": 1
+    },
+    {
+      "origin": 500,
+      "destination": 511
+    },
+    {
+      "origin": 511,
+      "destination": 1
+    }
+  ],
+  "reached_blocks": [
+    0,
+    1,
+    470,
+    482,
+    500,
+    511
+  ],
+  "removable_spans": [
+    {
+      "start_byte": 498,
+      "end_byte": 506
+    }
+  ]
+}

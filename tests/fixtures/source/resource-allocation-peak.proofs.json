@@ -1,0 +1,11 @@
+{
+  "obligations": {
+    "evaluate": "by intros; rfl",
+    "execute": "by intros; rfl",
+    "assessCapacity": "by intros; rfl",
+    "executeCapacity": "by intros; rfl",
+    "observeWorkload": "by intros; rfl",
+    "executeWorkload": "by intros; rfl"
+  },
+  "claim": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in by exact ⟨approved_peak_410,rfl,rfl⟩"
+}

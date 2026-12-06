@@ -1,0 +1,12 @@
+{
+  "format": "witness-python-fullmatch/1",
+  "source_sha256": "e65a97167d966c8d57fbb08b1168b1a8a698697fb3fd18efb1de4c08e5f91c7c",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "re_sha256": "4884aa60c267974b51e372b547bf13dc0315d7d75fe1f2a9ebd01ddfed24a14b",
+  "entry": "matches_unit",
+  "pattern": "mm|cm",
+  "site": 51,
+  "input": "cm",
+  "matched": true
+}

@@ -1,0 +1,41 @@
+{
+  "format": "witness-finally-returns-source/1",
+  "source_sha256": "009b34b4f06ef21b5c522b1f7aa946f813a4a09dbd0f36f438414024a1f7fec0",
+  "release": 17,
+  "java_sha256": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+  "language": "java",
+  "function": "FinallyDecisions.nestedBlocks",
+  "body": {
+    "start_byte": 604,
+    "end_byte": 757
+  },
+  "returns": [
+    637,
+    659,
+    709,
+    731
+  ],
+  "finalizers": [
+    {
+      "site": 649,
+      "body": {
+        "start_byte": 658,
+        "end_byte": 669
+      }
+    },
+    {
+      "site": 681,
+      "body": {
+        "start_byte": 690,
+        "end_byte": 751
+      }
+    },
+    {
+      "site": 721,
+      "body": {
+        "start_byte": 730,
+        "end_byte": 741
+      }
+    }
+  ]
+}

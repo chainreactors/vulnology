@@ -1,0 +1,91 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-assertion-service",
+    "revision": "fixture-1",
+    "policy": "host-approved-entry-input-domain-and-necessary-response-scope"
+  },
+  "profiles": [
+    "cwe/reachable-assertion"
+  ],
+  "sources": [
+    {
+      "id": "assertion-source",
+      "path": "assertion-abort.lean",
+      "sha256": "6e8d5265f0acdfecb9067093010ab8433c6f57619165c926d9161f36b2eadb24"
+    }
+  ],
+  "model": {
+    "path": "assertion-abort.lean",
+    "sha256": "6e8d5265f0acdfecb9067093010ab8433c6f57619165c926d9161f36b2eadb24"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAssertion.program",
+      "source": "assertion-source",
+      "start_byte": 54,
+      "end_byte": 95,
+      "sha256": "b83af7d74d7fc0cdb95182d66d47074ec07ffd41660f3907c1c29bd4cef574d1",
+      "mode": "direct-lean",
+      "interpretation": "The entire flat program fixes actual source commands. Assert syntax, condition, reaction and order are explicit, and host-approved entry reachability and response scope are independent.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceAssertion.transition",
+      "source": "assertion-source",
+      "start_byte": 97,
+      "end_byte": 153,
+      "sha256": "aa7f5eb7887537ec86362c1e1c3e99f68aac62697a8b5b815013706e1b38bfcf",
+      "mode": "direct-lean",
+      "interpretation": "The complete typed transition refines the existing executable AST, physical service/session effects, occurrence-bound trace and terminal-state checks. Reported labels alone cannot establish a failure.",
+      "obligations": [
+        "transition"
+      ]
+    },
+    {
+      "declaration": "SourceAssertion.evaluate",
+      "source": "assertion-source",
+      "start_byte": 155,
+      "end_byte": 223,
+      "sha256": "d10b035fcaf2c6d01c6ec9903fd9c3a059359245f869f636a39b8d2251067677",
+      "mode": "direct-lean",
+      "interpretation": "The complete raw entry point preserves exact commands, first stop, unknown errors, physical partial execution and detailed trace. Unsupported input is an error and is never replaced by an approved default.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceAssertion.execute",
+      "source": "assertion-source",
+      "start_byte": 225,
+      "end_byte": 434,
+      "sha256": "41824f5a78968945b5000c2f6c413392dd78f84c354fdea34a72d754674e90f2",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited entry point retains prior history and appends one exact invocation-bound summary for fresh execution. A stopped invocation preserves its original state and history before inspecting new input.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.AssertionProtocol CWE.AssertionExamples in SourceAssertion.program = unsafeAbort"
+    },
+    {
+      "name": "transition",
+      "statement": "open CWE CWE.AssertionProtocol CWE.AssertionExamples in ∀ available request state, SourceAssertion.transition available request state = step available request state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.AssertionProtocol CWE.AssertionExamples in ∀ available request state, SourceAssertion.evaluate available request state = run (some unsafeAbort) available request state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.AssertionProtocol CWE.AssertionExamples in ∀ available request state history, SourceAssertion.execute available request state history = execute SourceAssertion.evaluate available request state history"
+    }
+  ],
+  "claim": "open CWE CWE.AssertionProtocol CWE.AssertionExamples in ReachableAssertion (model SourceAssertion.transition environment SourceAssertion.program physical 617) () ∧\n  (SourceAssertion.evaluate (some environment) request (initial SourceAssertion.program physical)).physical.alive = false ∧\n  (SourceAssertion.evaluate (some environment) request (initial SourceAssertion.program physical)).stop = some (.assertion 17 .abort)"
+}

@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "mode": "by rfl",
+    "evaluation": "by intro request; rw [← obligation0]; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.FileInformationRuntime CWE.FileInformationExamples in by\n  refine ⟨obligation1 fileRequest,obligation1 includeRequest,obligation1 partialRequest,\n    file_538,source_540,include_541,webroot_219,directory_names_are_real_information,?_⟩\n  intro request history\n  rw [obligation2]\n  rfl"
+}

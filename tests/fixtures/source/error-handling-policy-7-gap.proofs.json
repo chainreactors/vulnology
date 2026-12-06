@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "step": "by intro source available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl",
+    "capture": "by intro credits history invocations; rfl"
+  },
+  "claim": "open CWE CWE.ErrorHandlingPolicyRuntime CWE.ErrorHandlingPolicyExamples in partial_404_configuration_has_an_uncovered_actual_possible_case"
+}

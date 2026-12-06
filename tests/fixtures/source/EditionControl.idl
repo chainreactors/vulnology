@@ -1,0 +1,16 @@
+import "oaidl.idl";
+[uuid(586cfca2-52cf-4d6b-93c8-63cc55bb0300), version(1.0)]
+library EditionCard {
+    [uuid(586cfca2-52cf-4d6b-93c8-63cc55bb0301)]
+    dispinterface IEditionCard {
+        properties:
+        methods:
+            [id(1)] long LocalTone();
+            [id(2)] long CatalogTone();
+            [id(3), restricted] long InternalTone();
+    };
+    [uuid(586cfca2-52cf-4d6b-93c8-63cc55bb0302), control]
+    coclass EditionViewer {
+        [default] dispinterface IEditionCard;
+    };
+};

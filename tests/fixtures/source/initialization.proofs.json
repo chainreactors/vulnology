@@ -1,0 +1,13 @@
+{
+  "obligations": {
+    "create-refinement": "by intros; rfl",
+    "store-refinement": "by intros; rfl",
+    "initializeResource-refinement": "by intros; rfl",
+    "read-refinement": "by intros; rfl",
+    "run-refinement": "by intros; rfl",
+    "knowledge-refinement": "by intros; rfl",
+    "approved-refinement": "by intros; rfl",
+    "observeState-refinement": "by intros; rfl"
+  },
+  "claim": "by\n  simp only [obligation0, obligation1, obligation2, obligation3, obligation4, obligation5, obligation6, obligation7]\n  refine ⟨?_, ?_, ?_, rfl, rfl, rfl, rfl, rfl, ?_, rfl, rfl⟩\n  · intro environment state request execution actual\n    exact CWE.InitializationProtocol.checked_initialize_approved actual\n  · intro environment state request execution actual\n    exact CWE.InitializationProtocol.checked_read_initialized actual\n  · intro environment state request execution actual\n    exact CWE.InitializationProtocol.checked_run_has_actual_initialized_read actual\n  · intro history; rfl"
+}

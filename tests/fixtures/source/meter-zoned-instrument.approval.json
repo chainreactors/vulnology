@@ -1,0 +1,1 @@
+{"first":[["north-room",0],["ambient",1]],"fixedForObject":true,"functionName":"zone_values","intended":[0,1],"name":"north-room","python_sha256":"40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1","readings":[17,19],"second":[["ambient",0],["north-room",1]],"source_sha256":"d19848702c4fc77427a0930b7df0644710be0d3f094e7a859666054aa2861199","unique":true}

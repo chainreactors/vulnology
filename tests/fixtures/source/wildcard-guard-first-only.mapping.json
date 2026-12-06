@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "wildcard-result-guard",
+    "revision": "fixture-1",
+    "policy": "all-returned-resources-are-intended"
+  },
+  "profiles": [
+    "cwe/wildcard-path"
+  ],
+  "sources": [
+    {
+      "id": "wildcard-source",
+      "path": "wildcard-guard-first-only.lean",
+      "sha256": "98f826b6cf19286066bcd900fe07beebfff98583b3d3cf27ffd51e729eb2c2b1"
+    }
+  ],
+  "model": {
+    "path": "wildcard-guard-first-only.lean",
+    "sha256": "98f826b6cf19286066bcd900fe07beebfff98583b3d3cf27ffd51e729eb2c2b1"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceWildcard.select",
+      "source": "wildcard-source",
+      "start_byte": 0,
+      "end_byte": 229,
+      "sha256": "98f826b6cf19286066bcd900fe07beebfff98583b3d3cf27ffd51e729eb2c2b1",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact function over the approved finite namespace and expansion relation. An enabled wildcard can return multiple distinct objects, and every returned object must satisfy the resource policy. Literal asterisks and empty expansions are separate cases. Actual glob/API grammar, namespace/snapshot identity, file type, path construction, fragment interpretation, access/disclosure and fidelity of external source models require separate host approval; no automatic glob frontend or single-target assumption is claimed.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 enabled name, SourceWildcard.select enabled name = CWE.WildcardExamples.select enabled name"
+    }
+  ],
+  "claim": "\u2200 enabled name targets, SourceWildcard.select enabled name = some targets \u2192 CWE.WildcardExamples.allIntended targets",
+  "observation_axioms": []
+}

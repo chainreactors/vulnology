@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro extent offset; rfl"
+  },
+  "claim": "by\n  intro extent offset returned delivered\n  rw [obligation0 extent offset] at delivered\n  exact CWE.BufferExamples.checkedIndex_returns_valid delivered"
+}

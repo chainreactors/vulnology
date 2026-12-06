@@ -1,0 +1,59 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-counted-loop/forbidden-input-availability-overclaim",
+    "revision": "fixture-1",
+    "policy": "independent-finite-iteration-limit"
+  },
+  "profiles": [
+    "cwe/iteration-limits"
+  ],
+  "sources": [
+    {
+      "id": "loop-source",
+      "path": "loop-limit-faithful.lean",
+      "sha256": "8e06e5fd4528e6316c6dbc55be64d95f8026fc9ed663a0f3230de4575db432b9"
+    }
+  ],
+  "model": {
+    "path": "loop-limit-faithful.lean",
+    "sha256": "8e06e5fd4528e6316c6dbc55be64d95f8026fc9ed663a0f3230de4575db432b9"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceIterationLimits.evaluate",
+      "source": "loop-source",
+      "start_byte": 108,
+      "end_byte": 250,
+      "sha256": "5722f32fe580a7466723aa36751b36b2241bbf398a8e5ef51949ef594bf0b439",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point binds independent input/allowance, actual loop execution, complete partial trace and first error, or exact append-only audited result. Observation fuel does not approve iterations.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceIterationLimits.execute",
+      "source": "loop-source",
+      "start_byte": 252,
+      "end_byte": 595,
+      "sha256": "d506670d5d0f3e3b4d9b4aca59b13ee6a407f569640b00c218a87d86661bb1e5",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point binds independent input/allowance, actual loop execution, complete partial trace and first error, or exact append-only audited result. Observation fuel does not approve iterations.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.IterationLimitsRuntime CWE.IterationLimitsExamples in open CWE.IterationRuntime (Request Event Run loopModel) in ∀ request, SourceIterationLimits.evaluate request = evaluate request"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.IterationLimitsRuntime CWE.IterationLimitsExamples in open CWE.IterationRuntime (Request Event Run loopModel) in ∀ operation request history, SourceIterationLimits.execute operation request history = execute operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.IterationLimitsRuntime CWE.IterationLimitsExamples in open CWE.IterationRuntime (Request Event Run loopModel) in SourceIterationLimits.evaluate (request 2 1 3) = .executed (.ran completedTwo)"
+}

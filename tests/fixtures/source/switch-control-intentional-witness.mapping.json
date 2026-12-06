@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "switch-control-intentional-witness",
+    "revision": "fixture-1",
+    "policy": "static-default-actual-fallthrough-and-nonempty-universal-expression"
+  },
+  "profiles": [
+    "cwe/switch-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "branching-source",
+      "path": "switch-control-intentional.lean",
+      "sha256": "638b2216b8d4e1d3613ce1fed8578465ee76b6d9058242d7fe228aa00760b614"
+    }
+  ],
+  "model": {
+    "path": "switch-control-intentional.lean",
+    "sha256": "638b2216b8d4e1d3613ce1fed8578465ee76b6d9058242d7fe228aa00760b614"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSwitchControlIntentional.program",
+      "source": "branching-source",
+      "start_byte": 0,
+      "end_byte": 656,
+      "sha256": "638b2216b8d4e1d3613ce1fed8578465ee76b6d9058242d7fe228aa00760b614",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed mathematical Lean source interpretation; no external-language parser is claimed. Fixed approved domain and branch intent, actual source Program, validated source AST, full actual interpreter evaluation, public result/report and raw error/audit execution are separately pinned. Missing default is a static multi-condition source property even for dead source or an exhaustive current approved input domain. Omitted break requires actual code from multiple condition-associated nonempty bodies along the real fallthrough path and independently approved stop intent; return, final case, grouped empty labels and intentional fallthrough are excluded. Always true/false requires one fixed actual AST, a nonempty approved domain and successful unique actual evaluation for every domain input; reports and unevaluated returned constants provide no expression execution. Missing source/input/operand and unsupported syntax return explicit audited errors, never default values. Audit preserves the complete prefix and records occurrence/count/error without input, state or source contents.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlIntentional.environment = CWE.SwitchControlProtocol.intentional"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlIntentional.program = (CWE.SwitchControlProtocol.missingBreak : CWE.SwitchControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlIntentional.reporting = (.exact : CWE.SwitchControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlIntentional.parsed = CWE.SwitchControlProtocol.sourceParse SourceSwitchControlIntentional.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlIntentional.evaluate request = CWE.SwitchControlProtocol.evaluate SourceSwitchControlIntentional.environment SourceSwitchControlIntentional.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlIntentional.run request = CWE.SwitchControlProtocol.present SourceSwitchControlIntentional.reporting (SourceSwitchControlIntentional.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request history, SourceSwitchControlIntentional.execute request history = CWE.SwitchControlProtocol.execute SourceSwitchControlIntentional.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.SwitchControlProtocol in ¬ OmittedBreakInSwitch (CWE.SwitchControlProtocol.switchModel SourceSwitchControlIntentional.environment SourceSwitchControlIntentional.program) ()",
+  "observation_axioms": []
+}

@@ -1,0 +1,107 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-heap-resource-clearing/erase-history",
+    "revision": "fixture-1",
+    "policy": "fixed-cwe-5-0-realloc-and-reuse-clearing"
+  },
+  "profiles": [
+    "cwe/resource-clearing"
+  ],
+  "sources": [
+    {
+      "id": "clearing-source",
+      "path": "resource-clearing-erase-history.lean",
+      "sha256": "c7368539ce12c66f548db346e0cda83e57c2fa558b350b42568e5bff459749a8"
+    }
+  ],
+  "model": {
+    "path": "resource-clearing-erase-history.lean",
+    "sha256": "c7368539ce12c66f548db346e0cda83e57c2fa558b350b42568e5bff459749a8"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceResourceClearingEraseHistory.perform",
+      "source": "clearing-source",
+      "start_byte": 84,
+      "end_byte": 4130,
+      "sha256": "f55f11b84c238950090b48d387b6118d91b66529aeb0c07b5c72ce9f516a4c65",
+      "mode": "direct-lean",
+      "interpretation": "Complete command and entry-point bind actual clear/copy/realloc/release/read order, independent metadata, real heap/lifetime effects, primitive attempt/failure, full trace and append-only error/audit histories.",
+      "obligations": [
+        "perform"
+      ]
+    },
+    {
+      "declaration": "SourceResourceClearingEraseHistory.dispatch",
+      "source": "clearing-source",
+      "start_byte": 4132,
+      "end_byte": 4503,
+      "sha256": "a0399d92e3527e44e75412e4856ef65c7c3efd4a7040b7a8986e80bc5795f6e5",
+      "mode": "direct-lean",
+      "interpretation": "Complete command and entry-point bind actual clear/copy/realloc/release/read order, independent metadata, real heap/lifetime effects, primitive attempt/failure, full trace and append-only error/audit histories.",
+      "obligations": [
+        "dispatch"
+      ]
+    },
+    {
+      "declaration": "SourceResourceClearingEraseHistory.drive",
+      "source": "clearing-source",
+      "start_byte": 4505,
+      "end_byte": 4736,
+      "sha256": "a6eb4661765bf97459ff4b64668eba013c319802b5fcf69eccf40101dec27e2f",
+      "mode": "direct-lean",
+      "interpretation": "Complete command and entry-point bind actual clear/copy/realloc/release/read order, independent metadata, real heap/lifetime effects, primitive attempt/failure, full trace and append-only error/audit histories.",
+      "obligations": [
+        "drive"
+      ]
+    },
+    {
+      "declaration": "SourceResourceClearingEraseHistory.evaluate",
+      "source": "clearing-source",
+      "start_byte": 4738,
+      "end_byte": 5150,
+      "sha256": "c677039e6c0477f91ed0db14c72dc08ddb6bd97038d9055b5668eae93553cb5c",
+      "mode": "direct-lean",
+      "interpretation": "Complete command and entry-point bind actual clear/copy/realloc/release/read order, independent metadata, real heap/lifetime effects, primitive attempt/failure, full trace and append-only error/audit histories.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceResourceClearingEraseHistory.execute",
+      "source": "clearing-source",
+      "start_byte": 5152,
+      "end_byte": 5350,
+      "sha256": "ac29dda6f8a7f0893fe0048b8eddadcc7706a3da8d4ee74aec8e0efb1b938872",
+      "mode": "direct-lean",
+      "interpretation": "Complete command and entry-point bind actual clear/copy/realloc/release/read order, independent metadata, real heap/lifetime effects, primitive attempt/failure, full trace and append-only error/audit histories.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "perform",
+      "statement": "open CWE CWE.ResourceClearingRuntime CWE.ResourceClearingExamples in ∀ program policy command state, SourceResourceClearingEraseHistory.perform program policy command state = perform program policy command state"
+    },
+    {
+      "name": "dispatch",
+      "statement": "open CWE CWE.ResourceClearingRuntime CWE.ResourceClearingExamples in ∀ program policy state command, SourceResourceClearingEraseHistory.dispatch program policy state command = dispatch program policy state command"
+    },
+    {
+      "name": "drive",
+      "statement": "open CWE CWE.ResourceClearingRuntime CWE.ResourceClearingExamples in ∀ program policy state commands, SourceResourceClearingEraseHistory.drive program policy state commands = drive program policy state commands"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ResourceClearingRuntime CWE.ResourceClearingExamples in ∀ program request, SourceResourceClearingEraseHistory.evaluate program request = evaluate program request"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ResourceClearingRuntime CWE.ResourceClearingExamples in ∀ operation request history, SourceResourceClearingEraseHistory.execute operation request history = execute operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.ResourceClearingRuntime CWE.ResourceClearingExamples in (∀ occurrence, ¬ SensitiveInformationNotClearedBeforeReuse (clearingModel secure referencePolicy moveCommands) occurrence) ∧\n  (∀ occurrence, ¬ SensitiveHeapBufferReallocation (reallocationModel secure referencePolicy moveCommands) occurrence) ∧\n  readValues (SourceResourceClearingEraseHistory.evaluate secure (referenceRequest readCommands)).state = [7,8,9] ∧\n  wordsAt (SourceResourceClearingEraseHistory.evaluate secure (referenceRequest readCommands)).state 0 = some [0,0,0]"
+}

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "syntax-boundary-token-encoder",
+    "revision": "fixture-1",
+    "policy": "literal-data"
+  },
+  "profiles": [
+    "cwe/syntax-boundaries"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "boundary-neutralize-first-only.lean",
+      "sha256": "ff8ee3f86ca88a94cbab3db9caa6402f5e59fdc8e7e5b78474551371bb115d0f"
+    }
+  ],
+  "model": {
+    "path": "boundary-neutralize-first-only.lean",
+    "sha256": "ff8ee3f86ca88a94cbab3db9caa6402f5e59fdc8e7e5b78474551371bb115d0f"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBoundaryNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 232,
+      "sha256": "ff8ee3f86ca88a94cbab3db9caa6402f5e59fdc8e7e5b78474551371bb115d0f",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact literal encoder for the approved token grammar. Bind its actual SpecialElementFlow to the syntax-boundary model. Complete quoting preserves the entire input as data, excluding all delimiter and termination failures. The received source, role semantics, parser-reported spans, output tokens and actual origin-to-boundary relation require host approval. Roles can overlap, delimiters may contain several tokens, and source/output offsets need not agree. This does not certify an external parser or language.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceBoundaryNeutralization.escape input = CWE.SyntaxBoundaryExamples.quoted input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.SyntaxBoundaries (List Nat) (List (CWE.SyntaxToken Nat)) CWE.SyntaxBoundaryExamples.Meaning Nat), m.elements = CWE.SyntaxBoundaryExamples.elements SourceBoundaryNeutralization.escape \u2192 \u2200 role, \u00ac m.Failure role input",
+  "observation_axioms": []
+}

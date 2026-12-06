@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "reverse-dns-security-decision",
+    "revision": "fixture-1",
+    "policy": "same-request-query-snapshot-resolver-address-and-name-policy"
+  },
+  "profiles": [
+    "cwe/auth-dns"
+  ],
+  "sources": [
+    {
+      "id": "auth-dns-source",
+      "path": "auth-dns-resolve-reverse-only.lean",
+      "sha256": "cf9e2a09da4ec531cf14236f3806ea2f37d96d3264fce4ee809dd40b090feccd"
+    }
+  ],
+  "model": {
+    "path": "auth-dns-resolve-reverse-only.lean",
+    "sha256": "cf9e2a09da4ec531cf14236f3806ea2f37d96d3264fce4ee809dd40b090feccd"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceAuthDNS.resolve",
+      "source": "auth-dns-source",
+      "start_byte": 0,
+      "end_byte": 176,
+      "sha256": "cf9e2a09da4ec531cf14236f3806ea2f37d96d3264fce4ee809dd40b090feccd",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete resolver-decision routine. Actual lookup observations, request/query identities, current approved DNS view, original peer address, resolver authorization and name policy come from the approved host context. A lookup observed flag is not claimant-provided data. Association requires the actual forward answer for the reverse-obtained name to contain the original address, with request/query/view/provenance binding intact; authorization of that name is a separate admission condition. This is neither a DNS/DNSSEC implementation nor evidence authenticity or successful impersonation certification. Missing lookups and actual empty result lists remain distinct inputs and both deny. No caller-declared name or rebound reply metadata can supply the original binding.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ request, SourceAuthDNS.resolve request = CWE.AuthDNSProtocol.repaired request"
+    }
+  ],
+  "claim": "∀ request, ¬ CWE.ImproperReverseDNSAssociation (CWE.AuthDNSExamples.model SourceAuthDNS.resolve) request ∧ ((SourceAuthDNS.resolve request).admitted = true → ∃ name, (SourceAuthDNS.resolve request).name = some name ∧ CWE.AuthDNSProtocol.associated request name ∧ name ∈ request.permittedNames)",
+  "observation_axioms": []
+}

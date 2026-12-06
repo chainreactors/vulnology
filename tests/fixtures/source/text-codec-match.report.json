@@ -1,0 +1,15 @@
+{
+  "format": "witness-python-text-codec/1",
+  "source_sha256": "26ce12cd36f585a5b14f236db3d64750d1efa7ab326a607f413d93667cfaf56e",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "input": "caf\u00e9",
+  "argument": "latin_1",
+  "selected": "iso8859-1",
+  "decoder_argument": "latin-1",
+  "expected": "iso8859-1",
+  "wire": "636166e9",
+  "decoded": "caf\u00e9",
+  "encode_site": 49,
+  "decode_site": 101
+}

@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "account-lockout-availability-and-failed-guess-restriction",
+    "revision": "fixture-1",
+    "policy": "approved-easy-cost-threshold-and-bruteforce-cap-with-exact-audit-history"
+  },
+  "profiles": [
+    "cwe/lockout"
+  ],
+  "sources": [
+    {
+      "id": "lockout-source",
+      "path": "lockout-low-threshold.lean",
+      "sha256": "d800db75909ebf63a95c07f4e8de667eb057c072efed37de6f3fdaffcc014a39"
+    }
+  ],
+  "model": {
+    "path": "lockout-low-threshold.lean",
+    "sha256": "d800db75909ebf63a95c07f4e8de667eb057c072efed37de6f3fdaffcc014a39"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceLockout.enter",
+      "source": "lockout-source",
+      "start_byte": 0,
+      "end_byte": 832,
+      "sha256": "d800db75909ebf63a95c07f4e8de667eb057c072efed37de6f3fdaffcc014a39",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual configured entry and policy-parametric attempt routine, refining the complete state including audit/error records. Account and authentication claim are constructed from the same typed request account; the actor remains distinct. Existing sliding-window attempt counting, clock validation, verifier and history are reused. Approved width/easy-cost/brute-force constraints, actor legitimacy, feasible presentable credentials, account existence and real verifier evidence remain host-bound. A low threshold is not declared vulnerable without real feasible same-account attack execution, prior legitimate success, actual blocked denial and an approved-policy repair that restores valid access. Logs contain only account, time and outcome, never credentials.",
+      "obligations": [
+        "implementation",
+        "configuration",
+        "entry"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "implementation",
+      "statement": "∀ policy state request, SourceLockout.step policy state request = CWE.LockoutProtocol.run policy state request"
+    },
+    {
+      "name": "configuration",
+      "statement": "SourceLockout.configured = CWE.LockoutExamples.strictPolicy"
+    },
+    {
+      "name": "entry",
+      "statement": "∀ state request, SourceLockout.enter state request = SourceLockout.step SourceLockout.configured state request"
+    }
+  ],
+  "claim": "CWE.OverlyRestrictiveAccountLockout (CWE.LockoutExamples.mechanism SourceLockout.step SourceLockout.configured CWE.LockoutExamples.approved) ∧ (SourceLockout.enter (SourceLockout.enter CWE.AuthenticationAttemptProtocol.initial CWE.LockoutExamples.attacker) CWE.LockoutExamples.victim).events.head? = some ⟨7, 10, CWE.AuthenticationAttemptVerdict.blocked⟩",
+  "observation_axioms": []
+}

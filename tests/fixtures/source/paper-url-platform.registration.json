@@ -1,0 +1,14 @@
+{
+  "scheme": "paperdesk",
+  "handler": "show_title",
+  "installed": true,
+  "actors": [
+    "catalogue",
+    "reader"
+  ],
+  "delivered": [
+    "catalogue"
+  ],
+  "gate": "open",
+  "allowed": []
+}

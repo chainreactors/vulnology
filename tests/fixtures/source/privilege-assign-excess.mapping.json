@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "privilege-assign",
+    "revision": "fixture-1",
+    "policy": "approved-privilege-assignment-and-meaning"
+  },
+  "profiles": [
+    "cwe/privilege-assignment"
+  ],
+  "sources": [
+    {
+      "id": "privilege-source",
+      "path": "privilege-assign-excess.lean",
+      "sha256": "bf3a1ddc7b969dbab4a9b5cc3ecb64c2818e8a33866d76964fbf56b0b8a747ac"
+    }
+  ],
+  "model": {
+    "path": "privilege-assign-excess.lean",
+    "sha256": "bf3a1ddc7b969dbab4a9b5cc3ecb64c2818e8a33866d76964fbf56b0b8a747ac"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePrivilegeAssignment.assign",
+      "source": "privilege-source",
+      "start_byte": 0,
+      "end_byte": 169,
+      "sha256": "bf3a1ddc7b969dbab4a9b5cc3ecb64c2818e8a33866d76964fbf56b0b8a747ac",
+      "mode": "direct-lean",
+      "interpretation": "Compile assignment of the independently approved expected privilege set. The same downstream interpretation compares expected and resulting authority; duplicates/order do not change grants. Actual assignment occurrence, intended grant set and capability meanings require host approval.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourcePrivilegeAssignment.assign request = CWE.PrivilegeAssignmentExamples.repaired request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.IncorrectPrivilegeAssignment (CWE.PrivilegeAssignmentExamples.assignment SourcePrivilegeAssignment.assign request) ()",
+  "observation_axioms": []
+}

@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "transition": "by intro available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl"
+  },
+  "claim": "open CWE CWE.ActorWorkflowRuntime CWE.ActorWorkflowExamples in by exact ⟨forbidden_interruption_is_841,rfl,rfl,rfl⟩"
+}

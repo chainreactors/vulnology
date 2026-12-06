@@ -1,0 +1,25 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "publish",
+    "revision": "e7996d4a21b2d63b14042041d7f285ca32053cb42c36bcd27cab96a089097ef2"
+  },
+  "reportRevision": "00fe2c07196b3e6b13075eed6aaa0fed761011b3b1848b37a011f07d13f76e6b",
+  "pythonRevision": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "primary": "desk",
+  "route": "tray",
+  "enabled": true,
+  "actors": [
+    "editor",
+    "reader"
+  ],
+  "recipient": "editor",
+  "authorized": [
+    "editor"
+  ],
+  "bindingsComplete": true,
+  "comparisonMode": "retainEach",
+  "comparison": [
+    "receiver isolation"
+  ]
+}

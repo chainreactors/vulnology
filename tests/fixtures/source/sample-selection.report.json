@@ -1,0 +1,45 @@
+{
+  "format": "witness-go-sample-selection/1",
+  "sourceRevision": "fdde9affed0a3d5fb6ab6e5cf20df3c9d69cf8b4645c0891bb746ef9bc018e12",
+  "entry": "choose",
+  "bindings": [
+    "math/rand.NewSource",
+    "math/rand.New",
+    "(*math/rand.Rand).Intn"
+  ],
+  "go_sha256": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "go": "go1.27.4",
+  "packageRevision": "a57f58bcc4baa4ac71fb09a6f2a8ce525f6f097d7b9c7ea61f206bcfd910aa39",
+  "contract": "// Package rand implements pseudo-random number generators suitable for tasks\n// such as simulation, but it should not be used for security-sensitive work.",
+  "sourceType": "math/rand.rngSource",
+  "trials": [
+    {
+      "seed": 1,
+      "active": false,
+      "reference": 1,
+      "published": []
+    },
+    {
+      "seed": 1,
+      "active": true,
+      "reference": 1,
+      "published": [
+        1
+      ]
+    },
+    {
+      "seed": 19,
+      "active": false,
+      "reference": 5,
+      "published": []
+    },
+    {
+      "seed": 19,
+      "active": true,
+      "reference": 5,
+      "published": [
+        5
+      ]
+    }
+  ]
+}

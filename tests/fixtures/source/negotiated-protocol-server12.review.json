@@ -1,0 +1,28 @@
+{
+  "scope": {
+    "language": "go",
+    "revision": "a211666d260ad8be9cee1f437a2d7c773d636655e25b6fff7667e92ecde9472a",
+    "callable": "SendLabel"
+  },
+  "reportRevision": "6021dfae6eb2eda85ed72fa80d96fcaba1da2e79cfe959e4196d8cf3e55194d2",
+  "plan": {
+    "name": "server12",
+    "client": {
+      "min": 771,
+      "max": 772
+    },
+    "server": {
+      "min": 771,
+      "max": 771
+    },
+    "connect": true,
+    "deliver": true
+  },
+  "basis": {
+    "objective": "Protect the association of the client certificate with this archive session during the initial handshake",
+    "edition": "1",
+    "party": "client",
+    "phase": "application"
+  },
+  "criterionRevision": "d1b321f217af3c38f18ca469648893d2b1aecd03195b197e5062f1b0d024ee34"
+}

@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-product-behavior-order",
+    "revision": "fixture-1",
+    "policy": "independently-approved-order-and-actual-related-product-actions"
+  },
+  "profiles": [
+    "cwe/behavior-order"
+  ],
+  "sources": [
+    {
+      "id": "product-source",
+      "path": "behavior-order-reversed.lean",
+      "sha256": "5c93cac5ceb069c65b98b71ea197539924777c1d200c9141cc5f3abe7f913723"
+    }
+  ],
+  "model": {
+    "path": "behavior-order-reversed.lean",
+    "sha256": "5c93cac5ceb069c65b98b71ea197539924777c1d200c9141cc5f3abe7f913723"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBehaviorOrderReversed.program",
+      "source": "product-source",
+      "start_byte": 69,
+      "end_byte": 119,
+      "sha256": "17267faeb99705ff0c87d50ff6b736b4ab4ce72b8ca346a58a5c67968b8965a5",
+      "mode": "direct-lean",
+      "interpretation": "The complete source program fixes actual product commands independently of the immutable approved request order. No omitted or actor-performed behavior is invented.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceBehaviorOrderReversed.evaluate",
+      "source": "product-source",
+      "start_byte": 120,
+      "end_byte": 219,
+      "sha256": "53e74715c575f4f37fb0c6bc3eea7e17025387ff465a107a1d901891856de18b",
+      "mode": "direct-lean",
+      "interpretation": "The complete function refines actual checks, actual cell increments, their ordered event occurrences, explicit unknown/rejected errors and exact partial state. Report labels do not establish performed events.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceBehaviorOrderReversed.execute",
+      "source": "product-source",
+      "start_byte": 220,
+      "end_byte": 365,
+      "sha256": "ed18d0fa315c8800f6414007c925df0287814e9c9f192fe28367f606a4c822c1",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited entry point preserves every prior record and appends one occurrence-bound closed summary, including the first error.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in SourceBehaviorOrderReversed.program = ⟨.reversed, .actual⟩"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ∀ request, SourceBehaviorOrderReversed.evaluate request = evaluate ⟨.reversed, .actual⟩ request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ∀ request history, SourceBehaviorOrderReversed.execute request history = execute SourceBehaviorOrderReversed.evaluate request history"
+    }
+  ],
+  "claim": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in IncorrectBehaviorOrder (model SourceBehaviorOrderReversed.program) ∧\n  (SourceBehaviorOrderReversed.evaluate rejected).state = ⟨some 5,[.incremented 4 5,.inspected false],some .rejected⟩"
+}

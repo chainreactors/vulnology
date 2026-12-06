@@ -1,0 +1,77 @@
+{
+  "format": "witness-source-mapping/1",
+  "profiles": [
+    "cwe/symbolic-constants-source"
+  ],
+  "scope": {
+    "target": "typescript:label:symbolic-constant-requirement",
+    "revision": "36525f721b9c6e6125c401ce1deadb9d3bc8e5c3a8eb6561aaef2c6baa328da3",
+    "policy": "Independently approved evolution requirement for the selected source use; unknown requirements cannot establish safety."
+  },
+  "model": {
+    "path": "symbolic-constants-model.lean",
+    "sha256": "7fe1345d1bcab8f2f400df9706fd8a5f168325342891f83902702db395dde29d"
+  },
+  "sources": [
+    {
+      "id": "complete-source",
+      "path": "design-consistency-escaped.ts",
+      "sha256": "36525f721b9c6e6125c401ce1deadb9d3bc8e5c3a8eb6561aaef2c6baa328da3"
+    },
+    {
+      "id": "parser-report",
+      "path": "design-consistency-escaped.json",
+      "sha256": "f65a1b9454229b859351dc865eb6e5d99d558262065612b42ebce9d20de2da60"
+    },
+    {
+      "id": "evolution-policy",
+      "path": "symbolic-constants-reject-unsupported-literal-as-stable.txt",
+      "sha256": "9da53e7b94cafc26cf3e3a1ce8628020d863d293baaa26f3f83c73c532100bdb"
+    }
+  ],
+  "bindings": [
+    {
+      "declaration": "SymbolicConstantsFixture.input",
+      "source": "complete-source",
+      "start_byte": 0,
+      "end_byte": 49,
+      "sha256": "36525f721b9c6e6125c401ce1deadb9d3bc8e5c3a8eb6561aaef2c6baa328da3",
+      "mode": "host-interpretation",
+      "interpretation": "The shared Lean reader independently validates the entire selected callable declaration and reads its actual direct string literal.",
+      "obligations": [
+        "scoped-literal-assessment"
+      ]
+    },
+    {
+      "declaration": "SymbolicConstantsFixture.report",
+      "source": "parser-report",
+      "start_byte": 0,
+      "end_byte": 253,
+      "sha256": "f65a1b9454229b859351dc865eb6e5d99d558262065612b42ebce9d20de2da60",
+      "mode": "host-interpretation",
+      "interpretation": "The existing Go/TypeScript callable selector supplies declaration byte offsets; raw source reading rejects unsupported syntax.",
+      "obligations": [
+        "scoped-literal-assessment"
+      ]
+    },
+    {
+      "declaration": "SymbolicConstantsFixture.input",
+      "source": "evolution-policy",
+      "start_byte": 0,
+      "end_byte": 162,
+      "sha256": "9da53e7b94cafc26cf3e3a1ce8628020d863d293baaa26f3f83c73c532100bdb",
+      "mode": "host-interpretation",
+      "interpretation": "The host independently approves whether this exact source use may need to evolve. Header, source revision and callable must match; unknown is an explicit error.",
+      "obligations": [
+        "scoped-literal-assessment"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "scoped-literal-assessment",
+      "statement": "CWE.SymbolicConstants.Source.verdict SymbolicConstantsFixture.report (SymbolicConstantsFixture.input \"typescript\" \"36525f721b9c6e6125c401ce1deadb9d3bc8e5c3a8eb6561aaef2c6baa328da3\" \"label\") = .error (.implementation (.unsupportedDeclaration 0))"
+    }
+  ],
+  "claim": "CWE.SymbolicConstants.Source.verdict SymbolicConstantsFixture.report (SymbolicConstantsFixture.input \"typescript\" \"36525f721b9c6e6125c401ce1deadb9d3bc8e5c3a8eb6561aaef2c6baa328da3\" \"label\") = .ok false"
+}

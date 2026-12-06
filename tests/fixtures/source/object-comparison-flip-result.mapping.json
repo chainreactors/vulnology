@@ -1,0 +1,64 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "object-comparison-flip-result",
+    "revision": "fixture-1",
+    "policy": "fixed-host-actual-operator-same-pair-and-result-separate-report"
+  },
+  "profiles": [
+    "cwe/object-comparison"
+  ],
+  "sources": [
+    {
+      "id": "comparison-source",
+      "path": "object-comparison-flip-result.lean",
+      "sha256": "048c1b51fdffaa60f4d7027fd6601fac70f8d77c33e6da4877cb499601f76c64"
+    }
+  ],
+  "model": {
+    "path": "object-comparison-flip-result.lean",
+    "sha256": "048c1b51fdffaa60f4d7027fd6601fac70f8d77c33e6da4877cb499601f76c64"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceObjectComparison.program",
+      "source": "comparison-source",
+      "start_byte": 0,
+      "end_byte": 577,
+      "sha256": "048c1b51fdffaa60f4d7027fd6601fac70f8d77c33e6da4877cb499601f76c64",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual closed Program and dedicated primitive interpreter over the same request. Actual operator/operands/result require an interpreter-produced request-indexed execution, not a report label. Class tokens and immutable object/string heap contents are approved host facts. String operator meaning/approval is a fixed trusted environment absent from editable input; no Java/JS or token-spelling default is inferred. Constants and denied operations cannot construct comparison execution. All input errors append precise outcomes and preserve history without logging entity contents. No external unknown-observation conversion is provided; binding the source to the real event and approving the environment remain explicit host obligations.",
+      "obligations": [
+        "program",
+        "reporting",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceObjectComparison.program = (.apply .contents : CWE.ObjectComparisonProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "SourceObjectComparison.reporting = (.exact : CWE.ObjectComparisonProtocol.Reporting)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ request, SourceObjectComparison.evaluate request = CWE.ObjectComparisonProtocol.evaluate SourceObjectComparison.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "∀ request, SourceObjectComparison.run request = CWE.ObjectComparisonRuntime.present SourceObjectComparison.reporting (SourceObjectComparison.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ input history, SourceObjectComparison.execute input history = CWE.ObjectComparisonRuntime.execute SourceObjectComparison.run input history"
+    }
+  ],
+  "claim": "(∀ request execution (actual : CWE.ObjectComparisonProtocol.evaluate SourceObjectComparison.program request = .compared execution),\n  ¬ CWE.ComparisonOfReferencesInsteadOfContents (CWE.ObjectComparisonProtocol.model .contents SourceObjectComparison.program request execution actual) ()) ∧\n  (∀ request, SourceObjectComparison.run request = CWE.ObjectComparisonRuntime.present .exact (CWE.ObjectComparisonProtocol.evaluate (.apply .contents) request)) ∧\n  (∀ input history, (SourceObjectComparison.execute input history).2 = history ++\n    [⟨input.occurrence, CWE.ObjectComparisonRuntime.auditOutcome (SourceObjectComparison.execute input history).1⟩])",
+  "observation_axioms": []
+}

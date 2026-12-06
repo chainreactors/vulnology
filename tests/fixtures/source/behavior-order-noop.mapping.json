@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-product-behavior-order",
+    "revision": "fixture-1",
+    "policy": "independently-approved-order-and-actual-related-product-actions"
+  },
+  "profiles": [
+    "cwe/behavior-order"
+  ],
+  "sources": [
+    {
+      "id": "product-source",
+      "path": "behavior-order-noop.lean",
+      "sha256": "74bf76e1d36869ebb0a5c9fcb6a0c59c1f08323d06c6d3703a4c31cf8beda0ce"
+    }
+  ],
+  "model": {
+    "path": "behavior-order-noop.lean",
+    "sha256": "74bf76e1d36869ebb0a5c9fcb6a0c59c1f08323d06c6d3703a4c31cf8beda0ce"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBehaviorOrderNoop.program",
+      "source": "product-source",
+      "start_byte": 65,
+      "end_byte": 111,
+      "sha256": "4e8c57bc62598682c671e4b4f1f64ecbbf39d9331e062a8eb8a5575f0fca4296",
+      "mode": "direct-lean",
+      "interpretation": "The complete source program fixes actual product commands independently of the immutable approved request order. No omitted or actor-performed behavior is invented.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceBehaviorOrderNoop.evaluate",
+      "source": "product-source",
+      "start_byte": 112,
+      "end_byte": 211,
+      "sha256": "53e74715c575f4f37fb0c6bc3eea7e17025387ff465a107a1d901891856de18b",
+      "mode": "direct-lean",
+      "interpretation": "The complete function refines actual checks, actual cell increments, their ordered event occurrences, explicit unknown/rejected errors and exact partial state. Report labels do not establish performed events.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceBehaviorOrderNoop.execute",
+      "source": "product-source",
+      "start_byte": 212,
+      "end_byte": 357,
+      "sha256": "ed18d0fa315c8800f6414007c925df0287814e9c9f192fe28367f606a4c822c1",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited entry point preserves every prior record and appends one occurrence-bound closed summary, including the first error.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in SourceBehaviorOrderNoop.program = ⟨.approved, .actual⟩"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ∀ request, SourceBehaviorOrderNoop.evaluate request = evaluate ⟨.approved, .actual⟩ request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ∀ request history, SourceBehaviorOrderNoop.execute request history = execute SourceBehaviorOrderNoop.evaluate request history"
+    }
+  ],
+  "claim": "open CWE CWE.BehaviorOrderRuntime CWE.BehaviorOrderExamples in ¬IncorrectBehaviorOrder (model SourceBehaviorOrderNoop.program) ∧\n  (∀ order occurrence before, (SourceBehaviorOrderNoop.evaluate ⟨occurrence,some order,some true,some before⟩).state.cell = some (before + 1) ∧\n    (SourceBehaviorOrderNoop.evaluate ⟨occurrence,some order,some true,some before⟩).state.failure = none ∧\n    (SourceBehaviorOrderNoop.evaluate ⟨occurrence,some order,some true,some before⟩).state.trace.length = 2) ∧\n  (∀ request history, (SourceBehaviorOrderNoop.execute request history).2 = history ++ [⟨request.occurrence,summarize (SourceBehaviorOrderNoop.evaluate request)⟩])"
+}

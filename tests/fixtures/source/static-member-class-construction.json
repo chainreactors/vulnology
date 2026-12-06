@@ -1,0 +1,153 @@
+{
+  "format": "witness-class-construction-source/1",
+  "language": "typescript",
+  "source_sha256": "abd7a1c6e6ced05b2ee93846e2a16552298cc03ae34f5348dae02aa402d1ca13",
+  "classes": [
+    {
+      "site": 0,
+      "name": "Counter",
+      "base": null,
+      "name_byte": 6,
+      "end_byte": 84
+    },
+    {
+      "site": 85,
+      "name": "Label",
+      "base": null,
+      "name_byte": 91,
+      "end_byte": 120
+    },
+    {
+      "site": 121,
+      "name": "Builder",
+      "base": null,
+      "name_byte": 127,
+      "end_byte": 284
+    }
+  ],
+  "regions": [
+    {
+      "site": 18,
+      "end_byte": 35,
+      "owner": 0,
+      "kind": "field",
+      "body_byte": 33,
+      "name": {
+        "site": 25,
+        "name": "value"
+      }
+    },
+    {
+      "site": 38,
+      "end_byte": 64,
+      "owner": 0,
+      "kind": "field",
+      "body_byte": 62,
+      "name": {
+        "site": 54,
+        "name": "limit"
+      }
+    },
+    {
+      "site": 67,
+      "end_byte": 82,
+      "owner": 0,
+      "kind": "field",
+      "body_byte": null,
+      "name": {
+        "site": 67,
+        "name": "local"
+      }
+    },
+    {
+      "site": 101,
+      "end_byte": 118,
+      "owner": 85,
+      "kind": "field",
+      "body_byte": 116,
+      "name": {
+        "site": 108,
+        "name": "value"
+      }
+    },
+    {
+      "site": 139,
+      "end_byte": 155,
+      "owner": 121,
+      "kind": "field",
+      "body_byte": null,
+      "name": {
+        "site": 139,
+        "name": "first"
+      }
+    },
+    {
+      "site": 158,
+      "end_byte": 175,
+      "owner": 121,
+      "kind": "field",
+      "body_byte": null,
+      "name": {
+        "site": 158,
+        "name": "second"
+      }
+    },
+    {
+      "site": 178,
+      "end_byte": 255,
+      "owner": 121,
+      "kind": "method",
+      "body_byte": 185,
+      "name": {
+        "site": 178,
+        "name": "make"
+      }
+    },
+    {
+      "site": 258,
+      "end_byte": 282,
+      "owner": 121,
+      "kind": "method",
+      "body_byte": 266,
+      "name": {
+        "site": 258,
+        "name": "other"
+      }
+    }
+  ],
+  "creations": [
+    {
+      "site": 204,
+      "end_byte": 217,
+      "region": 178,
+      "target": 0,
+      "reference": 208,
+      "destination": "fieldWrite",
+      "storage": {
+        "site": 139,
+        "name": "first"
+      }
+    },
+    {
+      "site": 237,
+      "end_byte": 250,
+      "region": 178,
+      "target": 0,
+      "reference": 241,
+      "destination": "fieldWrite",
+      "storage": {
+        "site": 158,
+        "name": "second"
+      }
+    },
+    {
+      "site": 268,
+      "end_byte": 279,
+      "region": 258,
+      "target": 85,
+      "reference": 272,
+      "destination": "discarded",
+      "storage": null
+    }
+  ]
+}

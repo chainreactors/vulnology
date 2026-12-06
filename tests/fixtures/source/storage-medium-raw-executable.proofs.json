@@ -1,0 +1,22 @@
+{
+  "obligations": {
+    "recoverCarrier": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "executeImage": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "allocate": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "remove": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "registrySet": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "perform": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "framed": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "runIndexed": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "run": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "prepare": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "initializeStorage": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "fail": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "stopped": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "finishEvaluation": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "evaluate": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "summarize": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl",
+    "execute": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by intros; rfl"
+  },
+  "claim": "open CWE CWE.StorageMediumRuntime CWE.StorageMediumExamples in by\n  refine ⟨rawImage_is_318,?_⟩\n  have agrees : ∀ request, SourceStorageMedium.evaluate request = evaluate request := by intro request; rfl\n  exact (agrees rawImage).trans StorageMediumStages.rawImage_evaluate"
+}

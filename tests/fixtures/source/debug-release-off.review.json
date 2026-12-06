@@ -1,0 +1,13 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "bf3a1ca0d83abb5d271dba8b040ddafe408b0f89d6c6461e98486c3d5f7a74b0",
+    "callable": "tally"
+  },
+  "reportRevision": "29cf100b2da98859da144bb96dca15b58921d3519b0153530f05a1dce7a4b1a8",
+  "edition": "Local label counter 1",
+  "artifactRevision": "991ede8fec8731a2bec3a36a0c845021047392ce713de775bb770335ba596dcd",
+  "released": true,
+  "site": 70,
+  "debugging": true
+}

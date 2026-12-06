@@ -1,0 +1,23 @@
+{
+  "sourceRevision": "7b13dedce579efcf0f9c766fbc2dbab0959a8a3d456db94cb346f987dca1db7e",
+  "reportRevision": "62b139cad9a2b63b1b76218c7011dab3cf1e1e32774a59aef9bbc36d165a91c1",
+  "method": {
+    "owner": "ReadingCard",
+    "name": "finalize",
+    "arity": 1
+  },
+  "compiler": {
+    "release": 17,
+    "jdk": "25.0.4+-16339643-b508.27",
+    "launcher": "78b669d34e89b2dba4c8b049a2b418c0a7b0acbc2fab78972c32f031d2a4812e",
+    "components": [
+      "a67dd1f2b7c62973d66a4c87d7143a7a3ea52430be599811e4b36f0f7913aa2a",
+      "b6556a59d156defd8e69d8b1e13f55fafb162383a42d75044f8d1b381b02bc6d",
+      "6e6da387d88abf96db281cfc58e694af3689b745a84a04b2da4dadc2f1883fa8",
+      "31af3fb1f42a7ced07baad7c5c6ca0bbff35303d77faf23d43201b241881885e"
+    ]
+  },
+  "inProduct": true,
+  "mobileRuleApplies": true,
+  "finalizerSites": []
+}

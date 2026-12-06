@@ -1,0 +1,27 @@
+{
+  "format": "witness-class-hierarchy-source/1",
+  "language": "typescript",
+  "source_sha256": "365d786082aad56d9858861419d2fc7b9ab1adc757cbd21db77778d745169224",
+  "classes": [
+    {
+      "site": 97,
+      "name": "Root",
+      "base": null
+    },
+    {
+      "site": 136,
+      "name": "Mid",
+      "base": 97
+    },
+    {
+      "site": 162,
+      "name": "Leaf",
+      "base": 136
+    },
+    {
+      "site": 205,
+      "name": "Sibling",
+      "base": 97
+    }
+  ]
+}

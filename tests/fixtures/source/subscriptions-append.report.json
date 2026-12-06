@@ -1,0 +1,89 @@
+{
+  "format": "witness-python-subscriptions/1",
+  "source_sha256": "2cf2adf0a4cf27bebf89d44d566137176112bbc8ec59c9cf43409a5ba8c7cf5c",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "function": "subscribe",
+  "functionSite": 4,
+  "member": "member",
+  "memberSite": 47,
+  "operation": "append",
+  "guarded": false,
+  "members": 2,
+  "history": [
+    {
+      "moment": 1,
+      "actor": 0,
+      "choice": 7,
+      "accepted": true,
+      "board": [
+        [
+          7
+        ],
+        []
+      ]
+    },
+    {
+      "moment": 1,
+      "actor": 1,
+      "choice": 9,
+      "accepted": true,
+      "board": [
+        [
+          7
+        ],
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "moment": 2,
+      "actor": 0,
+      "choice": 7,
+      "accepted": true,
+      "board": [
+        [
+          7,
+          7
+        ],
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "moment": 5,
+      "actor": 0,
+      "choice": 8,
+      "accepted": true,
+      "board": [
+        [
+          7,
+          7,
+          8
+        ],
+        [
+          9
+        ]
+      ]
+    },
+    {
+      "moment": 5,
+      "actor": 1,
+      "choice": 7,
+      "accepted": true,
+      "board": [
+        [
+          7,
+          7,
+          8
+        ],
+        [
+          9,
+          7
+        ]
+      ]
+    }
+  ]
+}

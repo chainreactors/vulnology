@@ -1,0 +1,20 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "receive",
+    "revision": "6d376e2bff137d9ac804c76300c4c09ae113380220bf1974e431aa6fee4efa9c"
+  },
+  "reportRevision": "d01ccf645917be6f2a543b4f6dadb4133041e37cd34937c2f2c0161692d72d0e",
+  "pythonRevision": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "sphere": "palette-display",
+  "primary": "latin1",
+  "valid": [
+    "latin1",
+    "utf8",
+    "ascii"
+  ],
+  "original": "café色",
+  "requirement": "deliver",
+  "equivalent": [],
+  "unicodeVersion": "17.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request; rfl"
+  },
+  "claim": "by\n  have implementation : SourceOwnership.manage = CWE.OwnershipExamples.repaired := funext obligation0\n  rw [implementation]\n  intro request\n  exact \u27e8CWE.OwnershipExamples.repaired_excludes_282 request, CWE.OwnershipExamples.repaired_excludes_283 request\u27e9"
+}

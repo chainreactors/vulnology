@@ -1,0 +1,24 @@
+{
+  "format": "witness-python-control-resume/1",
+  "source_sha256": "e64db4b5e7da2b66c53c236fef5e038a61727ed1d779e98cadc7749076f54fc7",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "dispatch",
+  "entrySite": 167,
+  "worker": "finish",
+  "workerSite": 4,
+  "sites": {
+    "raised": 72,
+    "completed": 99,
+    "overrideReturn": 154,
+    "handler": 270,
+    "resumed": 283
+  },
+  "unusual": false,
+  "override": false,
+  "trace": [
+    99,
+    283
+  ],
+  "returned": 1
+}

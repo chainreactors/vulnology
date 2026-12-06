@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "lookup-library",
+    "revision": "fixture-1",
+    "policy": "current-acl-at-use"
+  },
+  "profiles": [
+    "cwe/access-control"
+  ],
+  "sources": [
+    {
+      "id": "lookup-source",
+      "path": "lookup.lean",
+      "sha256": "bff6bfc40a11ee0380f831d1d029a665ce27a4ed58e4cf193162167d69c0f7d2"
+    }
+  ],
+  "model": {
+    "path": "lookup.lean",
+    "sha256": "bff6bfc40a11ee0380f831d1d029a665ce27a4ed58e4cf193162167d69c0f7d2"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceLookup.read",
+      "source": "lookup-source",
+      "start_byte": 0,
+      "end_byte": 308,
+      "sha256": "bff6bfc40a11ee0380f831d1d029a665ce27a4ed58e4cf193162167d69c0f7d2",
+      "mode": "direct-lean",
+      "interpretation": "Compile these exact Lean source bytes unchanged, then prove their returned resources refine the approved ACL lookup model.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ state actor key, SourceLookup.read state actor key = CWE.KeyLookup.Examples.good.run state actor key"
+    }
+  ],
+  "claim": "∀ state actor key resource, SourceLookup.read state actor key = some resource → state actor resource = true",
+  "observation_axioms": []
+}

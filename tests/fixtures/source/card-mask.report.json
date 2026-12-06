@@ -1,0 +1,81 @@
+{
+  "format": "witness-posix-card-mask/1",
+  "source_sha256": "b09cc331b4e35369caa6dcf726ef7d4dad7669cb4a45d7e42481bc5aba05296b",
+  "function": "card_mask",
+  "functionSite": 30,
+  "callee": "umask",
+  "callSite": 92,
+  "operand": "supplied",
+  "operandSite": 98,
+  "clang": "f30550eab15fdf5ab8c0dc54c52679711241e5d4b636b027e18c09fef531775d",
+  "driver": "7949392acca46dd3ee766de0073989cff4c51027b7c98c2ccd84bfef6a096a03",
+  "binary": "cba400c5175b3dac339d4888917bf2fa5ce39bb4a105df054dd1c09ad98bb396",
+  "trials": [
+    {
+      "apply": true,
+      "supplied": 256,
+      "requested": 256,
+      "create": true,
+      "baseline": 63,
+      "previous": 63,
+      "current": 256,
+      "effective": 0,
+      "restored": true
+    },
+    {
+      "apply": true,
+      "supplied": 255,
+      "requested": 256,
+      "create": true,
+      "baseline": 63,
+      "previous": 63,
+      "current": 255,
+      "effective": 256,
+      "restored": true
+    },
+    {
+      "apply": true,
+      "supplied": 256,
+      "requested": 0,
+      "create": true,
+      "baseline": 63,
+      "previous": 63,
+      "current": 256,
+      "effective": 0,
+      "restored": true
+    },
+    {
+      "apply": true,
+      "supplied": 256,
+      "requested": 256,
+      "create": false,
+      "baseline": 63,
+      "previous": 63,
+      "current": 256,
+      "effective": null,
+      "restored": true
+    },
+    {
+      "apply": false,
+      "supplied": 256,
+      "requested": 256,
+      "create": true,
+      "baseline": 63,
+      "previous": null,
+      "current": 63,
+      "effective": 256,
+      "restored": true
+    },
+    {
+      "apply": true,
+      "supplied": 63,
+      "requested": 256,
+      "create": true,
+      "baseline": 63,
+      "previous": 63,
+      "current": 63,
+      "effective": 256,
+      "restored": true
+    }
+  ]
+}

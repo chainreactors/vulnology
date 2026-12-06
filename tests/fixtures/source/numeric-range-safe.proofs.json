@@ -1,0 +1,7 @@
+{
+  "obligations": {
+    "checker": "by intro request; rfl",
+    "execution": "by intro input history; rfl"
+  },
+  "claim": "by\n  have checker : SourceNumericRange.check = CWE.NumericRangeProtocol.repaired := funext obligation0\n  refine ⟨?_, ?_, ?_⟩\n  · intro request\n    rw [checker]\n    exact CWE.NumericRangeProtocol.repaired_excludes request\n  · intro request\n    rw [checker]\n    exact CWE.NumericRangeProtocol.repaired_accepted_iff request\n  · intro input history\n    rw [obligation1 input history]\n    exact CWE.NumericRangeProtocol.execute_preserves_audit _ _ _"
+}

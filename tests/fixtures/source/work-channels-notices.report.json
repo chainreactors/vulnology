@@ -1,0 +1,138 @@
+{
+  "format": "witness-python-work-channels/1",
+  "source_sha256": "8c5b0befa3c182332a65e4fff310be7a6e6c911fcdafb980c21e1202db376ed8",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "notices",
+  "parameters": [
+    "paper",
+    "screen",
+    "print_it",
+    "note",
+    "ready",
+    "dated",
+    "archive",
+    "exhibit"
+  ],
+  "entrySite": 4,
+  "bodySite": 80,
+  "arms": [
+    {
+      "channel": "paper",
+      "gates": [
+        "ready"
+      ],
+      "worker": "archive"
+    },
+    {
+      "channel": "screen",
+      "gates": [],
+      "worker": "exhibit"
+    }
+  ],
+  "transport": "queue.Queue(1)",
+  "observed": [
+    "paper",
+    "screen"
+  ],
+  "trials": [
+    {
+      "channel": "paper",
+      "firstPass": false,
+      "secondPass": false,
+      "events": [
+        "check:ready:blue:hold"
+      ],
+      "returned": []
+    },
+    {
+      "channel": "paper",
+      "firstPass": false,
+      "secondPass": true,
+      "events": [
+        "check:ready:blue:hold"
+      ],
+      "returned": []
+    },
+    {
+      "channel": "paper",
+      "firstPass": true,
+      "secondPass": false,
+      "events": [
+        "check:ready:blue:pass",
+        "send:paper:blue",
+        "receive:paper:blue",
+        "work:archive:blue"
+      ],
+      "returned": [
+        "archive:blue"
+      ]
+    },
+    {
+      "channel": "paper",
+      "firstPass": true,
+      "secondPass": true,
+      "events": [
+        "check:ready:blue:pass",
+        "send:paper:blue",
+        "receive:paper:blue",
+        "work:archive:blue"
+      ],
+      "returned": [
+        "archive:blue"
+      ]
+    },
+    {
+      "channel": "screen",
+      "firstPass": false,
+      "secondPass": false,
+      "events": [
+        "send:screen:blue",
+        "receive:screen:blue",
+        "work:exhibit:blue"
+      ],
+      "returned": [
+        "exhibit:blue"
+      ]
+    },
+    {
+      "channel": "screen",
+      "firstPass": false,
+      "secondPass": true,
+      "events": [
+        "send:screen:blue",
+        "receive:screen:blue",
+        "work:exhibit:blue"
+      ],
+      "returned": [
+        "exhibit:blue"
+      ]
+    },
+    {
+      "channel": "screen",
+      "firstPass": true,
+      "secondPass": false,
+      "events": [
+        "send:screen:blue",
+        "receive:screen:blue",
+        "work:exhibit:blue"
+      ],
+      "returned": [
+        "exhibit:blue"
+      ]
+    },
+    {
+      "channel": "screen",
+      "firstPass": true,
+      "secondPass": true,
+      "events": [
+        "send:screen:blue",
+        "receive:screen:blue",
+        "work:exhibit:blue"
+      ],
+      "returned": [
+        "exhibit:blue"
+      ]
+    }
+  ]
+}

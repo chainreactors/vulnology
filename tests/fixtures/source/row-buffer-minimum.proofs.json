@@ -1,0 +1,1 @@
+{"claim":"open CWE RowBuffer in\nby intro required r; rw [BufferSizeCalculation.insufficient_iff]; simp [obligation0 r]","obligations":{"allocation":"by intro r; rfl","extent":"by intro r; change (Array.replicate _ (0 : UInt8)).size = _; simp"}}

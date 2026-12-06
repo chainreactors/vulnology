@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro environment check data machine request; rfl",
+    "execution": "by intro environment check data machine request history; rfl"
+  },
+  "claim": "by simp only [obligation1]; exact CWE.BusTransactionsExamples.checked_rejection_still_drains_bus"
+}

@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "execution": "by intro available request state; rfl",
+    "observation": "by intro environment request before observed history; rfl",
+    "environment": "by intro occurrence observed history; rfl"
+  },
+  "claim": "by\n  have implementation : SourceClientTrust.perform = CWE.ClientTrustProtocol.execute .cookieWrongUser :=\n    funext (fun available => funext (fun request => funext (fun state => obligation0 available request state)))\n  rw [implementation]\n  exact \u27e8CWE.ClientTrustExamples.cookie_wrong_user_bypass, rfl\u27e9"
+}

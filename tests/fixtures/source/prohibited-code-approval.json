@@ -1,0 +1,38 @@
+{
+  "format": "witness-prohibited-code-policy/1",
+  "scope": "sample release",
+  "rules": [
+    {
+      "code": {
+        "kind": "function",
+        "qualified_name": "sample.normalize",
+        "revision": "r1"
+      },
+      "decision": "prohibited"
+    },
+    {
+      "code": {
+        "kind": "function",
+        "qualified_name": "sample.normalize",
+        "revision": "r2"
+      },
+      "decision": "permitted"
+    },
+    {
+      "code": {
+        "kind": "library",
+        "qualified_name": "sample/formats",
+        "revision": "r1"
+      },
+      "decision": "prohibited"
+    },
+    {
+      "code": {
+        "kind": "component",
+        "qualified_name": "sample/formats",
+        "revision": "r1"
+      },
+      "decision": "permitted"
+    }
+  ]
+}

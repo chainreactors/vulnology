@@ -1,0 +1,18 @@
+{
+  "scope": {
+    "revision": "bcca879f57abeea372414cc8c068b95e9b2cf6205779709e6552dd38eda28459",
+    "language": "python",
+    "callable": "preview"
+  },
+  "reportRevision": "3b4abedae6d8b893dc498f890233f209e22ca89eb454f8d68653f43f56c3c2c3",
+  "application": "palette-preview.py",
+  "actor": "sample-visitor",
+  "pythonRevision": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "testUse": true,
+  "dataSensitive": true,
+  "operationSensitive": false,
+  "operation": "shade",
+  "literal": "SAMPLE_BLUE",
+  "route": "/preview",
+  "mounted": false
+}

@@ -1,0 +1,5 @@
+<struts-config>
+  <form-beans>
+    <form-bean name="palette" type="palette.TonalCheck"/>
+  </form-beans>
+</struts-config>

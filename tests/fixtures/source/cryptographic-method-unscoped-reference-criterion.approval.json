@@ -1,0 +1,1 @@
+{"basis":{"edition":"2.1","objective":"Local archive integrity scheme"},"minimumOutputBits":128,"reference":" ","remainingRequirementsCleared":true,"securityRequirement":true,"subject":{"algorithm":"sha384","hexChars":96}}

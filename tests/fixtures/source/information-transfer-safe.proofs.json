@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "transition": "by intro available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl"
+  },
+  "claim": "open CWE CWE.InformationTransferRuntime CWE.InformationTransferExamples in by\n  refine ⟨all_legal_workflows_clean_and_genuinely_share,?_⟩\n  intro available item state history fresh\n  exact execute_fresh _ _ _ _ _ fresh"
+}

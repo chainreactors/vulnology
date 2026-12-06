@@ -1,0 +1,14 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "6112424a4db584fc43f6bdcfa33e2a7dbcd65f84ba5a620fadef5781119f62c5",
+    "callable": "route_folio"
+  },
+  "reportRevision": "cd390576aca9fa0736ab8f315a6365db12cb482d25bccb2d3402ceab1d48976f",
+  "sqliteVersion": "3.54.1",
+  "typed": false,
+  "fresh": false,
+  "protectedCatalogue": true,
+  "catalogueRequiresNumber": true,
+  "catalogueRequiresBatch": true
+}

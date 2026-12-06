@@ -1,0 +1,145 @@
+{
+  "format": "witness-control-type-library/1",
+  "source_sha256": "677775a6cb1eb2a2b719c31a42e8765b2478700e485d4796a251e82a643372a0",
+  "compiler": "4aa62fd4851fbbe9e717ebf3b612bd142d86bb6a582050c148d57604df372ec3",
+  "version": "Wine IDL Compiler version 11.5",
+  "headers": "656fcfdf0c39c9a76f068c43933c8756991ca94960d4a78af9379e75d1992f57",
+  "typelib": "2bd318159a5fb03b553a07e00b2748e31d4eda93e971aa7952e26a797c2827f0",
+  "deployment": "8be7bc1991425768e53c062579f6670b0725f8a29ba3f81eded60cdbb228c510",
+  "sites": {
+    "EditionViewer": 428,
+    "IEditionCard": 168,
+    "LocalTone": 245,
+    "CatalogTone": 283,
+    "InternalTone": 335
+  },
+  "surface": {
+    "library": "EditionCard",
+    "className": "EditionViewer",
+    "classId": "586cfca2-52cf-4d6b-93c8-63cc55bb0302",
+    "controlFlag": true,
+    "defaultInterface": "IEditionCard",
+    "interfaceId": "586cfca2-52cf-4d6b-93c8-63cc55bb0301",
+    "dispatchable": true,
+    "methods": [
+      {
+        "id": 1,
+        "name": "LocalTone",
+        "restricted": false,
+        "invocation": "method",
+        "result": "I4",
+        "parameters": 0
+      },
+      {
+        "id": 2,
+        "name": "CatalogTone",
+        "restricted": false,
+        "invocation": "method",
+        "result": "I4",
+        "parameters": 0
+      },
+      {
+        "id": 3,
+        "name": "InternalTone",
+        "restricted": true,
+        "invocation": "method",
+        "result": "I4",
+        "parameters": 0
+      }
+    ]
+  },
+  "hosts": [
+    {
+      "name": "preview",
+      "purpose": "web-browser",
+      "spheres": [
+        "page"
+      ],
+      "actor": "reader"
+    },
+    {
+      "name": "catalog-shell",
+      "purpose": "desktop",
+      "spheres": [
+        "page",
+        "catalog"
+      ],
+      "actor": "editor"
+    }
+  ],
+  "bindings": [
+    {
+      "id": 1,
+      "name": "LocalTone",
+      "effect": "read public marker",
+      "target": "page",
+      "protected": false,
+      "grant": [
+        "reader",
+        "editor"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "CatalogTone",
+      "effect": "read public marker",
+      "target": "catalog",
+      "protected": true,
+      "grant": [
+        "editor"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "InternalTone",
+      "effect": "read public marker",
+      "target": "catalog",
+      "protected": true,
+      "grant": []
+    }
+  ],
+  "trials": [
+    {
+      "host": "preview",
+      "actor": "reader",
+      "id": 1,
+      "outside": false,
+      "policyAdmission": true
+    },
+    {
+      "host": "preview",
+      "actor": "reader",
+      "id": 2,
+      "outside": true,
+      "policyAdmission": false
+    },
+    {
+      "host": "preview",
+      "actor": "reader",
+      "id": 3,
+      "outside": true,
+      "policyAdmission": false
+    },
+    {
+      "host": "catalog-shell",
+      "actor": "editor",
+      "id": 1,
+      "outside": false,
+      "policyAdmission": true
+    },
+    {
+      "host": "catalog-shell",
+      "actor": "editor",
+      "id": 2,
+      "outside": false,
+      "policyAdmission": true
+    },
+    {
+      "host": "catalog-shell",
+      "actor": "editor",
+      "id": 3,
+      "outside": false,
+      "policyAdmission": false
+    }
+  ]
+}

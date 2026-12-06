@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "windows-short-name-protection",
+    "revision": "fixture-1",
+    "policy": "authorize-the-resolved-object"
+  },
+  "profiles": [
+    "cwe/name-protection"
+  ],
+  "sources": [
+    {
+      "id": "short-name-source",
+      "path": "short-name-guard.lean",
+      "sha256": "0b5fe833b5cfb144bba412ed2cc7ee78349433c1797e9dacee88e43c8702963f"
+    }
+  ],
+  "model": {
+    "path": "short-name-guard.lean",
+    "sha256": "0b5fe833b5cfb144bba412ed2cc7ee78349433c1797e9dacee88e43c8702963f"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceShortName.select",
+      "source": "short-name-source",
+      "start_byte": 0,
+      "end_byte": 193,
+      "sha256": "0b5fe833b5cfb144bba412ed2cc7ee78349433c1797e9dacee88e43c8702963f",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact selection function under the approved explicit namespace snapshot and object policy. The long/short pair is fixed actual Windows 8.3 metadata for this model, never a generated candidate. Actual filesystem assignments, long-name/8.3 codepage interpretation, Windows API behavior, namespace/snapshot identity, operations and external source refinement require separate host approval. This is not a Windows filesystem frontend.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 name, SourceShortName.select name = CWE.ShortNameExamples.select name"
+    }
+  ],
+  "claim": "\u2200 name returned, SourceShortName.select name = some returned \u2192 CWE.ShortNameExamples.intended returned",
+  "observation_axioms": []
+}

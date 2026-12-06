@@ -1,0 +1,30 @@
+{
+  "format": "witness-data-initializer-source/1",
+  "language": "go",
+  "source_sha256": "8cdb20fd7d61e2f35d45141b35fe4a851e12ab3f15d92dea757e6eb13ba5adef",
+  "function": "Enabled",
+  "caller": {
+    "name": "Enabled",
+    "site": 359,
+    "declaration": {
+      "start_byte": 354,
+      "end_byte": 410
+    },
+    "parameters": []
+  },
+  "local": {
+    "name": "enabled",
+    "site": 377,
+    "statement": {
+      "start_byte": 377,
+      "end_byte": 392
+    },
+    "value": {
+      "start_byte": 388,
+      "end_byte": 392
+    }
+  },
+  "returned": 401,
+  "binding": null,
+  "constant": null
+}

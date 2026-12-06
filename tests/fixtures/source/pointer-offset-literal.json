@@ -1,0 +1,48 @@
+{
+  "format": "witness-pointer-offset-source/1",
+  "language": "cpp",
+  "source_sha256": "f4c3070455a6172027e5298729e2cf4f2e9b9911789ed7a92e09c724436f5f49",
+  "target": "x86_64-unknown-linux-gnu",
+  "function": "Probe",
+  "declaration": {
+    "name": "Probe",
+    "site": 21,
+    "declaration": {
+      "start_byte": 0,
+      "end_byte": 100
+    },
+    "parameters": [
+      {
+        "name": "buffer",
+        "site": 48,
+        "type": "const unsigned char *"
+      },
+      {
+        "name": "index",
+        "site": 66,
+        "type": "long long"
+      }
+    ]
+  },
+  "expression": {
+    "start_byte": 84,
+    "end_byte": 97
+  },
+  "operator": "+",
+  "base": {
+    "kind": "parameter",
+    "span": {
+      "start_byte": 84,
+      "end_byte": 90
+    },
+    "binding": 48
+  },
+  "offset": {
+    "kind": "integer",
+    "span": {
+      "start_byte": 94,
+      "end_byte": 96
+    },
+    "binding": null
+  }
+}

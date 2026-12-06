@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "account-external-identifier-control-verification",
+    "revision": "fixture-1",
+    "policy": "approved-account-user-channel-challenge-and-control-proof"
+  },
+  "profiles": [
+    "cwe/external-identity-examples"
+  ],
+  "sources": [
+    {
+      "id": "identity-source",
+      "path": "external-identity-checked.lean",
+      "sha256": "be0cde4cc3490365cf379fae1ca098ce2bb48d51d207403103a4ca132ba17a81"
+    }
+  ],
+  "model": {
+    "path": "external-identity-checked.lean",
+    "sha256": "be0cde4cc3490365cf379fae1ca098ce2bb48d51d207403103a4ca132ba17a81"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceExternalIdentity.program",
+      "source": "identity-source",
+      "start_byte": 98,
+      "end_byte": 131,
+      "sha256": "778f706b483a87cd94650c3116829d9e4c11f9acb2c13eb446637dead140c219",
+      "mode": "direct-lean",
+      "interpretation": "Compile complete source declarations and refine all parameters and complete results. Host observations bind snapshot, account, account user, challenge identity and incarnation, external identifier kind/value, actual delivery, response and time window. The checked implementation performs all approved comparisons, records the actual inspection, associates the account, and consumes the challenge. Raw evidence and reported verification are separate from actual verification; valid evidence without inspection remains unverified. All four channel kinds, known absent versus unknown response, freshness, replay, pre-verification rejection and post-association failure remain distinct. Source refinement preserves actual associations, inspections, consumption, original requests, errors and append-only redacted audit history. Host evidence and a soundness argument must establish that this approved challenge/response protocol proves actual channel control; matching Nat nonces does not prove cryptographic security. These are complete executable mathematical source implementations, not arbitrary external-language extraction or login authentication.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceExternalIdentity.evaluate",
+      "source": "identity-source",
+      "start_byte": 133,
+      "end_byte": 355,
+      "sha256": "f93af83a3162d8d6cf9c15b0b82921499c5e406b64bf1b14ced86bcc20eb4978",
+      "mode": "direct-lean",
+      "interpretation": "Compile complete source declarations and refine all parameters and complete results. Host observations bind snapshot, account, account user, challenge identity and incarnation, external identifier kind/value, actual delivery, response and time window. The checked implementation performs all approved comparisons, records the actual inspection, associates the account, and consumes the challenge. Raw evidence and reported verification are separate from actual verification; valid evidence without inspection remains unverified. All four channel kinds, known absent versus unknown response, freshness, replay, pre-verification rejection and post-association failure remain distinct. Source refinement preserves actual associations, inspections, consumption, original requests, errors and append-only redacted audit history. Host evidence and a soundness argument must establish that this approved challenge/response protocol proves actual channel control; matching Nat nonces does not prove cryptographic security. These are complete executable mathematical source implementations, not arbitrary external-language extraction or login authentication.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceExternalIdentity.execute",
+      "source": "identity-source",
+      "start_byte": 357,
+      "end_byte": 709,
+      "sha256": "e1c36e74d9b8c712b38d519c789eacd0ca44175205b1f2bebb5a9562567315b0",
+      "mode": "direct-lean",
+      "interpretation": "Compile complete source declarations and refine all parameters and complete results. Host observations bind snapshot, account, account user, challenge identity and incarnation, external identifier kind/value, actual delivery, response and time window. The checked implementation performs all approved comparisons, records the actual inspection, associates the account, and consumes the challenge. Raw evidence and reported verification are separate from actual verification; valid evidence without inspection remains unverified. All four channel kinds, known absent versus unknown response, freshness, replay, pre-verification rejection and post-association failure remain distinct. Source refinement preserves actual associations, inspections, consumption, original requests, errors and append-only redacted audit history. Host evidence and a soundness argument must establish that this approved challenge/response protocol proves actual channel control; matching Nat nonces does not prove cryptographic security. These are complete executable mathematical source implementations, not arbitrary external-language extraction or login authentication.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceExternalIdentity.program = (CWE.ExternalIdentityRuntime.Program.checked)"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ environment response machine request, SourceExternalIdentity.evaluate environment response machine request = CWE.ExternalIdentityRuntime.evaluate (.checked) environment response machine request"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ environment response machine request history, SourceExternalIdentity.execute environment response machine request history = CWE.ExternalIdentityRuntime.execute (.checked) environment response machine request history"
+    }
+  ],
+  "claim": "(∀ environment response machine request known observation, (SourceExternalIdentity.evaluate environment response machine request).2 = .completed known observation → ¬ CWE.ImproperExternalIdentityVerification (CWE.ExternalIdentityInterpretation.model known observation) ()) ∧ (open CWE CWE.ExternalIdentityInput CWE.ExternalIdentityRuntime CWE.ExternalIdentityInterpretation CWE.ExternalIdentityExamples in\nSourceExternalIdentity.evaluate environment response machine request = (successMachine, .completed known success))",
+  "observation_axioms": []
+}

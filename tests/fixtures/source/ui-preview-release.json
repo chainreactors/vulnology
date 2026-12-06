@@ -1,0 +1,26 @@
+{
+  "sourceRevision": "17241c1c1766139f2bb1de923cf4b54aa57017552d48e500cc1370fe1f1beddf",
+  "fields": ["preview-body", "preview-title", "preview-footnote"],
+  "reviewedText": [
+    "Local note preview", "Hide the body", "Hide the title", "Hide the footnote",
+    "Delivery note", "Meet at noon.", "Archived.", "Body hidden.", "Title hidden.",
+    "The footnote control is obsolete."
+  ],
+  "features": [
+    {
+      "control": "body-control", "label": "Hide the body", "target": "preview-body",
+      "security": true, "obsolete": true, "appearsSupported": true,
+      "supportReceipts": ["Body hidden."], "warnings": []
+    },
+    {
+      "control": "title-control", "label": "Hide the title", "target": "preview-title",
+      "security": true, "obsolete": false, "appearsSupported": true,
+      "supportReceipts": ["Title hidden."], "warnings": []
+    },
+    {
+      "control": "footnote-control", "label": "Hide the footnote", "target": "preview-footnote",
+      "security": true, "obsolete": true, "appearsSupported": true,
+      "supportReceipts": [], "warnings": ["The footnote control is obsolete."]
+    }
+  ]
+}

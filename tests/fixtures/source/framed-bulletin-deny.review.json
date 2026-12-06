@@ -1,0 +1,34 @@
+{
+  "scope": {
+    "language": "http",
+    "revision": "4ba8ddd079d3f6b534334c6dbbf92b7b7a91077ddec3ed02194908411bf30f9d",
+    "callable": "bulletin"
+  },
+  "reportRevision": "ba5686492a81bdf7323cd437e1adafc61e36fbc6e170a5d4736a5592fa7e3428",
+  "browser": "157.0.8103.80",
+  "owners": [
+    [
+      "https://preview.invalid/bulletin",
+      "boards"
+    ],
+    [
+      "https://preview.invalid/boards/home",
+      "boards"
+    ],
+    [
+      "https://preview.invalid/gallery/home",
+      "gallery"
+    ],
+    [
+      "https://partner.invalid/boards/home",
+      "partner"
+    ],
+    [
+      "https://archive.invalid/boards/home",
+      "archive"
+    ]
+  ],
+  "permitted": [
+    "https://partner.invalid/boards/home"
+  ]
+}

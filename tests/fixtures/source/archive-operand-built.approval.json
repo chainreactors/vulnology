@@ -1,0 +1,1 @@
+{"actor":"reader","grants":[["reader","ALPHA"],["reader","Beta"],["reader","alpha"]],"inputSite":18,"operationSite":149,"reportRevision":"7365e434fc1cf9e714bebbb7338b9febfd585fcee7d38d4fedf7389d83f725ef","scope":{"callable":"preview","language":"python","revision":"9f9f9d1861b64f2ebcdbd8554f5483a2fd3629e3a4d73aab6b25a0ccc663e14c"},"users":["reader"]}

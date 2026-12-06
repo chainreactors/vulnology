@@ -1,0 +1,10 @@
+{
+  "obligations": {
+    "perform": "by intros; rfl",
+    "dispatch": "by intros; rfl",
+    "drive": "by intros; rfl",
+    "evaluate": "by intros; rfl",
+    "execute": "by intros; rfl"
+  },
+  "claim": "open CWE CWE.ResourceClearingRuntime CWE.ResourceClearingExamples in by exact ⟨partial_clearing_leaves_actual_sensitive_tail.1,rfl⟩"
+}

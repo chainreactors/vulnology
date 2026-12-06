@@ -1,0 +1,27 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "preview",
+    "revision": "ca621a7548f9810786add8de0e73952633218a03b0073c303f01573896453fff"
+  },
+  "context": "local-preview-accounting-v1",
+  "calibrationRevision": "fda33033eeb4ea8010e8446b7f917e1716cd040b8a84f42c6d5bbdee2c0e8f29",
+  "operationSite": 200,
+  "supply": {
+    "limited": true,
+    "automatic": false,
+    "maxEnergy": 6
+  },
+  "billing": {
+    "restricted": false,
+    "rate": null,
+    "allowance": null
+  },
+  "requiresMechanism": true,
+  "reports": {
+    "missing": "cd62f7d2da97a608ddfbe56fb6690770ddcde2c57190f75f69ead4c8d2272bd0",
+    "underbooked": "f9ff4b42a5b83e67c0c1cf43c8b2c65306396004e7042695ffd23c6fc1f25124",
+    "restricted": "4ad6eb3cddcdf7d427b1a18e2525d584714d6f6a25ff055ce81020cec23da9c1",
+    "skipped": "335db43c94ea80d796e806218f21080781cf16b4818e6febc64db322ac4774b9"
+  }
+}

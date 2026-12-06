@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "token-encoder",
+    "revision": "fixture-1",
+    "policy": "one-data-record"
+  },
+  "profiles": [
+    "cwe/neutralization"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "neutralize-bypass.lean",
+      "sha256": "3f8b2921d336a53707dfeb3d83cb9af5f87b0ee460d9fb827d52ff079ad1941d"
+    }
+  ],
+  "model": {
+    "path": "neutralize-bypass.lean",
+    "sha256": "3f8b2921d336a53707dfeb3d83cb9af5f87b0ee460d9fb827d52ff079ad1941d"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 284,
+      "sha256": "3f8b2921d336a53707dfeb3d83cb9af5f87b0ee460d9fb827d52ff079ad1941d",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact token-encoder source unchanged and prove it refines quoting that preserves every input as one data record. This is not an external SQL or shell parser.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceNeutralization.escape input = CWE.NeutralizationExamples.quoted input"
+    }
+  ],
+  "claim": "∀ input, ¬ CWE.ImproperNeutralization (CWE.NeutralizationExamples.flow SourceNeutralization.escape) input",
+  "observation_axioms": []
+}

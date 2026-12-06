@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "invalid-special-element-token-encoder",
+    "revision": "fixture-1",
+    "policy": "single-data-record"
+  },
+  "profiles": [
+    "cwe/special-element-validity"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "neutralize.lean",
+      "sha256": "d3cc985e63c92f9d87091b094430bbe6419d08975c216502e80b5789bb794a73"
+    }
+  ],
+  "model": {
+    "path": "neutralize.lean",
+    "sha256": "d3cc985e63c92f9d87091b094430bbe6419d08975c216502e80b5789bb794a73"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 344,
+      "sha256": "d3cc985e63c92f9d87091b094430bbe6419d08975c216502e80b5789bb794a73",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact token encoder and refine it to the existing all-literal encoder. Bind its actual SpecialElementFlow to the invalid-use model. Complete quoting excludes an unintended special-element interpretation for every input and every host-approved invalid-use grammar. Grammar invalidity is distinct from intended interpretation; user influence and invalidity of the same produced wire and outcome are required. The grammar, input influence and source acquisition still require host approval. This does not certify an external language or parser.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceNeutralization.escape input = CWE.NeutralizationExamples.quoted input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.SpecialElementValidity (List Nat) (List CWE.NeutralizationExamples.Symbol) (List (List Nat))), m.elements = CWE.NeutralizationExamples.elements SourceNeutralization.escape \u2192 \u00ac CWE.ImproperInvalidSpecialElementHandling m input",
+  "observation_axioms": []
+}

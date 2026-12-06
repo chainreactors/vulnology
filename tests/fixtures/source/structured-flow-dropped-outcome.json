@@ -1,0 +1,39 @@
+{
+  "format": "witness-structured-control-flow-source/1",
+  "language": "go",
+  "source_sha256": "b02196ddd49f22371db841b913ce992fe89920b27d398504f8a35ab02c83ccff",
+  "function": "Parallel",
+  "start_byte": 130,
+  "end_byte": 148,
+  "blocks": [
+    {
+      "id": 0,
+      "walk": []
+    },
+    {
+      "id": 1,
+      "walk": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": 134,
+      "walk": [
+        0
+      ]
+    }
+  ],
+  "arcs": [
+    {
+      "id": 0,
+      "origin": 0,
+      "destination": 134
+    },
+    {
+      "id": 1,
+      "origin": 134,
+      "destination": 1
+    }
+  ]
+}

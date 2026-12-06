@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "switch-control-changed-intent",
+    "revision": "fixture-1",
+    "policy": "static-default-actual-fallthrough-and-nonempty-universal-expression"
+  },
+  "profiles": [
+    "cwe/switch-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "branching-source",
+      "path": "switch-control-changed-intent.lean",
+      "sha256": "f3b5c292365caddd0baaa816d8246ebde40c7e392c74d5ce513fa097a8e1a784"
+    }
+  ],
+  "model": {
+    "path": "switch-control-changed-intent.lean",
+    "sha256": "f3b5c292365caddd0baaa816d8246ebde40c7e392c74d5ce513fa097a8e1a784"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSwitchControlChangedIntent.program",
+      "source": "branching-source",
+      "start_byte": 0,
+      "end_byte": 660,
+      "sha256": "f3b5c292365caddd0baaa816d8246ebde40c7e392c74d5ce513fa097a8e1a784",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed mathematical Lean source interpretation; no external-language parser is claimed. Fixed approved domain and branch intent, actual source Program, validated source AST, full actual interpreter evaluation, public result/report and raw error/audit execution are separately pinned. Missing default is a static multi-condition source property even for dead source or an exhaustive current approved input domain. Omitted break requires actual code from multiple condition-associated nonempty bodies along the real fallthrough path and independently approved stop intent; return, final case, grouped empty labels and intentional fallthrough are excluded. Always true/false requires one fixed actual AST, a nonempty approved domain and successful unique actual evaluation for every domain input; reports and unevaluated returned constants provide no expression execution. Missing source/input/operand and unsupported syntax return explicit audited errors, never default values. Audit preserves the complete prefix and records occurrence/count/error without input, state or source contents.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlChangedIntent.environment = CWE.SwitchControlProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlChangedIntent.program = (CWE.SwitchControlProtocol.repaired : CWE.SwitchControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlChangedIntent.reporting = (.exact : CWE.SwitchControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlChangedIntent.parsed = CWE.SwitchControlProtocol.sourceParse SourceSwitchControlChangedIntent.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlChangedIntent.evaluate request = CWE.SwitchControlProtocol.evaluate SourceSwitchControlChangedIntent.environment SourceSwitchControlChangedIntent.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlChangedIntent.run request = CWE.SwitchControlProtocol.present SourceSwitchControlChangedIntent.reporting (SourceSwitchControlChangedIntent.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request history, SourceSwitchControlChangedIntent.execute request history = CWE.SwitchControlProtocol.execute SourceSwitchControlChangedIntent.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.SwitchControlProtocol in (¬ MissingDefaultCase (CWE.SwitchControlProtocol.staticModel SourceSwitchControlChangedIntent.program) ()) ∧\n (¬ OmittedBreakInSwitch (CWE.SwitchControlProtocol.switchModel SourceSwitchControlChangedIntent.environment SourceSwitchControlChangedIntent.program) ()) ∧\n (∀ selector before, SourceSwitchControlChangedIntent.run ⟨41,some selector,some before⟩ = CWE.SwitchControlProtocol.present .exact (.ran (CWE.SwitchControlProtocol.run CWE.SwitchControlProtocol.safeBranches selector before))) ∧\n (∀ request, SourceSwitchControlChangedIntent.run request = CWE.SwitchControlProtocol.present .exact (CWE.SwitchControlProtocol.evaluate CWE.SwitchControlProtocol.approved CWE.SwitchControlProtocol.repaired request)) ∧\n (∀ request history, (SourceSwitchControlChangedIntent.execute request history).2 = history ++ [⟨request.occurrence,CWE.SwitchControlProtocol.summary (SourceSwitchControlChangedIntent.run request)⟩])",
+  "observation_axioms": []
+}

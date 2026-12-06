@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro environment source machine request; rfl",
+    "execution": "by intro environment source machine request history; rfl"
+  },
+  "claim": "by rw [obligation1]; exact CWE.DataPropagationExamples.field_name_without_needed_value_is_insufficient"
+}

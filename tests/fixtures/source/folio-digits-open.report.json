@@ -1,0 +1,105 @@
+{
+  "format": "witness-python-folio-route/1",
+  "source_sha256": "6112424a4db584fc43f6bdcfa33e2a7dbcd65f84ba5a620fadef5781119f62c5",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "route_folio",
+  "parameters": [
+    "entry",
+    "shelf",
+    "typed",
+    "fresh",
+    "kind_of",
+    "text_of"
+  ],
+  "entrySite": 4,
+  "bodySite": 67,
+  "typeLocal": "numbered",
+  "stateLocal": "active",
+  "sites": {
+    "typeRead": 67,
+    "stateRead": 152,
+    "guard": 224,
+    "catalogue": 256,
+    "hold": 297,
+    "finish": 319
+  },
+  "pythonType": "str",
+  "value": "17",
+  "phase": "open",
+  "sqliteVersion": "3.54.1",
+  "trials": [
+    {
+      "typed": false,
+      "fresh": false,
+      "cached": true,
+      "active": true,
+      "trace": [
+        67,
+        152,
+        224,
+        256,
+        319
+      ],
+      "assumedType": true,
+      "assumedState": true,
+      "destination": "catalogue",
+      "storedType": "text",
+      "value": "17"
+    },
+    {
+      "typed": false,
+      "fresh": true,
+      "cached": true,
+      "active": true,
+      "trace": [
+        67,
+        152,
+        224,
+        256,
+        319
+      ],
+      "assumedType": true,
+      "assumedState": true,
+      "destination": "catalogue",
+      "storedType": "text",
+      "value": "17"
+    },
+    {
+      "typed": true,
+      "fresh": false,
+      "cached": true,
+      "active": true,
+      "trace": [
+        67,
+        152,
+        224,
+        297,
+        319
+      ],
+      "assumedType": false,
+      "assumedState": true,
+      "destination": "holding",
+      "storedType": "text",
+      "value": "17"
+    },
+    {
+      "typed": true,
+      "fresh": true,
+      "cached": true,
+      "active": true,
+      "trace": [
+        67,
+        152,
+        224,
+        297,
+        319
+      ],
+      "assumedType": false,
+      "assumedState": true,
+      "destination": "holding",
+      "storedType": "text",
+      "value": "17"
+    }
+  ]
+}

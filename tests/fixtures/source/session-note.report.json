@@ -1,0 +1,177 @@
+{
+  "format": "witness-python-session-note/1",
+  "source_sha256": "d7b8bcfac908512ccc5e7c99423ec2a218c46f1f13debdebe45e6dd1703685a6",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "dispatch_note",
+  "parameters": [
+    "ledger",
+    "session",
+    "note",
+    "deliver",
+    "consume"
+  ],
+  "entrySite": 4,
+  "bodySite": 64,
+  "keys": [
+    {
+      "actor": "orchard",
+      "generation": 1
+    },
+    {
+      "actor": "orchard",
+      "generation": 2
+    },
+    {
+      "actor": "harbour",
+      "generation": 1
+    }
+  ],
+  "payloads": [
+    "public caption",
+    "public caption",
+    "public caption"
+  ],
+  "trials": [
+    {
+      "session": 0,
+      "write": null,
+      "deliver": true,
+      "used": [],
+      "returned": null,
+      "stored": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "session": 2,
+      "write": null,
+      "deliver": false,
+      "used": [],
+      "returned": null,
+      "stored": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "session": 0,
+      "write": 0,
+      "deliver": true,
+      "used": [],
+      "returned": 0,
+      "stored": [
+        0,
+        null,
+        null
+      ]
+    },
+    {
+      "session": 1,
+      "write": 1,
+      "deliver": false,
+      "used": [
+        {
+          "session": 1,
+          "stamp": 1
+        }
+      ],
+      "returned": null,
+      "stored": [
+        0,
+        1,
+        null
+      ]
+    },
+    {
+      "session": 0,
+      "write": null,
+      "deliver": false,
+      "used": [
+        {
+          "session": 0,
+          "stamp": 0
+        }
+      ],
+      "returned": null,
+      "stored": [
+        0,
+        1,
+        null
+      ]
+    },
+    {
+      "session": 1,
+      "write": null,
+      "deliver": true,
+      "used": [],
+      "returned": 1,
+      "stored": [
+        0,
+        1,
+        null
+      ]
+    },
+    {
+      "session": 0,
+      "write": 2,
+      "deliver": false,
+      "used": [
+        {
+          "session": 0,
+          "stamp": 2
+        }
+      ],
+      "returned": null,
+      "stored": [
+        2,
+        1,
+        null
+      ]
+    },
+    {
+      "session": 1,
+      "write": null,
+      "deliver": false,
+      "used": [
+        {
+          "session": 1,
+          "stamp": 1
+        }
+      ],
+      "returned": null,
+      "stored": [
+        2,
+        1,
+        null
+      ]
+    },
+    {
+      "session": 0,
+      "write": null,
+      "deliver": true,
+      "used": [],
+      "returned": 2,
+      "stored": [
+        2,
+        1,
+        null
+      ]
+    },
+    {
+      "session": 2,
+      "write": null,
+      "deliver": true,
+      "used": [],
+      "returned": null,
+      "stored": [
+        2,
+        1,
+        null
+      ]
+    }
+  ]
+}

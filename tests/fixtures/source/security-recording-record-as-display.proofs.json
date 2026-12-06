@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "transition": "by intro available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl"
+  },
+  "claim": "open CWE CWE.SecurityRecordingRuntime CWE.SecurityRecordingExamples in record_alone_does_not_fulfill_required_display"
+}

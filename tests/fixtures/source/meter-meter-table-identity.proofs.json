@@ -1,0 +1,1 @@
+{"claim":"open CWE CWE.MeterTable MeterSource in\nby\n  set_option maxRecDepth 8192 in\n    refine ⟨obligation0, ?_⟩\n    simp only [DuplicateKeyInAssociativeList, collision_iff]\n    decide","obligations":{"lookups":"by set_option maxRecDepth 8192 in rfl"}}

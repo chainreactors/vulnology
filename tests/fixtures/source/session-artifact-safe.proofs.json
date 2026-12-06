@@ -1,0 +1,11 @@
+{
+  "obligations": {
+    "artifact": "by rfl",
+    "policy": "by intro material; rfl",
+    "evaluation": "by intro material inventory; rfl",
+    "operation": "by intro issued presented moment; rfl",
+    "execution": "by intro material occurrence inventory history; rfl",
+    "access": "by intro occurrence issued presented moment history; rfl"
+  },
+  "claim": "by\n  refine ⟨?_, ?_, ?_⟩\n  · intro lifecycle material inventory\n    rw [obligation2]\n    exact CWE.SessionArtifactInterpretation.per_session_excludes_1467 lifecycle inventory\n  · rw [obligation2]; exact CWE.SessionArtifactExamples.individual_complete_result\n  · intro history; rw [obligation4]; exact CWE.SessionArtifactExamples.unknown_inventory_is_retained _ history"
+}

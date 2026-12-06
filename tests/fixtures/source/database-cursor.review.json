@@ -1,0 +1,17 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "read_sample",
+    "revision": "625f2bfbd6a2370d20031a93d73d897db78a5da687e5efc5c998ac430bc846c3"
+  },
+  "reports": {
+    "open": "a512defeb298c8561c8cb9640a91091e3941470ed1fac7baa3cc2ee314c25710",
+    "closed": "b6118cdfd004ac30b426475f2c5e65e8263f16b3960b20415b1845466465ca7f",
+    "peer": "9f9f90238b6e0c3dfd889dc950d1ba0cf046777e53d0561591f39d0561e3f042"
+  },
+  "sqliteSourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "primary": 62,
+  "spare": 96,
+  "boundary": 275,
+  "closeDue": true
+}

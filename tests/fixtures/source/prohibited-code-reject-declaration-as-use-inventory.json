@@ -1,0 +1,12 @@
+{
+  "format": "witness-resolved-code-uses/1",
+  "scope": "sample release",
+  "declared": [
+    {
+      "kind": "library",
+      "qualified_name": "sample/formats",
+      "revision": "r1"
+    }
+  ],
+  "uses": []
+}

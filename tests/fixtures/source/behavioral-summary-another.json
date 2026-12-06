@@ -1,0 +1,12 @@
+{
+  "format": "witness-callable-documentation-source/1",
+  "language": "typescript",
+  "source_sha256": "b8239698be5211d0840c52fae505f029fdefab637e7a3c293f2ea609566e7556",
+  "function": "another",
+  "comments": [
+    {
+      "start_byte": 177,
+      "end_byte": 224
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-error-message-provenance/wrapped",
+    "revision": "fixture-1",
+    "policy": "actual-factory-call-trace-independent-host-content-and-observation"
+  },
+  "profiles": [
+    "cwe/error-message-provenance"
+  ],
+  "sources": [
+    {
+      "id": "diagnostic-source",
+      "path": "error-message-provenance-drop-raw.lean",
+      "sha256": "6665940dc605adc96c7d9f45b834b245b269641e8a1cc1f7f4dd5a24827cf034"
+    }
+  ],
+  "model": {
+    "path": "error-message-provenance-drop-raw.lean",
+    "sha256": "6665940dc605adc96c7d9f45b834b245b269641e8a1cc1f7f4dd5a24827cf034"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceErrorMessageProvenance.wrapped",
+      "source": "diagnostic-source",
+      "start_byte": 475,
+      "end_byte": 1030,
+      "sha256": "f3cecef853f12b0e9ee694c72b4ce35ce895de1b81584618a3f293e60845da78",
+      "mode": "direct-lean",
+      "interpretation": "The complete source operation performs actual file checks or integer division and invokes concrete local, independent host external, caught or wrapper factories. Same-message content sensitivity remains in the original host policy; reported origin labels have no authority. A retained external original and a new product wrapper are separate artifacts.",
+      "obligations": [
+        "transition"
+      ]
+    },
+    {
+      "declaration": "SourceErrorMessageProvenance.evaluate",
+      "source": "diagnostic-source",
+      "start_byte": 1196,
+      "end_byte": 1397,
+      "sha256": "eaf455da4157ea34aecf7f9bcbbf21fd845bd34dff524f821abb1e13b605774c",
+      "mode": "direct-lean",
+      "interpretation": "The complete arbitrary finite request sequence preserves actual events and factory/call traces, complete generated messages, partial stored output, exact pending suffix, first error and all diagnostics. The closed typed domain has 22 inputs plus explicit unknown; all 11 legal operations complete under the safe handler.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceErrorMessageProvenance.execute",
+      "source": "diagnostic-source",
+      "start_byte": 1399,
+      "end_byte": 1645,
+      "sha256": "2b8b803608e5a9ec9a3de2393237fa4d6601d4cca36eb3b70ec8776338d8cf2a",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited operation uses every actual environment/input/state/history argument; each fresh call appends its exact occurrence-bound summary, and an already failed call preserves state and history before inspecting further input.",
+      "obligations": [
+        "execute"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "transition",
+      "statement": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in ∀ available item state, SourceErrorMessageProvenance.wrapped available item state = CWE.ErrorMessageProvenanceRuntime.evaluate ({ CWE.ErrorMessageProvenanceRuntime.safe with handler := .wrap,wrapperScrub := false }) available item state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in ∀ operation available requests state, SourceErrorMessageProvenance.evaluate operation available requests state = run operation available requests state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in ∀ operation available item state history, SourceErrorMessageProvenance.execute operation available item state history = execute operation available item state history"
+    }
+  ],
+  "claim": "open CWE CWE.ErrorMessageProvenanceRuntime CWE.ErrorMessageProvenanceExamples in SelfGeneratedSensitiveError (provenanceModel environment (SourceErrorMessageProvenance.evaluate SourceErrorMessageProvenance.wrapped (some environment) [callRequest] (initial (some 8)))) () ∧ ExternallyGeneratedSensitiveError (provenanceModel environment (SourceErrorMessageProvenance.evaluate SourceErrorMessageProvenance.wrapped (some environment) [callRequest] (initial (some 8)))) ()"
+}

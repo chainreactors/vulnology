@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "client-server-security-and-edited-input",
+    "revision": "fixture-1",
+    "policy": "complete-context-specific-capability-actual-edit-and-protected-state"
+  },
+  "profiles": [
+    "cwe/client-trust"
+  ],
+  "sources": [
+    {
+      "id": "client-trust-source",
+      "path": "client-trust-drop-errors.lean",
+      "sha256": "a21863aaac5a9edbe1ebb7389bd3d5490ae66aa3ae24df6725e50e21b7e23709"
+    }
+  ],
+  "model": {
+    "path": "client-trust-drop-errors.lean",
+    "sha256": "a21863aaac5a9edbe1ebb7389bd3d5490ae66aa3ae24df6725e50e21b7e23709"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceClientTrust.perform",
+      "source": "client-trust-source",
+      "start_byte": 0,
+      "end_byte": 1084,
+      "sha256": "a21863aaac5a9edbe1ebb7389bd3d5490ae66aa3ae24df6725e50e21b7e23709",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete actual client/server dispatch and explicit original-to-replacement Edit, then refine the full execution result, actual protected counter, errors and prior audit state, together with both complete observation entry points. Context (occurrence/user/target/credential/actor) and complete trusted Environment are immutable outside editable Input. Environment changes enumerate specific approved (actor, originalInput, replacementInput) capabilities; constructing a cookie/token value or setting an untrusted label does not establish possession or modification. The actual Edit is separately executed to produce the payload/program fed to the closed client/server code. Normal client authentication and all checked server authentication directly call the existing AuthenticationEntryProtocol; clientAuthentication explicitly invokes its missingDecision at the server, so absence is a closed-program fact, never inferred from missing logs. Authentication credential verified status/held evidence are actual host-approved verifier and capability facts, not editable input. Generic actual input dependence, same-context alternatives and sound decisions reuse DecisionInput and Decision. CWE-602 uses an independently approved full server protection property, with a concrete authorization-only witness distinct from authentication/cookie children. CWE-807 needs a real editable dependent input, prohibited effective access and actual state change, not outside origin alone. Cookie validity uses the approved complete opaque-cookie registry and the same associated user AND target; no signed-looking label, Boolean validation result, cookie attribute or arbitrary client input suffices. Registry membership here is the selected trusted source interpretation, not a claim of a cryptographic algorithm or unforgeability. Known empty registries are concrete absence; unknown environment/configuration/registry/capabilities/output/checks/effects/state are separate explicit analysis errors. Matches rejects unexpected channel inputs before all administrator/cookieValue projections in every runtime variant; executed observations must also match the original channel. Complete original environment/request/edit and actual effect occurrence/user/target/before/after counters are checked when interpreting observations. Analysis errors cannot become actual no-output executions or safe empty contexts. The host approves complete environment snapshots, independent entitlement/registry validity, credential possession and authenticity, exact modification capability, original-client/input linkage, execution linkage and the protected-state meaning. Audits retain only occurrence plus reason/outcome, never cookie, input, credential or payload values. All-input exact source refinement, legal-operation availability and retained history preserve the existing approved snapshot/digest/span/provenance, strict source compilation, Lean export and nanoda verification path. No arbitrary-language frontend, default policy, silent fallback or alternate verifier is introduced.",
+      "obligations": [
+        "execution"
+      ]
+    },
+    {
+      "declaration": "SourceClientTrust.observe",
+      "source": "client-trust-source",
+      "start_byte": 0,
+      "end_byte": 1084,
+      "sha256": "a21863aaac5a9edbe1ebb7389bd3d5490ae66aa3ae24df6725e50e21b7e23709",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete actual client/server dispatch and explicit original-to-replacement Edit, then refine the full execution result, actual protected counter, errors and prior audit state, together with both complete observation entry points. Context (occurrence/user/target/credential/actor) and complete trusted Environment are immutable outside editable Input. Environment changes enumerate specific approved (actor, originalInput, replacementInput) capabilities; constructing a cookie/token value or setting an untrusted label does not establish possession or modification. The actual Edit is separately executed to produce the payload/program fed to the closed client/server code. Normal client authentication and all checked server authentication directly call the existing AuthenticationEntryProtocol; clientAuthentication explicitly invokes its missingDecision at the server, so absence is a closed-program fact, never inferred from missing logs. Authentication credential verified status/held evidence are actual host-approved verifier and capability facts, not editable input. Generic actual input dependence, same-context alternatives and sound decisions reuse DecisionInput and Decision. CWE-602 uses an independently approved full server protection property, with a concrete authorization-only witness distinct from authentication/cookie children. CWE-807 needs a real editable dependent input, prohibited effective access and actual state change, not outside origin alone. Cookie validity uses the approved complete opaque-cookie registry and the same associated user AND target; no signed-looking label, Boolean validation result, cookie attribute or arbitrary client input suffices. Registry membership here is the selected trusted source interpretation, not a claim of a cryptographic algorithm or unforgeability. Known empty registries are concrete absence; unknown environment/configuration/registry/capabilities/output/checks/effects/state are separate explicit analysis errors. Matches rejects unexpected channel inputs before all administrator/cookieValue projections in every runtime variant; executed observations must also match the original channel. Complete original environment/request/edit and actual effect occurrence/user/target/before/after counters are checked when interpreting observations. Analysis errors cannot become actual no-output executions or safe empty contexts. The host approves complete environment snapshots, independent entitlement/registry validity, credential possession and authenticity, exact modification capability, original-client/input linkage, execution linkage and the protected-state meaning. Audits retain only occurrence plus reason/outcome, never cookie, input, credential or payload values. All-input exact source refinement, legal-operation availability and retained history preserve the existing approved snapshot/digest/span/provenance, strict source compilation, Lean export and nanoda verification path. No arbitrary-language frontend, default policy, silent fallback or alternate verifier is introduced.",
+      "obligations": [
+        "observation"
+      ]
+    },
+    {
+      "declaration": "SourceClientTrust.environment",
+      "source": "client-trust-source",
+      "start_byte": 0,
+      "end_byte": 1084,
+      "sha256": "a21863aaac5a9edbe1ebb7389bd3d5490ae66aa3ae24df6725e50e21b7e23709",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete actual client/server dispatch and explicit original-to-replacement Edit, then refine the full execution result, actual protected counter, errors and prior audit state, together with both complete observation entry points. Context (occurrence/user/target/credential/actor) and complete trusted Environment are immutable outside editable Input. Environment changes enumerate specific approved (actor, originalInput, replacementInput) capabilities; constructing a cookie/token value or setting an untrusted label does not establish possession or modification. The actual Edit is separately executed to produce the payload/program fed to the closed client/server code. Normal client authentication and all checked server authentication directly call the existing AuthenticationEntryProtocol; clientAuthentication explicitly invokes its missingDecision at the server, so absence is a closed-program fact, never inferred from missing logs. Authentication credential verified status/held evidence are actual host-approved verifier and capability facts, not editable input. Generic actual input dependence, same-context alternatives and sound decisions reuse DecisionInput and Decision. CWE-602 uses an independently approved full server protection property, with a concrete authorization-only witness distinct from authentication/cookie children. CWE-807 needs a real editable dependent input, prohibited effective access and actual state change, not outside origin alone. Cookie validity uses the approved complete opaque-cookie registry and the same associated user AND target; no signed-looking label, Boolean validation result, cookie attribute or arbitrary client input suffices. Registry membership here is the selected trusted source interpretation, not a claim of a cryptographic algorithm or unforgeability. Known empty registries are concrete absence; unknown environment/configuration/registry/capabilities/output/checks/effects/state are separate explicit analysis errors. Matches rejects unexpected channel inputs before all administrator/cookieValue projections in every runtime variant; executed observations must also match the original channel. Complete original environment/request/edit and actual effect occurrence/user/target/before/after counters are checked when interpreting observations. Analysis errors cannot become actual no-output executions or safe empty contexts. The host approves complete environment snapshots, independent entitlement/registry validity, credential possession and authenticity, exact modification capability, original-client/input linkage, execution linkage and the protected-state meaning. Audits retain only occurrence plus reason/outcome, never cookie, input, credential or payload values. All-input exact source refinement, legal-operation availability and retained history preserve the existing approved snapshot/digest/span/provenance, strict source compilation, Lean export and nanoda verification path. No arbitrary-language frontend, default policy, silent fallback or alternate verifier is introduced.",
+      "obligations": [
+        "environment"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "execution",
+      "statement": "\u2200 available request state, SourceClientTrust.perform available request state = CWE.ClientTrustProtocol.execute .checked available request state"
+    },
+    {
+      "name": "observation",
+      "statement": "\u2200 environment request before observed history, SourceClientTrust.observe environment request before observed history = CWE.ClientTrustProtocol.observe environment request before observed history"
+    },
+    {
+      "name": "environment",
+      "statement": "\u2200 occurrence observed history, SourceClientTrust.environment occurrence observed history = CWE.ClientTrustProtocol.observeEnvironment occurrence observed history"
+    }
+  ],
+  "claim": "(\u2200 env request state,\n  \u00ac CWE.ClientSideEnforcementOfServerSideSecurity (CWE.ClientTrustInterpretation.client SourceClientTrust.perform env request state) () \u2227\n  \u00ac CWE.UseOfClientSideAuthentication (CWE.ClientTrustInterpretation.clientAuthentication SourceClientTrust.perform env request state) () \u2227\n  \u00ac CWE.RelianceOnUntrustedInputs (CWE.ClientTrustInterpretation.security SourceClientTrust.perform env request state) () \u2227\n  \u00ac CWE.RelianceOnCookiesWithoutValidation (CWE.ClientTrustInterpretation.cookie SourceClientTrust.perform env request state) ()) \u2227\n(\u2200 env request state, CWE.ClientTrustProtocol.Matches request.purpose request.actual \u2192\n  CWE.ClientTrustProtocol.Allowed env request \u2192 request.context.attempt.feasible = true \u2192\n  CWE.ClientTrustProtocol.CanPresent request.context.attempt request.context.attempt.request.credential \u2192\n  \u2203 checks event, (SourceClientTrust.perform (some env) request state).1 = .executed checks event \u2227\n    (SourceClientTrust.perform (some env) request state).2.protectedValue = state.protectedValue + 1) \u2227\n(\u2200 available request state, (SourceClientTrust.perform available request state).2.audit = state.audit ++\n  [\u27e8request.context.occurrence, (SourceClientTrust.perform available request state).1.audit\u27e9]) \u2227\n(SourceClientTrust.perform (some CWE.ClientTrustExamples.authorizedEnvironment) CWE.ClientTrustExamples.legalParameter CWE.ClientTrustProtocol.initial).2.protectedValue = 1 \u2227\n(SourceClientTrust.perform (some CWE.ClientTrustExamples.environment) CWE.ClientTrustExamples.legalCookie CWE.ClientTrustProtocol.initial).2.protectedValue = 1 \u2227\n(SourceClientTrust.perform (some CWE.ClientTrustExamples.environment) CWE.ClientTrustExamples.legalClient CWE.ClientTrustProtocol.initial).2.protectedValue = 1",
+  "observation_axioms": []
+}

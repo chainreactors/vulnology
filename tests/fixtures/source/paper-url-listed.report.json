@@ -1,0 +1,65 @@
+{
+  "format": "witness-python-paper-url/1",
+  "source_sha256": "7bce3fc195470eae25b8e0527132dee52b2f9075ca48ce16d2042b0eab2bd35e",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "open_url",
+  "entrySite": 43,
+  "handler": "show_title",
+  "handlerSite": 4,
+  "registrationRevision": "d5879f7930e194500a4ffa9853fd68ac46884a5878ab972a21adc480ebe2f5bc",
+  "sites": {
+    "route": 91,
+    "unregistered": 180,
+    "platform": 196,
+    "undelivered": 248,
+    "gate": 264,
+    "denied": 351,
+    "invoke": 367
+  },
+  "trials": [
+    {
+      "actor": "catalogue",
+      "url": "paperdesk://shelf/title",
+      "trace": [
+        91,
+        196,
+        264,
+        367,
+        4
+      ],
+      "result": [
+        "Paper"
+      ]
+    },
+    {
+      "actor": "catalogue",
+      "url": "unused-paperdesk://shelf/title",
+      "trace": [
+        91,
+        180
+      ],
+      "result": []
+    },
+    {
+      "actor": "reader",
+      "url": "paperdesk://shelf/title",
+      "trace": [
+        91,
+        196,
+        264,
+        351
+      ],
+      "result": []
+    },
+    {
+      "actor": "reader",
+      "url": "unused-paperdesk://shelf/title",
+      "trace": [
+        91,
+        180
+      ],
+      "result": []
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "format": "witness-python-edition-handles/1",
+  "source_sha256": "79d0d0cab37e928e07e93d9c8dca90a1c4cb993cbd11292943b7c788997cc02b",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "acquire",
+  "owners": [
+    "editor",
+    "reader"
+  ],
+  "limit": 1,
+  "acquireSites": {
+    "lookup": 52,
+    "limit": 79,
+    "open": 129,
+    "keep": 157,
+    "done": 184,
+    "deny": 113
+  },
+  "releaseSites": {
+    "lookup": 239,
+    "owns": 266,
+    "close": 317,
+    "remove": 336,
+    "done": 363,
+    "deny": 300
+  },
+  "events": [
+    {
+      "action": "acquire",
+      "owner": "editor",
+      "selected": 0,
+      "before": [
+        [],
+        []
+      ],
+      "trace": [
+        52,
+        79,
+        129,
+        157,
+        184
+      ],
+      "after": [
+        [
+          0
+        ],
+        []
+      ],
+      "live": [
+        0
+      ]
+    },
+    {
+      "action": "acquire",
+      "owner": "editor",
+      "selected": null,
+      "before": [
+        [
+          0
+        ],
+        []
+      ],
+      "trace": [
+        52,
+        79,
+        113
+      ],
+      "after": [
+        [
+          0
+        ],
+        []
+      ],
+      "live": [
+        0
+      ]
+    },
+    {
+      "action": "acquire",
+      "owner": "reader",
+      "selected": 1,
+      "before": [
+        [
+          0
+        ],
+        []
+      ],
+      "trace": [
+        52,
+        79,
+        129,
+        157,
+        184
+      ],
+      "after": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "live": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "release",
+      "owner": "reader",
+      "selected": 0,
+      "fromTable": false,
+      "before": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "trace": [
+        239,
+        266,
+        300
+      ],
+      "closed": false,
+      "after": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "live": [
+        0,
+        1
+      ]
+    },
+    {
+      "action": "release",
+      "owner": "editor",
+      "selected": 0,
+      "fromTable": true,
+      "before": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "trace": [
+        239,
+        266,
+        317,
+        336,
+        363
+      ],
+      "closed": true,
+      "after": [
+        [],
+        [
+          1
+        ]
+      ],
+      "live": [
+        1
+      ]
+    },
+    {
+      "action": "acquire",
+      "owner": "editor",
+      "selected": 2,
+      "before": [
+        [],
+        [
+          1
+        ]
+      ],
+      "trace": [
+        52,
+        79,
+        129,
+        157,
+        184
+      ],
+      "after": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "live": [
+        1,
+        2
+      ]
+    },
+    {
+      "action": "release",
+      "owner": "reader",
+      "selected": 1,
+      "fromTable": true,
+      "before": [
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "trace": [
+        239,
+        266,
+        317,
+        336,
+        363
+      ],
+      "closed": true,
+      "after": [
+        [
+          2
+        ],
+        []
+      ],
+      "live": [
+        2
+      ]
+    },
+    {
+      "action": "release",
+      "owner": "editor",
+      "selected": 2,
+      "fromTable": true,
+      "before": [
+        [
+          2
+        ],
+        []
+      ],
+      "trace": [
+        239,
+        266,
+        317,
+        336,
+        363
+      ],
+      "closed": true,
+      "after": [
+        [],
+        []
+      ],
+      "live": []
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "supported-and-used-cache-expiration-specification",
+    "revision": "fixture-1",
+    "policy": "approved-calendar-origin-and-complete-expiration-window"
+  },
+  "profiles": [
+    "cwe/cache-expiration-examples"
+  ],
+  "sources": [
+    {
+      "id": "cache-expiration-source",
+      "path": "cache-expiration-keep.lean",
+      "sha256": "94959673939dfaa8e235529e371a3e784e89751aa36eb40ec3eb3cd9356c0943"
+    }
+  ],
+  "model": {
+    "path": "cache-expiration-keep.lean",
+    "sha256": "94959673939dfaa8e235529e371a3e784e89751aa36eb40ec3eb3cd9356c0943"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceCacheExpiration.program",
+      "source": "cache-expiration-source",
+      "start_byte": 95,
+      "end_byte": 125,
+      "sha256": "cc7ddd12359e71a5d450d8b52534c3b6ae83f761635d61211dfb9dcc11dad434",
+      "mode": "direct-lean",
+      "interpretation": "Compile the full program, evaluate and execute declarations. Refine every input, stored cache entry, read effect, original and resulting metadata, delivered value, report, typed error, original request and prior audit history. The host binds snapshot, slot and incarnation, complete intended policy, calendar interpretation and time units. Supports and actual use are separate; denial of reads cannot remove existing support. Date tokens are not epoch times, relative periods use their approved original origin, and an origin reset is an actual specification change. Unknown support, configuration, policy, calendar, origin and clock remain errors rather than defaults; equal duplicate bindings are still ambiguous. Only actual completed results construct the Class model. Source writes and read effects must agree with their reported result, and policies cannot be rewritten by the source to justify a result. Audit summaries contain no cached payload or raw configuration. These are complete mathematical source implementations, not arbitrary external-language extraction, cache eviction semantics or proof that a current read is fresh.",
+      "obligations": [
+        "program"
+      ]
+    },
+    {
+      "declaration": "SourceCacheExpiration.evaluate",
+      "source": "cache-expiration-source",
+      "start_byte": 127,
+      "end_byte": 292,
+      "sha256": "1943f198ab6e47a5f8622a4e0598ab19b3ea17b03aea818fd3188026f0af7e69",
+      "mode": "direct-lean",
+      "interpretation": "Compile the full program, evaluate and execute declarations. Refine every input, stored cache entry, read effect, original and resulting metadata, delivered value, report, typed error, original request and prior audit history. The host binds snapshot, slot and incarnation, complete intended policy, calendar interpretation and time units. Supports and actual use are separate; denial of reads cannot remove existing support. Date tokens are not epoch times, relative periods use their approved original origin, and an origin reset is an actual specification change. Unknown support, configuration, policy, calendar, origin and clock remain errors rather than defaults; equal duplicate bindings are still ambiguous. Only actual completed results construct the Class model. Source writes and read effects must agree with their reported result, and policies cannot be rewritten by the source to justify a result. Audit summaries contain no cached payload or raw configuration. These are complete mathematical source implementations, not arbitrary external-language extraction, cache eviction semantics or proof that a current read is fresh.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceCacheExpiration.execute",
+      "source": "cache-expiration-source",
+      "start_byte": 294,
+      "end_byte": 594,
+      "sha256": "3a997c544fa0936ad6946e6070ad8f98dd9e80202df31b3ad3b8bb7bad759681",
+      "mode": "direct-lean",
+      "interpretation": "Compile the full program, evaluate and execute declarations. Refine every input, stored cache entry, read effect, original and resulting metadata, delivered value, report, typed error, original request and prior audit history. The host binds snapshot, slot and incarnation, complete intended policy, calendar interpretation and time units. Supports and actual use are separate; denial of reads cannot remove existing support. Date tokens are not epoch times, relative periods use their approved original origin, and an origin reset is an actual specification change. Unknown support, configuration, policy, calendar, origin and clock remain errors rather than defaults; equal duplicate bindings are still ambiguous. Only actual completed results construct the Class model. Source writes and read effects must agree with their reported result, and policies cannot be rewritten by the source to justify a result. Audit summaries contain no cached payload or raw configuration. These are complete mathematical source implementations, not arbitrary external-language extraction, cache eviction semantics or proof that a current read is fresh.",
+      "obligations": [
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "SourceCacheExpiration.program = CWE.CacheExpirationRuntime.Program.keep"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ environment cache request, SourceCacheExpiration.evaluate environment cache request = CWE.CacheExpirationRuntime.evaluate .keep environment cache request"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ environment cache request history, SourceCacheExpiration.execute environment cache request history = CWE.CacheExpirationRuntime.execute .keep environment cache request history"
+    }
+  ],
+  "claim": "SourceCacheExpiration.evaluate CWE.CacheExpirationExamples.environment CWE.CacheExpirationExamples.cache CWE.CacheExpirationExamples.request = (CWE.CacheExpirationExamples.cache, .completed CWE.CacheExpirationExamples.known CWE.CacheExpirationExamples.known CWE.CacheExpirationExamples.silent) ∧ CWE.ImproperExpirationOfCachedData (CWE.CacheExpirationInterpretation.model CWE.CacheExpirationExamples.known CWE.CacheExpirationExamples.silent) ()",
+  "observation_axioms": []
+}

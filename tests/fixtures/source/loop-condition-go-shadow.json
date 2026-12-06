@@ -1,0 +1,25 @@
+{
+  "format": "witness-loop-condition-writes-source/1",
+  "language": "go",
+  "source_sha256": "e85cbfa1d0830ffa303209a1b8a650eeabb396c64f209cc4bb02ee4db683687b",
+  "function": "Shadow",
+  "start_byte": 105,
+  "end_byte": 145,
+  "loops": [
+    {
+      "site": 106,
+      "reads": [
+        {
+          "site": 110,
+          "binding": 97
+        }
+      ],
+      "writes": [
+        {
+          "site": 126,
+          "binding": 118
+        }
+      ]
+    }
+  ]
+}

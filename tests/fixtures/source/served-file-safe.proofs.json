@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "mode": "by rfl",
+    "evaluation": "by intro request; rw [← obligation0]; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.ServedFileRuntime CWE.ServedFileExamples in by\n  refine ⟨?_,?_,?_⟩\n  · intro request policy actor policyBound actorBound\n    have actual : evaluate true request = SourceServedFile.evaluate request := by rw [obligation1]\n    let execution : Execution := ⟨true,request,policy,actor,SourceServedFile.evaluate request,policyBound,actorBound,actual⟩\n    exact ⟨execution,rfl,rfl,rfl,rfl,rfl,protected_execution_excludes_both execution rfl⟩\n  · intro scenario\n    rw [obligation1]\n    exact protection_preserves_all_finite_legal_scenarios scenario\n  · intro request history\n    rw [obligation2]\n    rfl"
+}

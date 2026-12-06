@@ -1,0 +1,24 @@
+{
+  "format": "witness-science-symbols/1",
+  "source_sha256": "d96f1c9d67f9cd76a002d57b024eba31e3cb59d95ac85bd4587678810d78491c",
+  "browser": "157.0.8103.79",
+  "control": "metric",
+  "bodySite": 254,
+  "paint_sha256": "8859769edcf849d4b09660496f062b545bc613766edcaacc330a83628d51cfad",
+  "panels": [
+    {
+      "id": "metric",
+      "code": 181,
+      "qualifier": "prefix",
+      "font": "ArialMT",
+      "png": "d062024a7a95f95fe00371cfc7131496cc545f5c4dd2719d76af9bbba1e94421"
+    },
+    {
+      "id": "mean",
+      "code": 956,
+      "qualifier": "average",
+      "font": "ArialMT",
+      "png": "89d31fcfb656d985b12abdc801521fdbbb43836d7f77ad9705cf5f0b13eaa3c9"
+    }
+  ]
+}

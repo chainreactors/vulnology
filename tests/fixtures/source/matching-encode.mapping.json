@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "matching-symbol-token-encoder",
+    "revision": "fixture-1",
+    "policy": "literal-data"
+  },
+  "profiles": [
+    "cwe/matching-symbols"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "boundary-neutralize.lean",
+      "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7"
+    }
+  ],
+  "model": {
+    "path": "boundary-neutralize.lean",
+    "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceBoundaryNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 244,
+      "sha256": "6a4790ecd03b05165a75be143f52ded1aec617ca1407a44e91885ed1cae593b7",
+      "mode": "direct-lean",
+      "interpretation": "Compile and refine the shared complete literal encoder for the approved pattern token grammar. Matching effects retain the actual tested candidate domain and selected values; * accepts zero or more code units and ? accepts one, while literal markers only match themselves. Actual selection must differ from intended exact matching and the local use must require neutralization. The host approves the domain, candidate identities, grammar, spans, provenance and observation. This is not a filesystem glob or external regex-engine certificate.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceBoundaryNeutralization.escape input = CWE.SyntaxToken.quoted input"
+    }
+  ],
+  "claim": "\u2200 (domain : List (List Nat)) input (m : CWE.MatchingSymbols (List Nat) (List (CWE.SyntaxToken Nat)) (List (List Nat)) Nat (List Nat)), m.observed.elements = CWE.MatchingSymbolExamples.elements domain SourceBoundaryNeutralization.escape \u2192 \u00ac CWE.ImproperMatchingSymbolNeutralization m input",
+  "observation_axioms": []
+}

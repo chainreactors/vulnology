@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "array-check",
+    "revision": "fixture-1",
+    "policy": "actual-array-index-bounds"
+  },
+  "profiles": [
+    "cwe/array-index"
+  ],
+  "sources": [
+    {
+      "id": "array-source",
+      "path": "array-check.lean",
+      "sha256": "aa23e310a23e111746941f41d24646aaf53b450493a0ef1d54ffe03772124b82"
+    }
+  ],
+  "model": {
+    "path": "array-check.lean",
+    "sha256": "aa23e310a23e111746941f41d24646aaf53b450493a0ef1d54ffe03772124b82"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceArray.validate",
+      "source": "array-source",
+      "start_byte": 0,
+      "end_byte": 142,
+      "sha256": "aa23e310a23e111746941f41d24646aaf53b450493a0ef1d54ffe03772124b82",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact Boolean check on the same array extent and derived index. Both true and false are performed checks. The validation claim does not imply that an actual read/write honors the result; the gate is a separate composition obligation.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request : CWE.BufferExamples.Request, some (SourceArray.validate (CWE.BufferExamples.extents request.target) request.offset) = CWE.ArrayIndexExamples.checkIndex request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.ImproperArrayIndexValidation (CWE.ArrayIndexExamples.arrays (fun current => some (SourceArray.validate (CWE.BufferExamples.extents current.target) current.offset))) request",
+  "observation_axioms": []
+}

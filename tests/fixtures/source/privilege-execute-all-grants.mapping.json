@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "execute-with-minimal-authority",
+    "revision": "fixture-1",
+    "policy": "approved-operation-sufficiency-and-risk"
+  },
+  "profiles": [
+    "cwe/privilege-execution"
+  ],
+  "sources": [
+    {
+      "id": "privilege-execution-source",
+      "path": "privilege-execute-all-grants.lean",
+      "sha256": "0a0d35f33bc19f6ae48b2a155968f32df5071fc64d2efc488aab95633b2ce03a"
+    }
+  ],
+  "model": {
+    "path": "privilege-execute-all-grants.lean",
+    "sha256": "0a0d35f33bc19f6ae48b2a155968f32df5071fc64d2efc488aab95633b2ce03a"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePrivilegeExecution.execute",
+      "source": "privilege-execution-source",
+      "start_byte": 0,
+      "end_byte": 232,
+      "sha256": "0a0d35f33bc19f6ae48b2a155968f32df5071fc64d2efc488aab95633b2ce03a",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact operation-authority protocol: no operation occurs when the needed right is unavailable, otherwise execute using only that available right. The returned grant set is interpreted as authority actually used for this operation. Operation identity/execution, available authority, independent sufficiency requirements and per-threat consequences require host approval. Risk comparisons are conditional semantic claims, not external exploit observations; this does not attest OS credential changes or external execution.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request, SourcePrivilegeExecution.execute request = CWE.PrivilegeExecutionExamples.repaired request"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.ExecutionWithUnnecessaryPrivileges (CWE.PrivilegeExecutionExamples.execution SourcePrivilegeExecution.execute) request",
+  "observation_axioms": []
+}

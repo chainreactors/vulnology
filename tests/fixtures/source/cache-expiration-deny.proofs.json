@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "evaluation": "by intro environment cache request; rfl",
+    "execution": "by intro environment cache request history; rfl"
+  },
+  "claim": "by rw [obligation1]; exact CWE.CacheExpirationExamples.denying_reads_does_not_repair_supported_cache"
+}

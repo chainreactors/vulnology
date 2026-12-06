@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request; rfl"
+  },
+  "claim": "by\n  intro request\n  apply CWE.correctArrayChecks_exclude_improperArrayIndexValidation\n  change CWE.Decision.Correct (CWE.BufferPositionValid (CWE.BufferExamples.extents request.target) request.offset) (some (SourceArray.validate (CWE.BufferExamples.extents request.target) request.offset))\n  rw [obligation0 request]\n  exact CWE.Decision.correct_decide (0 ≤ request.offset ∧ request.offset < (CWE.BufferExamples.extents request.target : Int))"
+}

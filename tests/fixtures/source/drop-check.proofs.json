@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro state; rfl"
+  },
+  "claim": "by\n  have implementation : SourceDrop.check = CWE.PrivilegeDropExamples.repaired := funext obligation0\n  rw [implementation]\n  intro attempt\n  exact \u27e8CWE.PrivilegeDropExamples.repaired_excludes_drop_defect attempt, CWE.DropExceptionalExamples.repaired_excludes_exceptional_check attempt\u27e9"
+}

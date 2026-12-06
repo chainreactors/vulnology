@@ -1,0 +1,59 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "url-handling-form",
+    "revision": "fixture-1",
+    "policy": "approved-url-byte-dialect-and-complete-actual-handling"
+  },
+  "profiles": [
+    "cwe/url-handling"
+  ],
+  "sources": [
+    {
+      "id": "handling-source",
+      "path": "url-handling-form.lean",
+      "sha256": "9201f93f3b7c599d9bc0305a9836177d69af7af272bd7ae24e1f585536e37d88"
+    }
+  ],
+  "model": {
+    "path": "url-handling-form.lean",
+    "sha256": "9201f93f3b7c599d9bc0305a9836177d69af7af272bd7ae24e1f585536e37d88"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceUrlHandlingForm.plan",
+      "source": "handling-source",
+      "start_byte": 0,
+      "end_byte": 427,
+      "sha256": "9201f93f3b7c599d9bc0305a9836177d69af7af272bd7ae24e1f585536e37d88",
+      "mode": "direct-lean",
+      "interpretation": "Closed direct-Lean URL byte component handling. Independent approved URI/form dialect, entire executable plan, complete returned bytes, actual decoding provenance and full audited errors are separately bound. Expected handling is a certified single pass including precise malformed-input errors. Omission requires no invented transformation. Missing input is not empty input. No UTF-8 interpretation, full URL parser, external frontend or unknown-to-success fallback is claimed.",
+      "obligations": [
+        "policy",
+        "plan",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "policy",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlHandlingRuntime CWE.UrlHandlingExamples in SourceUrlHandlingForm.approvedDialect = (.formComponent : Dialect)"
+    },
+    {
+      "name": "plan",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlHandlingRuntime CWE.UrlHandlingExamples in SourceUrlHandlingForm.plan = ((.single .formComponent) : Plan)"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlHandlingRuntime CWE.UrlHandlingExamples in ∀ request, SourceUrlHandlingForm.evaluate request = CWE.UrlHandlingRuntime.evaluate SourceUrlHandlingForm.plan request"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlHandlingRuntime CWE.UrlHandlingExamples in ∀ request history, SourceUrlHandlingForm.execute request history = CWE.UrlHandlingRuntime.execute SourceUrlHandlingForm.evaluate request history"
+    }
+  ],
+  "claim": "open CWE CWE.UrlByteCodec CWE.UrlHandlingRuntime CWE.UrlHandlingExamples in (∀ request, ¬ImproperHandlingOfUrlEncoding (model SourceUrlHandlingForm.approvedDialect SourceUrlHandlingForm.evaluate) request) ∧ (∀ request, SourceUrlHandlingForm.evaluate request = CWE.UrlHandlingRuntime.evaluate (.single .formComponent) request) ∧ (∀ request history, (SourceUrlHandlingForm.execute request history).2 = history ++ [⟨request.occurrence,summarize (SourceUrlHandlingForm.evaluate request)⟩])",
+  "observation_axioms": []
+}

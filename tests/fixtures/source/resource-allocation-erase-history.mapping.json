@@ -1,0 +1,123 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-reusable-resource-pool/erase-history",
+    "revision": "fixture-1",
+    "policy": "independent-allocation-maintenance-peak-contracts"
+  },
+  "profiles": [
+    "cwe/resource-allocation"
+  ],
+  "sources": [
+    {
+      "id": "resource-source",
+      "path": "resource-allocation-erase-history.lean",
+      "sha256": "1d0e9a49373f3032a909450743ef61e610cb0727f52eab2b8432ed4ea3310ab5"
+    }
+  ],
+  "model": {
+    "path": "resource-allocation-erase-history.lean",
+    "sha256": "1d0e9a49373f3032a909450743ef61e610cb0727f52eab2b8432ed4ea3310ab5"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceResourceAllocationEraseHistory.evaluate",
+      "source": "resource-source",
+      "start_byte": 84,
+      "end_byte": 443,
+      "sha256": "ce27257d5d5082787b0dc2697bbb28959a6ac1d3314a8a7ec9629adc20116caa",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationEraseHistory.execute",
+      "source": "resource-source",
+      "start_byte": 445,
+      "end_byte": 643,
+      "sha256": "ac29dda6f8a7f0893fe0048b8eddadcc7706a3da8d4ee74aec8e0efb1b938872",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "execute"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationEraseHistory.assessCapacity",
+      "source": "resource-source",
+      "start_byte": 645,
+      "end_byte": 1023,
+      "sha256": "8b116ee402b76e3fee977a281bd68d5fd6e3d7274c56e799f720e62ce1c6b332",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "assessCapacity"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationEraseHistory.executeCapacity",
+      "source": "resource-source",
+      "start_byte": 1025,
+      "end_byte": 1282,
+      "sha256": "654e53148dbdebd56c1e4f19d6a288461be21dc009329b5426ff841bb3fcccb0",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "executeCapacity"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationEraseHistory.observeWorkload",
+      "source": "resource-source",
+      "start_byte": 1284,
+      "end_byte": 1856,
+      "sha256": "09a932d6ca00ccfc80f15728fe300ac9f2f6bee73d8d20f672f20a781be68f54",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "observeWorkload"
+      ]
+    },
+    {
+      "declaration": "SourceResourceAllocationEraseHistory.executeWorkload",
+      "source": "resource-source",
+      "start_byte": 1858,
+      "end_byte": 2176,
+      "sha256": "7e75648d53d4f281262c623d7bb678a5fba2d0462c3362e051f8112084914d22",
+      "mode": "direct-lean",
+      "interpretation": "Complete entry point preserves independent policy and capacity, real heap effects, first failure, full events and all append-only error/audit histories. Missing metadata is explicit.",
+      "obligations": [
+        "executeWorkload"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ program request, SourceResourceAllocationEraseHistory.evaluate program request = evaluate program request"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ operation request history, SourceResourceAllocationEraseHistory.execute operation request history = execute operation request history"
+    },
+    {
+      "name": "assessCapacity",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ request, SourceResourceAllocationEraseHistory.assessCapacity request = assessCapacity request"
+    },
+    {
+      "name": "executeCapacity",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ operation request history, SourceResourceAllocationEraseHistory.executeCapacity operation request history = executeCapacity operation request history"
+    },
+    {
+      "name": "observeWorkload",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ request, SourceResourceAllocationEraseHistory.observeWorkload request = observeWorkload request"
+    },
+    {
+      "name": "executeWorkload",
+      "statement": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ∀ operation request history, SourceResourceAllocationEraseHistory.executeWorkload operation request history = executeWorkload operation request history"
+    }
+  ],
+  "claim": "open CWE CWE.ResourceAllocationRuntime CWE.ResourceAllocationExamples in ¬ AllocationWithoutIntendedLimits (model checkedProgram referenceApprovals 6) ∧\n  ∀ size, size ∈ [1,2] →\n    (SourceResourceAllocationEraseHistory.evaluate checkedProgram (referenceRequest [.allocate 1 0 size])).error = none ∧\n    (SourceResourceAllocationEraseHistory.evaluate checkedProgram (referenceRequest [.allocate 1 0 size])).state.events =\n      [.allocated (allocationFor checkedProgram size)] ∧\n    used (SourceResourceAllocationEraseHistory.evaluate checkedProgram (referenceRequest [.allocate 1 0 size])).state = size"
+}

@@ -1,0 +1,9 @@
+{
+  "product": "caption formatter",
+  "entry": "caption",
+  "component": "tslib",
+  "used": true,
+  "sourceRevision": "3351d59c1819509873f70b7a4a51cec9bdb1be21ed8ad06e35cdbe06701f3a10",
+  "generatedRevision": "d720772a538ddce7a5cb09b267aa6c0967c24f6d4fd56bc7873365793ae1a34c",
+  "reportRevision": "8afb4340c85c0673812044e6eb6b4cb898e2000ae92148bd6cf00e5194846b60"
+}

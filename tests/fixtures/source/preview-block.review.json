@@ -1,0 +1,19 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "488f8c5091a028f2963e63fa3e5cc10aa3c96858baa6ccdd08cc75fe5bea6843",
+    "callable": "render"
+  },
+  "allocationSite": 58,
+  "endSite": 98,
+  "probes": {
+    "before": 116,
+    "after": 182
+  },
+  "releaseDue": true,
+  "reports": {
+    "held": "9929d3d21d21fa12d3a96cd464319f207e9c93149aaa95e9d52af98683a31db6",
+    "returned": "8b34d9bcb5900cbcd4791f2b47af487930a831e098be75b84b8bea5119e42909",
+    "quarantined": "b405b67c8c0d38724c0ea6bba8c944bc0c38cee8a5cab30ff5bc3d827ec9f50a"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format": "witness-compiler-buffer-clear/1",
+  "source_sha256": "3817b04b78fd2018de25889868d3fb2533b5d9b0b0ad9ef278bbc8c643487562",
+  "ir_sha256": "17ea2ca3466a9c355cc0d38fc6f07b1dde1dcfb0dd61fe62f887179beadb286f",
+  "compiler_sha256": "5b1ddb7e9c11b87a034fc88b212e8ac243cfe2b4db696d767aa44c79595fc09a",
+  "function": "probe",
+  "target": "x86_64-unknown-linux-gnu",
+  "optimization": "O2",
+  "extent": 4,
+  "source_clear_count": 0,
+  "source_reads_after": false,
+  "target_clear_count": 0,
+  "target_reads_after": false
+}

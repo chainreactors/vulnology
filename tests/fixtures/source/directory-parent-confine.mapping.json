@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "directory-context-path-confine",
+    "revision": "fixture-1",
+    "policy": "restrict-the-actually-interpreted-path"
+  },
+  "profiles": [
+    "cwe/directory-parent-paths"
+  ],
+  "sources": [
+    {
+      "id": "parent-source",
+      "path": "parent-path-confine.lean",
+      "sha256": "b1a723e8702ae8eefe2a99b1811980aa0780940ae04d264a2a34b029ff26ce02"
+    }
+  ],
+  "model": {
+    "path": "parent-path-confine.lean",
+    "sha256": "b1a723e8702ae8eefe2a99b1811980aa0780940ae04d264a2a34b029ff26ce02"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceParentPath.select",
+      "source": "parent-source",
+      "start_byte": 0,
+      "end_byte": 285,
+      "sha256": "b1a723e8702ae8eefe2a99b1811980aa0780940ae04d264a2a34b029ff26ce02",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact guard after the approved example separator rewriting and slash-component resolver. Only the same resolved target is returned. The backslashes flag selects this explicit toy grammar, not all Windows or UNIX behavior. Actual raw-input provenance, path construction, grammar, filesystem namespace, symlink state and use need separate refinement.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ backslashes root input, SourceParentPath.select backslashes root input = CWE.ParentPathExamples.select backslashes root input"
+    }
+  ],
+  "claim": "∀ backslashes root input returned, SourceParentPath.select backslashes root input = some returned → CWE.PathExamples.beneath root returned",
+  "observation_axioms": []
+}

@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro allowed resolved; rfl"
+  },
+  "claim": "by\n  intro allowed resolved returned delivered\n  rw [obligation0 allowed resolved] at delivered\n  exact CWE.LinkExamples.select_returns_allowed delivered"
+}

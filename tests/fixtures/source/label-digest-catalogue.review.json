@@ -1,0 +1,20 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "catalogue_tag",
+    "revision": "45a6cfd2391df110473730d8bd7ff0346b9538341a1d00da854334202c635c03"
+  },
+  "reportRevision": "328e7abaad84524351d75415fc9f49c4e49340219580ab6d6ea1e26b1187376f",
+  "expected": [
+    "collision",
+    "preimage",
+    "secondPreimage"
+  ],
+  "context": {
+    "scenario": "generic-independent-digests-for-long-unconstrained-public-labels",
+    "workUnit": "ceiling-log2-equivalent-evaluations",
+    "chancePermille": 500
+  },
+  "budget": 20,
+  "studyRevision": "c647364c2f8ac960819379c4281e57e1cd6027b4ff76ebc006e530e7457d5fdd"
+}

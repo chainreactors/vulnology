@@ -1,0 +1,147 @@
+{
+  "format": "witness-member-visibility-source/1",
+  "language": "typescript",
+  "source_sha256": "abd7a1c6e6ced05b2ee93846e2a16552298cc03ae34f5348dae02aa402d1ca13",
+  "classes": [
+    {
+      "site": 0,
+      "name": "Counter",
+      "base": null,
+      "name_byte": 6,
+      "end_byte": 84
+    },
+    {
+      "site": 85,
+      "name": "Label",
+      "base": null,
+      "name_byte": 91,
+      "end_byte": 120
+    },
+    {
+      "site": 121,
+      "name": "Builder",
+      "base": null,
+      "name_byte": 127,
+      "end_byte": 284
+    }
+  ],
+  "members": [
+    {
+      "site": 25,
+      "name": "value",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 35
+    },
+    {
+      "site": 54,
+      "name": "limit",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 64
+    },
+    {
+      "site": 67,
+      "name": "local",
+      "owner": 0,
+      "kind": "field",
+      "end_byte": 82
+    },
+    {
+      "site": 108,
+      "name": "value",
+      "owner": 85,
+      "kind": "field",
+      "end_byte": 118
+    },
+    {
+      "site": 139,
+      "name": "first",
+      "owner": 121,
+      "kind": "field",
+      "end_byte": 155
+    },
+    {
+      "site": 158,
+      "name": "second",
+      "owner": 121,
+      "kind": "field",
+      "end_byte": 175
+    },
+    {
+      "site": 178,
+      "name": "make",
+      "owner": 121,
+      "kind": "method",
+      "end_byte": 255
+    },
+    {
+      "site": 258,
+      "name": "other",
+      "owner": 121,
+      "kind": "method",
+      "end_byte": 282
+    }
+  ],
+  "heads": [
+    {
+      "site": 25,
+      "start_byte": 18,
+      "modifiers": [
+        {
+          "start_byte": 18,
+          "end_byte": 24
+        }
+      ]
+    },
+    {
+      "site": 54,
+      "start_byte": 38,
+      "modifiers": [
+        {
+          "start_byte": 38,
+          "end_byte": 44
+        },
+        {
+          "start_byte": 45,
+          "end_byte": 53
+        }
+      ]
+    },
+    {
+      "site": 67,
+      "start_byte": 67,
+      "modifiers": []
+    },
+    {
+      "site": 108,
+      "start_byte": 101,
+      "modifiers": [
+        {
+          "start_byte": 101,
+          "end_byte": 107
+        }
+      ]
+    },
+    {
+      "site": 139,
+      "start_byte": 139,
+      "modifiers": []
+    },
+    {
+      "site": 158,
+      "start_byte": 158,
+      "modifiers": []
+    },
+    {
+      "site": 178,
+      "start_byte": 178,
+      "modifiers": []
+    },
+    {
+      "site": 258,
+      "start_byte": 258,
+      "modifiers": []
+    }
+  ]
+}

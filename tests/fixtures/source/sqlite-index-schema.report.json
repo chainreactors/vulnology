@@ -1,0 +1,24 @@
+{
+  "format": "witness-sqlite-index-lifetime/1",
+  "source_sha256": "8aef9d7f93eeabf2541b84ee3bfe512af54f8b73b29cd5e4e9e404795bc55a33",
+  "schema_sha256": "13f7df807a182b9cab32aa02cc6b33e88dd67bc3c6079e228e8b5ae466c28f72",
+  "sqlite_sha256": "86d40fb27e525bf736a68cd7c66515f650a5783ba1aea3e9219b0a4e2d04fff3",
+  "engine": "2025-06-12 13:14:41 f0ca7bba1c5e232e5d279fad6338121ab55af0c8c68c84cdfb18ba5114dcaapl",
+  "reader": {
+    "relation": "ledger",
+    "site": 34,
+    "relation_kind": "table",
+    "base_table": "ledger",
+    "alias": "l",
+    "table_rows": 4,
+    "loops": 4,
+    "visited_rows": 6
+  },
+  "column": "account",
+  "origin": "schema",
+  "lookup": "SEARCH l USING COVERING INDEX ledger_account (account=?)",
+  "definition": "CREATE INDEX ledger_account ON ledger(account)",
+  "build_loops": 0,
+  "indexed_rows": 0,
+  "index_name": "ledger_account"
+}

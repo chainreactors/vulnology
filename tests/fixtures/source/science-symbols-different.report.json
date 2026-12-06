@@ -1,0 +1,24 @@
+{
+  "format": "witness-science-symbols/1",
+  "source_sha256": "203a10b27a4c6319ef4894e47b568fac447c5aa6c732acdce2d29c39febc6609",
+  "browser": "157.0.8103.79",
+  "control": "amplitude",
+  "bodySite": 254,
+  "paint_sha256": "e557ba34fbb431f0dda3a3a4ae010d3b89083d4a2cc4193cd3f3bcb949b9877b",
+  "panels": [
+    {
+      "id": "amplitude",
+      "code": 916,
+      "qualifier": "",
+      "font": "ArialMT",
+      "png": "60a868c4df33ec2c825f7ddf515a5691f6abcda9af3e832bbdc814576a60bd7d"
+    },
+    {
+      "id": "frequency",
+      "code": 937,
+      "qualifier": "",
+      "font": "ArialMT",
+      "png": "9acb5aee63b8dd810af3ac19769fde3f74d7cc19070a823b43a4415a782ad226"
+    }
+  ]
+}

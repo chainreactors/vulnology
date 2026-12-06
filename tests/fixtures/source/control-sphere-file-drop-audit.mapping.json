@@ -1,0 +1,75 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-control-sphere-file/preservation",
+    "revision": "fixture-1",
+    "policy": "original-whole-request-context-fixed-runtime-exact-raw-boundary-append-only-history"
+  },
+  "profiles": [
+    "cwe/control-sphere-file-examples"
+  ],
+  "sources": [
+    {
+      "id": "control-sphere-source",
+      "path": "control-sphere-file-drop-audit.lean",
+      "sha256": "2227dd6b657b4d72f38f37461f2e3d2382838634544e1fead9c51d5784afa5b7"
+    }
+  ],
+  "model": {
+    "path": "control-sphere-file-drop-audit.lean",
+    "sha256": "2227dd6b657b4d72f38f37461f2e3d2382838634544e1fead9c51d5784afa5b7"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceControlSphereFile.capture",
+      "source": "control-sphere-source",
+      "start_byte": 105,
+      "end_byte": 322,
+      "sha256": "a8dd021ed5c3b92aa25810c5ee39513c84fbf6574f9972bf206a60eaefa53c91",
+      "mode": "direct-lean",
+      "interpretation": "The complete typed declaration, including every original argument and return type, is bound to its unchanged compiled Lean source. Three universal whole-value equalities bind capture, audited execute and inspect to the single canonical file runtime; no alternate command interpreter or policy DTO is introduced. Capture fixes FileAccessRuntime.evaluate false and retains the entire original Request and optional Context. Request store, policy, actor, ordered commands and occurrence are never substituted. Execute preserves the full Result and arbitrary prior audit history, appending the exact redacted occurrence summary. Inspect retains the original capture, exact command/raw-event/sphere key, immutable progress, typed result and arbitrary diagnostic history, appending the exact first inspection error. Missing, duplicate or unsupported inputs do not supply a default Observation or safe model. Existing canonical run/step/observe operations bind the complete successful prefix, actual selected step, stopped suffix, Store/version and raw/derived event block. Open, read, list and placement availability remain distinct. Context is an independent original sphere/member/intent reference, not a replacement for the runtime policy. The host still approves the link between actual product source and this finite natural-number file interpretation; this direct-Lean fixture does not certify external language bytes, host filesystem effects or faithful context collection. The domain-level root-source relation remains host interpretation. CWE-668 remains Class/Simple/Draft and its official Mapping Usage is Discouraged; a proof of exposure does not itself approve CWE-668 as a root-cause mapping label.",
+      "obligations": [
+        "capture"
+      ]
+    },
+    {
+      "declaration": "SourceControlSphereFile.execute",
+      "source": "control-sphere-source",
+      "start_byte": 324,
+      "end_byte": 670,
+      "sha256": "b688f005aef1fd71900d22be840c8d51769f45b51de99844d1287e6e79a37e17",
+      "mode": "direct-lean",
+      "interpretation": "The complete typed declaration, including every original argument and return type, is bound to its unchanged compiled Lean source. Three universal whole-value equalities bind capture, audited execute and inspect to the single canonical file runtime; no alternate command interpreter or policy DTO is introduced. Capture fixes FileAccessRuntime.evaluate false and retains the entire original Request and optional Context. Request store, policy, actor, ordered commands and occurrence are never substituted. Execute preserves the full Result and arbitrary prior audit history, appending the exact redacted occurrence summary. Inspect retains the original capture, exact command/raw-event/sphere key, immutable progress, typed result and arbitrary diagnostic history, appending the exact first inspection error. Missing, duplicate or unsupported inputs do not supply a default Observation or safe model. Existing canonical run/step/observe operations bind the complete successful prefix, actual selected step, stopped suffix, Store/version and raw/derived event block. Open, read, list and placement availability remain distinct. Context is an independent original sphere/member/intent reference, not a replacement for the runtime policy. The host still approves the link between actual product source and this finite natural-number file interpretation; this direct-Lean fixture does not certify external language bytes, host filesystem effects or faithful context collection. The domain-level root-source relation remains host interpretation. CWE-668 remains Class/Simple/Draft and its official Mapping Usage is Discouraged; a proof of exposure does not itself approve CWE-668 as a root-cause mapping label.",
+      "obligations": [
+        "execute"
+      ]
+    },
+    {
+      "declaration": "SourceControlSphereFile.inspect",
+      "source": "control-sphere-source",
+      "start_byte": 672,
+      "end_byte": 955,
+      "sha256": "26561343986b7007ef3644b8142cec9f2625de112b8662917d38e5239eabbc96",
+      "mode": "direct-lean",
+      "interpretation": "The complete typed declaration, including every original argument and return type, is bound to its unchanged compiled Lean source. Three universal whole-value equalities bind capture, audited execute and inspect to the single canonical file runtime; no alternate command interpreter or policy DTO is introduced. Capture fixes FileAccessRuntime.evaluate false and retains the entire original Request and optional Context. Request store, policy, actor, ordered commands and occurrence are never substituted. Execute preserves the full Result and arbitrary prior audit history, appending the exact redacted occurrence summary. Inspect retains the original capture, exact command/raw-event/sphere key, immutable progress, typed result and arbitrary diagnostic history, appending the exact first inspection error. Missing, duplicate or unsupported inputs do not supply a default Observation or safe model. Existing canonical run/step/observe operations bind the complete successful prefix, actual selected step, stopped suffix, Store/version and raw/derived event block. Open, read, list and placement availability remain distinct. Context is an independent original sphere/member/intent reference, not a replacement for the runtime policy. The host still approves the link between actual product source and this finite natural-number file interpretation; this direct-Lean fixture does not certify external language bytes, host filesystem effects or faithful context collection. The domain-level root-source relation remains host interpretation. CWE-668 remains Class/Simple/Draft and its official Mapping Usage is Discouraged; a proof of exposure does not itself approve CWE-668 as a root-cause mapping label.",
+      "obligations": [
+        "inspect"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "capture",
+      "statement": "∀ (request : CWE.FileAccessRuntime.Request)\n  (original : Option CWE.ControlSphereFileRuntime.Context),\n  SourceControlSphereFile.capture request original =\n    CWE.ControlSphereFileRuntime.capture request original"
+    },
+    {
+      "name": "execute",
+      "statement": "∀ (request : CWE.FileAccessRuntime.Request)\n  (original : Option CWE.ControlSphereFileRuntime.Context)\n  (history : List CWE.FileAccessRuntime.Audit),\n  SourceControlSphereFile.execute request original history =\n    CWE.ControlSphereFileRuntime.execute request original history"
+    },
+    {
+      "name": "inspect",
+      "statement": "∀ (captured : CWE.ControlSphereFileRuntime.Captured)\n  (key : CWE.ControlSphereFileRuntime.SelectionKey)\n  (history : List CWE.ControlSphereFileRuntime.Diagnostic),\n  SourceControlSphereFile.inspect captured key history =\n    CWE.ControlSphereFileRuntime.inspect captured key history"
+    }
+  ],
+  "claim": "open CWE CWE.ControlSphereFileRuntime CWE.ControlSphereFileExamples in (∀ request original,\n  (SourceControlSphereFile.capture request original).request = request ∧\n  (SourceControlSphereFile.capture request original).original = original ∧\n  (SourceControlSphereFile.capture request original).result = CWE.FileAccessRuntime.evaluate false request) ∧\n(∀ request original history,\n  (SourceControlSphereFile.execute request original history).1.request = request ∧\n  (SourceControlSphereFile.execute request original history).1.original = original ∧\n  (SourceControlSphereFile.execute request original history).1.result = CWE.FileAccessRuntime.evaluate false request ∧\n  (SourceControlSphereFile.execute request original history).2 = history ++\n    [⟨request.occurrence,CWE.FileAccessRuntime.summarize (CWE.FileAccessRuntime.evaluate false request)⟩]) ∧\n(∀ captured key history,\n  (SourceControlSphereFile.inspect captured key history).captured = captured ∧\n  (SourceControlSphereFile.inspect captured key history).key = key)"
+}

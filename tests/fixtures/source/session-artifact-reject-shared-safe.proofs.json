@@ -1,0 +1,11 @@
+{
+  "obligations": {
+    "artifact": "by rfl",
+    "policy": "by intro material; rfl",
+    "evaluation": "by intro material inventory; rfl",
+    "operation": "by intro issued presented moment; rfl",
+    "execution": "by intro material occurrence inventory history; rfl",
+    "access": "by intro occurrence issued presented moment history; rfl"
+  },
+  "claim": "by rw [obligation2]; exact CWE.SessionArtifactExamples.individual_no_1467"
+}

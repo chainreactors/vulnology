@@ -1,0 +1,18 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "paint",
+    "revision": "c9021ef4c17fbae628eb3a337d16291f80758c10c38271a582ec8031f53c2b08"
+  },
+  "reportRevision": "12048dcc9e58dc150d80becb79b8401da341e59c46913cc1c46d9c6eff45a434",
+  "scheme": "two-bit-one-time-pad/1",
+  "reference": "Palette teaching specification, edition 1. XOR each of the two message bits with its own bit of a fresh independent uniform two-bit pad. Ciphertext distributions must agree for all allowed messages.",
+  "uniformFreshPad": true,
+  "promisesSecrecy": true,
+  "messages": [
+    0,
+    1,
+    2,
+    3
+  ]
+}

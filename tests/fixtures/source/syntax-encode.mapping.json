@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "token-encoder",
+    "revision": "fixture-1",
+    "policy": "one-data-record"
+  },
+  "profiles": [
+    "cwe/syntax-handling"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "neutralize.lean",
+      "sha256": "d3cc985e63c92f9d87091b094430bbe6419d08975c216502e80b5789bb794a73"
+    }
+  ],
+  "model": {
+    "path": "neutralize.lean",
+    "sha256": "d3cc985e63c92f9d87091b094430bbe6419d08975c216502e80b5789bb794a73"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceNeutralization.escape",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 344,
+      "sha256": "d3cc985e63c92f9d87091b094430bbe6419d08975c216502e80b5789bb794a73",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact source unchanged, bind its produced and interpreted flow plus approved handling intent, and prove arbitrary-input preservation. Grammar validity and rejection policy remain explicit; this certifies no external compiler or parser.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ input, SourceNeutralization.escape input = CWE.NeutralizationExamples.quoted input"
+    }
+  ],
+  "claim": "∀ input (m : CWE.SyntaxHandling (List Nat) (List CWE.NeutralizationExamples.Symbol) (List (List Nat))), m.flow = CWE.NeutralizationExamples.flow SourceNeutralization.escape → m.intended = (CWE.NeutralizationExamples.elements SourceNeutralization.escape).intended → ¬ CWE.ImproperSyntacticStructureHandling m input",
+  "observation_axioms": []
+}

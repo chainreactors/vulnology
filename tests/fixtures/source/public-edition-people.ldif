@@ -1,0 +1,18 @@
+dn: o=Editions
+objectClass: organization
+o: Editions
+
+dn: cn=Juniper,o=Editions
+objectClass: organizationalRole
+cn: Juniper
+description: edition-one
+
+dn: cn=Juniper (North),o=Editions
+objectClass: organizationalRole
+cn: Juniper (North)
+description: edition-two
+
+dn: cn=Juniper North,o=Editions
+objectClass: organizationalRole
+cn: Juniper North
+description: edition-three

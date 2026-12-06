@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro request stage; rfl"
+  },
+  "claim": "by\n  have implementation : SourcePrivilegeContext.switch = CWE.PrivilegeContextExamples.stale :=\n    funext (fun request => funext (obligation0 request))\n  rw [implementation]\n  exact CWE.PrivilegeContextExamples.missing_destination_right"
+}

@@ -1,0 +1,19 @@
+{
+  "format": "witness-comment-spans-source/1",
+  "language": "typescript",
+  "source_sha256": "a3dab5502123c40700b51cea346c25cabc6dec30e040720fa691ce5311f1e3e6",
+  "comments": [
+    {
+      "start_byte": 0,
+      "end_byte": 28
+    },
+    {
+      "start_byte": 65,
+      "end_byte": 96
+    },
+    {
+      "start_byte": 109,
+      "end_byte": 132
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "post-initial-certificate-revocation",
+    "revision": "fixture-1",
+    "policy": "same-certificate-session-current-revocation-view-and-privileged-execution"
+  },
+  "profiles": [
+    "cwe/continuing-revocation"
+  ],
+  "sources": [
+    {
+      "id": "continuing-revocation-source",
+      "path": "continuing-revocation-check-wrong-issuer.lean",
+      "sha256": "3ba83e4f92b10eb128b6d5ca80388ddfb8e6f3af6b747da25cbe4782c63e6af3"
+    }
+  ],
+  "model": {
+    "path": "continuing-revocation-check-wrong-issuer.lean",
+    "sha256": "3ba83e4f92b10eb128b6d5ca80388ddfb8e6f3af6b747da25cbe4782c63e6af3"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceContinuingRevocation.perform",
+      "source": "continuing-revocation-source",
+      "start_byte": 0,
+      "end_byte": 249,
+      "sha256": "3ba83e4f92b10eb128b6d5ca80388ddfb8e6f3af6b747da25cbe4782c63e6af3",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete initial check, later checked certificate/snapshot, later verdict and actual protected-state transition. Initial, effective-revocation and action occurrences are bound to the same certificate and continued-use session with approved order; the reference status must still be revoked at the actual action. Current snapshots may be supplied by a valid synchronized revocation subscription/cache; no network query per action is assumed. The snapshot is an approved current-view projection, and its now field is a reference time, not a query timestamp. Observation authenticity, view freshness/completeness and real execution linkage remain host obligations. A verdict for another certificate, issuer or old reference snapshot is retained as raw output but cannot substitute for a check in this current context; merely relabelling an old result cannot satisfy the all-input refinement. This does not certify CRL/OCSP transport, PKI cryptography or real session acquisition.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "∀ request, SourceContinuingRevocation.perform request = CWE.ContinuingRevocationProtocol.repaired request"
+    }
+  ],
+  "claim": "∀ request, ¬ CWE.MissingPostInitialRevocationCheck (CWE.ContinuingRevocationExamples.model SourceContinuingRevocation.perform request) .initial .action ∧ ¬ CWE.PostInitialRevocationExecution (CWE.ContinuingRevocationExamples.model SourceContinuingRevocation.perform request) .initial .revoked .action",
+  "observation_axioms": []
+}

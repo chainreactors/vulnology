@@ -1,0 +1,175 @@
+{
+  "format": "witness-python-badge-recognition/1",
+  "source_sha256": "bb90a86cab786f69835ba69fc31561b68f5421b538fb8e06c1cfc4d8a40adb1e",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "recognize_badge",
+  "parameters": [
+    "image"
+  ],
+  "entrySite": 4,
+  "bodySite": 32,
+  "trials": [
+    {
+      "base": "plus",
+      "flips": 0,
+      "image": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "decision": "plus",
+      "margin": 8
+    },
+    {
+      "base": "plus",
+      "flips": 2,
+      "image": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "decision": "plus",
+      "margin": 4
+    },
+    {
+      "base": "plus",
+      "flips": 3,
+      "image": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "decision": "review",
+      "margin": 2
+    },
+    {
+      "base": "plus",
+      "flips": 4,
+      "image": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "decision": "review",
+      "margin": 0
+    },
+    {
+      "base": "plus",
+      "flips": 6,
+      "image": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "decision": "cross",
+      "margin": 4
+    },
+    {
+      "base": "cross",
+      "flips": 0,
+      "image": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "decision": "cross",
+      "margin": 8
+    },
+    {
+      "base": "cross",
+      "flips": 4,
+      "image": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "decision": "review",
+      "margin": 0
+    }
+  ]
+}

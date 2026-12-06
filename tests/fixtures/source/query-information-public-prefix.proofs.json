@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "transition": "by intro available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl"
+  },
+  "claim": "open CWE CWE.QueryInformationRuntime CWE.QueryInformationExamples in partial_public_prefix_preserves_pending_without_sensitive_access.2.2.2"
+}

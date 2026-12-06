@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.example.gallery">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35"/>
+  <permission android:name="org.example.gallery.ACCESS_CARDS" android:protectionLevel="signature"/>
+  <application>
+    <activity android:name=".GalleryActivity" android:exported="false"/>
+    <service android:name=".CatalogService" android:exported="true" android:permission="org.example.gallery.ACCESS_CARDS"/>
+    <receiver android:name=".ChangeReceiver" android:exported="false">
+      <intent-filter><action android:name="org.example.gallery.CHANGED"/></intent-filter>
+    </receiver>
+    <provider android:name=".CardProvider" android:authorities="org.example.gallery.cards" android:exported="false" android:grantUriPermissions="false"/>
+  </application>
+</manifest>

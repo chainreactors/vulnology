@@ -1,0 +1,103 @@
+{
+  "format": "witness-statement-removal-source/1",
+  "language": "go",
+  "source_sha256": "d55ce19876f392086bd09089fc103e62754fe9b9b1790fbce2836f21ff7b47df",
+  "function": "Branches",
+  "start_byte": 275,
+  "end_byte": 359,
+  "statements": [
+    {
+      "site": 277,
+      "reads": [
+        {
+          "site": 280,
+          "binding": 248
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 289,
+      "reads": [
+        {
+          "site": 296,
+          "binding": 259
+        }
+      ],
+      "writes": []
+    },
+    {
+      "site": 314,
+      "reads": [],
+      "writes": []
+    },
+    {
+      "site": 327,
+      "reads": [
+        {
+          "site": 335,
+          "binding": 259
+        }
+      ],
+      "writes": [
+        {
+          "site": 327,
+          "binding": 259
+        }
+      ]
+    },
+    {
+      "site": 346,
+      "reads": [
+        {
+          "site": 353,
+          "binding": 259
+        }
+      ],
+      "writes": []
+    }
+  ],
+  "edges": [
+    {
+      "origin": 0,
+      "destination": 279
+    },
+    {
+      "origin": 279,
+      "destination": 291
+    },
+    {
+      "origin": 279,
+      "destination": 316
+    },
+    {
+      "origin": 291,
+      "destination": 1
+    },
+    {
+      "origin": 316,
+      "destination": 1
+    },
+    {
+      "origin": 329,
+      "destination": 348
+    },
+    {
+      "origin": 348,
+      "destination": 1
+    }
+  ],
+  "reached_blocks": [
+    0,
+    1,
+    279,
+    291,
+    316
+  ],
+  "removable_spans": [
+    {
+      "start_byte": 327,
+      "end_byte": 344
+    }
+  ]
+}

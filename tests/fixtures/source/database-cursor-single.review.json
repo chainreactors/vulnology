@@ -1,0 +1,15 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "load_scores",
+    "revision": "f64087b41c3f6515412453520b74cc022ffc5ab8b6e55a647549f5fc13731abf"
+  },
+  "reports": {
+    "open": "76799d16cbc8e46ccb6cbdb4d15b73a3828a7e8338d2155a79ca0d3065e22c2e",
+    "closed": "56b4f9ab163c7235034f1d3850cfe6525899a812e82ed3e97c3f295df3956091"
+  },
+  "sqliteSourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+  "primary": 50,
+  "boundary": 204,
+  "closeDue": true
+}

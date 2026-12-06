@@ -1,0 +1,74 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "switch-control-missing-default-witness",
+    "revision": "fixture-1",
+    "policy": "static-default-actual-fallthrough-and-nonempty-universal-expression"
+  },
+  "profiles": [
+    "cwe/switch-control-protocol"
+  ],
+  "sources": [
+    {
+      "id": "branching-source",
+      "path": "switch-control-missing-default.lean",
+      "sha256": "709efbe81a1a97c3901ad5b4bb1ab82d2506b7dceb403a4a93f4e37a62629e32"
+    }
+  ],
+  "model": {
+    "path": "switch-control-missing-default.lean",
+    "sha256": "709efbe81a1a97c3901ad5b4bb1ab82d2506b7dceb403a4a93f4e37a62629e32"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSwitchControlMissingDefault.program",
+      "source": "branching-source",
+      "start_byte": 0,
+      "end_byte": 661,
+      "sha256": "709efbe81a1a97c3901ad5b4bb1ab82d2506b7dceb403a4a93f4e37a62629e32",
+      "mode": "direct-lean",
+      "interpretation": "Direct closed mathematical Lean source interpretation; no external-language parser is claimed. Fixed approved domain and branch intent, actual source Program, validated source AST, full actual interpreter evaluation, public result/report and raw error/audit execution are separately pinned. Missing default is a static multi-condition source property even for dead source or an exhaustive current approved input domain. Omitted break requires actual code from multiple condition-associated nonempty bodies along the real fallthrough path and independently approved stop intent; return, final case, grouped empty labels and intentional fallthrough are excluded. Always true/false requires one fixed actual AST, a nonempty approved domain and successful unique actual evaluation for every domain input; reports and unevaluated returned constants provide no expression execution. Missing source/input/operand and unsupported syntax return explicit audited errors, never default values. Audit preserves the complete prefix and records occurrence/count/error without input, state or source contents.",
+      "obligations": [
+        "environment",
+        "program",
+        "reporting",
+        "parsing",
+        "evaluation",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "environment",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlMissingDefault.environment = CWE.SwitchControlProtocol.approved"
+    },
+    {
+      "name": "program",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlMissingDefault.program = (CWE.SwitchControlProtocol.missingDefault : CWE.SwitchControlProtocol.Program)"
+    },
+    {
+      "name": "reporting",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlMissingDefault.reporting = (.exact : CWE.SwitchControlProtocol.Reporting)"
+    },
+    {
+      "name": "parsing",
+      "statement": "open CWE.SwitchControlProtocol in SourceSwitchControlMissingDefault.parsed = CWE.SwitchControlProtocol.sourceParse SourceSwitchControlMissingDefault.program"
+    },
+    {
+      "name": "evaluation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlMissingDefault.evaluate request = CWE.SwitchControlProtocol.evaluate SourceSwitchControlMissingDefault.environment SourceSwitchControlMissingDefault.program request"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request, SourceSwitchControlMissingDefault.run request = CWE.SwitchControlProtocol.present SourceSwitchControlMissingDefault.reporting (SourceSwitchControlMissingDefault.evaluate request)"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE.SwitchControlProtocol in ∀ request history, SourceSwitchControlMissingDefault.execute request history = CWE.SwitchControlProtocol.execute SourceSwitchControlMissingDefault.run request history"
+    }
+  ],
+  "claim": "open CWE CWE.SwitchControlProtocol in MissingDefaultCase (CWE.SwitchControlProtocol.staticModel SourceSwitchControlMissingDefault.program) ()",
+  "observation_axioms": []
+}

@@ -1,0 +1,26 @@
+{
+  "scope": {
+    "language": "go",
+    "revision": "66b4f754c43133abf77fbb1a5527882a60a1015d2bf20e9f1bfd5ea3a8de3869",
+    "callable": "Condition"
+  },
+  "reportRevision": "0d3ae1e19d8a96e00653ca0c56b3e2df5b0ee982ea88603c429dc2db32aeb1e2",
+  "summaries": [
+    {
+      "binding": 207,
+      "operation": "(*database/sql.DB).QueryRow",
+      "complete": true,
+      "paths": [
+        {
+          "via": [
+            "ledger.pipeConn.QueryContext",
+            "(*os.File).WriteString"
+          ],
+          "resources": [
+            "local-pipe-message-bytes"
+          ]
+        }
+      ]
+    }
+  ]
+}

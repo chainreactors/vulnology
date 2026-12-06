@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "path-confine",
+    "revision": "fixture-1",
+    "policy": "resolved-component-directory-restriction"
+  },
+  "profiles": [
+    "cwe/path-restriction"
+  ],
+  "sources": [
+    {
+      "id": "path-source",
+      "path": "path-confine.lean",
+      "sha256": "dc1ad8d13c6b4a22d5cb975508b8bb69e68b3d536983557da16c0f2d85082f8a"
+    }
+  ],
+  "model": {
+    "path": "path-confine.lean",
+    "sha256": "dc1ad8d13c6b4a22d5cb975508b8bb69e68b3d536983557da16c0f2d85082f8a"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePath.select",
+      "source": "path-source",
+      "start_byte": 0,
+      "end_byte": 158,
+      "sha256": "dc1ad8d13c6b4a22d5cb975508b8bb69e68b3d536983557da16c0f2d85082f8a",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact gate on resolved component identities, represented innermost-first. The claim concerns returned targets; actual filesystem resolution, symlink state, resource use and identity must separately refine to these components. A spelling prefix does not supply this interpretation.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 root target, SourcePath.select root target = CWE.PathExamples.confine root target"
+    }
+  ],
+  "claim": "\u2200 root target returned, SourcePath.select root target = some returned \u2192 CWE.PathExamples.beneath root returned",
+  "observation_axioms": []
+}

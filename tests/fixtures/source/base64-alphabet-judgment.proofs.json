@@ -1,0 +1,1 @@
+{"claim":"open CWE CWE.StandardCheck.Base64 AlphabetSource in\nby\n  refine ⟨obligation0, ?_⟩\n  simp only [violation_iff]\n  decide","obligations":{"observation":"by set_option maxRecDepth 8192 in rfl"}}

@@ -1,0 +1,11 @@
+{
+  "obligations": {
+    "registry": "by rfl",
+    "program": "by rfl",
+    "reporting": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro input history; rfl"
+  },
+  "claim": "by\n  constructor\n  · intro request\n    rw [obligation3 request,obligation0,obligation1]\n    rfl\n  · intro input history\n    rw [obligation5 input history]\n    exact CWE.FunctionArgumentsProtocol.execute_audit _ _ _"
+}

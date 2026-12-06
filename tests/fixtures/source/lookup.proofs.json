@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by\n  intro state actor key\n  cases allowed : state actor key <;> simp [SourceLookup.read, CWE.KeyLookup.Implementation.run, CWE.KeyLookup.Implementation.decision, CWE.KeyLookup.Examples.good, CWE.KeyLookup.requireAllow, allowed]"
+  },
+  "claim": "by\n  intro state actor key resource delivered\n  rw [obligation0 state actor key] at delivered\n  exact CWE.KeyLookup.Examples.good_delivers_only_entitled state actor key resource delivered"
+}

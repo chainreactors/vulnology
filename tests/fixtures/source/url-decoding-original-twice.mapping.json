@@ -1,0 +1,54 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "url-decoding-original-twice",
+    "revision": "fixture-1",
+    "policy": "actual-decoding-origin-layer-scheme-and-complete-errors"
+  },
+  "profiles": [
+    "cwe/url-decoding"
+  ],
+  "sources": [
+    {
+      "id": "decoder-source",
+      "path": "url-decoding-original-twice.lean",
+      "sha256": "6e919f51b021ef5dc46c5427c4be09798ac7bca345e07f903c39ca38328e89fb"
+    }
+  ],
+  "model": {
+    "path": "url-decoding-original-twice.lean",
+    "sha256": "6e919f51b021ef5dc46c5427c4be09798ac7bca345e07f903c39ca38328e89fb"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceUrlDecodingOriginalTwice.program",
+      "source": "decoder-source",
+      "start_byte": 0,
+      "end_byte": 471,
+      "sha256": "6e919f51b021ef5dc46c5427c4be09798ac7bca345e07f903c39ca38328e89fb",
+      "mode": "direct-lean",
+      "interpretation": "Closed Lean byte-decoding instruction program; origin comes from the actual original/derived source, layer and explicit dialect are independently approved program provenance. All successful events satisfy the independent Decodes grammar. Complete operation and audit equality covers every source list and unknown input, all partial prefixes and all errors. Same bytes do not establish same original data. Legitimate different layers and fields do not establish double decoding. No arbitrary external-language or UTF-8 frontend is claimed.",
+      "obligations": [
+        "program",
+        "operation",
+        "execution"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "program",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in SourceUrlDecodingOriginalTwice.program = CWE.UrlDecodingExamples.originalTwice"
+    },
+    {
+      "name": "operation",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in ∀ sources, SourceUrlDecodingOriginalTwice.run sources = CWE.UrlDecodingRuntime.run SourceUrlDecodingOriginalTwice.program sources"
+    },
+    {
+      "name": "execution",
+      "statement": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in ∀ occurrence sources history, SourceUrlDecodingOriginalTwice.execute occurrence sources history = CWE.UrlDecodingRuntime.execute SourceUrlDecodingOriginalTwice.run occurrence sources history"
+    }
+  ],
+  "claim": "open CWE CWE.UrlByteCodec CWE.UrlDecodingRuntime CWE.UrlDecodingExamples in (DoubleDecodingOfSameData (model (SourceUrlDecodingOriginalTwice.run (some sources))) 7) ∧ (∀ sources, SourceUrlDecodingOriginalTwice.run sources = CWE.UrlDecodingRuntime.run CWE.UrlDecodingExamples.originalTwice sources) ∧ (∀ occurrence sources history, (SourceUrlDecodingOriginalTwice.execute occurrence sources history).2 = history ++ [⟨occurrence,summarize (SourceUrlDecodingOriginalTwice.run sources)⟩])",
+  "observation_axioms": []
+}

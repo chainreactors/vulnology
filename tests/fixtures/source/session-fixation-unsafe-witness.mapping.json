@@ -1,0 +1,76 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "session-fixation",
+    "revision": "fixture-1",
+    "policy": "approved-context-no-implicit-fallback"
+  },
+  "profiles": [
+    "cwe/session-fixation"
+  ],
+  "sources": [
+    {
+      "id": "session-fixation-source",
+      "path": "session-fixation-unsafe-witness.lean",
+      "sha256": "1d72dbc4c9f493f35cd7c49d74ca9ea1995889e3dae4a37130cd8f9ad45be9e0"
+    }
+  ],
+  "model": {
+    "path": "session-fixation-unsafe-witness.lean",
+    "sha256": "1d72dbc4c9f493f35cd7c49d74ca9ea1995889e3dae4a37130cd8f9ad45be9e0"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceSessionFixationUnsafe.associate",
+      "source": "session-fixation-source",
+      "start_byte": 74,
+      "end_byte": 295,
+      "sha256": "5d64109f8b25bad291f5e96edd8b67a2b7e316206f7d48e0b1ccc2e8fbea35ce",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual preauthentication association, including issuer and acceptance scope, victim actor, occurrence/source and actual client selection. Approved clocks and host authority are not claimant trust flags. The actual approved origin log and knowledge/forcing capabilities remain independent of token syntax, predictability or URL/cookie labels.",
+      "obligations": [
+        "associate-refinement"
+      ]
+    },
+    {
+      "declaration": "SourceSessionFixationUnsafe.complete",
+      "source": "session-fixation-source",
+      "start_byte": 296,
+      "end_byte": 509,
+      "sha256": "aacee5ae3ff8b171463698b43fe75d6df56aa9a5aeb69acf4d28b71f6f7c6a4c",
+      "mode": "direct-lean",
+      "interpretation": "Compile the actual call to the existing authentication/session establishment machine and all authoritative bearer→opaque-session bindings. All duplicate old issuer/scope/value aliases and all pre-existing bearer mappings to the newly allocated authenticated handle must be removed on successful rotation; changing a logical handle or a client cookie is insufficient. Fresh material is supplied by the independently approved host context; this theorem proves old-identifier retirement, not entropy or secrecy of replacement identifiers. Full state equality binds authentication result, session creation, aliases, client selection and redacted audit history, including refused calls.",
+      "obligations": [
+        "complete-refinement"
+      ]
+    },
+    {
+      "declaration": "SourceSessionFixationUnsafe.serve",
+      "source": "session-fixation-source",
+      "start_byte": 510,
+      "end_byte": 715,
+      "sha256": "4d06bc556adfc68404522b6efed958dd08e46fb5aa3b2a8504218d378582fcc4",
+      "mode": "direct-lean",
+      "interpretation": "Compile actual server lookup followed by the existing checked session handler, including expiry, inactivity and revocation. The resolved opaque handle, protected state effect and both core and wrapper errors are exact obligations, not inferred from a boolean, source label or audit verdict. Audit fields include actor, occurrence, time and authority but contain no bearer identifier values. NoReadmission quantifies each later presentation from the resulting state; subsequent explicit reauthentication or arbitrary future table rewrites are separate operations.",
+      "obligations": [
+        "serve-refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "associate-refinement",
+      "statement": "∀ environment state request, SourceSessionFixationUnsafe.associate environment state request = CWE.SessionIdentifierProtocol.associate environment state request"
+    },
+    {
+      "name": "complete-refinement",
+      "statement": "∀ environment state request, SourceSessionFixationUnsafe.complete environment state request = CWE.SessionIdentifierProtocol.reuse environment state request"
+    },
+    {
+      "name": "serve-refinement",
+      "statement": "∀ environment state request, SourceSessionFixationUnsafe.serve environment state request = CWE.SessionIdentifierProtocol.serve environment state request"
+    }
+  ],
+  "claim": "CWE.SessionFixation\n  (CWE.SessionFixationExamples.model CWE.SessionFixationExamples.environment CWE.SessionIdentifierProtocol.initial\n    CWE.SessionFixationExamples.capabilities CWE.SessionFixationExamples.scenario CWE.SessionExamples.original SourceSessionFixationUnsafe.complete)\n  .origin .association .creation .use ∧\n(SourceSessionFixationUnsafe.serve CWE.SessionFixationExamples.environment\n  (SourceSessionFixationUnsafe.complete CWE.SessionFixationExamples.environment\n    (SourceSessionFixationUnsafe.associate CWE.SessionFixationExamples.environment CWE.SessionIdentifierProtocol.initial CWE.SessionFixationExamples.association)\n    CWE.SessionFixationExamples.creation) CWE.SessionFixationExamples.use).core.protectedValue = 1",
+  "observation_axioms": []
+}

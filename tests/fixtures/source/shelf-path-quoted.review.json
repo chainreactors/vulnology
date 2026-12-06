@@ -1,0 +1,15 @@
+{
+  "scope": {
+    "language": "python",
+    "callable": "card_for",
+    "revision": "a13fe1d0ded46654da478826bee634efb4f020e5923684429ced945e04ee4891"
+  },
+  "reportRevision": "290f217ab558bb192484d4dd99b61109e39dd6dca5ddb86654313acadad64a55",
+  "grammar": "python.csv.reader/strict-single-row",
+  "intended": [
+    "folios/early maps",
+    "plates",
+    "leaves"
+  ],
+  "reference": "Local shelf catalogue edition 1. Read the folio card from the first supplying shelf in the specified order; plates supplies the published card."
+}

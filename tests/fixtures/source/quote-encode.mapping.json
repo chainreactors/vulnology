@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "quote-token-frame-encoder",
+    "revision": "fixture-1",
+    "policy": "one-literal-quoted-frame"
+  },
+  "profiles": [
+    "cwe/quoting-syntax"
+  ],
+  "sources": [
+    {
+      "id": "encoder-source",
+      "path": "quote-encode.lean",
+      "sha256": "2d03cda89718db41a28cb6b34f35c86054c48240377f1c3afb99b35615d6c367"
+    }
+  ],
+  "model": {
+    "path": "quote-encode.lean",
+    "sha256": "2d03cda89718db41a28cb6b34f35c86054c48240377f1c3afb99b35615d6c367"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceQuotation.encode",
+      "source": "encoder-source",
+      "start_byte": 0,
+      "end_byte": 277,
+      "sha256": "2d03cda89718db41a28cb6b34f35c86054c48240377f1c3afb99b35615d6c367",
+      "mode": "direct-lean",
+      "interpretation": "Compile the exact frame encoder, reusing the approved literal encoder. In this token grammar the same control marker opens and closes quotation; data markers are always literal. Refine to the implementation that preserves every input as one quoted data frame, then exclude every bound quoting assessment. Expected slots, capacities, distinct actual quote positions, source attribution and well-formedness assessment of the same input/output/result require host approval. Absent syntax does not require a fabricated token. This does not certify a shell, SQL or external language parser.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 input, SourceQuotation.encode input = CWE.QuotingExamples.encode input"
+    }
+  ],
+  "claim": "\u2200 input (m : CWE.QuotingSyntax (List Nat) (List CWE.NeutralizationExamples.Symbol) CWE.QuotingExamples.Meaning), m.observed.elements = CWE.QuotingExamples.elements SourceQuotation.encode \u2192 \u00ac CWE.ImproperQuotingSyntaxNeutralization m input",
+  "observation_axioms": []
+}

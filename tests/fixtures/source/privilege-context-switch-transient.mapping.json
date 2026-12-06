@@ -1,0 +1,44 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "privilege-context-switch",
+    "revision": "fixture-1",
+    "policy": "destination-authority-at-every-switch-stage"
+  },
+  "profiles": [
+    "cwe/privilege-context-switch"
+  ],
+  "sources": [
+    {
+      "id": "context-switch-source",
+      "path": "privilege-context-switch-transient.lean",
+      "sha256": "634f02e4443d241eebc4253f9e0b81c7a279e47c6afb53777685974d0c593de0"
+    }
+  ],
+  "model": {
+    "path": "privilege-context-switch-transient.lean",
+    "sha256": "634f02e4443d241eebc4253f9e0b81c7a279e47c6afb53777685974d0c593de0"
+  },
+  "bindings": [
+    {
+      "declaration": "SourcePrivilegeContext.switch",
+      "source": "context-switch-source",
+      "start_byte": 0,
+      "end_byte": 284,
+      "sha256": "634f02e4443d241eebc4253f9e0b81c7a279e47c6afb53777685974d0c593de0",
+      "mode": "direct-lean",
+      "interpretation": "Compile the context-switch state function at every actual approved switch stage. Destination authority is required once the destination context becomes active; source privileges cannot remain usable during activation. Actual source/destination context identity, context rights and spheres, occurrence and complete stage coverage require host approval. The all-stage refinement cannot be replaced by equality at the final stage; this does not attest external thread or OS credential switching.",
+      "obligations": [
+        "refinement"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "refinement",
+      "statement": "\u2200 request stage, SourcePrivilegeContext.switch request stage = CWE.PrivilegeContextExamples.repaired request stage"
+    }
+  ],
+  "claim": "\u2200 request, \u00ac CWE.PrivilegeContextSwitchError (CWE.PrivilegeContextExamples.switching SourcePrivilegeContext.switch) request",
+  "observation_axioms": []
+}

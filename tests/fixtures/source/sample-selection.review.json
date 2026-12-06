@@ -1,0 +1,23 @@
+{
+  "scope": {
+    "language": "go",
+    "callable": "choose",
+    "revision": "fdde9affed0a3d5fb6ab6e5cf20df3c9d69cf8b4645c0891bb746ef9bc018e12"
+  },
+  "reportRevision": "4706cd58b2f34f3ca4c085ec84b09c4ae106cb337b4e21b12ad4d09a5e8e3e4f",
+  "compilerRevision": "19936a62043f1777e558c81ae75ae2107a4619748cef739c972d549ad0e107bc",
+  "go": "go1.27.4",
+  "packageRevision": "a57f58bcc4baa4ac71fb09a6f2a8ce525f6f097d7b9c7ea61f206bcfd910aa39",
+  "consumer": "integrity audit sampling decision",
+  "active": true,
+  "references": [
+    [
+      1,
+      1
+    ],
+    [
+      19,
+      5
+    ]
+  ]
+}

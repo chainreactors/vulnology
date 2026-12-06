@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "step": "by intro request actor state; rfl",
+    "execution": "by intro available schedule history; rfl",
+    "input": "by intro occurrence observed history; rfl",
+    "observation": "by intro request schedule runtimeHistory observed history; rfl"
+  },
+  "claim": "by\n  have stepImplementation : SourceLockProgress.step = CWE.LockProgressRuntime.step .twoRounds :=\n    funext (fun request => funext (fun actor => funext (fun state => obligation0 request actor state)))\n  have executionImplementation : SourceLockProgress.perform = CWE.LockProgressRuntime.perform .twoRounds :=\n    funext (fun available => funext (fun schedule => funext (fun history => obligation1 available schedule history)))\n  rw [stepImplementation, executionImplementation]\n  refine \u27e8by intro actor state; rfl, ?_\u27e9\n  exact \u27e8CWE.LockProgressRuntime.execute .twoRounds CWE.LockProgressExamples.roundsRequest\n    [.first, .first, .first, .first] (CWE.LockProgressRuntime.initial CWE.LockProgressExamples.roundsRequest),\n    rfl, rfl, rfl, rfl, rfl, rfl, by decide, by decide\u27e9"
+}

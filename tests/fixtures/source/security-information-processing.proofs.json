@@ -1,0 +1,8 @@
+{
+  "obligations": {
+    "transition": "by intro available item state; rfl",
+    "evaluate": "by intro operation available requests state; rfl",
+    "execute": "by intro operation available item state history; rfl"
+  },
+  "claim": "open CWE CWE.SecurityInformationRuntime CWE.SecurityInformationExamples in record_display_and_processing_truncation_are_222 .process"
+}

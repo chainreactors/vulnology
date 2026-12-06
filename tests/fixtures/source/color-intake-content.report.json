@@ -1,0 +1,116 @@
+{
+  "format": "witness-python-color-file-intake/1",
+  "source_sha256": "d97d472b930d74d41499d7a95366d7b0dcf3028c6bf891ea55b2111d181ed090",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_sha256": "40afc5577d8856a8d9a108187ac051a69b324dd577031a5b0a01ba73289815b1",
+  "entry": "receive",
+  "entrySite": 272,
+  "selectors": {
+    "by_name": {
+      "start_byte": 49,
+      "end_byte": 71
+    },
+    "by_extension": {
+      "start_byte": 140,
+      "end_byte": 163
+    },
+    "by_content": {
+      "start_byte": 227,
+      "end_byte": 250
+    }
+  },
+  "selectSite": 433,
+  "sqliteVersion": "3.54.1",
+  "selector": "content",
+  "retain": true,
+  "automatic": true,
+  "trials": [
+    {
+      "name": "caption.card",
+      "body": "{\"color\":\"blue\"}",
+      "media": "application/octet-stream",
+      "trace": [
+        433
+      ],
+      "rendered": [
+        {
+          "body": "{\"color\":\"blue\"}",
+          "value": "#0000ff"
+        }
+      ],
+      "probe": "#0000ff",
+      "action": "chip",
+      "stored": [
+        "{\"color\":\"blue\"}"
+      ]
+    },
+    {
+      "name": "swatch.card",
+      "body": "{\"color\":\"blue\"}",
+      "media": "application/octet-stream",
+      "trace": [
+        433
+      ],
+      "rendered": [
+        {
+          "body": "{\"color\":\"blue\"}",
+          "value": "#0000ff"
+        }
+      ],
+      "probe": "#0000ff",
+      "action": "chip",
+      "stored": [
+        "{\"color\":\"blue\"}"
+      ]
+    },
+    {
+      "name": "swatch.label",
+      "body": "{\"color\":\"blue\"}",
+      "media": "application/octet-stream",
+      "trace": [
+        433
+      ],
+      "rendered": [
+        {
+          "body": "{\"color\":\"blue\"}",
+          "value": "#0000ff"
+        }
+      ],
+      "probe": "#0000ff",
+      "action": "chip",
+      "stored": [
+        "{\"color\":\"blue\"}"
+      ]
+    },
+    {
+      "name": "caption.card",
+      "body": "[\"blue\"]",
+      "media": "application/octet-stream",
+      "trace": [],
+      "rendered": [],
+      "probe": null,
+      "action": null,
+      "stored": []
+    },
+    {
+      "name": "swatch.card",
+      "body": "[\"blue\"]",
+      "media": "application/octet-stream",
+      "trace": [],
+      "rendered": [],
+      "probe": null,
+      "action": null,
+      "stored": []
+    },
+    {
+      "name": "swatch.label",
+      "body": "[\"blue\"]",
+      "media": "application/octet-stream",
+      "trace": [],
+      "rendered": [],
+      "probe": null,
+      "action": null,
+      "stored": []
+    }
+  ]
+}

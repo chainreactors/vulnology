@@ -1,0 +1,77 @@
+{
+  "format": "witness-source-mapping/1",
+  "profiles": [
+    "cwe/security-constants-source"
+  ],
+  "scope": {
+    "target": "typescript:defaultRole:security-critical-literal",
+    "revision": "de4315ad46444d064ee880abedda4bc0fdfeab900b3f08f0e380c166c45df987",
+    "policy": "Independent security requirement scoped to this callable and exact source revision; neither text spelling nor unrelated requirements establish criticality."
+  },
+  "model": {
+    "path": "security-constants-model.lean",
+    "sha256": "b4a4057b3570893d1a3613d9ca9d07bafdd21c902076b1b9108358e1372ac60d"
+  },
+  "sources": [
+    {
+      "id": "complete-source",
+      "path": "security-constants.ts",
+      "sha256": "de4315ad46444d064ee880abedda4bc0fdfeab900b3f08f0e380c166c45df987"
+    },
+    {
+      "id": "parser-report",
+      "path": "security-constants-typescript.json",
+      "sha256": "15f8cd48e455b838936d5264a9e3198f0b2c5a887c688d6a77df8bfa29371a08"
+    },
+    {
+      "id": "criticality-policy",
+      "path": "security-constants-unknown.txt",
+      "sha256": "7bda24c2d24d55d97ac2e362f369d515aba87d1aea2b3a953bec5537214d4d98"
+    }
+  ],
+  "bindings": [
+    {
+      "declaration": "SecurityConstantsFixture.input",
+      "source": "complete-source",
+      "start_byte": 0,
+      "end_byte": 61,
+      "sha256": "de4315ad46444d064ee880abedda4bc0fdfeab900b3f08f0e380c166c45df987",
+      "mode": "host-interpretation",
+      "interpretation": "The Lean reader validates the entire selected declaration and reads its actual direct string literal.",
+      "obligations": [
+        "security-literal-assessment"
+      ]
+    },
+    {
+      "declaration": "SecurityConstantsFixture.report",
+      "source": "parser-report",
+      "start_byte": 0,
+      "end_byte": 259,
+      "sha256": "15f8cd48e455b838936d5264a9e3198f0b2c5a887c688d6a77df8bfa29371a08",
+      "mode": "host-interpretation",
+      "interpretation": "The existing compiler parser selects the callable declaration; byte ranges and supported syntax are independently checked in Lean.",
+      "obligations": [
+        "security-literal-assessment"
+      ]
+    },
+    {
+      "declaration": "SecurityConstantsFixture.input",
+      "source": "criticality-policy",
+      "start_byte": 0,
+      "end_byte": 188,
+      "sha256": "7bda24c2d24d55d97ac2e362f369d515aba87d1aea2b3a953bec5537214d4d98",
+      "mode": "host-interpretation",
+      "interpretation": "The host independently approves this exact use site's security criticality. Scope and revision must match; unknown and invalid assertions are errors.",
+      "obligations": [
+        "security-literal-assessment"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "security-literal-assessment",
+      "statement": "CWE.SecurityConstants.Source.verdict SecurityConstantsFixture.report (SecurityConstantsFixture.input \"typescript\" \"de4315ad46444d064ee880abedda4bc0fdfeab900b3f08f0e380c166c45df987\" \"defaultRole\") = .error (.policy .unknownAssertion)"
+    }
+  ],
+  "claim": "CWE.SecurityConstants.Source.verdict SecurityConstantsFixture.report (SecurityConstantsFixture.input \"typescript\" \"de4315ad46444d064ee880abedda4bc0fdfeab900b3f08f0e380c166c45df987\" \"defaultRole\") = .error (.policy .unknownAssertion)"
+}

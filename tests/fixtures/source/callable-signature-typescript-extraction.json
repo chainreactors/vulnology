@@ -1,0 +1,7 @@
+{
+  "format": "witness-signature-source/1",
+  "language": "typescript",
+  "source_sha256": "49a02b66c21cb170b2dc68c6ce7152002e0a83dc192097a87cdd36327248a2ba",
+  "function": "format",
+  "parameter_count": 4
+}

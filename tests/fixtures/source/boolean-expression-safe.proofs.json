@@ -1,0 +1,12 @@
+{
+  "obligations": {
+    "environment": "by rfl",
+    "program": "by rfl",
+    "reporting": "by rfl",
+    "parsing": "by rfl",
+    "evaluation": "by intro request; rfl",
+    "operation": "by intro request; rfl",
+    "execution": "by intro request history; rfl"
+  },
+  "claim": "open CWE CWE.BooleanExpressionProtocol in by\n  refine ⟨?_,?_,?_,?_,?_⟩\n  · rw [obligation0,obligation1]; exact CWE.BooleanExpressionProtocol.varying_no_571\n  · rw [obligation0,obligation1]; exact CWE.BooleanExpressionProtocol.varying_no_570\n  · intro input\n    rw [obligation5,obligation4,obligation2,obligation0,obligation1]\n    rfl\n  · intro request\n    rw [obligation5 request,obligation4 request,obligation2,obligation0,obligation1]\n  · intro request history\n    rw [obligation6 request history]\n    exact CWE.BooleanExpressionProtocol.execute_audit _ _ _"
+}

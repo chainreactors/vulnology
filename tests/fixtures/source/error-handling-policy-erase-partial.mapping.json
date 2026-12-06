@@ -1,0 +1,91 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "closed-typed-error-policy/safe",
+    "revision": "fixture-1",
+    "policy": "actual-code-config-audience-response-original-frame-and-explicit-host-evidence"
+  },
+  "profiles": [
+    "cwe/error-handling-policy"
+  ],
+  "sources": [
+    {
+      "id": "policy-source",
+      "path": "error-handling-policy-erase-partial.lean",
+      "sha256": "5069c08f14be0607ff8071db2a8a241dc757d3a197f41f28f4e441a4097d3623"
+    }
+  ],
+  "model": {
+    "path": "error-handling-policy-erase-partial.lean",
+    "sha256": "5069c08f14be0607ff8071db2a8a241dc757d3a197f41f28f4e441a4097d3623"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceErrorHandlingPolicy.step",
+      "source": "policy-source",
+      "start_byte": 73,
+      "end_byte": 155,
+      "sha256": "2046bb18f89c4c9918d781f93887dca56368c1922415ee2cb66b1b50e1a8b026",
+      "mode": "direct-lean",
+      "interpretation": "The complete typed source step executes the reused real arithmetic/file operation, resolves actual inline/shared handler bodies, records internal log writes separately from returned status/value, selects actual J2EE/ASP.NET page behavior from original configuration and audience, constructs and commits actual response content, and separately checks explicit signal and optional read evidence. Unknown and equal-valued duplicate inputs produce retained errors.",
+      "obligations": [
+        "step"
+      ]
+    },
+    {
+      "declaration": "SourceErrorHandlingPolicy.evaluate",
+      "source": "policy-source",
+      "start_byte": 157,
+      "end_byte": 454,
+      "sha256": "1ac59ad1a7f0591a30cac0e086aa40c4e17a340d6d831480ff79d8d74c0185d6",
+      "mode": "direct-lean",
+      "interpretation": "The complete arbitrary finite run passes all actual operation/environment/request/state arguments and preserves exact earlier effects, pending suffix, first error and every ordered trace. Already failed state is preserved before later inputs are inspected.",
+      "obligations": [
+        "evaluate"
+      ]
+    },
+    {
+      "declaration": "SourceErrorHandlingPolicy.execute",
+      "source": "policy-source",
+      "start_byte": 456,
+      "end_byte": 699,
+      "sha256": "4bccc0835695fc99cdd2c70ec54367524a68f294f71572046ff5e0fb5f10486e",
+      "mode": "direct-lean",
+      "interpretation": "The complete audited call passes every actual argument and appends occurrence-bound redacted summaries containing all ordered events and errors to existing history. It preserves partial effects and existing history on first failure.",
+      "obligations": [
+        "execute"
+      ]
+    },
+    {
+      "declaration": "SourceErrorHandlingPolicy.capture",
+      "source": "policy-source",
+      "start_byte": 701,
+      "end_byte": 874,
+      "sha256": "3814a272ef6a42ab0d59848fe06ec77cbdf924c234ceb12568d0d7a684326528",
+      "mode": "direct-lean",
+      "interpretation": "The complete sealed replay starts from the declared credits and initial audit history, executes every original code/environment/request invocation, and records immutable before/after frames. Public models consume only actual replay outputs newly produced in each original frame; later repairs never reclassify old evidence.",
+      "obligations": [
+        "capture"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "step",
+      "statement": "open CWE CWE.ErrorHandlingPolicyRuntime CWE.ErrorHandlingPolicyExamples in ∀ source available item state, SourceErrorHandlingPolicy.step source available item state = CWE.ErrorHandlingPolicyRuntime.evaluate source available item state"
+    },
+    {
+      "name": "evaluate",
+      "statement": "open CWE CWE.ErrorHandlingPolicyRuntime CWE.ErrorHandlingPolicyExamples in ∀ operation available requests state, SourceErrorHandlingPolicy.evaluate operation available requests state = CWE.ErrorHandlingPolicyRuntime.run operation available requests state"
+    },
+    {
+      "name": "execute",
+      "statement": "open CWE CWE.ErrorHandlingPolicyRuntime CWE.ErrorHandlingPolicyExamples in ∀ operation available item state history, SourceErrorHandlingPolicy.execute operation available item state history = CWE.ErrorHandlingPolicyRuntime.execute operation available item state history"
+    },
+    {
+      "name": "capture",
+      "statement": "open CWE CWE.ErrorHandlingPolicyRuntime CWE.ErrorHandlingPolicyExamples in ∀ credits history invocations, SourceErrorHandlingPolicy.capture credits history invocations = CWE.ErrorHandlingPolicyRuntime.capture credits history invocations"
+    }
+  ],
+  "claim": "open CWE CWE.ErrorHandlingPolicyRuntime CWE.ErrorHandlingPolicyExamples in ¬ MissingReportOfErrorCondition (producerModel (SourceErrorHandlingPolicy.capture (some 30) ([]) (([failureInput]).map (fun input => ⟨code,some (environment),request input⟩)))) 0 ∧ ¬ MissingCustomErrorPage (pageModel (SourceErrorHandlingPolicy.capture (some 30) ([]) (([failureInput]).map (fun input => ⟨code,some (environment),request input⟩)))) 0"
+}

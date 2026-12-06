@@ -1,0 +1,124 @@
+{
+  "format": "witness-source-mapping/1",
+  "scope": {
+    "target": "complete-authenticated-session-artifact-assignment",
+    "revision": "fixture-1",
+    "policy": "approved-complete-batch-effective-artifact-identity-and-authenticated-creation"
+  },
+  "profiles": [
+    "cwe/session-artifact-examples"
+  ],
+  "sources": [
+    {
+      "id": "artifact-source",
+      "path": "session-artifact-erase-history.lean",
+      "sha256": "d3fe5a723a748ff023b27387c004f7cbd5e3b0910a75c43e994804f947a808d4"
+    }
+  ],
+  "model": {
+    "path": "session-artifact-erase-history.lean",
+    "sha256": "d3fe5a723a748ff023b27387c004f7cbd5e3b0910a75c43e994804f947a808d4"
+  },
+  "bindings": [
+    {
+      "declaration": "SourceArtifactSessions.Artifact",
+      "source": "artifact-source",
+      "start_byte": 71,
+      "end_byte": 130,
+      "sha256": "05185fa5ce5922ef244cd214a3534bba6f19ceef2c5415ae2777fafbc887f7f9",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete source and refine every argument, complete result, authentication failure and prior audit history. The host approves the complete atomic creation batch and the artifact equality including effective issuer and acceptance scope; logical sessions are application/handle pairs. Authentication and protected access reuse the existing SessionProtocol. Unknown inventory is a typed failure, not an empty batch. A rejected pure batch publishes no issuance; its original requests and first failure are retained and later requests are not attempted. Same-artifact evidence is universal across every authenticated session in this approved scope and requires two distinct logical sessions; a pair collision is insufficient. The host binds lifecycle creation to the actual issued rows. These fixtures do not assert cryptographic randomness, arbitrary language extraction or distributed session-store atomicity.",
+      "obligations": [
+        "artifact"
+      ]
+    },
+    {
+      "declaration": "SourceArtifactSessions.policy",
+      "source": "artifact-source",
+      "start_byte": 132,
+      "end_byte": 207,
+      "sha256": "f37f1b1daabc464f94456d02d88ec802489abf889be48d5eb813918baf860abb",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete source and refine every argument, complete result, authentication failure and prior audit history. The host approves the complete atomic creation batch and the artifact equality including effective issuer and acceptance scope; logical sessions are application/handle pairs. Authentication and protected access reuse the existing SessionProtocol. Unknown inventory is a typed failure, not an empty batch. A rejected pure batch publishes no issuance; its original requests and first failure are retained and later requests are not attempted. Same-artifact evidence is universal across every authenticated session in this approved scope and requires two distinct logical sessions; a pair collision is insufficient. The host binds lifecycle creation to the actual issued rows. These fixtures do not assert cryptographic randomness, arbitrary language extraction or distributed session-store atomicity.",
+      "obligations": [
+        "policy"
+      ]
+    },
+    {
+      "declaration": "SourceArtifactSessions.evaluate",
+      "source": "artifact-source",
+      "start_byte": 209,
+      "end_byte": 381,
+      "sha256": "77651ff6c7575a3e4ffd2e67a0e75f1bc09ed65251f18b6e8a801dcbdcb160e5",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete source and refine every argument, complete result, authentication failure and prior audit history. The host approves the complete atomic creation batch and the artifact equality including effective issuer and acceptance scope; logical sessions are application/handle pairs. Authentication and protected access reuse the existing SessionProtocol. Unknown inventory is a typed failure, not an empty batch. A rejected pure batch publishes no issuance; its original requests and first failure are retained and later requests are not attempted. Same-artifact evidence is universal across every authenticated session in this approved scope and requires two distinct logical sessions; a pair collision is insufficient. The host binds lifecycle creation to the actual issued rows. These fixtures do not assert cryptographic randomness, arbitrary language extraction or distributed session-store atomicity.",
+      "obligations": [
+        "evaluation"
+      ]
+    },
+    {
+      "declaration": "SourceArtifactSessions.operate",
+      "source": "artifact-source",
+      "start_byte": 383,
+      "end_byte": 541,
+      "sha256": "a43a775c0a92f64f479d873e9620bb00332a98eba102d1eea4137588c64104da",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete source and refine every argument, complete result, authentication failure and prior audit history. The host approves the complete atomic creation batch and the artifact equality including effective issuer and acceptance scope; logical sessions are application/handle pairs. Authentication and protected access reuse the existing SessionProtocol. Unknown inventory is a typed failure, not an empty batch. A rejected pure batch publishes no issuance; its original requests and first failure are retained and later requests are not attempted. Same-artifact evidence is universal across every authenticated session in this approved scope and requires two distinct logical sessions; a pair collision is insufficient. The host binds lifecycle creation to the actual issued rows. These fixtures do not assert cryptographic randomness, arbitrary language extraction or distributed session-store atomicity.",
+      "obligations": [
+        "operation"
+      ]
+    },
+    {
+      "declaration": "SourceArtifactSessions.execute",
+      "source": "artifact-source",
+      "start_byte": 543,
+      "end_byte": 849,
+      "sha256": "6f2d3c3fe3e764b066e51f8b445ae9189504578570d52b66b00c5bcdf296daee",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete source and refine every argument, complete result, authentication failure and prior audit history. The host approves the complete atomic creation batch and the artifact equality including effective issuer and acceptance scope; logical sessions are application/handle pairs. Authentication and protected access reuse the existing SessionProtocol. Unknown inventory is a typed failure, not an empty batch. A rejected pure batch publishes no issuance; its original requests and first failure are retained and later requests are not attempted. Same-artifact evidence is universal across every authenticated session in this approved scope and requires two distinct logical sessions; a pair collision is insufficient. The host binds lifecycle creation to the actual issued rows. These fixtures do not assert cryptographic randomness, arbitrary language extraction or distributed session-store atomicity.",
+      "obligations": [
+        "execution"
+      ]
+    },
+    {
+      "declaration": "SourceArtifactSessions.access",
+      "source": "artifact-source",
+      "start_byte": 851,
+      "end_byte": 1180,
+      "sha256": "216ed9fa05127a6ecc87caad6ba6acb6b1e75b07d90e79bdbc7a846b6c3990df",
+      "mode": "direct-lean",
+      "interpretation": "Compile the complete source and refine every argument, complete result, authentication failure and prior audit history. The host approves the complete atomic creation batch and the artifact equality including effective issuer and acceptance scope; logical sessions are application/handle pairs. Authentication and protected access reuse the existing SessionProtocol. Unknown inventory is a typed failure, not an empty batch. A rejected pure batch publishes no issuance; its original requests and first failure are retained and later requests are not attempted. Same-artifact evidence is universal across every authenticated session in this approved scope and requires two distinct logical sessions; a pair collision is insufficient. The host binds lifecycle creation to the actual issued rows. These fixtures do not assert cryptographic randomness, arbitrary language extraction or distributed session-store atomicity.",
+      "obligations": [
+        "access"
+      ]
+    }
+  ],
+  "obligations": [
+    {
+      "name": "artifact",
+      "statement": "SourceArtifactSessions.Artifact = CWE.SessionIdentifierProtocol.Identifier"
+    },
+    {
+      "name": "policy",
+      "statement": "∀ material, SourceArtifactSessions.policy material = CWE.SessionArtifactRuntime.Selection.perSession"
+    },
+    {
+      "name": "evaluation",
+      "statement": "∀ material inventory, SourceArtifactSessions.evaluate material inventory = CWE.SessionArtifactRuntime.evaluate .perSession inventory"
+    },
+    {
+      "name": "operation",
+      "statement": "∀ issued presented moment, SourceArtifactSessions.operate issued presented moment = CWE.SessionArtifactRuntime.operate issued presented moment"
+    },
+    {
+      "name": "execution",
+      "statement": "∀ material occurrence inventory history, SourceArtifactSessions.execute material occurrence inventory history = CWE.SessionArtifactRuntime.execute .perSession occurrence inventory history"
+    },
+    {
+      "name": "access",
+      "statement": "∀ occurrence issued presented moment history, SourceArtifactSessions.access occurrence issued presented moment history = CWE.SessionArtifactRuntime.access occurrence issued presented moment history"
+    }
+  ],
+  "claim": "(∀ lifecycle material inventory, ¬ CWE.SingularAuthenticationArtifactForMultipleSessions (CWE.SessionArtifactInterpretation.model lifecycle (SourceArtifactSessions.evaluate material inventory))) ∧ SourceArtifactSessions.evaluate (some CWE.SessionArtifactExamples.shared) CWE.SessionArtifactExamples.inventory = .completed CWE.SessionArtifactExamples.individualOutputs ∧ (∀ history, SourceArtifactSessions.execute (some CWE.SessionArtifactExamples.shared) 10 none history = (.rejected .unknownInventory none, history ++ [⟨10, .rejected .unknownInventory⟩]))",
+  "observation_axioms": []
+}

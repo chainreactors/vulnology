@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "refinement": "by intro input; rfl"
+  },
+  "claim": "by\n  intro input m binding location minimum\n  apply CWE.neutralizedFlow_excludes_positionedSpecialElementsFailure (m := m)\n  rw [binding]\n  have implementation : SourceNeutralization.escape = CWE.NeutralizationExamples.quoted := funext obligation0\n  rw [implementation]\n  exact CWE.NeutralizationExamples.quoted_excludes_special_elements input"
+}

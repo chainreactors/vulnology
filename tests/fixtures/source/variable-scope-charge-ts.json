@@ -1,0 +1,68 @@
+{
+  "format": "witness-binding-scopes-source/1",
+  "language": "typescript",
+  "source_sha256": "a13dfe21792de5f6df624baef5591fd7404cfe9080d39b96750c60bcd8614fec",
+  "function": "Charge",
+  "start_byte": 55,
+  "end_byte": 162,
+  "uses": [
+    {
+      "statement": 58,
+      "kind": "read",
+      "site": 75,
+      "binding": 31
+    },
+    {
+      "statement": 58,
+      "kind": "write",
+      "site": 64,
+      "binding": 64
+    },
+    {
+      "statement": 84,
+      "kind": "read",
+      "site": 96,
+      "binding": 31
+    },
+    {
+      "statement": 84,
+      "kind": "write",
+      "site": 90,
+      "binding": 90
+    },
+    {
+      "statement": 105,
+      "kind": "condition",
+      "site": 109,
+      "binding": 16
+    },
+    {
+      "statement": 121,
+      "kind": "read",
+      "site": 128,
+      "binding": 64
+    },
+    {
+      "statement": 121,
+      "kind": "read",
+      "site": 139,
+      "binding": 90
+    },
+    {
+      "statement": 150,
+      "kind": "read",
+      "site": 157,
+      "binding": 90
+    }
+  ],
+  "scopes": [
+    {
+      "start_byte": 54,
+      "end_byte": 163
+    },
+    {
+      "start_byte": 115,
+      "end_byte": 147
+    }
+  ]
+}

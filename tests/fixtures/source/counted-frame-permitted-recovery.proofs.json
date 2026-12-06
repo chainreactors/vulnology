@@ -1,0 +1,1 @@
+{"claim":"open CWE CountedFrame in\nby intro input bad; obtain ⟨f, parsed, _, wrong⟩ := ParsedLength.parsing_iff.mp bad; apply wrong; intro n body same; rw [parsed] at same; cases Option.some.inj same; exact obligation2 _","obligations":{"decode":"by exact ⟨rfl, fun _ _ => rfl⟩","handler":"by intro f; rfl","trace":"by intro input; cases input <;> rfl"}}

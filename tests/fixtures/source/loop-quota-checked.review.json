@@ -1,0 +1,12 @@
+{
+  "scope": {
+    "language": "python",
+    "revision": "0c0e936fd7a2073afd0465b2343a3e5b12737bfbbc9f6cd1bf54188e2c14af3c",
+    "callable": "preview"
+  },
+  "reportRevision": "4c8ad7f147d829704fe6ac727ebcf0eb887b788ba2dc40e1837eaeba9421ab22",
+  "inputSite": 12,
+  "received": true,
+  "required": true,
+  "maximum": 2
+}

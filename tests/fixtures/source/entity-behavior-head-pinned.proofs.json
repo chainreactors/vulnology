@@ -1,0 +1,9 @@
+{
+  "obligations": {
+    "program": "by rfl",
+    "observations": "by intro environment; rfl",
+    "run": "by intro available request; cases available <;> rfl",
+    "execute": "by intro available request history; rfl"
+  },
+  "claim": "open CWE CWE.EntityBehaviorProtocol CWE.EntityBehaviorExamples in by\n  refine ⟨?_, ?_, pinned_474_excluded _ _, fun _ _ _ => rfl⟩\n  · intro request\n    exact pinned_758_excluded _ _\n  · intro occurrence first second\n    exact all_pinned_head_available (.api .enumerate) occurrence first second"
+}

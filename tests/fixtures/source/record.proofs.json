@@ -1,0 +1,6 @@
+{
+  "obligations": {
+    "consistency_check": "by intro record; rfl"
+  },
+  "claim": "by\n  intro record\n  apply CWE.correctValidation_excludes_improperInputValidation\n  change CWE.Decision.Correct (record.1 = record.2.length) (some (SourceRecord.validatesLength record))\n  rw [obligation0 record]\n  exact CWE.Decision.correct_decide _"
+}
