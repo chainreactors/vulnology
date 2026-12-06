@@ -4,7 +4,7 @@
 
 > **漏洞不是主观判断，而是可被机器核验的定理。**
 
-Vulnology 是一个基于 Lean 4 的软件漏洞形式化系统，用内核级证明取代自然语言描述与启发式猜测。每一类弱点都是作用于程序行为的精确谓词；每一条分类推导都由定理确立，并配以前提失效时的分离边界；每一条指向真实代码的断言，都由精确源码字节与密码学摘要锁定，并交由 Lean 内核裁决。
+Vulnology 是一个基于 Lean 4 的漏洞形式化系统，用内核级证明取代自然语言描述与启发式猜测。每一类弱点都是作用于系统行为的精确谓词；每一条分类推导都由定理确立，并配以前提失效时的分离边界；每一条指向真实目标的断言，都由精确源码字节与密码学摘要锁定，并交由 Lean 内核裁决。
 
 ## 漏洞的形式化演算
 
@@ -16,9 +16,9 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
   ∃ events final, Runs step initial events final ∧ ¬ safe final
 ```
 
-一条可达反例足以击穿系统；一条经证明的不变式则能封死所有有限未来。将定理落到真实软件上，必须给出显式的精化关系或源码绑定证明义务——没有隐含假设，也没有含糊其辞。[迁移系统](vulnlib/theories/transition-system.lean)
+一条可达反例足以击穿系统；一条经证明的不变式则能封死所有有限未来。将定理落到具体系统上，必须给出显式的精化关系或源码绑定证明义务——没有隐含假设，也没有含糊其辞。[迁移系统](vulnlib/theories/transition-system.lean)
 
-MITRE CWE 5.0 通常被当作一部自然语言百科全书来阅读。Vulnology 将其整个软件攻击面——全部 **844** 项活跃软件弱点（排除硬件设计视图 View-1194 与已弃用条目）——编译为可机检逻辑：**978** 条 View-1000 与 **89** 条 View-1003 父子分类定理、明确标注泛化失效条件的分离边界，以及横跨 **20** 种源码语言与格式的 **12,186** 个源码绑定验证案例。[CWE 形式化库](vulnlib/cwe/)
+MITRE CWE 5.0 通常被当作一部自然语言百科全书来阅读。Vulnology 将其编译为可机检逻辑：**860** 项形式化弱点、跨 CWE 层级视图的 **1,042** 条父子分类定理与泛化失效分离边界，以及横跨 **20** 种语言与格式的 **12,186** 个源码绑定验证案例。[CWE 形式化库](vulnlib/cwe/)
 
 ## 快速开始
 
@@ -36,7 +36,7 @@ python tests/check.py -j 8
 
 形式化系统的诚实，取决于它拒绝了什么。测试运行器会预编译 `CWE.Material` 与 `CWE.Provenance`，按声明的依赖图组装理论，对源码绑定用例校验 SHA-256 摘要与精确字节区间，并在干净的 Lean 编译器进程中逐条裁决。可通过 `--lean path/to/lean` 指定外部编译器路径，通过 `-j N` 并发执行。[测试运行器](tests/check.py)
 
-默认冒烟套件同时检验正反两面：`public-resource` 证明系统不存在不当授权，而 `public-resource-overclaim` 仅在 Lean 拒绝“缺失授权”的伪造断言时才算通过。真实代码遵循同样铁律——在 `mapped-mutated-source-overclaim` 中篡改守卫逻辑的一个字节，证明即刻失效。[证明用例](vulnlib/cwe/proofs.json) · [拒绝用例](tests/rejections.json)
+默认冒烟套件同时检验正反两面：`public-resource` 证明系统不存在不当授权，而 `public-resource-overclaim` 仅在 Lean 拒绝“缺失授权”的伪造断言时才算通过。真实目标遵循同样铁律——在 `mapped-mutated-source-overclaim` 中篡改守卫逻辑的一个字节，证明即刻失效。[证明用例](vulnlib/cwe/proofs.json) · [拒绝用例](tests/rejections.json)
 
 ```sh
 python tests/check.py public-resource public-resource-overclaim
@@ -46,7 +46,7 @@ python tests/check.py mapped-lookup-source mapped-mutated-source-overclaim
 其他验证模式：
 
 ```sh
-python tests/check.py --check-inventory        # 校验软件 CWE 覆盖率及 View-1000/1003 父子证明完整性
+python tests/check.py --check-inventory        # 校验 CWE 覆盖率及 View-1000/1003 父子证明完整性
 python tests/check.py --base-corpus -j 8       # 运行离线数学、迁移系统、安全与证据基础测试集
 python tests/check.py --all -j 8               # 验证全部已登记的证明与拒绝用例
 python tests/check.py --all-source -j 8        # 验证全部已登记的源码映射及源码拒绝用例

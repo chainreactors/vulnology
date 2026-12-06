@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 > **A vulnerability is not an opinion. It is a theorem.**
 
-Vulnology is a formal system in Lean 4 that replaces security prose and heuristic guesswork with kernel-checked proof. Every weakness is an exact predicate over program behavior. Every classification edge is a proved implication paired with the boundary where it breaks. Every claim over real software is bound to exact source bytes and adjudicated by the Lean kernel.
+Vulnology is a formal system in Lean 4 that replaces security prose and heuristic guesswork with kernel-checked proof. Every weakness is an exact predicate over system behavior. Every classification edge is a proved implication paired with the boundary where it breaks. Every claim over real artifacts is bound to exact source bytes and adjudicated by the Lean kernel.
 
 ## The calculus of weakness
 
@@ -16,9 +16,9 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
   ∃ events final, Runs step initial events final ∧ ¬ safe final
 ```
 
-One reachable witness shatters the system; one proved invariant closes every finite future. Bridging that proof to concrete software requires an explicit refinement or source-bound obligation—no unstated assumptions, no hand-waving. [Transition system](vulnlib/theories/transition-system.lean)
+One reachable witness shatters the system; one proved invariant closes every finite future. Bridging that proof to a concrete system requires an explicit refinement or source-bound obligation—no unstated assumptions, no hand-waving. [Transition system](vulnlib/theories/transition-system.lean)
 
-MITRE CWE 5.0 is usually read as a prose encyclopedia. Vulnology compiles its entire software surface—all **844** active software weaknesses (excluding Hardware Design View-1194 and deprecated entries)—into machine-checked logic: **978** View-1000 and **89** View-1003 parent-classification theorems, explicit separation boundaries where generalizations fail, and **12,186** source-bound cases spanning **20** languages and formats. [CWE formalization](vulnlib/cwe/)
+MITRE CWE 5.0 is usually read as a prose encyclopedia. Vulnology compiles it into machine-checked logic: **860** formalized weaknesses, **1,042** parent-classification theorems across CWE hierarchy views paired with explicit separation boundaries where generalizations fail, and **12,186** source-bound cases spanning **20** languages and formats. [CWE formalization](vulnlib/cwe/)
 
 ## Quick start
 
@@ -36,7 +36,7 @@ python tests/check.py -j 8
 
 A formal system is only as honest as what it refuses to accept. The test runner precompiles `CWE.Material` and `CWE.Provenance`, assembles each theory from its declared dependency graph, verifies SHA-256 digests and exact byte spans for source-bound cases, and checks every proof in a clean Lean compiler process. Pass `--lean path/to/lean` to target a compiler outside `PATH`, and `-j N` to run in parallel. [Test runner](tests/check.py)
 
-The default smoke suite tests both sides of the line: `public-resource` proves the absence of improper authorization, while `public-resource-overclaim` passes only when Lean rejects the forged claim of missing authorization. The same discipline governs real code—mutating a single guard byte in `mapped-mutated-source-overclaim` breaks the proof. [Proof cases](vulnlib/cwe/proofs.json) · [Rejection cases](tests/rejections.json)
+The default smoke suite tests both sides of the line: `public-resource` proves the absence of improper authorization, while `public-resource-overclaim` passes only when Lean rejects the forged claim of missing authorization. The same discipline governs concrete artifacts—mutating a single guard byte in `mapped-mutated-source-overclaim` breaks the proof. [Proof cases](vulnlib/cwe/proofs.json) · [Rejection cases](tests/rejections.json)
 
 ```sh
 python tests/check.py public-resource public-resource-overclaim
@@ -46,7 +46,7 @@ python tests/check.py mapped-lookup-source mapped-mutated-source-overclaim
 Additional verification modes:
 
 ```sh
-python tests/check.py --check-inventory        # Verify software CWE coverage & View-1000/1003 parent proofs
+python tests/check.py --check-inventory        # Verify CWE coverage & View-1000/1003 parent proofs
 python tests/check.py --base-corpus -j 8       # Run offline math, transition-system, security & evidence fixtures
 python tests/check.py --all -j 8               # Check every registered proof and rejection case
 python tests/check.py --all-source -j 8        # Check every registered source-mapping and source-rejection case
