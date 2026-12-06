@@ -55,4 +55,4 @@ Put reusable models and lemmas in `theories/` and CWE-specific definitions in `c
 
 ## License and provenance
 
-Vulnology's code is licensed under MIT. The initial Lean sources were extracted from Witness (`cairn-next/witness/`, commit `a5a144a04d93f689e1d8bfc67db683c9e4a9297b`). The catalog snapshot records the upstream MITRE CWE release. [License](LICENSE) · [CWE catalog](cwe/catalog.json)
+Vulnology's code is licensed under MIT. The catalog snapshot records the upstream MITRE CWE release. [License](LICENSE) · [CWE catalog](cwe/catalog.json)
