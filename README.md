@@ -3,8 +3,20 @@
 English | [简体中文](README.zh-CN.md)
 
 > **A vulnerability is not an opinion. It is a theorem.**
+>
+> **Preview** — This initial preview ships the **software vulnerability** formalization first. Vulnology is built for the entire vulnerability domain, and active work is continuing to expand coverage beyond software.
 
-Vulnology is a formal system in Lean 4 that replaces security prose and heuristic guesswork with kernel-checked proof. Every weakness is an exact predicate over system behavior. Every classification edge is a proved implication paired with the boundary where it breaks. Every claim over real artifacts is bound to exact source bytes and adjudicated by the Lean kernel.
+Vulnology is a formal system in Lean 4 that replaces security prose and heuristic guesswork with kernel-checked proof. Built through a relentless relay of **thousands of autonomous agents** burning **nearly 100 billion tokens**, it compiles human-written vulnerability taxonomies into unforgiving machine logic—every weakness an exact predicate over system behavior, every classification edge a proved implication paired with the boundary where it breaks, every claim over real artifacts bound to exact bytes and adjudicated by the Lean kernel.
+
+## Live in Cyber
+
+Vulnology's formal vulnerability verification engine is **already live in Cyber**. Raw evidence flows directly into Lean 4 CWE definitions—checked condition by condition, proven as a kernel-verified theorem (independently re-checked by `nanoda`), sealed as Q.E.D., and lifted up the CWE taxonomy chain:
+
+![Vulnology formal vulnerability proof graph live in Cyber](assets/cyber-vulnology.gif)
+
+## Forged at scale: ~100B tokens, thousands of agents in relay
+
+Formalizing an entire vulnerability universe by hand was thought intractable. Vulnology was forged by **thousands of agents running in continuous relay** across **nearly 100B tokens**—proposing models, proving parent-child implications, constructing counterexample boundaries, binding real-world artifacts, and letting the Lean 4 kernel ruthlessly reject every gap, overclaim, or shortcut. Nothing enters the library without passing the kernel: zero `sorry`, zero custom axioms.
 
 ## The calculus of weakness
 
@@ -18,7 +30,7 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
 
 One reachable witness shatters the system; one proved invariant closes every finite future. Bridging that proof to a concrete system requires an explicit refinement or source-bound obligation—no unstated assumptions, no hand-waving. [Transition system](vulnlib/theories/transition-system.lean)
 
-MITRE CWE 5.0 is usually read as a prose encyclopedia. Vulnology compiles it into machine-checked logic: **860** formalized weaknesses, **1,042** parent-classification theorems across CWE hierarchy views paired with explicit separation boundaries where generalizations fail, and **12,186** source-bound cases spanning **20** languages and formats. [CWE formalization](vulnlib/cwe/)
+MITRE CWE 5.0 is usually read as a prose encyclopedia. As its first preview milestone, Vulnology compiles the entire software vulnerability surface—and **860** formalized weaknesses in total—into machine-checked logic: **1,042** parent-classification theorems across CWE hierarchy views paired with explicit separation boundaries where generalizations fail, and **12,186** source-bound cases spanning **20** languages and formats. Work is actively continuing to push the same kernel-checked rigor across the remaining vulnerability domains. [CWE formalization](vulnlib/cwe/)
 
 ## Quick start
 
