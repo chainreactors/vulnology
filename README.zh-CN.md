@@ -39,25 +39,50 @@ def Vulnerable {State Event : Type} (step : State → Event → State → Prop)
 
 ## 快速开始
 
-通过 Elan 安装 Lean。在仓库根目录运行 `lake` 会自动切换至锁定的 Lean 4.19.0——无需 Python 或任何外部构建封装。[Lean 安装](https://lean-lang.org/install/) · [锁定工具链](lean-toolchain)
+通过 Elan 安装 Lean；在仓库根目录运行 `lake` 会自动切换至锁定的 Lean 4.19.0——无需 Python 或任何外部构建封装。[Lean 安装](https://lean-lang.org/install/) · [锁定工具链](lean-toolchain)
 
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
 cd vulnology
-lake build
-lake test
-lake lint
+lake build       # 构建原生验证器可执行文件（默认目标）
+lake test        # 编译 Smoke/Corpus，运行 SHA-256 与 50 项内核验证用例
+lake lint        # 审计零 sorry/axiom/unsafe、内核公理足迹与 CWE 清单
+```
+
+通过 `lake exe` 调用原生 Lean 4 进程内内核验证器：
+
+```sh
+lake exe vulnology list                          # 列出支持的 CWE、验证模式与父级提升链
+lake exe vulnology verify evidence.json          # 验证单条 JSON 证据（也支持 stdin）
+lake exe vulnology serve < requests.jsonl        # 常驻 JSONL 模式（.olean 仅加载一次）
+```
+
+示例：
+
+```sh
+echo '{"cwe":"CWE-862","evidence":{"in_scope":true,"required":true,"intended":false,"specified":false,"effective":true,"check":null}}' \
+  | lake exe vulnology verify
+# -> verdict: "proved", lifted_parents: ["CWE-285", "CWE-284"]
+```
+
+作为 Lake 依赖在其他 Lean 4 工程中引入（`lakefile.toml`）：
+
+```toml
+[[require]]
+name = "vulnology"
+git = "https://github.com/chainreactors/vulnology.git"
+rev = "main"
 ```
 
 ## 验证与过度断言拒绝
 
 形式化系统的诚实，取决于它拒绝了什么。Vulnology 完全由 Lean 4 官方构建系统 **Lake**（[`lakefile.toml`](lakefile.toml)）原生组织：
 
-- **`lake build` 与 `lake exe vulnology verify` / `serve` / `list`**：构建并运行原生 Lean 4 进程内内核验证器，在宿主边界校验源码 SHA-256 摘要与字节区间，将结构化证据直接编码为强类型内核表达式（覆盖 12 组 CWE 适配器，含 `TransitionSystem.Runs` 竞态/TOCTOU 与 UAF/Double-Free 轨迹见证），提交 Lean 4 C++ 内核完成证明、父级 CWE 自动提升与内核公理审计。
+- **`lake exe vulnology`**：原生 Lean 4 进程内内核验证器（`verify` / `serve` / `list`，支持 `--base-dir` 校验源码 SHA-256 摘要与字节区间）——将结构化证据直接编码为强类型内核表达式（覆盖 12 组 CWE 适配器，含 `TransitionSystem.Runs` 竞态/TOCTOU 与 UAF/Double-Free 轨迹见证），提交 Lean 4 C++ 内核完成证明、父级 CWE 自动提升与内核公理审计。
 - **`lake test`**：Lake 原生测试驱动（[`VulnologyTests/Main.lean`](VulnologyTests/Main.lean)）——自动编译校验 [`VulnologyTests/Corpus.lean`](VulnologyTests/Corpus.lean) 与 [`VulnologyTests/Smoke.lean`](VulnologyTests/Smoke.lean)（正向定理及 `expect_proof_error` 过度断言拒绝），并运行 FIPS SHA-256 向量与全部 50 项端到端直接证据内核验证用例。
-- **`lake lint`**：Lake 原生审计驱动（[`VulnologyTests/Lint.lean`](VulnologyTests/Lint.lean)）——扫描全部 Lean 源文件零 `sorry`/`axiom`/`unsafe`，在内核中审计 `Vulnology.Core` 与 `Vulnology.Adapters` 公理足迹，并核验 MITRE CWE View-1000/1003 覆盖率清单完整性。
+- **`lake lint`**：Lake 原生审计驱动（[`VulnologyTests/Lint.lean`](VulnologyTests/Lint.lean)）——扫描全部 Lean 源文件零 `sorry`/`axiom`/`unsafe`，在内核中审计 `Vulnology.Core` 与 `Vulnology.Adapters` 公理足迹，并核验 MITRE CWE View-1000/1003 覆盖率清单与 README 本地链接完整性。
 
-全库编译命令：
+全库编译命令（默认 `lake build` 仅编译验证器及其适配器）：
 
 ```sh
 lake build Vulnology                      # 全量编译 2,550+ 个 CWE 5.0 形式化语义模块
@@ -82,4 +107,4 @@ lake build VulnologyTests                 # 全量编译全部 10,115 条原生 
 
 ## 许可证与来源
 
-本项目由 [ChainReactors](https://www.chainreactors.ai) 发起并采用 MIT 许可证开源（[许可证](LICENSE)）。目录快照锁定自上游 MITRE CWE 5.0（[CWE 目录](vulnlib/cwe/catalog.json)）。
+本项目由 [ChainReactors](https://www.chainreactors.ai) 发起并采用 [PolyForm Noncommercial License 1.0.0](LICENSE) 许可证发布（仅限非商业用途；如需商业授权，请联系 [ChainReactors](https://www.chainreactors.ai)），必备版权声明见 [NOTICE](NOTICE)。目录快照锁定自上游 MITRE CWE 5.0（[CWE 目录](vulnlib/cwe/catalog.json)）。

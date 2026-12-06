@@ -39,25 +39,50 @@ Vulnology therefore does **not** guarantee absolute correctness in the physical 
 
 ## Quick start
 
-Install Lean via Elan. Running `lake` inside the checkout activates Lean 4.19.0 from the pinned toolchain—no Python or external build wrapper required. [Lean installation](https://lean-lang.org/install/) · [Pinned toolchain](lean-toolchain)
+Install Lean via Elan; running `lake` inside the checkout automatically activates Lean 4.19.0 from the pinned toolchain—no Python or external build wrapper required. [Lean installation](https://lean-lang.org/install/) · [Pinned toolchain](lean-toolchain)
 
 ```sh
 git clone https://github.com/chainreactors/vulnology.git
 cd vulnology
-lake build
-lake test
-lake lint
+lake build       # Build the native verifier executable (default target)
+lake test        # Compile Smoke/Corpus & run SHA-256 + 50 kernel cases
+lake lint        # Audit soundness (sorry/axiom/unsafe), kernel axioms & CWE inventory
+```
+
+Run the in-process Lean 4 kernel verifier via `lake exe`:
+
+```sh
+lake exe vulnology list                          # List supported CWEs, modes & parent lifts
+lake exe vulnology verify evidence.json          # Verify a JSON claim (or read from stdin)
+lake exe vulnology serve < requests.jsonl        # Persistent JSONL server (loads .olean once)
+```
+
+Example:
+
+```sh
+echo '{"cwe":"CWE-862","evidence":{"in_scope":true,"required":true,"intended":false,"specified":false,"effective":true,"check":null}}' \
+  | lake exe vulnology verify
+# -> verdict: "proved", lifted_parents: ["CWE-285", "CWE-284"]
+```
+
+Use as a Lake dependency in another Lean 4 project (`lakefile.toml`):
+
+```toml
+[[require]]
+name = "vulnology"
+git = "https://github.com/chainreactors/vulnology.git"
+rev = "main"
 ```
 
 ## Verification & overclaim rejection
 
 A formal system is only as honest as what it refuses to accept. Vulnology is organized purely with Lean 4's official **Lake** build system ([`lakefile.toml`](lakefile.toml)):
 
-- **`lake build` & `lake exe vulnology verify` / `serve` / `list`**: builds and runs the native Lean 4 in-process kernel verifier, which validates source SHA-256 digests and byte spans, encodes structured evidence directly into typed kernel expressions across 12 CWE adapter families (including `TransitionSystem.Runs` race/TOCTOU and UAF/Double-Free trace witnesses), submits theorems to the Lean 4 C++ kernel, lifts proven findings to parent CWEs, and audits kernel axioms.
+- **`lake exe vulnology`**: in-process Lean 4 kernel verifier (`verify`, `serve`, `list`; supports `--base-dir` for SHA-256 & byte-span source binding)—encodes structured evidence directly into typed kernel expressions across 12 CWE adapter families (including `TransitionSystem.Runs` race/TOCTOU and UAF/Double-Free trace witnesses), submits theorems to the Lean 4 C++ kernel, lifts proven findings to parent CWEs, and audits kernel axioms.
 - **`lake test`**: Lake's native test driver ([`VulnologyTests/Main.lean`](VulnologyTests/Main.lean))—compiles [`VulnologyTests/Corpus.lean`](VulnologyTests/Corpus.lean) and [`VulnologyTests/Smoke.lean`](VulnologyTests/Smoke.lean) (positive theorems and `expect_proof_error` overclaim rejections) and executes SHA-256 vectors plus all 50 end-to-end direct-evidence kernel verification cases.
-- **`lake lint`**: Lake's native lint driver ([`VulnologyTests/Lint.lean`](VulnologyTests/Lint.lean))—scans all Lean files for `sorry`/`axiom`/`unsafe`, audits kernel axiom footprints across `Vulnology.Core` & `Vulnology.Adapters`, and verifies MITRE CWE View-1000/1003 inventory completeness.
+- **`lake lint`**: Lake's native lint driver ([`VulnologyTests/Lint.lean`](VulnologyTests/Lint.lean))—scans all Lean files for `sorry`/`axiom`/`unsafe`, audits kernel axiom footprints across `Vulnology.Core` & `Vulnology.Adapters`, and verifies MITRE CWE View-1000/1003 inventory completeness and README links.
 
-Full library builds:
+Full library builds (default `lake build` only compiles the verifier and its adapters):
 
 ```sh
 lake build Vulnology                      # Full 2,550+ module CWE 5.0 formalization library
@@ -69,7 +94,7 @@ lake build VulnologyTests                 # All 10,115 native Lean proof, reject
 
 - [`lakefile.toml`](lakefile.toml) — Native Lake package configuration (`Vulnology`, `VulnologyExamples`, `VulnologyTests`, `vulnology`, `testDriver`, `lintDriver`).
 - [`Vulnology/Core/`](Vulnology/Core/) — Core verification primitives (`DecidableWeakness`, `of_witness_true`, kernel axiom audit, native SHA-256).
-- [`Vulnology/Adapters/`](Vulnology/Adapters/) & [`Vulnology/Runner/`](Vulnology/Runner/) — Direct typed-evidence CWE adapters (12 families, 32 direct / 39 lifted CWEs) and the native Lean 4 in-process kernel verifier (`lake exe vulnology`).
+- [`Vulnology/Adapters/`](Vulnology/Adapters/) & [`Vulnology/Runner/`](Vulnology/Runner/) — Direct typed-evidence CWE adapters (12 families, 32 direct / 39 total with parent lifts) and the native Lean 4 in-process kernel verifier (`lake exe vulnology`).
 - [`Vulnology/Theories/`](Vulnology/Theories/) — Reusable Lean theories (transition systems, observations, material decoding, provenance, specifications).
 - [`Vulnology/CWE/`](Vulnology/CWE/) & [`Vulnology/Mod/`](Vulnology/Mod/) — Pure native Lake CWE 5.0 formalization modules.
 - [`VulnologyExamples/`](VulnologyExamples/) — Standalone Lake library of concrete CWE example instances, cleanly separated from core definitions.
@@ -82,4 +107,4 @@ Place domain-independent models in `Vulnology/Theories/`, CWE definitions or cla
 
 ## License and provenance
 
-Developed by [ChainReactors](https://www.chainreactors.ai) and licensed under MIT ([License](LICENSE)). The catalog snapshot pins upstream MITRE CWE 5.0 ([CWE catalog](vulnlib/cwe/catalog.json)).
+Developed by [ChainReactors](https://www.chainreactors.ai) and licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (noncommercial use only; for commercial licensing, contact [ChainReactors](https://www.chainreactors.ai)). See [NOTICE](NOTICE) for required copyright notices. The catalog snapshot pins upstream MITRE CWE 5.0 ([CWE catalog](vulnlib/cwe/catalog.json)).

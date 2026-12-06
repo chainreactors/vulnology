@@ -1,7 +1,7 @@
 name = "vulnology"
 version = "0.1.0"
 description = "Lean 4 formal vulnerability verification system and MITRE CWE 5.0 logic library"
-license = "MIT"
+license = "PolyForm-Noncommercial-1.0.0"
 homepage = "https://github.com/chainreactors/vulnology"
 defaultTargets = ["vulnology"]
 testDriver = "vulnology_test"
